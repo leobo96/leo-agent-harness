@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "defaultMode": "auto"
+  },
+  "model": "sonnet",
+  "effortLevel": "high",
+  "theme": "dark-ansi",
+  "editorMode": "normal",
+  "verbose": false,
+  "autoCompactEnabled": true,
+  "teammateMode": "in-process",
+  "useAutoModeDuringPlan": true,
+  "skipWorkflowUsageWarning": true,
+  "switchModelsOnFlag": true
+}

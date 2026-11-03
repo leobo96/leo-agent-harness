@@ -7,12 +7,24 @@ Leo's TypeScript coding preferences, grouped by technology, plus his working sty
 | Always loaded (~1.8KB) | Core principles and working agreement, injected at SessionStart | `rules/leo-core.md` |
 | On demand | One skill per technology or topic (+ `references/`) | `skills/*` |
 | Post-edit checks | Grep-level style checks and the prerequisite gate | `scripts/leo-check-ts-core.sh`, `scripts/leo-prereqs.py` |
-| Workflow guards | Block blanket `git add`/`git stash` and foreground worktree deletes, ask before lockfile edits, typecheck before `git push`, `scripts/leo-link-team-skills.sh` links a repo's `.agents/skills` into `.claude/skills` (only repos with a root `check` script), report the pushed SHA and leftover dev-server ports | `scripts/guard-*.sh`, `leo-pre-push-typecheck.sh`, `report-*.sh` |
+| Workflow guards | Block blanket `git add`/`git stash` and foreground worktree deletes, ask before lockfile and tracked-migration edits, typecheck before `git push`, `scripts/leo-link-team-skills.sh` links a repo's `.agents/skills` into `.claude/skills` (only repos with a root `check` script), report the pushed SHA and leftover dev-server ports | `scripts/leo-guard-*.sh`, `leo-pre-push-typecheck.sh`, `leo-report-*.sh` |
+| PR, push and CI guards | Block force-push to protected branches and `--no-verify`, non-draft or wrong-base `gh pr create`, and `gh pr merge` while CI is pending or failing (`# skip-ci-gate` bypasses); ask on a parent or multiple `DEV-` keys in a PR, destructive `aws`/Stripe live calls, prod `curl` writes and `pkill`; block Linear moves to Released Prod/Completed/Done; block watch-mode `test-ct` and Playwright without `--workers=1` | `leo-guard-force-push.sh`, `leo-guard-pr-create.sh`, `leo-guard-pr-parent-key.sh`, `leo-merge-ci-gate.sh`, `leo-guard-aws-stripe-destructive.sh`, `leo-guard-prod-curl-pkill.sh`, `leo-guard-linear-released-prod.sh`, `leo-guard-test-invocation.sh` |
+| Advisory nudges | Warn on merge/cleanup from a dirty tree or inside a worktree, list dirty worktrees at SessionStart, flag straight apostrophes in glossary/locale copy | `leo-check-merge-preconditions.sh`, `leo-check-worktree-clean.sh`, `leo-check-italian-apostrophe.sh` |
 | Lint | Biome GritQL plugins with bad/good fixtures | `biome-plugins/` |
 | Prerequisites | Utils, guard tests, test doubles and configs the rules assume exist | `prereqs/` |
-| Agents | `leo-rules-reviewer`, `leo-be-guidelines-auditor`, `leo-copy-conformance-reviewer`, `leo-e2e-test-updater`, `leo-secrets-exposure-reviewer` (read-only reviewers), `leo-backend-coder`, `leo-frontend-coder`; each preloads the matching `leo-*` skills (verified: plugin subagents preload the plugin's own skills by short or namespaced name) | `agents/` |
-| Commands | `/leo:leo-add-rule` adds a bullet to a skill and mirrors it into the repo's `.agents/skills` copy (edit only); `/leo:leo-explore-grit-hook-opportunities` finds rules a Grit rule or hook could enforce (report only); `/leo:leo-retarget-branch` moves a branch and PR to another base; `/leo:leo-frontend-diff-audit` audits a frontend diff; `/leo:leo-convert-interaction-test` turns call assertions into result assertions; `/leo:leo-create-linear-issue` authors a two-part Linear issue; `/leo:leo-new-module` and `/leo:leo-new-es-module` run (and install) the module generators | `commands/`, `scripts/leo-add-rule.py` |
+| Agents | (see also "Moved from `~/.claude`" below) `leo-rules-reviewer`, `leo-be-guidelines-auditor`, `leo-copy-conformance-reviewer`, `leo-e2e-test-updater`, `leo-secrets-exposure-reviewer` (read-only reviewers), `leo-backend-coder`, `leo-frontend-coder`; each preloads the matching `leo-*` skills (verified: plugin subagents preload the plugin's own skills by short or namespaced name) | `agents/` |
+| Commands | (more under "Moved from `~/.claude`" below) `/leo:leo-add-rule` adds a bullet to a skill and mirrors it into the repo's `.agents/skills` copy (edit only); `/leo:leo-explore-grit-hook-opportunities` finds rules a Grit rule or hook could enforce (report only); `/leo:leo-retarget-branch` moves a branch and PR to another base; `/leo:leo-frontend-diff-audit` audits a frontend diff; `/leo:leo-convert-interaction-test` turns call assertions into result assertions; `/leo:leo-create-linear-issue` authors a two-part Linear issue; `/leo:leo-new-module` and `/leo:leo-new-es-module` run (and install) the module generators | `commands/`, `scripts/leo-add-rule.py` |
 | Regression suite | Frontmatter, manifest, hook checks, scan + gate, add-rule, Grit | `tests/run.sh [biome-binary]` |
+
+**Plannix-flavored guards.** These hooks carry Plannix-specific hints in their code and messages (`--base staging`, `DEV-NNNN` keys, `plannix.co` hosts, `apps/web` paths, `test-ct:ci`): `leo-guard-pr-create.sh`, `leo-guard-pr-parent-key.sh`, `leo-guard-prod-curl-pkill.sh`, `leo-guard-test-invocation.sh`. Adapt them before using them in another repo.
+
+## Moved from `~/.claude` (opt-in)
+- **Commands:** `/leo:leo-cfn-export-removal`, `leo-ci-wait`, `leo-fix-secret-issue`, `leo-frontend-checklist`, `leo-full-wipe-stage`, `leo-handoff`, `leo-hotfix-to-staging`, `leo-plan-fixes`, `leo-pr-body-check`, `leo-pre-pr`, `leo-sentry-triage-prod` (runs `scripts/leo-sentry-triage.mjs`, which reads a user token from `~/.claude/.sentry-triage-token`) and `leo-sentry-triage-nonprod`. Most are Plannix-flavored (stages, `staging`/`dev`, Linear `DEV-` keys, org slug). Not ported: `backport-staging-dev`, `dev-servers`, `promote`, `prune-landed-branches`, `triage-dependabot` (hard-coded home paths) and `squash-merge-cleanup` (alias of a personal skill).
+- **Agent:** `leo-orchestrator` routes work to the two coders; Plannix-only (it names `plannix-conventions` and `origin/staging`).
+- **Rules, never auto-injected** (only `rules/leo-core.md` is, by `scripts/leo-load-core.sh`): `rules/leo-plannix.md` is Plannix-specific and inert here (its `paths:` scoping is ignored in a plugin); to use it, copy or symlink it into `~/.claude/rules/`. `rules/leo-personal-claude.md` is the portable part of Leo's `CLAUDE.md` (git safety, debugging, verification, scope, polling, parallel dispatch, engineering principles). Include it with one line in `~/.claude/CLAUDE.md`: `@/absolute/path/to/leo-coding-preferences/rules/leo-personal-claude.md` (a literal path; `${CLAUDE_PLUGIN_ROOT}` is not expanded there).
+- **Settings:** plugins cannot ship permissions, model or theme. `python3 scripts/leo-install-settings.py [--target PATH] [--dry-run]` sets only the leaf keys in `settings/leo-settings.template.json` (default `~/.claude/settings.json`), backs the file up before a change, writes atomically, writes nothing on a no-op or dry run, and refuses unparsable JSON, and follows a symlinked target so the link stays a link.
+  `permissions.defaultMode: auto` is a permission posture and `model`/`theme`/`editorMode` overwrite per-machine choices, so run the installer with `--dry-run` first.
+  Installer backups (`settings.json.bak-<ts>`) are full copies and can contain env secrets from the original file, so delete old ones.
 
 ## Skills
 - **Language and schemas:** `leo-typescript-core`, `leo-zod-schemas`
@@ -26,6 +38,13 @@ Leo's TypeScript coding preferences, grouped by technology, plus his working sty
 `prereqs/manifest.json` lists each util with a content-grep detector. At SessionStart the plugin reports what the repo lacks; when an edit relies on a missing one a PostToolUse gate tells Claude to create it first (once per session per id). The `leo-bootstrap` skill installs from `prereqs/templates/<id>/` after one confirmation. `prereqs/INVENTORY.md` documents where to place each, how to implement it, a usage example, and how to verify it.
 
 Per-repo overrides: `.claude/prereqs.json` → `{ "<id>": { "path": "...", "ignore": true } }`.
+
+## Install from the local checkout
+```
+claude plugin marketplace add <path-to-this-repo>
+claude plugin install leo@leo-local --scope user
+```
+A local-path marketplace serves the working tree, so uncommitted edits go live; do not combine it with `--plugin-dir` for the same plugin.
 
 ## Try it
 `claude --plugin-dir /path/to/leo`

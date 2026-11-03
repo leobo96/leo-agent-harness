@@ -1,0 +1,42 @@
+#!/bin/bash
+# Warns (never blocks) when a merge/branch-delete runs from a dirty tree or from
+# inside a worktree. Advisory only: git ownership stays with the developer.
+cmd=$(jq -r '.tool_input.command // empty' 2>/dev/null)
+# `git -C <repo> worktree remove` is the form the command files prescribe, so the
+# words are not adjacent — match "worktree remove" without the leading "git".
+case "$cmd" in
+  *"gh pr merge"*|*"worktree remove"*|*"branch -D"*|*"--delete-branch"*) ;;
+  *) exit 0 ;;
+esac
+
+warnings=""
+git diff --quiet 2>/dev/null || warnings="${warnings}dirty working tree; "
+common=$(git rev-parse --git-common-dir 2>/dev/null)
+gitdir=$(git rev-parse --git-dir 2>/dev/null)
+[ -n "$common" ] && [ "$common" != "$gitdir" ] && warnings="${warnings}running INSIDE a worktree (cd to the primary repo before merge/cleanup); "
+
+# A dev server started inside a worktree outlives the directory: it keeps its port
+# (6006-6008, 3000) bound to a path that no longer exists, so the Storybook MCP
+# servers connect and 500 every session until it is killed by hand.
+case "$cmd" in
+  *"worktree remove"*)
+    # First non-flag token AFTER "remove" — `git -C <repo> worktree remove <path>`
+    # puts another path earlier, so taking the last path-like token picks the repo.
+    wt=$(printf '%s\n' "$cmd" \
+      | tr ' ' '\n' \
+      | awk 'seen && $0 !~ /^-/ && $0 != "" {print; exit} /^remove$/ {seen=1}')
+    if [ -n "$wt" ]; then
+      wt="${wt%/}"
+      procs=$(pgrep -fl "${wt}/" 2>/dev/null | grep -vE 'pgrep|/bin/bash .*check-merge-preconditions')
+      if [ -n "$procs" ]; then
+        n=$(printf '%s\n' "$procs" | grep -c .)
+        pids=$(printf '%s\n' "$procs" | awk '{print $1}' | tr '\n' ' ')
+        warnings="${warnings}${n} process(es) still running inside this worktree (PIDs: ${pids})— kill them BEFORE removing it, or they orphan and hold their ports; "
+      fi
+    fi
+    ;;
+esac
+
+[ -z "$warnings" ] && exit 0
+jq -nc --arg w "$warnings" '{hookSpecificOutput:{hookEventName:"PreToolUse",additionalContext:("Merge/cleanup preconditions: " + $w + "Verify before proceeding: run merges and worktree cleanup from the primary repo, and never stash or commit files that are not yours.")}}'
+exit 0

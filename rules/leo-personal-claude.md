@@ -34,6 +34,8 @@ Applies to any bug, in any repo; project rules cover repo specifics, this covers
   stays the default.
 - **Falsify with ground truth.** Try to disprove the root cause with prod DB queries,
   CloudWatch, or the Sentry event payload before writing a fix or reverting work.
+- **Prod tickets: logs and data first.** On customer reports, go to logs and production data
+  early, unprompted; if the error tracker is inaccessible, fall back to the logs at once.
 - **Root cause before a hotfix.** Check upstream payloads before shipping a
   symptom patch.
 - **Take the customer's report at face value.** Don't reinterpret the field or metric they name.

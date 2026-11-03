@@ -2,5 +2,5 @@ language js
 
 `expect($subject).$matcher($...)` where {
   $matcher <: r"^(?:toHaveBeenCalledWith|toHaveBeenLastCalledWith|toHaveBeenNthCalledWith)$",
-  register_diagnostic(span = $matcher, message = "Interaction assertion; prefer asserting the result (state, output). Keep only for a true boundary call.", severity = "warn")
+  register_diagnostic(span = $matcher, message = "[leo] Interaction assertion; prefer asserting the result (state, output). Keep only for a true boundary call.", severity = "warn")
 }

@@ -5,5 +5,5 @@ or {
   TsTypeAssertionExpression(ty = $type)
 } where {
   $type <: not r"^const$",
-  register_diagnostic(span = $type, message = "No `as` casts except `as const`; narrow with safeParse or fix the upstream type.", severity = "error")
+  register_diagnostic(span = $type, message = "[leo] No `as` casts except `as const`; narrow with safeParse or fix the upstream type.", severity = "error")
 }

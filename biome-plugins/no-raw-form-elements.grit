@@ -2,5 +2,5 @@ language js
 
 or { JsxSelfClosingElement(name = JsxName() as $tag), JsxOpeningElement(name = JsxName() as $tag) } where {
   $tag <: r"^(?:input|select|textarea|label)$",
-  register_diagnostic(span = $tag, message = "No raw input/select/textarea/label; use the shared form primitives (exempt the primitive package via biome overrides).", severity = "error")
+  register_diagnostic(span = $tag, message = "[leo] No raw input/select/textarea/label; use the shared form primitives (exempt the primitive package via biome overrides).", severity = "error")
 }

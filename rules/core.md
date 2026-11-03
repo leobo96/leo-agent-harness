@@ -1,4 +1,4 @@
-# Leo's coding preferences (TypeScript)
+# leo: coding preferences (TypeScript)
 
 - **Comments:** default to none; one only for a non-obvious why, max 2 lines. Never history, and delete narration on sight (diff, restating the identifier, work-marking, `// ---` scaffolding, hedging), also in code you edit nearby. Detail: `typescript-core`.
 - **No `as` casts** (incl. `as unknown as`, `as never`) without asking; an approved one gets a 1-line comment naming its invariant. Prefer `safeParse` at boundaries, discriminated unions, or fixing the upstream type.

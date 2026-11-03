@@ -6,4 +6,4 @@ dir=$(printf '%s' "$input" | jq -r '.cwd // empty')
 [ -n "$dir" ] || exit 0
 sha=$(git -C "$dir" rev-parse HEAD 2>/dev/null) || exit 0
 branch=$(git -C "$dir" rev-parse --abbrev-ref HEAD 2>/dev/null)
-jq -nc --arg s "$sha" --arg b "$branch" '{hookSpecificOutput: {hookEventName: "PostToolUse", additionalContext: ("Pushed HEAD " + $b + " = " + $s + ". CI: gh run list --commit " + $s + " (never bare gh run list).")}}'
+jq -nc --arg s "$sha" --arg b "$branch" '{hookSpecificOutput: {hookEventName: "PostToolUse", additionalContext: ("[leo] Pushed HEAD " + $b + " = " + $s + ". CI: gh run list --commit " + $s + " (never bare gh run list).")}}'

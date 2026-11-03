@@ -3,5 +3,5 @@ language js
 or { JsVariableStatement(), JsExport() } as $statement where {
   $statement <: r"^(?:export\s+)?let\s.*",
   $statement <: not within or { JsFunctionBody(), JsBlockStatement(), JsCaseClause(), JsDefaultClause(), TsModuleBlock(), JsStaticInitializationBlockClassMember() },
-  register_diagnostic(span = $statement, message = "No module-level mutable state; own it in a Provider ref/state.", severity = "error")
+  register_diagnostic(span = $statement, message = "[leo] No module-level mutable state; own it in a Provider ref/state.", severity = "error")
 }

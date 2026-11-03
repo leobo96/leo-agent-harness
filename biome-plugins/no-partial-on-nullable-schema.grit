@@ -2,5 +2,5 @@ language js
 
 `$schema.partial($...)` as $call where {
   $schema <: r"^\w*NullableSchema$",
-  register_diagnostic(span = $call, message = ".partial() on a Nullable schema half; build the command with Required.extend(unwrapNullable(Nullable).shape).", severity = "error")
+  register_diagnostic(span = $call, message = "[leo] .partial() on a Nullable schema half; build the command with Required.extend(unwrapNullable(Nullable).shape).", severity = "error")
 }

@@ -6,5 +6,5 @@ JsClassDeclaration(id = JsIdentifierBinding() as $class) as $declaration where {
     $name <: r"^(?:normalize|heal)\w*\s*$",
     $method <: r"^private\s.*"
   },
-  register_diagnostic(span = $name, message = "Repo owns no private normalize/heal; read-boundary reconciliation lives on the Sanitizer.", severity = "error")
+  register_diagnostic(span = $name, message = "[leo] Repo owns no private normalize/heal; read-boundary reconciliation lives on the Sanitizer.", severity = "error")
 }

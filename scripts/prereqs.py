@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prerequisite scanner for leo-coding-preferences.
+"""Prerequisite scanner for the leo plugin.
 
   prereqs.py session   SessionStart hook: report missing prerequisites.
   prereqs.py list      Print missing prerequisites as JSON (used by the bootstrap skill).
@@ -138,12 +138,12 @@ def session():
         return
     auto = ", ".join(item["id"] for item in missing if item["mode"] == "AUTO")
     ask = ", ".join(item["id"] for item in missing if item["mode"] == "ASK")
-    lines = [f"leo-coding-preferences: {len(missing)} prerequisite(s) the rules assume are missing from this repo."]
+    lines = [f"[leo] {len(missing)} prerequisite(s) the rules assume are missing from this repo."]
     if auto:
         lines.append(f"AUTO (install from template, no questions): {auto}")
     if ask:
         lines.append(f"ASK (need a repo decision first): {ask}")
-    lines.append("Install with skill leo-coding-preferences:bootstrap (all, or one id). Opt out per id in .claude/prereqs.json. "
+    lines.append("Install with skill leo:bootstrap (all, or one id). Opt out per id in .claude/prereqs.json. "
                  "When code you write relies on a missing one, create it first.")
     emit("SessionStart", "\n".join(lines))
 
@@ -182,7 +182,7 @@ def gate():
         open(os.path.join(marker_dir, cid), "w").close()
     notes = [f"- `{item['id']}` ({item['mode']}): {item['rule']}. Default path: {item['path']}." for item in missing_prereqs(only=set(fresh))]
     if notes:
-        emit("PostToolUse", f"{rel} relies on a prerequisite this repo lacks. Create it first with skill leo-coding-preferences:bootstrap:\n" + "\n".join(notes))
+        emit("PostToolUse", f"{rel} relies on a prerequisite this repo lacks. Create it first with skill leo:bootstrap:\n" + "\n".join(notes))
 
 
 def list_missing():

@@ -5,5 +5,5 @@ or {
   JsVariableDeclarator(id = JsIdentifierBinding() as $name) as $declarator where $declarator <: r"^\w+\s*=\s*(?:async\s*)?\(\s*deps\s*\?.*"
 } where {
   $name <: r"^make\w+Routes$",
-  register_diagnostic(span = $name, message = "No makeXRoutes(deps?) seam that exists only for tests; extract a pure function instead.", severity = "error")
+  register_diagnostic(span = $name, message = "[leo] No makeXRoutes(deps?) seam that exists only for tests; extract a pure function instead.", severity = "error")
 }

@@ -101,4 +101,4 @@ case "$FILE" in */__test__/*) add "Test folder is __tests__/, never __test__/." 
 
 [[ -z "$ISSUES" ]] && exit 0
 jq -n --arg file "$FILE" --arg issues "$ISSUES" \
-  '{hookSpecificOutput:{hookEventName:"PostToolUse",additionalContext:("TS STYLE ISSUES in " + $file + ":\n" + $issues + "Fix these before proceeding.")}}'
+  '{hookSpecificOutput:{hookEventName:"PostToolUse",additionalContext:("[leo] TS style issues in " + $file + ":\n" + $issues + "Fix these before proceeding.")}}'

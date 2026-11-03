@@ -2,5 +2,5 @@ language js
 
 JsPropertyObjectMember(value = $value) as $member where {
   $value <: or { `undefined`, `$_ ?? undefined`, `$_ ? $_ : undefined`, `$_ ? undefined : $_` },
-  register_diagnostic(span = $member, message = "Never assign undefined; omit the key with a conditional spread: ...(x != null && { key: x }).", severity = "error")
+  register_diagnostic(span = $member, message = "[leo] Never assign undefined; omit the key with a conditional spread: ...(x != null && { key: x }).", severity = "error")
 }

@@ -1,4 +1,4 @@
-# leo-coding-preferences
+# leo
 
 Leo's TypeScript coding preferences, grouped by technology, plus his working style.
 
@@ -10,7 +10,7 @@ Leo's TypeScript coding preferences, grouped by technology, plus his working sty
 | Workflow guards | Block blanket `git add`/`git stash` and foreground worktree deletes, ask before lockfile edits, typecheck before `git push` (only repos with a root `check` script), report the pushed SHA and leftover dev-server ports | `scripts/guard-*.sh`, `pre-push-typecheck.sh`, `report-*.sh` |
 | Lint | Biome GritQL plugins with bad/good fixtures | `biome-plugins/` |
 | Prerequisites | Utils, guard tests, test doubles and configs the rules assume exist | `prereqs/` |
-| Commands | `/add-rule` adds a bullet to a skill and mirrors it into the repo's `.agents/skills` copy (edit only); `/explore-grit-hook-opportunities` finds rules a Grit rule or hook could enforce (report only); `/retarget-branch` moves a branch and PR to another base; `/frontend-diff-audit` audits a frontend diff; `/convert-interaction-test` turns call assertions into result assertions | `commands/`, `scripts/add-rule.py` |
+| Commands | `/leo:add-rule` adds a bullet to a skill and mirrors it into the repo's `.agents/skills` copy (edit only); `/leo:explore-grit-hook-opportunities` finds rules a Grit rule or hook could enforce (report only); `/leo:retarget-branch` moves a branch and PR to another base; `/leo:frontend-diff-audit` audits a frontend diff; `/leo:convert-interaction-test` turns call assertions into result assertions | `commands/`, `scripts/add-rule.py` |
 | Regression suite | Frontmatter, manifest, hook checks, scan + gate, add-rule, Grit | `tests/run.sh [biome-binary]` |
 
 ## Skills
@@ -26,4 +26,4 @@ Leo's TypeScript coding preferences, grouped by technology, plus his working sty
 Per-repo overrides: `.claude/prereqs.json` → `{ "<id>": { "path": "...", "ignore": true } }`.
 
 ## Try it
-`claude --plugin-dir /path/to/leo-coding-preferences`
+`claude --plugin-dir /path/to/leo`

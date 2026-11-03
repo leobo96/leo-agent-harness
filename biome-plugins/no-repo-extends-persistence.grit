@@ -4,5 +4,5 @@ JsClassDeclaration(id = JsIdentifierBinding() as $name) as $declaration where {
   $name <: r".*Repo(?:sitory)?\s*",
   $declaration <: contains `extends $base`,
   $base <: r"\w*(?:Repo|Repository|Base)\w*\s*",
-  register_diagnostic(span = $base, message = "Repo composes the Db handle through its constructor; it never inherits persistence.", severity = "error")
+  register_diagnostic(span = $base, message = "[leo] Repo composes the Db handle through its constructor; it never inherits persistence.", severity = "error")
 }

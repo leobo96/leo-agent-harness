@@ -3,5 +3,5 @@ language js
 JsxAttribute(name = JsxName() as $name, initializer = JsxAttributeInitializerClause(value = JsxString() as $value)) where {
   $name <: `className`,
   $value <: r".*(?:^|[\s:\"'])(?:max-w|min-w|max-h|min-h|w|h)-\[[0-9.]+(?:px|rem)\].*",
-  register_diagnostic(span = $value, message = "Arbitrary Tailwind size (e.g. max-w-[560px]); use a named size token.", severity = "error")
+  register_diagnostic(span = $value, message = "[leo] Arbitrary Tailwind size (e.g. max-w-[560px]); use a named size token.", severity = "error")
 }

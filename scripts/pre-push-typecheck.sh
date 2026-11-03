@@ -29,13 +29,13 @@ if [ -n "$TREE" ] && git -C "$PROJECT_DIR" diff --quiet HEAD 2>/dev/null; then
   fi
 fi
 
-echo "🔍 Running type check before push..." >&2
+echo "🔍 [leo] Running type check before push..." >&2
 
 # Repo-root `pnpm check` runs all packages through turbo — unchanged packages hit the cache.
 ERRORS=$(cd "$PROJECT_DIR" && pnpm check 2>&1 | grep "error TS" | head -5)
 if [ -n "$ERRORS" ]; then
   # Use jq to build valid JSON — TS errors routinely contain quote chars that break a raw heredoc.
-  jq -nc --arg errors "$ERRORS" '{decision:"block",reason:("TYPE ERRORS — fix before pushing:\n" + $errors)}'
+  jq -nc --arg errors "$ERRORS" '{decision:"block",reason:("[leo] TYPE ERRORS — fix before pushing:\n" + $errors)}'
   exit 0
 fi
 

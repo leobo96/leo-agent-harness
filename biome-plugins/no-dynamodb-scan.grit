@@ -4,5 +4,5 @@ or {
   `$obj.scan($...)` as $call,
   JsReferenceIdentifier() as $call where $call <: r"^ScanCommand$"
 } where {
-  register_diagnostic(span = $call, message = "No DynamoDB Scan; use Query against a key or index.", severity = "error")
+  register_diagnostic(span = $call, message = "[leo] No DynamoDB Scan; use Query against a key or index.", severity = "error")
 }

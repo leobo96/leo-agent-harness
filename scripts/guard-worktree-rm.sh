@@ -5,7 +5,7 @@ unquoted=$(printf '%s' "$cmd" | sed -E "s/'[^']*'//g; s/\"[^\"]*\"//g")
 rm_re='(^|[;&|(])[[:space:]]*(sudo +)?rm +-[a-zA-Z]*[rR]'
 if printf '%s' "$unquoted" | grep -Eq "$rm_re" && printf '%s' "$cmd" | grep -q 'worktrees'; then
   if ! printf '%s' "$cmd" | grep -Eq '&[[:space:]]*$'; then
-    echo "Blocked: foreground recursive delete on a worktree path. Run it in the background (>/dev/null 2>&1 &) and verify with test -d." >&2
+    echo "[leo] Blocked: foreground recursive delete on a worktree path. Run it in the background (>/dev/null 2>&1 &) and verify with test -d." >&2
     exit 2
   fi
 fi

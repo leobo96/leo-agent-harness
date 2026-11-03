@@ -3,5 +3,5 @@ language js
 `new $ctor($msg, $...)` where {
   $ctor <: r"^(?:\w*Error)$",
   $msg <: or { `$_ + $_`, JsTemplateExpression() as $tpl where $tpl <: contains JsTemplateElement() },
-  register_diagnostic(span = $msg, message = "Error messages are static; carry variable data in fields or `cause`, not in the message string.", severity = "error")
+  register_diagnostic(span = $msg, message = "[leo] Error messages are static; carry variable data in fields or `cause`, not in the message string.", severity = "error")
 }

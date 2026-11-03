@@ -2,5 +2,5 @@ language js
 
 JsPropertyObjectMember(name = JsLiteralMemberName() as $key, value = JsArrayExpression()) as $member where {
   $key <: `queryKey`,
-  register_diagnostic(span = $member, message = "Inline queryKey array; build keys in the feature's query-key factory (exempt *.qk.* via biome overrides).", severity = "error")
+  register_diagnostic(span = $member, message = "[leo] Inline queryKey array; build keys in the feature's query-key factory (exempt *.qk.* via biome overrides).", severity = "error")
 }

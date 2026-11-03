@@ -5,5 +5,5 @@ JsObjectExpression(members = $members) as $object where {
     some JsPropertyObjectMember(name = JsLiteralMemberName() as $original) where $original <: `original`,
     some JsPropertyObjectMember(name = JsLiteralMemberName() as $display) where $display <: `display`
   },
-  register_diagnostic(span = $object, message = "No { original, display } wrapper; use two sibling keys `xxx` + `xxx_in_display_currency`.", severity = "error")
+  register_diagnostic(span = $object, message = "[leo] No { original, display } wrapper; use two sibling keys `xxx` + `xxx_in_display_currency`.", severity = "error")
 }

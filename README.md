@@ -7,6 +7,7 @@ Leo's TypeScript coding preferences, grouped by technology, plus his working sty
 | Always loaded (~1.8KB) | Core principles and working agreement, injected at SessionStart | `rules/core.md` |
 | On demand | One skill per technology or topic (+ `references/`) | `skills/*` |
 | Post-edit checks | Grep-level style checks and the prerequisite gate | `scripts/check-ts-core.sh`, `scripts/prereqs.py` |
+| Workflow guards | Block blanket `git add`/`git stash` and foreground worktree deletes, ask before lockfile edits, typecheck before `git push` (only repos with a root `check` script), report the pushed SHA and leftover dev-server ports | `scripts/guard-*.sh`, `pre-push-typecheck.sh`, `report-*.sh` |
 | Lint | Biome GritQL plugins with bad/good fixtures | `biome-plugins/` |
 | Prerequisites | Utils, guard tests, test doubles and configs the rules assume exist | `prereqs/` |
 | Commands | `/add-rule` adds a bullet to a skill and mirrors it into the repo's `.agents/skills` copy (edit only); `/explore-grit-hook-opportunities` finds rules a Grit rule or hook could enforce (report only) | `commands/`, `scripts/add-rule.py` |

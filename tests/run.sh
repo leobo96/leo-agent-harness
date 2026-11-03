@@ -82,6 +82,27 @@ git add tsconfig.json package.json src/shared/schemas/unwrap-nullable.ts
 python3 "$ROOT/scripts/prereqs.py" session | jq -r '.hookSpecificOutput.additionalContext' | grep -q "unwrap-nullable" && bad "installed util must be detected" || ok
 python3 "$ROOT/scripts/install.py" install glossary-module 2>&1 | grep -q "placeholder" && ok || bad "placeholder paths must be refused"
 
+echo "== git and workflow guards"
+guard() { jq -nc --arg c "$2" '{tool_input:{command:$c}}' | bash "$ROOT/scripts/$1" >/dev/null 2>&1; echo $?; }
+check "blocks blanket add -A" "$(guard guard-git-footguns.sh 'git add -A')" "2"
+check "blocks blanket add ." "$(guard guard-git-footguns.sh 'git -C /x add .')" "2"
+check "blocks stash" "$(guard guard-git-footguns.sh 'git stash')" "2"
+check "allows explicit paths" "$(guard guard-git-footguns.sh 'git add a.ts b.ts')" "0"
+check "allows stash list" "$(guard guard-git-footguns.sh 'git stash list')" "0"
+check "blocks foreground rm -rf on a worktree" "$(guard guard-worktree-rm.sh 'rm -rf /r/.claude/worktrees/x')" "2"
+check "allows background rm -rf on a worktree" "$(guard guard-worktree-rm.sh 'rm -rf /r/.claude/worktrees/x >/dev/null 2>&1 &')" "0"
+check "allows rm -rf elsewhere" "$(guard guard-worktree-rm.sh 'rm -rf /tmp/x')" "0"
+echo '{"tool_input":{"file_path":"/r/pnpm-lock.yaml"}}' | bash "$ROOT/scripts/guard-lockfiles.sh" | grep -q '"ask"' && ok || bad "lockfile edit should ask"
+check "lockfile guard ignores other files" "$(echo '{"tool_input":{"file_path":"/r/a.ts"}}' | bash "$ROOT/scripts/guard-lockfiles.sh")" ""
+GREPO="$WORK/grepo"; mkdir -p "$GREPO"; git -C "$GREPO" init -q -b main; git -C "$GREPO" -c user.email=t@t -c user.name=t commit -q --allow-empty -m i
+pushed() { jq -nc --arg c "$1" --arg d "$GREPO" '{tool_input:{command:$c},cwd:$d}' | bash "$ROOT/scripts/report-push-sha.sh"; }
+pushed "git push origin x" | grep -q "gh run list --commit" && ok || bad "a push should report the CI lookup"
+check "push report ignores other commands" "$(pushed 'git status')" ""
+echo '{"scripts":{}}' > "$GREPO/package.json"
+check "typecheck hook skips repos without a check script" "$(jq -nc --arg c 'git push origin x' '{tool_input:{command:$c}}' | (cd "$GREPO" && bash "$ROOT/scripts/pre-push-typecheck.sh" 2>&1))" ""
+check "typecheck hook ignores non-push commands" "$(echo '{"tool_input":{"command":"ls"}}' | bash "$ROOT/scripts/pre-push-typecheck.sh" 2>&1)" ""
+jq -e '.hooks.PreToolUse and .hooks.Stop' "$ROOT/hooks/hooks.json" >/dev/null && ok || bad "hooks.json should register the guards"
+
 echo "== add-rule"
 ARPLUGIN="$WORK/arplugin"; ARREPO="$WORK/arrepo"
 mkdir -p "$ARPLUGIN/skills/demo" "$ARREPO/.agents/skills/demo"

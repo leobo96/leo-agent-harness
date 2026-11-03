@@ -19,6 +19,13 @@ for file in "$ROOT"/skills/*/SKILL.md; do
   sed -n 3p "$file" | grep -q '^description: Use when ' || bad "$dir: description must start 'Use when '"
 done; ok
 
+echo "== commands frontmatter"
+for file in "$ROOT"/commands/*.md; do
+  name="$(basename "$file")"
+  [[ "$(sed -n 1p "$file")" == "---" ]] || bad "$name: missing frontmatter"
+  sed -n 2p "$file" | grep -q '^description: .' || bad "$name: line 2 must be the description"
+done; ok
+
 echo "== manifest"
 jq -e . "$ROOT/prereqs/manifest.json" >/dev/null || bad "manifest.json invalid"
 while read -r template; do

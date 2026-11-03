@@ -1,0 +1,16 @@
+---
+description: Convert one test file from interaction assertions (toHaveBeenCalledWith) to result assertions
+argument-hint: <path to the test file>
+---
+
+Convert this test file from interaction assertions to result assertions: $ARGUMENTS
+
+1. Read the test. Classify each `toHaveBeenCalledWith`:
+   - **third-party wire payload**: KEEP
+   - **guard proving absence** (`not.toHaveBeenCalled`): KEEP
+   - **observability** (logger, metrics, tracing): DELETE
+   - **internal collaborator**: CONVERT
+2. For each CONVERT, find what the unit returns. If nothing observable, build a filtering fake of the repository it calls: a class implementing the repository interface over an in-memory array with the real filter logic, in the repo's shared fakes folder (find it with `rg -l "implements I.*Repository" --glob "*fake*"`; create `__tests__/fakes/` next to the module tests if none exists). Never `as unknown as`.
+3. Rewrite the assertion against the returned value or the fake's final state.
+4. Run the file. It must still fail when the behavior breaks: comment out the production line it covers and confirm a red test, then restore it.
+5. Run the repo's typecheck and lint (`package.json` scripts, usually `pnpm check && pnpm lint`), then commit that module's conversions with explicit paths.

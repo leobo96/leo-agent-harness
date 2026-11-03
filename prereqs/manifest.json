@@ -848,6 +848,30 @@
         ],
         "re": "."
       }
+    },
+    {
+      "id": "es-module-generator",
+      "kind": "generator",
+      "mode": "ASK",
+      "skills": [
+        "leo-ddd-fcis"
+      ],
+      "rule": "New event-sourced subdomains come from the generator, never hand-written",
+      "requires": [
+        "module-generator"
+      ],
+      "path": "scripts/",
+      "template": "prereqs/templates/es-module-generator",
+      "applies": {
+        "anyDep": [
+          "@aws-sdk/client-dynamodb"
+        ]
+      },
+      "detect": {
+        "fileExists": [
+          "scripts/gen-es-module.ts"
+        ]
+      }
     }
   ]
 }

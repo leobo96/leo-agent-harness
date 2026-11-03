@@ -25,6 +25,7 @@ Things Leo's skills presuppose exist in a target repo. Each is detected by conte
 | biome-no-as-cast | lint-config | AUTO | `biome-plugins/leo-no-as-cast.grit` |
 | biome-no-observability-assertions | lint-config | AUTO | `biome-plugins/no-observability-assertions.grit` |
 | module-generator | generator | ASK | `scripts/gen-module.ts` + `scripts/gen-module/` |
+| es-module-generator | generator | ASK | `scripts/gen-es-module.ts` + `scripts/gen-es-module/` |
 | guard-module-boundary | guard-test | ASK | `src/modules/__tests__/module-boundary.test.ts` |
 | guard-module-cycles | guard-test | ASK | `src/modules/__tests__/module-cycles.test.ts` |
 | guard-repository-naming | guard-test | ASK | `src/modules/__tests__/repository-naming.test.ts` |
@@ -456,3 +457,10 @@ export const main = wrapHandler({ envVarNames, logger, handler: async (event, { 
 - **Questions:** the import roots in `templates.ts` (`hono-apps/modules/...`, `px-const`, `be-utils`) and the target folder layout; adapt them once, then run the generator's own tests.
 - **Install:** `python3 "$PLUGIN/scripts/leo-install.py" install module-generator`, then add `"gen:module": "pnpm exec tsx scripts/gen-module.ts"` to the root `package.json`.
 - **Verify:** `pnpm exec vitest run scripts/gen-module`; a dry run of `pnpm gen:module demo-items --help` prints the derived names.
+
+## es-module-generator
+- **kind** generator · **mode** ASK · **requires** `module-generator` (it imports `gen-module/derive-names`; the installer installs it first).
+- **Rule:** new event-sourced subdomains come from `pnpm gen:es-module`, never hand-written (skill `leo-ddd-fcis`).
+- **Questions:** the import roots in the templates (`../../modules/...`, `_shared/apply-committed-event`, `wealth-db`) and the aggregate type registry the generator edits (`WealthSubdomain`).
+- **Install:** `python3 "$PLUGIN/scripts/leo-install.py" install es-module-generator`, then add `"gen:es-module": "pnpm exec tsx scripts/gen-es-module.ts"` to the root `package.json`.
+- **Verify:** `pnpm exec vitest run scripts/gen-es-module`; `pnpm gen:es-module checking-accounts --prefix chkacc --dry-run` prints the derived names.

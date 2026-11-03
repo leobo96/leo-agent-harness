@@ -57,6 +57,8 @@ def install(prereq_id, dry_run):
         sys.exit(f"unknown prerequisite: {prereq_id}")
     if prereq_id == "biome-plugin-pack":
         sys.exit("use: leo-install.py biome-pack")
+    for required in entry.get("requires", []):
+        install(required, dry_run)
     path = load_json(os.path.join(ROOT, ".claude", "prereqs.json"), {}).get(prereq_id, {}).get("path", entry["path"])
     if "<" in path or "+" in path:
         sys.exit(f"{prereq_id}: path '{path}' has a placeholder; set a real path in .claude/prereqs.json first")

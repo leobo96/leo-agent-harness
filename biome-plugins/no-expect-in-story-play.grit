@@ -1,0 +1,7 @@
+language js
+
+JsPropertyObjectMember(name = JsLiteralMemberName() as $key, value = $value) where {
+  $key <: `play`,
+  $value <: contains `expect($...)` as $assertion,
+  register_diagnostic(span = $assertion, message = "Story play functions drive UI state and do not assert; move the assertion to a CT or e2e test.", severity = "error")
+}

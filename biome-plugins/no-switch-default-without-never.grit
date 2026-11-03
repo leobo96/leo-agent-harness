@@ -1,0 +1,6 @@
+language js
+
+JsDefaultClause() as $default where {
+  $default <: not contains `const $_: never = $_`,
+  register_diagnostic(span = $default, message = "Switch `default` must assign the value to a never-typed const (`const exhaustive: never = value`) so new cases fail to compile.", severity = "error")
+}

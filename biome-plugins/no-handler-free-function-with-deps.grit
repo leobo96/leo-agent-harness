@@ -1,0 +1,7 @@
+language js
+
+JsFunctionDeclaration(id = JsIdentifierBinding() as $name, parameters = $params) where {
+  $name <: r"^run[A-Z]\w*$",
+  $params <: r"^\(\s*deps\b.*",
+  register_diagnostic(span = $name, message = "Handlers are classes with constructor deps; no exported run<Thing>(deps, arg) function.", severity = "error")
+}

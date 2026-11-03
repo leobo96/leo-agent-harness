@@ -1,0 +1,6 @@
+language js
+
+TsReferenceType() as $type where {
+  $type <: r"^ReturnType\s*<\s*typeof\s+create\w+Module\s*>$",
+  register_diagnostic(span = $type, message = "Declare the module interface; never ReturnType<typeof createXModule>.", severity = "error")
+}

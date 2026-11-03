@@ -1,0 +1,10 @@
+# Serves aws-lambda-hono-sst: every new endpoint ships its API-client request in the same change.
+# TODO(ask): client format (Bruno .bru, Hurl, .http), collection folder mirroring the app, and base URL variable.
+# The URL must match the real mount, basePath included.
+
+### dry-run variant first when the endpoint is destructive
+POST {{baseUrl}}/<basePath>/<route>
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "command": "<command-name>", "data": {} }

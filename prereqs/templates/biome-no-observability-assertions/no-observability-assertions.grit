@@ -1,0 +1,11 @@
+language js
+
+// Serves testing: never assert on log calls; assert the outcome, or use RecordingLogger.entries.
+`expect($fn)` where {
+  $fn <: r"^(?:captureMessage|captureException|logSpy|consoleSpy|warnSpy)$",
+  register_diagnostic(
+    span = $fn,
+    message = "Don't assert on observability. Assert the outcome; the Logger port's RecordingLogger is the seam if the log itself is the contract.",
+    severity = "error"
+  )
+}

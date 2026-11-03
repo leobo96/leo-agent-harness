@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+# Serves testing/aws-lambda-hono-sst: the repo-root type check runs before every push; a per-package filter misses siblings.
+# TODO(ask): the repo's documented root check command (pnpm check, npm run typecheck, make typecheck).
+CHECK_COMMAND="pnpm check"
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+if ! sh -c "$CHECK_COMMAND"; then
+  echo "Type check failed. Fix before pushing." >&2
+  exit 1
+fi

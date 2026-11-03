@@ -1,0 +1,7 @@
+language js
+
+`export const $name = $value` where {
+  $name <: r"^[a-z].*",
+  $value <: or { JsNumberLiteralExpression(), JsUnaryExpression(argument = JsNumberLiteralExpression()) },
+  register_diagnostic(span = $name, message = "Exported numeric constants are SCREAMING_SNAKE_CASE (`MAX_RETRIES`).", severity = "error")
+}

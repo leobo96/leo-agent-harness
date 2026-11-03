@@ -1,0 +1,13 @@
+language js
+
+// Serves testing: never vi.mock your own modules; inject the collaborator or use a real Provider with a fake value.
+`vi.$method($path, $...)` where {
+  $method <: r"^(?:mock|doMock)$",
+  // TODO(ask): this pattern matches relative and "@/" paths; add the repo's workspace package scopes and path aliases.
+  $path <: r"^[\"'`](?:@/|src/|\.{1,2}/).*",
+  register_diagnostic(
+    span = $path,
+    message = "Don't vi.mock our own modules. Take the collaborator as a dependency and pass a fake, or render with the real Provider holding a fake value.",
+    severity = "error"
+  )
+}

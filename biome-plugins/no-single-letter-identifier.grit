@@ -1,0 +1,13 @@
+language js
+
+or {
+  JsVariableDeclarator(id = JsIdentifierBinding() as $binding),
+  JsFormalParameter(binding = JsIdentifierBinding() as $binding),
+  JsRestParameter(binding = JsIdentifierBinding() as $binding),
+  JsCatchDeclaration(binding = JsIdentifierBinding() as $binding),
+  JsArrowFunctionExpression(parameters = JsIdentifierBinding() as $binding),
+  JsIdentifierBinding() as $binding where $binding <: within or { JsObjectBindingPattern(), JsArrayBindingPattern() }
+} where {
+  $binding <: r"^[A-Za-z]$",
+  register_diagnostic(span = $binding, message = "No single-letter names (`_` is allowed); name the value for what it is.", severity = "error")
+}

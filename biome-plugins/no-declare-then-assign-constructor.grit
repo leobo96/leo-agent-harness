@@ -1,0 +1,6 @@
+language js
+
+JsConstructorClassMember(body = $body) where {
+  $body <: contains `this.$field = $value` as $assignment where $field <: $value,
+  register_diagnostic(span = $assignment, message = "Declare-then-assign constructor; use a parameter property (`private readonly deps: XDeps`).", severity = "warn")
+}

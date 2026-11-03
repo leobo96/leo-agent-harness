@@ -1,0 +1,10 @@
+language js
+
+JsClassDeclaration(id = JsIdentifierBinding() as $class) as $declaration where {
+  $class <: r".*Repo(?:sitory)?\s*",
+  $declaration <: contains JsMethodClassMember(name = JsLiteralMemberName() as $name) as $method where {
+    $name <: r"^(?:normalize|heal)\w*\s*$",
+    $method <: r"^private\s.*"
+  },
+  register_diagnostic(span = $name, message = "Repo owns no private normalize/heal; read-boundary reconciliation lives on the Sanitizer.", severity = "error")
+}

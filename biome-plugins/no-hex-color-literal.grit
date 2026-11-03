@@ -1,0 +1,6 @@
+language js
+
+JsStringLiteralExpression() as $hex where {
+  $hex <: r"^[\"']#(?:[0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})[\"']$",
+  register_diagnostic(span = $hex, message = "Hex color literal; use a design token (exempt the token file via biome overrides).", severity = "warn")
+}

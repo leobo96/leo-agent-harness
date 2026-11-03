@@ -1,0 +1,7 @@
+language js
+
+JsPropertyObjectMember(name = JsLiteralMemberName() as $key, value = $value) as $member where {
+  $key <: `id`,
+  $value <: or { `randomUUID()`, `crypto.randomUUID()` },
+  register_diagnostic(span = $member, message = "Entity ids carry a domain prefix: `prefix_${randomUUID()}`.", severity = "error")
+}

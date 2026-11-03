@@ -1,0 +1,8 @@
+language js
+
+or {
+  JsPropertyObjectMember(name = JsLiteralMemberName() as $key, value = JsNumberLiteralExpression()) as $match where $key <: `duration`,
+  JsxString() as $match where $match <: r".*(?:^|[\s:\"'])duration-[0-9]+(?:[\s\"'].*|$)"
+} where {
+  register_diagnostic(span = $match, message = "Literal motion duration; use the motion duration tokens.", severity = "error")
+}

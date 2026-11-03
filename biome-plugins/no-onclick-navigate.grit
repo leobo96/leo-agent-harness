@@ -1,0 +1,7 @@
+language js
+
+JsxAttribute(name = JsxName() as $name, initializer = $init) as $attribute where {
+  $name <: `onClick`,
+  $init <: contains or { `$router.push($...)`, `$router.replace($...)`, `navigate($...)` },
+  register_diagnostic(span = $attribute, message = "Navigate with Link href (wrapping Button), not onClick router.push/navigate.", severity = "error")
+}

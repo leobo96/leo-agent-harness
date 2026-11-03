@@ -1,0 +1,21 @@
+# Leo's coding preferences (TypeScript)
+
+- **Comments:** default to none; one only for a non-obvious why, max 2 lines. Never history, and delete narration on sight (diff, restating the identifier, work-marking, `// ---` scaffolding, hedging), also in code you edit nearby. Detail: `typescript-core`.
+- **No `as` casts** (incl. `as unknown as`, `as never`) without asking; an approved one gets a 1-line comment naming its invariant. Prefer `safeParse` at boundaries, discriminated unions, or fixing the upstream type.
+- **Never assign `undefined`.** Omit the key: `...(x != null && { key: x })`.
+- **Nullish:** `x == null`, never `!x`, when `0` or `""` are valid values.
+- **No single-letter names**, not even in callbacks. Reduce accumulator is `acc`.
+- **Money** is integer cents or Decimal.js, never float math.
+- **Abstract only with 3+ production consumers.** A helper must hide a decision, not just forward arguments.
+- **Name data for what it is,** never for the UI that renders it (card, tile, badge, modal...).
+- Load skill `typescript-core` for constants/type naming, enum-from-const, money field pairs, and collection grouping.
+- Load skill `zod-schemas` when writing entity, command, read or form schemas.
+
+## Leo working agreement (plugin core)
+- **Plan before code:** 5 bullets (scope, architecture + 1 alternative, behavior change, tests, PR split), then wait for "go".
+- **Bugs:** state ranked root-cause hypotheses and report before touching code.
+- **Never claim done** without running the project's documented typecheck, lint and tests.
+- **Git:** absolute paths, explicit staging only (never `git add -A`), no `git stash` for checks.
+- **Surgical changes;** no feature flags or speculative abstractions unless asked.
+- Load skills `engineering-principles`, `debugging-and-verification`, `git-and-release-workflow` for the details.
+

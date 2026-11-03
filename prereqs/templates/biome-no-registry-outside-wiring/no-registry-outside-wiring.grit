@@ -1,0 +1,12 @@
+language js
+
+// Serves aws-lambda-hono-sst: only composition roots construct the DI container; scope the exemption in biome.json.
+`new $ctor($...)` where {
+  // TODO(ask): the container class name (DependencyRegistry, Container, ...).
+  $ctor <: r"^DependencyRegistry$",
+  register_diagnostic(
+    span = $ctor,
+    message = "Only a composition root constructs the container. Take dependencies as constructor parameters and let the caller resolve them.",
+    severity = "error"
+  )
+}

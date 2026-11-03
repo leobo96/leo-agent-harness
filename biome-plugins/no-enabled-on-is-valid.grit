@@ -1,0 +1,7 @@
+language js
+
+JsPropertyObjectMember(name = JsLiteralMemberName() as $key, value = $value) as $member where {
+  $key <: `enabled`,
+  $value <: or { `isValid`, `$_.isValid` },
+  register_diagnostic(span = $member, message = "`enabled` gated on isValid alone lags useWatch; gate on a predicate derived from the watched values.", severity = "error")
+}

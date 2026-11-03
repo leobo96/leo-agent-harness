@@ -1,0 +1,6 @@
+language js
+
+or { JsxSelfClosingElement(name = JsxName() as $tag), JsxOpeningElement(name = JsxName() as $tag) } where {
+  $tag <: r"^(?:table|thead|tbody|tfoot|tr|td|th)$",
+  register_diagnostic(span = $tag, message = "No raw table markup; use the shared Table primitive (exempt the primitive itself via biome overrides).", severity = "error")
+}

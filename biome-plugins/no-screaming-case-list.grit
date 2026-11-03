@@ -1,0 +1,7 @@
+language js
+
+JsVariableDeclarator(id = JsIdentifierBinding() as $name, initializer = JsInitializerClause(expression = $init)) where {
+  $name <: r"^[A-Z][A-Z0-9_]+$",
+  $init <: or { JsArrayExpression(), TsAsExpression(expression = JsArrayExpression()) },
+  register_diagnostic(span = $name, message = "ALL_CAPS is for numbers, never lists; name taxonomy arrays in camelCase (`coverageTypes`).", severity = "error")
+}

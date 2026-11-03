@@ -1,0 +1,7 @@
+language js
+
+JsxAttribute(name = JsxName() as $name, initializer = JsxAttributeInitializerClause(value = JsxString() as $value)) where {
+  $name <: `className`,
+  $value <: r".*(?:^|[\s:\"'])-?(?:gap|p|px|py|pt|pb|pl|pr|m|mx|my|mt|mb|ml|mr|space-x|space-y)-[0-9]+(?:\.[0-9]+)?(?:[\s\"'].*|$)",
+  register_diagnostic(span = $value, message = "Raw numeric Tailwind spacing in className; use the semantic spacing tokens.", severity = "error")
+}

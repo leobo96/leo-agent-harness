@@ -1,0 +1,5 @@
+language js
+
+`fields.update($...)` as $call where {
+  register_diagnostic(span = $call, message = "No useFieldArray fields.update(); it remounts the row. Use setValue on the item path.", severity = "error")
+}

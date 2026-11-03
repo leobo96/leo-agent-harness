@@ -1,0 +1,9 @@
+language js
+
+or {
+  JsGetterClassMember(body = JsFunctionBody(statements = [JsReturnStatement(argument = JsStaticMemberExpression(object = JsThisExpression(), member = JsPrivateName()))])) as $getter,
+  JsGetterClassMember(name = JsLiteralMemberName() as $name, body = JsFunctionBody(statements = [JsReturnStatement(argument = JsStaticMemberExpression(object = JsStaticMemberExpression(object = JsThisExpression(), member = JsPrivateName()), member = JsName() as $member))])) as $getter where { $name <: `$field`, $member <: `$field` },
+  JsGetterClassMember(body = JsFunctionBody(statements = [JsReturnStatement(argument = JsStaticMemberExpression(object = JsThisExpression(), member = JsName() as $underscored))])) as $getter where $underscored <: r"_.*"
+} where {
+  register_diagnostic(span = $getter, message = "Getter only re-exposes private state (`return this.#field`, `this.#state.<same name>`, `this._field`); expose behavior or a readonly field instead.", severity = "error")
+}

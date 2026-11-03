@@ -1,0 +1,53 @@
+---
+name: ddd-fcis
+description: Use when writing or reviewing backend TypeScript organised as DDD/CQRS modules with constructor DI - module folders and public index, aggregates and entities, serializers, repositories, command and query handlers, engines, module interfaces, or read-schema naming.
+---
+
+# DDD + CQRS + FCIS backend conventions
+
+Assume TypeScript, one folder per module, constructor DI. Detail lives in `references/`; read the matching file before writing that kind of code.
+
+## Module boundary and layout
+- **A module is `modules/<plural>/index.ts` + `internal/`.** `index.ts` is the only door (its export list, like `package.json` `exports`); everything else is under `internal/`, and a cross-module import names the bare module root.
+- **Never re-export an imported symbol** except in a module's own `index.ts`. No `_public/`, no `*.dto.ts`, no ad-hoc barrels. A type lives in the file that owns it; `index.ts` re-exports it outward.
+- **File name carries its kind**, kebab-case: `.engine.ts`, `.ch.ts`, `.qh.ts`, `.schema.ts`, `.aggregate.ts`, `.entity.ts`, `.repo.ts`, `.table.ts`, `.serializer.ts`. Never PascalCase class-named files.
+- **Modules, folders and repositories are plural; what they hold is singular.** The module follows its aggregate: name the aggregate first, the module is its plural (`PortfolioProduct` -> `portfolio-products/`, `IPortfolioProductsRepository`); if they don't pluralise to each other, one is misnamed, so fix it before the PR. Tests live in `__tests__/` beside their subject and mirror its name, kind included.
+- Layout and placement rules: `references/module-layout.md`.
+
+## Aggregates, entities, serializers
+- **The aggregate owns all state (private).** Mutators are `void` and record events; events dispatch after `repo.save()`.
+- **State leaves an entity only via `toSnapshot()`.** No `hasX()`/`getZ()` accessors, no getter re-exposing a field. A getter exists only to derive something the snapshot lacks.
+- **The serializer is the only row-to-domain converter**, exposing `fromRow` and `toRow` only, both naming every Row field (no spread, no `return entity.toSnapshot()`). `core/` never calls it.
+- **An aggregate is built by its own `static create(...)`** (mints a prefixed id); no `<X>Factory`. Rehydrating goes through the constructor.
+- Detail: `references/aggregates-entities-serializers.md`.
+
+## Repositories
+- **Standard surface is `find` / `list` / `save`.** `find` returns the entity or `undefined`; `list` returns live ones, soft-deleted only on request; every method returns the entity the repo manages.
+- **`<X>Row` is the stored item, lists its own fields, never leaves `implementations/`.** The domain speaks entities or a suffix-less record from `core/domain/<entity>.entity.ts`.
+- **Reads never write; writes never sanitize.** Legacy reshaping is a pure `normalizeOnRead`; write-back is a separate heal task, never an `IRepo` method.
+- **A repo composes its db handle; it never inherits persistence, and never calls an engine.**
+- Detail: `references/repositories.md`.
+
+## DI and module interfaces
+- **Handlers are classes**: `constructor(private readonly deps: XDeps)`, `execute` (command) or `handle` (query). Never `run(deps, arg)` free functions, never one handler depending on another.
+- **One public interface per module** (`XModule`); consumers narrow with `Pick<XModule, ...>`, one dep key per module. No `*Port` subset types.
+- **A module method is a read of state or a `void` mutation, never both.** Projections joining modules, and any DTO built over one module's state, live in composed views.
+- **No static config, env or user identity in a factory's args**; identity rides on the method (except a partition-key repo's constructor state).
+- Detail: `references/di-and-module-interfaces.md`.
+
+## CQRS and FCIS
+- **Commands never return data**; data-returning operations are queries with their own handler and route.
+- **Every handler is load -> (validate) -> business logic -> save -> (publish).** `load`/`validate` are private; validation is sync over fetched data.
+- **Engines are static classes of pure math**; lookups and mappings are not engines. Return raw domain values; scaling and formatting are presentation.
+- **Per-command folder** `core/commands/<name>/<name>.ch.ts`, one class each; the route switches on the discriminator into named module methods, ending with an exhaustiveness guard.
+- Detail: `references/cqrs-and-fcis.md`.
+
+## Before wiring or designing (`references/design-evidence.md`)
+- **Grep an existing repo's writers and other consumers before wiring it into a new read**; zero consumers means orphaned scaffolding.
+- **Trace data provenance before reusing another module's read model**, and **design flows from what the frontend caller actually sends**, not from permissive schema fields.
+
+## Schemas
+- Zod conventions (Base/Read pair, nullable vs optional, command derivation): see the `zod-schemas` skill. Enum and constant naming: `typescript-core`.
+- **A schema chunk shared by 2+ queries lives in `core/queries/_shared/<entity>.schema.ts`**, named for the entity, never imported sideways from a sibling query's file.
+- **POST body schema is `*.body.schema.ts`; response is `*.schema.ts`**; `.command.` is reserved for mutations.
+- **Zod only where something is parsed** (command union, query output). Internal shapes (entity, row, snapshot) are hand-declared types; a `z.infer` type stays in its edge file.

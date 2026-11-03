@@ -1,0 +1,10 @@
+language js
+
+or {
+  JsMethodClassMember(name = JsLiteralMemberName() as $name),
+  TsMethodSignatureTypeMember(name = JsLiteralMemberName() as $name),
+  JsFunctionDeclaration(id = JsIdentifierBinding() as $name)
+} where {
+  $name <: r"^list_by_\w+$",
+  register_diagnostic(span = $name, message = "No list_by_x methods; filter through list options (a filter expression), or justify the extra method in one line.", severity = "error")
+}

@@ -1,0 +1,12 @@
+language js
+
+// Serves aws-lambda-hono-sst: only the logger adapter imports the error-reporting SDK; scope the exemption in biome.json.
+JsModuleSource() as $source where {
+  // TODO(ask): the vendor package pattern(s), e.g. "@sentry/" or "@datadog/".
+  $source <: r"^[\"']@sentry/.*[\"']$",
+  register_diagnostic(
+    span = $source,
+    message = "Report through an injected Logger; only the logger adapter imports the vendor SDK.",
+    severity = "error"
+  )
+}

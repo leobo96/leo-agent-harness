@@ -1,0 +1,6 @@
+language js
+
+JsSwitchStatement() as $switch where {
+  $switch <: not contains JsDefaultClause(),
+  register_diagnostic(span = $switch, message = "Switch needs `default: { const _exhaustive: never = value; ... }` so new cases fail to compile.", severity = "error")
+}

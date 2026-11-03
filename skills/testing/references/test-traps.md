@@ -1,0 +1,19 @@
+# Test traps: false greens, invocation, harness
+
+## False greens and verification
+- **A `toContain` is a false RED when a sibling path already emits the value.** For a text or markdown output change, ask "what OTHER path could satisfy this string?" and anchor on a substring unique to the changed branch (a label plus value junction). Confirm the assertion fails under the branch's own empty/fallback state.
+- **Removing a validity gate (`disabled={!isValid}` to always clickable): decide empirically.** Write a pre-edit `toBeEnabled` assertion in the pristine state and run it. It FAILS: the gate was live, an error-surfacing test is mandatory (message text, or `aria-invalid` for fields that hide their message). It PASSES: the gate was dead, a no-test commit is justified, with the passing run as proof. Never decide from reading the schema (prefilled story data, loading guards and `z.string()` accepting `""` all flip the answer).
+- **A "no behavior change" refactor is verified through the downstream/integration suite**, not only the changed package's unit tests and type-check (a dropped field or wrong default is shape-compatible). Ideally regenerate golden fixtures and expect a byte-identical diff. A change to a shared contract type runs EVERY consuming package's suite, including runtime shape assertions that type-check cannot see.
+- **Judge API-client test runs (Bruno/Postman style) by assertion outcome, not HTTP status.** A 409 can be a designed pass (`oneOf([200, 409])` for re-runnable smoke). Count entries whose test result is `fail`; transport errors (DNS) are their own bucket.
+
+## Component and e2e tests
+- **Before porting a misplaced e2e test down to a component test, read the existing component test.** The contract is often already covered: delete the duplicate instead of re-porting. Not every flagged test is portable: stateful interactions a static `composeStories` story cannot reproduce, and shell wiring from seeded progress, stay in Playwright with a rationale comment. Push back on an audit that over-counts.
+- **A new required form field breaks every existing e2e spec that submits the form.** The submit never fires and the failure shows up as a null payload or a locator that never appears; type-check cannot see it and PR-tier CI stays green. When a field becomes required, grep the whole e2e tree (submit button copy, overlay URL param, shared page objects) and add the fill, preferably in the shared page object. An edit form opens empty when the mock row has the field `null`, so edit specs need it too.
+- **`userEvent.clear` does not clear number-format inputs.** Click, then `{Control>}a{/Control}{Backspace}`. Touch-then-clear is needed before `aria-invalid` flushes.
+- **Clearing a number field short-circuits an array-level `.refine`.** The per-element parse fails first. To test the refine, enter a valid-but-refine-failing value (e.g. `0` where `>0` is required).
+
+## Running tests
+- **Run component tests in run mode, never watch.** A watch-mode script never exits, so a background run hangs with no summary. Use `vitest run --project=<name> <file>` from the app directory; from the wrong cwd the project is not found, which is a startup error, not a test failure.
+- **Run vitest from the package root.** Path aliases resolve relative to cwd; a drifted cwd fails every file with "Cannot find package" on files you never touched. Use an absolute `cd` in a subshell. Don't diagnose it as a real failure.
+- **Never run Playwright with multiple workers locally**: `--workers=1`. CI may use more.
+- **Before trusting an e2e result from a worktree, check who owns the port.** `reuseExistingServer: true` silently reuses a dev server from another checkout, so the test exercises stale code. Check `lsof -i :<port>` and that the listener's cwd is this tree; kill it and rerun immediately, since an IDE may respawn it.

@@ -1,0 +1,6 @@
+language js
+
+`Sentry.$method($...)` as $call where {
+  $method <: r"^capture\w*$",
+  register_diagnostic(span = $call, message = "No Sentry.capture* in app code; report through the Logger port (exempt the adapter via biome overrides).", severity = "error")
+}

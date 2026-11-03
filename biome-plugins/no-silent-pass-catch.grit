@@ -1,0 +1,6 @@
+language js
+
+`$subject.catch(() => $fallback)` where {
+  $fallback <: or { `false`, `true`, `undefined` },
+  register_diagnostic(span = $fallback, message = "Silent-pass guard: .catch(() => false/true/undefined) swallows the failure; assert the state instead.", severity = "warn")
+}

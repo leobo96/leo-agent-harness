@@ -1,0 +1,6 @@
+language js
+
+or { JsIdentifierBinding() as $flag, JsReferenceIdentifier() as $flag, JsName() as $flag } where {
+  $flag <: r"^USE_MOCK_DATA$",
+  register_diagnostic(span = $flag, message = "No USE_MOCK_DATA toggle; mock at the network boundary (MSW / Playwright route) instead.", severity = "error")
+}

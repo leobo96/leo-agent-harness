@@ -1,0 +1,7 @@
+language js
+
+JsMethodClassMember(name = JsLiteralMemberName() as $name) as $method where {
+  $name <: `execute`,
+  $method <: contains TsReferenceType() as $type where $type <: r"^z\.infer\s*<\s*typeof\s+\w+EnvelopeSchema\s*>$",
+  register_diagnostic(span = $type, message = "execute() takes a minimal named-fields input, never the envelope type.", severity = "error")
+}

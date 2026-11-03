@@ -1,0 +1,5 @@
+language js
+
+`$app.use(requirePermission($...))` as $call where {
+  register_diagnostic(span = $call, message = "Bare .use(requirePermission(...)); scope it with a path: .use(\"/x\", ...) and \"/x/*\".", severity = "error")
+}

@@ -1,0 +1,7 @@
+language js
+
+or { TsTypeAliasDeclaration(binding_identifier = $name), TsInterfaceDeclaration(id = $name) } as $declaration where {
+  $name <: r".*Deps\s*",
+  $declaration <: contains TsPropertySignatureTypeMember() as $dependency where $dependency <: r"[^:]*:\s*\w+(?:Command|QueryHandler)\b.*",
+  register_diagnostic(span = $dependency, message = "A handler never takes another handler as a dep; merge the commands or compose a read view.", severity = "error")
+}

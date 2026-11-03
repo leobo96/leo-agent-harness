@@ -1,0 +1,10 @@
+# Subagent orchestration
+
+- **Fan out on tests, serial on production.** Production edits that call each other's surfaces thrash when parallel (each agent fixes against a signature in flight); test files are disjoint per module, so fan out once production is green.
+- **Brief for test fan-out**: absolute worktree path plus "bash cwd reverts between calls"; a signature before/after table; "production is correct, if a test disagrees the test is wrong"; no git commands; typecheck only; no casts, report instead; read a file before editing it.
+- **Verify, don't trust.** Re-run the typecheck and the suite yourself after each agent lands, and check that no production file was touched (`git status | grep -v test`); passing agents still shipped a test asserting the wrong value and a fixture pinning a deleted cache.
+- **Tell implementer subagents to run tests and typechecks in the foreground** and never background and poll: a self-polling agent loops without ever reaching its report. On a malformed return (no status line), do not re-send "please finish"; inspect the worktree (`git status`, `git log`, re-run the gate), establish real state, then finish it yourself or dispatch a fresh agent with a precise remaining-work checklist. Verify uncommitted partial work before trusting "done".
+- **After the first async-agent death at a session restart, do that work in the foreground** (inline or a synchronous agent). Don't re-queue a long async agent hoping the next window is longer.
+- **Never skip the whole-branch final review in task-by-task execution.** Per-task reviews see one diff and miss regressions from how tasks compose, e.g. consolidating two calls silently widens which failures propagate vs get swallowed. Name that seam in the reviewer brief and run the review on the most capable model.
+- **Before flipping swallow to propagate at a shared seam, enumerate every caller**; a batch job calling the same save may need its own per-item catch first.
+- **Subagents sharing one working tree** need the no-stash/no-checkout brief in `git-and-release-workflow` (worktree isolation, commits held until all finish).

@@ -26,6 +26,16 @@ for file in "$ROOT"/commands/*.md; do
   sed -n 2p "$file" | grep -q '^description: .' || bad "$name: line 2 must be the description"
 done; ok
 
+echo "== agents frontmatter"
+for file in "$ROOT"/agents/*.md; do
+  name="$(basename "$file" .md)"
+  [[ "$(sed -n 2p "$file")" == "name: $name" ]] || bad "$name: name does not match file"
+  sed -n 3p "$file" | grep -q '^description: .' || bad "$name: line 3 must be the description"
+  while read -r skill; do
+    [[ -d "$ROOT/skills/$skill" ]] || bad "$name: preloads missing skill $skill"
+  done < <(sed -n '/^skills:/,/^---/p' "$file" | grep '^  - ' | sed 's/^  - //')
+done; ok
+
 echo "== manifest"
 jq -e . "$ROOT/prereqs/manifest.json" >/dev/null || bad "manifest.json invalid"
 while read -r template; do

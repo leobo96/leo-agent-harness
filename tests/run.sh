@@ -34,7 +34,7 @@ done < <(jq -r '.prereqs[].template' "$ROOT/prereqs/manifest.json")
 jq -e . "$ROOT/hooks/hooks.json" >/dev/null || bad "hooks.json invalid"
 
 echo "== style hook"
-hook() { echo "{\"tool_input\":{\"file_path\":\"$1\"}}" | bash "$ROOT/scripts/check-ts-core.sh" | jq -r '.hookSpecificOutput.additionalContext // ""'; }
+hook() { echo "{\"tool_input\":{\"file_path\":\"$1\"}}" | bash "$ROOT/scripts/leo-check-ts-core.sh" | jq -r '.hookSpecificOutput.additionalContext // ""'; }
 mkdir -p "$WORK/hook/modules/plan/ui" "$WORK/hook/modules/plan/api" "$WORK/hook/components/ui"
 printf '// previously this mapped values\n// second\n// third\nconst total = rows.map(r => r.n);\nconst o = { value: input ?? undefined };\nconst v = data as unknown as Foo;\nconst d = date.toLocaleDateString();\nconst s = x.scan();\nconsole.warn("x");\n' > "$WORK/hook/bad.ts"
 for needle in "History in a comment" "longer than 2 lines" "'as' cast" "Assigning undefined" "Single-letter" "toLocale" "console.warn"; do
@@ -64,50 +64,50 @@ printf 'import { xNullableSchema } from "./x";\nexport const a = xNullableSchema
 git add tsconfig.json biome.json package.json src/thing.schema.ts
 git -c user.email=t@t -c user.name=t commit -qm init
 export CLAUDE_PROJECT_DIR="$REPO" CLAUDE_PLUGIN_ROOT="$ROOT"
-session="$(python3 "$ROOT/scripts/prereqs.py" session | jq -r '.hookSpecificOutput.additionalContext')"
+session="$(python3 "$ROOT/scripts/leo-prereqs.py" session | jq -r '.hookSpecificOutput.additionalContext')"
 for id in unwrap-nullable biome-plugin-pack logger-port; do echo "$session" | grep -q "$id" && ok || bad "session scan should list $id"; done
 mkdir -p .claude && echo '{"unwrap-nullable":{"ignore":true}}' > .claude/prereqs.json
-python3 "$ROOT/scripts/prereqs.py" session | jq -r '.hookSpecificOutput.additionalContext' | grep -q unwrap-nullable && bad "ignore override must hide unwrap-nullable" || ok
+python3 "$ROOT/scripts/leo-prereqs.py" session | jq -r '.hookSpecificOutput.additionalContext' | grep -q unwrap-nullable && bad "ignore override must hide unwrap-nullable" || ok
 rm -rf .claude
-gate() { echo "{\"session_id\":\"suite-$$\",\"tool_input\":{\"file_path\":\"$REPO/src/thing.schema.ts\"}}" | python3 "$ROOT/scripts/prereqs.py" gate | jq -r '.hookSpecificOutput.additionalContext // ""'; }
+gate() { echo "{\"session_id\":\"suite-$$\",\"tool_input\":{\"file_path\":\"$REPO/src/thing.schema.ts\"}}" | python3 "$ROOT/scripts/leo-prereqs.py" gate | jq -r '.hookSpecificOutput.additionalContext // ""'; }
 gate | grep -q unwrap-nullable && ok || bad "gate should fire for unwrap-nullable"
 check "gate fires once per session" "$(gate)" ""
 rm -rf "${TMPDIR:-/tmp}/leo-prereqs-suite-$$"
 mkdir -p src/shared; printf 'export function unwrapNullable() {}\n' > src/shared/unwrap-nullable.ts; git add src/shared/unwrap-nullable.ts
-python3 "$ROOT/scripts/prereqs.py" session | jq -r '.hookSpecificOutput.additionalContext' | grep -q unwrap-nullable && bad "installed util must count as present" || ok
+python3 "$ROOT/scripts/leo-prereqs.py" session | jq -r '.hookSpecificOutput.additionalContext' | grep -q unwrap-nullable && bad "installed util must count as present" || ok
 
 echo "== installer"
 IREPO="$WORK/irepo"; mkdir -p "$IREPO"; cd "$IREPO" || exit 1
 git init -q -b main; echo '{}' > tsconfig.json; echo '{"dependencies":{"zod":"4"}}' > package.json
 export CLAUDE_PROJECT_DIR="$IREPO"
-out1="$(python3 "$ROOT/scripts/install.py" install unwrap-nullable)"
+out1="$(python3 "$ROOT/scripts/leo-install.py" install unwrap-nullable)"
 echo "$out1" | grep -q "CREATE src/shared/schemas/unwrap-nullable.ts" && ok || bad "install should create unwrap-nullable.ts"
 [[ -f "$IREPO/src/shared/schemas/unwrap-nullable.test.ts" ]] && ok || bad "install should create the template test"
-out2="$(python3 "$ROOT/scripts/install.py" install unwrap-nullable)"
+out2="$(python3 "$ROOT/scripts/leo-install.py" install unwrap-nullable)"
 echo "$out2" | grep -q "SKIP (exists)" && ok || bad "second install must skip, never overwrite"
 git add tsconfig.json package.json src/shared/schemas/unwrap-nullable.ts
-python3 "$ROOT/scripts/prereqs.py" session | jq -r '.hookSpecificOutput.additionalContext' | grep -q "unwrap-nullable" && bad "installed util must be detected" || ok
-python3 "$ROOT/scripts/install.py" install glossary-module 2>&1 | grep -q "placeholder" && ok || bad "placeholder paths must be refused"
+python3 "$ROOT/scripts/leo-prereqs.py" session | jq -r '.hookSpecificOutput.additionalContext' | grep -q "unwrap-nullable" && bad "installed util must be detected" || ok
+python3 "$ROOT/scripts/leo-install.py" install glossary-module 2>&1 | grep -q "placeholder" && ok || bad "placeholder paths must be refused"
 
 echo "== git and workflow guards"
 guard() { jq -nc --arg c "$2" '{tool_input:{command:$c}}' | bash "$ROOT/scripts/$1" >/dev/null 2>&1; echo $?; }
-check "blocks blanket add -A" "$(guard guard-git-footguns.sh 'git add -A')" "2"
-check "blocks blanket add ." "$(guard guard-git-footguns.sh 'git -C /x add .')" "2"
-check "blocks stash" "$(guard guard-git-footguns.sh 'git stash')" "2"
-check "allows explicit paths" "$(guard guard-git-footguns.sh 'git add a.ts b.ts')" "0"
-check "allows stash list" "$(guard guard-git-footguns.sh 'git stash list')" "0"
-check "blocks foreground rm -rf on a worktree" "$(guard guard-worktree-rm.sh 'rm -rf /r/.claude/worktrees/x')" "2"
-check "allows background rm -rf on a worktree" "$(guard guard-worktree-rm.sh 'rm -rf /r/.claude/worktrees/x >/dev/null 2>&1 &')" "0"
-check "allows rm -rf elsewhere" "$(guard guard-worktree-rm.sh 'rm -rf /tmp/x')" "0"
-echo '{"tool_input":{"file_path":"/r/pnpm-lock.yaml"}}' | bash "$ROOT/scripts/guard-lockfiles.sh" | grep -q '"ask"' && ok || bad "lockfile edit should ask"
-check "lockfile guard ignores other files" "$(echo '{"tool_input":{"file_path":"/r/a.ts"}}' | bash "$ROOT/scripts/guard-lockfiles.sh")" ""
+check "blocks blanket add -A" "$(guard leo-guard-git-footguns.sh 'git add -A')" "2"
+check "blocks blanket add ." "$(guard leo-guard-git-footguns.sh 'git -C /x add .')" "2"
+check "blocks stash" "$(guard leo-guard-git-footguns.sh 'git stash')" "2"
+check "allows explicit paths" "$(guard leo-guard-git-footguns.sh 'git add a.ts b.ts')" "0"
+check "allows stash list" "$(guard leo-guard-git-footguns.sh 'git stash list')" "0"
+check "blocks foreground rm -rf on a worktree" "$(guard leo-guard-worktree-rm.sh 'rm -rf /r/.claude/worktrees/x')" "2"
+check "allows background rm -rf on a worktree" "$(guard leo-guard-worktree-rm.sh 'rm -rf /r/.claude/worktrees/x >/dev/null 2>&1 &')" "0"
+check "allows rm -rf elsewhere" "$(guard leo-guard-worktree-rm.sh 'rm -rf /tmp/x')" "0"
+echo '{"tool_input":{"file_path":"/r/pnpm-lock.yaml"}}' | bash "$ROOT/scripts/leo-guard-lockfiles.sh" | grep -q '"ask"' && ok || bad "lockfile edit should ask"
+check "lockfile guard ignores other files" "$(echo '{"tool_input":{"file_path":"/r/a.ts"}}' | bash "$ROOT/scripts/leo-guard-lockfiles.sh")" ""
 GREPO="$WORK/grepo"; mkdir -p "$GREPO"; git -C "$GREPO" init -q -b main; git -C "$GREPO" -c user.email=t@t -c user.name=t commit -q --allow-empty -m i
-pushed() { jq -nc --arg c "$1" --arg d "$GREPO" '{tool_input:{command:$c},cwd:$d}' | bash "$ROOT/scripts/report-push-sha.sh"; }
+pushed() { jq -nc --arg c "$1" --arg d "$GREPO" '{tool_input:{command:$c},cwd:$d}' | bash "$ROOT/scripts/leo-report-push-sha.sh"; }
 pushed "git push origin x" | grep -q "gh run list --commit" && ok || bad "a push should report the CI lookup"
 check "push report ignores other commands" "$(pushed 'git status')" ""
 echo '{"scripts":{}}' > "$GREPO/package.json"
-check "typecheck hook skips repos without a check script" "$(jq -nc --arg c 'git push origin x' '{tool_input:{command:$c}}' | (cd "$GREPO" && bash "$ROOT/scripts/pre-push-typecheck.sh" 2>&1))" ""
-check "typecheck hook ignores non-push commands" "$(echo '{"tool_input":{"command":"ls"}}' | bash "$ROOT/scripts/pre-push-typecheck.sh" 2>&1)" ""
+check "typecheck hook skips repos without a check script" "$(jq -nc --arg c 'git push origin x' '{tool_input:{command:$c}}' | (cd "$GREPO" && bash "$ROOT/scripts/leo-pre-push-typecheck.sh" 2>&1))" ""
+check "typecheck hook ignores non-push commands" "$(echo '{"tool_input":{"command":"ls"}}' | bash "$ROOT/scripts/leo-pre-push-typecheck.sh" 2>&1)" ""
 jq -e '.hooks.PreToolUse and .hooks.Stop' "$ROOT/hooks/hooks.json" >/dev/null && ok || bad "hooks.json should register the guards"
 
 echo "== add-rule"
@@ -115,7 +115,7 @@ ARPLUGIN="$WORK/arplugin"; ARREPO="$WORK/arrepo"
 mkdir -p "$ARPLUGIN/skills/demo" "$ARREPO/.agents/skills/demo"
 printf -- '---\nname: demo\ndescription: Use when demo\n---\n\n## Alpha\n- **One.** first\n\n## References\nSee x.\n' > "$ARPLUGIN/skills/demo/SKILL.md"
 cp "$ARPLUGIN/skills/demo/SKILL.md" "$ARREPO/.agents/skills/demo/SKILL.md"
-addrule() { CLAUDE_PLUGIN_ROOT="$ARPLUGIN" python3 "$ROOT/scripts/add-rule.py" "$@" 2>&1; }
+addrule() { CLAUDE_PLUGIN_ROOT="$ARPLUGIN" python3 "$ROOT/scripts/leo-add-rule.py" "$@" 2>&1; }
 addrule demo Alpha "**Two.** second" --plannix "$ARREPO" --dry-run | grep -q "WOULD ADD" && ok || bad "dry-run should report WOULD ADD"
 grep -q Two "$ARPLUGIN/skills/demo/SKILL.md" && bad "dry-run must not write" || ok
 addrule demo Alpha "**Two.** second" --plannix "$ARREPO" | grep -q "ADDED \[repo\]" && ok || bad "add-rule should edit the repo copy"

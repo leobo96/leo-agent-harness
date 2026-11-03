@@ -1,10 +1,10 @@
-// Serves typescript-core: registers the plugin's no-as-cast rule (Biome 2.x). Merge into biome.json "overrides".
+// Serves typescript-core: registers the plugin's leo-no-as-cast rule (Biome 2.x). Merge into biome.json "overrides".
 {
   "overrides": [
     {
       // TODO(ask): globs to lint; add "!**/*.d.ts" style exclusions for generated code.
       "includes": ["src/**/*.{ts,tsx}", "!**/*.d.ts"],
-      "plugins": ["./biome-plugins/no-as-cast.grit"]
+      "plugins": ["./biome-plugins/leo-no-as-cast.grit"]
     }
   ]
 }

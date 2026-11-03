@@ -22,7 +22,7 @@ Things Leo's skills presuppose exist in a target repo. Each is detected by conte
 | fake-document-client | test-double | AUTO | `src/shared/testing/fake-document-client.ts` |
 | dynamodb-update-expression | code-helper | AUTO | `src/shared/dynamodb/update-expression.ts` |
 | playwright-mock-api | test-double | AUTO | `e2e/_fixtures/mock-api.ts` |
-| biome-no-as-cast | lint-config | AUTO | `biome-plugins/no-as-cast.grit` |
+| biome-no-as-cast | lint-config | AUTO | `biome-plugins/leo-no-as-cast.grit` |
 | biome-no-observability-assertions | lint-config | AUTO | `biome-plugins/no-observability-assertions.grit` |
 | guard-module-boundary | guard-test | ASK | `src/modules/__tests__/module-boundary.test.ts` |
 | guard-module-cycles | guard-test | ASK | `src/modules/__tests__/module-cycles.test.ts` |
@@ -171,14 +171,14 @@ await expect.poll(() => captured.payload?.command).toBe("create-order");
 - **Verification status**: pure parts tested (vitest 5.0.5 with a stub `Page`: `toRoutePattern` host/localhost/escaping/empty, `mockApi` method fallback/status/headers/delay/holdUntil, `interceptCommand` capture/ignore/non-POST) and type-checked against `@playwright/test`; NOT run in a real browser, so matching against live requests is unverified.
 
 ## biome-no-as-cast
-- **required-by**: rules/core.md + typescript-core, "No `as` casts without asking".
+- **required-by**: rules/leo-core.md + typescript-core, "No `as` casts without asking".
 - **why**: lint-time enforcement of the cast rule; the hook only greps.
-- **detection**: `grep -lE 'no-as-cast\.grit' biome.json biome.jsonc 2>/dev/null`
+- **detection**: `grep -lE 'leo-no-as-cast\.grit' biome.json biome.jsonc 2>/dev/null`
 - **kind** lint-config · **mode** AUTO
-- **template**: `templates/biome-no-as-cast/biome.snippet.jsonc` (rule itself: `$PLUGIN/biome-plugins/no-as-cast.grit`, with fixtures and `test.sh`).
+- **template**: `templates/biome-no-as-cast/biome.snippet.jsonc` (rule itself: `$PLUGIN/biome-plugins/leo-no-as-cast.grit`, with fixtures and `test.sh`).
 - **Adapt**: the `includes` globs.
 - **Where to place**: copy the `.grit` to `<repo>/biome-plugins/`; merge the snippet into `biome.json` `overrides`.
-- **How to implement**: 1. `cp $PLUGIN/biome-plugins/no-as-cast.grit biome-plugins/`. 2. Merge the snippet. 3. Fix or `biome-ignore` existing casts only with approval.
+- **How to implement**: 1. `cp $PLUGIN/biome-plugins/leo-no-as-cast.grit biome-plugins/`. 2. Merge the snippet. 3. Fix or `biome-ignore` existing casts only with approval.
 - **Usage**: `const value = raw as Foo;` now fails lint; `const kinds = ["a"] as const;` passes.
 - **Verify**: `echo 'export const x = 1 as number;' > /tmp/probe.ts && biome lint /tmp/probe.ts` reports a plugin diagnostic (copy under the repo if `includes` excludes /tmp).
 
@@ -263,7 +263,7 @@ export type CoverageType = (typeof coverageTypes)[number];
 - **Verify**: `tsc --noEmit && grep -rn 'as const;' --include='*.constants.ts' <path> | head -3`
 
 ## money-primitive
-- **required-by**: rules/core.md + typescript-core (integer cents or Decimal.js; totals pivot through one conversion).
+- **required-by**: rules/leo-core.md + typescript-core (integer cents or Decimal.js; totals pivot through one conversion).
 - **why**: float math on money produces cent drift; one primitive owns rounding and currency mixing.
 - **detection**: `$G 'class Money\b|Decimal\(' --include='*.ts' .` and `grep -l decimal.js package.json`
 - **kind** code-helper · **mode** ASK

@@ -5,12 +5,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/load-core.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/leo-load-core.sh\"",
             "timeout": 5
           },
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/prereqs.py\" session",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/leo-prereqs.py\" session",
             "timeout": 20
           }
         ]
@@ -22,17 +22,17 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/guard-git-footguns.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/leo-guard-git-footguns.sh\"",
             "timeout": 5
           },
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/guard-worktree-rm.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/leo-guard-worktree-rm.sh\"",
             "timeout": 5
           },
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/pre-push-typecheck.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/leo-pre-push-typecheck.sh\"",
             "timeout": 600
           }
         ]
@@ -42,7 +42,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/guard-lockfiles.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/leo-guard-lockfiles.sh\"",
             "timeout": 5
           }
         ]
@@ -54,12 +54,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/check-ts-core.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/leo-check-ts-core.sh\"",
             "timeout": 10
           },
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/prereqs.py\" gate",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/leo-prereqs.py\" gate",
             "timeout": 15
           }
         ]
@@ -69,7 +69,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/report-push-sha.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/leo-report-push-sha.sh\"",
             "timeout": 5
           }
         ]
@@ -80,7 +80,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/report-dev-servers.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/leo-report-dev-servers.sh\"",
             "timeout": 10
           }
         ]

@@ -1,0 +1,78 @@
+---
+name: leo-engineering-principles
+description: Use when planning or starting a feature or refactor, writing a plan or PR description, designing classes or layers, deciding whether to add an abstraction, dependency, flag or config option, or when a correction suggests a convention worth recording. Leo's working agreement, OOP/architecture, simplicity and surgical-change rules.
+---
+
+# Engineering principles
+
+Project rules override these wherever they conflict.
+
+## Working agreement
+- **State assumptions before implementing.** If the request is ambiguous, ask; never silently pick an interpretation.
+- **State the definition of done before implementing.**
+- **Features get tests** for the requested behavior and important edge cases.
+- **Small fix or larger subsystem?** If a request could mean either, ask before building the larger one.
+
+## Plan before code
+- **Give a 5-bullet plan, then wait for "go"**: scope (which modules), architecture choice plus 1 alternative, whether behavior changes, tests to add, PR split. No code until Leo says go.
+- **Checkpoint ticket work in `.claude/handoff/<ticket>.md`** in the primary repo (never a worktree that cleanup deletes): done so far, open PRs/branches/worktrees, open design questions, an exact next-step kickoff prompt. Update after each PR.
+- **No feature flags, rollout gates or config toggles unless explicitly asked.** Default to YAGNI; ship the change directly.
+- **Refactors don't change behavior**; tests pass before and after. A worthwhile behavior change is proposed separately, never committed inside the refactor.
+- **Refactors stay inside the modules the current PR or ticket touches.** No codebase-wide extension unless asked.
+
+## Code style
+- **Avoid** nested ternaries, clever one-liners, excessive chaining, premature abstraction.
+- **Comment non-obvious business rules** concisely; don't narrate obvious code.
+- **Don't force functional style.** Pure functions for small stateless helpers and calculations.
+- **Never put inline copy in components**; use the project's message/glossary files.
+
+## Object-oriented design
+- **Prefer OO for core domain concepts and stateful behavior**: model entities, value objects, services, repositories, adapters and policies as classes.
+- **Small, single-responsibility classes; composition over inheritance.**
+- **Interfaces/protocols** for polymorphism and dependency boundaries.
+- **Inject dependencies through constructors**; no globals or singletons except explicit application-level wiring.
+- **Short, intention-revealing methods**; extract private methods instead of nesting logic.
+- **Don't turn class-based domain logic into utility functions** just to cut lines.
+
+## Architecture
+- **Domain logic is independent of HTTP, databases, frameworks and external services.**
+- **Dependencies point inward**: delivery (HTTP, CLI, UI) and infrastructure (DB, external clients) depend on use-case code, which depends on the domain. The domain never imports delivery or infrastructure.
+- **Follow the project's layer layout**; put new code in the layer that owns it and mirror the source structure in tests.
+
+## Simplicity and scope
+- **Check first** whether existing code, the stdlib, the platform or an installed dependency already solves it.
+- **No new dependencies, wrapper classes, managers, config options or abstraction layers** unless they remove real duplication or improve a clear boundary.
+- **Prefer small edits to existing files** over new files.
+- **No speculative features, configurability or handling of impossible cases.**
+- **Simplicity vs a clear domain boundary: pick the boundary** and explain the trade-off.
+
+## Surgical changes
+- **Change only what the request requires**, bug fixes included. If it would touch more files than the request implies, confirm first.
+- **Don't reformat, rename, refactor or "improve" unrelated code.**
+- **Match existing OOP style, naming and architecture.**
+- **Remove only code made unused by your own change.**
+- **Mention unrelated issues** instead of fixing them.
+- **Don't modify generated files, vendored code, migrations or lockfiles** unless explicitly asked.
+- **After implementing, simplify what you changed** for clarity, preserving behavior exactly.
+
+## Conduct
+- **Exploratory questions ("what could/how would/what if") get a chat answer**, no files or commits.
+- **Never change a stated requirement without consent**; if blocked, ask with real options.
+- **Leo's decisions go through the question tool** (options, recommended first), not prose.
+- **Name defects you notice in WIP edits**; never bury them.
+
+## References
+- `references/change-safety-and-refactoring.md`: scoped cleanups, copy-rename scope, not softening signals, async-gate evidence, refactor plan/step workflow, AST codemods.
+- `references/authoring-and-conduct.md`: conduct detail, plan and PR authoring, doc/convention hygiene.
+
+## Learnings capture
+- **Never proactively suggest `check-learnings`**; run it only when asked by name.
+- **Offer `/guidelines-opportunity` instead**, in one line at the end of the turn, when a correction looks like a convention a future PR could break the same way (most often a refactor asked for after a PR is open). Skip one-off preferences and anything the linter or type-checker already enforces.
+
+## Project-specific defaults (Plannix; apply only in that repo)
+- **Zod: `.nullable()` for optional DB-backed fields**, not `.nullish()`, unless asked.
+- **Preserve wire contracts when refactoring types**; a wire-shape change needs explicit sign-off.
+- **Inside a module import via internal relative paths**, never the module's own barrel (`index.ts`): self-imports create cycles.
+- **Scaffolding and refactors keep files inside the target module folder** unless approved otherwise.
+- **Construct repos, clients and config inside the module**; expose sealed catalog facades, not raw DI tokens.
+- **Pre-push hook fails with hundreds of unrelated Zod type errors?** Suspect duplicate zod versions in the local pnpm store: `pnpm store prune && pnpm install` before investigating code.

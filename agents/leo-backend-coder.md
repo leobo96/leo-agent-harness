@@ -7,6 +7,7 @@ skills:
   - leo-aws-lambda-hono-sst
   - leo-zod-schemas
   - leo-typescript-core
+  - leo-engineering-principles
   - leo-testing
 ---
 

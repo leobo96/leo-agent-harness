@@ -5,6 +5,7 @@ model: sonnet
 tools: Read, Grep, Glob, Bash
 skills:
   - leo-typescript-core
+  - leo-engineering-principles
   - leo-zod-schemas
   - leo-ddd-fcis
   - leo-aws-lambda-hono-sst

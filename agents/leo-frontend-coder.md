@@ -10,6 +10,7 @@ skills:
   - leo-ux-principles
   - leo-testing
   - leo-typescript-core
+  - leo-engineering-principles
   - leo-zod-schemas
 ---
 

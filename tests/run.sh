@@ -215,8 +215,12 @@ apos() { jq -nc --arg f "$1" --arg s "$2" '{tool_input:{file_path:$f,new_string:
 apos "/r/src/x.glossary.ts" "l'anno" | grep -q "Straight apostrophe" && ok || bad "apostrophe check should flag a straight apostrophe in glossary copy"
 check "apostrophe check allows the curly apostrophe" "$(apos "/r/src/x.glossary.ts" "l’anno")" ""
 check "apostrophe check ignores other files" "$(apos "/r/src/x.ts" "l'anno")" ""
-for hook in leo-guard-force-push leo-guard-pr-create leo-guard-pr-parent-key leo-guard-test-invocation leo-guard-aws-stripe-destructive leo-guard-prod-curl-pkill leo-guard-linear-released-prod leo-check-merge-preconditions leo-merge-ci-gate leo-check-worktree-clean leo-check-italian-apostrophe; do
+for hook in leo-guard-force-push leo-guard-aws-stripe-destructive leo-guard-linear-released-prod leo-check-merge-preconditions leo-merge-ci-gate leo-check-worktree-clean leo-check-italian-apostrophe; do
   grep -q "$hook\." "$ROOT/hooks/hooks.json" && ok || bad "hooks.json should register $hook"
+done
+for hook in leo-guard-pr-create leo-guard-pr-parent-key leo-guard-prod-curl-pkill leo-guard-test-invocation; do
+  [[ -f "$ROOT/scripts/$hook.sh" ]] && ok || bad "scripts/$hook.sh should ship in the plugin"
+  grep -q "$hook" "$ROOT/hooks/hooks.json" && bad "hooks.json should not register $hook" || ok
 done
 jq -e '.hooks.SessionStart' "$ROOT/hooks/hooks.json" >/dev/null && ok || bad "hooks.json should register session hooks"
 while read -r hookcmd; do

@@ -125,6 +125,23 @@ check "push report ignores other commands" "$(pushed 'git status')" ""
 echo '{"scripts":{}}' > "$GREPO/package.json"
 check "typecheck hook skips repos without a check script" "$(jq -nc --arg c 'git push origin x' '{tool_input:{command:$c}}' | (cd "$GREPO" && bash "$ROOT/scripts/leo-pre-push-typecheck.sh" 2>&1))" ""
 check "typecheck hook ignores non-push commands" "$(echo '{"tool_input":{"command":"ls"}}' | bash "$ROOT/scripts/leo-pre-push-typecheck.sh" 2>&1)" ""
+TCBIN="$WORK/tcbin"; mkdir -p "$TCBIN"
+cat > "$TCBIN/pnpm" <<'EOF'
+#!/usr/bin/env bash
+case "$FAKE_PNPM_MODE" in
+  ts) echo 'src/a.ts(1,1): error TS2322: Type string is not assignable to number'; exit 1 ;;
+  crash) printf 'turbo crashed\nELIFECYCLE Command failed with exit code 1\n'; exit 1 ;;
+  *) echo 'all good'; exit 0 ;;
+esac
+EOF
+chmod +x "$TCBIN/pnpm"
+tcrepo() { local r="$WORK/tc-$1"; mkdir -p "$r"; git -C "$r" init -q -b main; git -C "$r" -c user.email=t@t -c user.name=t commit -q --allow-empty -m i; echo '{"scripts":{"check":"x"}}' > "$r/package.json"; echo "$r"; }
+tcpush() { jq -nc --arg c 'git push origin x' '{tool_input:{command:$c}}' | (cd "$2" && PATH="$TCBIN:$PATH" FAKE_PNPM_MODE="$1" bash "$ROOT/scripts/leo-pre-push-typecheck.sh" 2>/dev/null); }
+check "typecheck hook blocks on a TS error" "$(tcpush ts "$(tcrepo ts)" | jq -r '.decision + "|" + (.reason | contains("error TS2322") | tostring)')" "block|true"
+check "typecheck hook blocks on a non-TS failure and shows the output tail" "$(tcpush crash "$(tcrepo crash)" | jq -r '.decision + "|" + (.reason | contains("ELIFECYCLE") | tostring)')" "block|true"
+check "typecheck hook allows a passing check" "$(tcpush ok "$(tcrepo ok)")" ""
+check "load-core injects the core rules without CLAUDE_PLUGIN_ROOT" "$(env -u CLAUDE_PLUGIN_ROOT bash "$ROOT/scripts/leo-load-core.sh" | jq -r '.hookSpecificOutput.additionalContext' | head -1)" "$(head -1 "$ROOT/rules/leo-core.md")"
+check "load-core honours CLAUDE_PLUGIN_ROOT" "$(CLAUDE_PLUGIN_ROOT="$ROOT" bash "$ROOT/scripts/leo-load-core.sh" | jq -r '.hookSpecificOutput.additionalContext' | head -1)" "$(head -1 "$ROOT/rules/leo-core.md")"
 jq -e '.hooks.PreToolUse and .hooks.Stop' "$ROOT/hooks/hooks.json" >/dev/null && ok || bad "hooks.json should register the guards"
 
 echo "== shared hook scripts"

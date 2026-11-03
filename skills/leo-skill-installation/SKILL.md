@@ -1,0 +1,18 @@
+---
+name: leo-skill-installation
+description: Use when adding a plugin, skill, MCP server, rule or always-loaded instruction, or when a session's startup context feels heavy. Weigh the per-session token cost and prefer on-demand over always-loaded.
+---
+
+# Context bloat prevention
+
+Every plugin, skill, MCP server, and rule loads tokens into every session's context. Before adding
+any of them, weigh the cost — and when the user asks to add one, prompt:
+
+> "This will add ~N tokens to every session's context. Want to proceed, or keep it as on-demand?"
+
+- **Prefer on-demand over always-loaded.** A rule that's only relevant in one area gets `paths:`
+  frontmatter (loads on-demand); a procedure gets a `.claude/commands/*.md` slash-command (zero
+  passive cost). Keep unscoped rules terse and cross-cutting.
+- **Project skills** live in `.agents/skills/<name>/`, symlinked into `.claude/skills/`
+  (`ln -s ../../.agents/skills/<name> .claude/skills/<name>`); unlink dormant ones to save context.
+- **Full audit** of accumulated plugins, permissions, rules, memory, and MCP servers: `/optimize-setup`.

@@ -110,6 +110,17 @@ check "typecheck hook skips repos without a check script" "$(jq -nc --arg c 'git
 check "typecheck hook ignores non-push commands" "$(echo '{"tool_input":{"command":"ls"}}' | bash "$ROOT/scripts/leo-pre-push-typecheck.sh" 2>&1)" ""
 jq -e '.hooks.PreToolUse and .hooks.Stop' "$ROOT/hooks/hooks.json" >/dev/null && ok || bad "hooks.json should register the guards"
 
+echo "== module generator and skill linking"
+MREPO="$WORK/mrepo"; mkdir -p "$MREPO/.agents/skills/alpha"; cd "$MREPO" || exit 1
+git init -q -b main; echo '{"dependencies":{"zod":"4"}}' > package.json
+export CLAUDE_PROJECT_DIR="$MREPO"
+python3 "$ROOT/scripts/leo-install.py" install module-generator | grep -q "CREATE scripts/gen-module.ts" && ok || bad "install should create scripts/gen-module.ts"
+[[ -f "$MREPO/scripts/gen-module/templates.ts" && -f "$MREPO/scripts/gen-module/__tests__/derive-names.test.ts" ]] && ok || bad "install should copy the generator tree and its tests"
+python3 "$ROOT/scripts/leo-install.py" install module-generator | grep -q "SKIP (exists)" && ok || bad "second generator install must skip"
+bash "$ROOT/scripts/leo-link-team-skills.sh" >/dev/null 2>&1
+[[ -L "$MREPO/.claude/skills/alpha" ]] && ok || bad "link-team-skills should symlink .agents/skills/alpha"
+cd "$ROOT" || exit 1
+
 echo "== add-rule"
 ARPLUGIN="$WORK/arplugin"; ARREPO="$WORK/arrepo"
 mkdir -p "$ARPLUGIN/skills/demo" "$ARREPO/.agents/skills/demo"

@@ -14,7 +14,6 @@ import re
 import subprocess
 import sys
 
-PLUGIN = os.environ.get("CLAUDE_PLUGIN_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def fail(message):
@@ -48,14 +47,23 @@ def insert_bullet(path, section, bullet):
     return "\n".join(lines) + "\n", "added"
 
 
-def plannix_root(explicit):
-    candidates = [explicit, os.environ.get("PLANNIX_DIR"), os.environ.get("CLAUDE_PROJECT_DIR"), os.getcwd()]
+def plugin_root(explicit):
+    own = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    candidates = [explicit, os.environ.get("LEO_PLUGIN_DIR"), os.environ.get("CLAUDE_PLUGIN_ROOT"), own]
+    for candidate in filter(None, candidates):
+        if os.path.isfile(os.path.join(candidate, ".claude-plugin", "plugin.json")):
+            return candidate
+    return None
+
+
+def repo_root(explicit):
+    candidates = [explicit, os.environ.get("CLAUDE_PROJECT_DIR"), os.getcwd()]
     for candidate in filter(None, candidates):
         top = subprocess.run(["git", "-C", candidate, "rev-parse", "--show-toplevel"], capture_output=True, text=True)
         root = top.stdout.strip() if top.returncode == 0 else candidate
-        if os.path.isdir(os.path.join(root, ".agents", "skills")):
+        if os.path.isdir(os.path.join(root, ".agents")):
             return root
-    fail("no repo with .agents/skills found; pass --plannix <dir>")
+    fail("no repo with an .agents folder found; pass --repo <dir>")
 
 
 def main():
@@ -64,8 +72,9 @@ def main():
     parser.add_argument("section")
     parser.add_argument("text")
     parser.add_argument("--file", default="SKILL.md")
-    parser.add_argument("--plannix")
-    parser.add_argument("--plannix-only", action="store_true")
+    parser.add_argument("--repo", "--plannix", dest="repo")
+    parser.add_argument("--plugin")
+    parser.add_argument("--repo-only", "--plannix-only", dest="repo_only", action="store_true")
     parser.add_argument("--plugin-only", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
@@ -73,16 +82,24 @@ def main():
     text = args.text.strip()
     if "\n" in text or not text:
         fail("rule text must be one non-empty line")
-    if args.plannix_only and args.plugin_only:
-        fail("--plannix-only and --plugin-only are exclusive")
+    if args.repo_only and args.plugin_only:
+        fail("--repo-only and --plugin-only are exclusive")
     bullet = text if text.startswith("- ") else f"- {text}"
+    branded = args.skill.startswith("leo-")
+    if args.plugin_only and not branded:
+        fail(f"{args.skill} is not a plugin skill (no leo- prefix); it is repo-only")
 
     targets = []
-    if not args.plannix_only:
-        targets.append(("plugin", os.path.join(PLUGIN, "skills", args.skill, args.file)))
+    if branded and not args.repo_only:
+        plugin = plugin_root(args.plugin)
+        if plugin is None:
+            fail("plugin source not found: pass --plugin <dir> or set LEO_PLUGIN_DIR, or use --repo-only")
+        targets.append(("plugin", os.path.join(plugin, "skills", args.skill, args.file)))
     if not args.plugin_only:
-        repo = plannix_root(args.plannix)
-        targets.append(("repo", os.path.join(repo, ".agents", "skills", args.skill, args.file)))
+        repo = repo_root(args.repo)
+        mirror = os.path.join(repo, ".agents", "plugins", "leo", "skills", args.skill)
+        own = os.path.join(repo, ".agents", "skills", args.skill)
+        targets.append(("repo", os.path.join(mirror if os.path.isdir(mirror) else own, args.file)))
 
     plans = []
     for label, path in targets:

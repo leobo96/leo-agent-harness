@@ -7,7 +7,7 @@ Explore enforcement opportunities for: ${ARGUMENTS:-all skills}
 
 Report only. Write no file until the user says "go".
 
-1. **Inventory what is already enforced.** `ls ${CLAUDE_PLUGIN_ROOT}/biome-plugins/*.grit` (Grit rules, tier list in its README) and `${CLAUDE_PLUGIN_ROOT}/scripts/leo-check-ts-core.sh` (grep-level hooks). Read the rule list of the target skill(s) under `${CLAUDE_PLUGIN_ROOT}/skills/`.
+1. **Inventory what is already enforced.** In the current repo: the Grit rules registered in `biome.json` (`plugins`, including any `.agents/plugins/*/biome-plugins/` or `biome-plugins/` folder), and the hooks wired in `.claude/settings.json` (the `scripts/*.sh` they call). If the plugin is installed, also `${CLAUDE_PLUGIN_ROOT}/biome-plugins/*.grit` and `${CLAUDE_PLUGIN_ROOT}/scripts/leo-check-ts-core.sh`. Read the rules of the target skill(s): `.agents/plugins/*/skills/`, `.agents/skills/`, or `${CLAUDE_PLUGIN_ROOT}/skills/`.
 2. **Classify every bullet** into one of:
    - **Grit**: a syntactic pattern in one file (`as` casts, `switch` without `default`, a banned call or identifier). Needs no type information.
    - **Hook**: a line-level or path-level check that is cheap and tolerates false positives (comment length, file naming, a banned import).
@@ -20,7 +20,7 @@ Report only. Write no file until the user says "go".
    |---|---|---|---|---|
 
    Verdicts: `build`, `build for new code only`, `skip: <reason>`.
-5. **For each `build` row, show the draft**: the `.grit` pattern with its `bad`/`good` fixture, or the grep line for `leo-check-ts-core.sh` with the message it would print. Do not write it.
+5. **For each `build` row, show the draft**: the `.grit` pattern with its `bad`/`good` example, or the grep line for the hook with the message it would print. Do not write it.
 6. **End with one next action**: the single highest-value `build` row and the exact command to start it.
 
 A rule enters the plugin only with fixtures and a `tests/run.sh` case (Grit rules also pass `biome-plugins/test.sh`). A hook that cannot name its false-positive case is not ready.

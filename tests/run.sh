@@ -132,6 +132,9 @@ CLAUDE_PROJECT_DIR="$ESREPO" python3 "$ROOT/scripts/leo-install.py" install es-m
 [[ -f "$ESREPO/scripts/gen-es-module.ts" && -f "$ESREPO/scripts/gen-module/derive-names.ts" ]] && ok || bad "es-module-generator should install its required module-generator"
 bash "$ROOT/scripts/leo-link-team-skills.sh" >/dev/null 2>&1
 [[ -L "$MREPO/.claude/skills/alpha" ]] && ok || bad "link-team-skills should symlink .agents/skills/alpha"
+mkdir -p "$MREPO/.agents/plugins/leo/skills/leo-beta"
+bash "$ROOT/scripts/leo-link-team-skills.sh" >/dev/null 2>&1
+[[ -L "$MREPO/.claude/skills/leo-beta" && -d "$MREPO/.claude/skills/leo-beta" ]] && ok || bad "link-team-skills should link vendored plugin skills"
 cd "$ROOT" || exit 1
 
 echo "== add-rule"

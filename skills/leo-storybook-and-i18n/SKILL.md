@@ -23,9 +23,9 @@ Three tiers. Pick the closest match; never split one domain's copy across tiers.
 - **Every page/container gets `.stories.tsx`.** No API calls: mock data only, and mock data uses valid enum members.
 - **Typesafe `defaultProps` object**; each story spreads it and overrides.
 - **Check the Storybook preview config before adding a local Provider wrapper.** The global decorator already supplies the shared providers; don't redeclare.
-- **Interaction tests live in a co-located `*.ct.test.tsx`** (`composeStories` over the sibling stories); stories hold args/render only.
+- **Do not add new component tests** (`*.ct.test.tsx` over `composeStories`): CT is being retired from CI. Test behavior as a unit test or a Playwright UI spec; the one exception is a design-system primitive in `packages/fe-common` with no page to test through. Existing CT stays until retired. Stories hold args/render only.
 - **A `play` function only drives a story into a UI state** (open an overlay, advance a step) and never asserts. Tag overlay-opening stories (e.g. `overlay-state`) so they can be listed.
-- **Test behaviors, not renders**: validation gates, conditional visibility, callback contracts. A routed page's behavior goes in e2e; its component test keeps only validation gates and component-only states.
+- **Test behaviors, not renders**: validation gates, conditional visibility; assert the visible result, not geometry or callback spies. One layer per behavior. A routed page's behavior goes in e2e; an existing component test keeps only validation gates and component-only states.
 - **No `title:` in story meta.** Let Storybook auto-title from the file path so the sidebar mirrors the folder tree; a story sits next to the component it renders.
 
 ## Review handoff

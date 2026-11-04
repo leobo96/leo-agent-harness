@@ -1,8 +1,12 @@
 # Test layers, Playwright specs, locator gotchas
 
 ## Layer gate (review and authoring)
+- **One layer per behavior.** Assert each behavior at exactly one layer, the cheapest that can fail for that reason: static (tsc, Biome) before unit (vitest) before UI (Playwright). Never repeat the same assertion at two layers.
+- **Component tests (CT: vitest browser mode over Storybook stories) are being retired from CI. Do not add new CT.** New behavior goes in a unit test or a Playwright UI spec; the one exception is a design-system primitive in `packages/fe-common` with no page to test through. The rules below apply to the CT that remains.
+- **In any new test, do not assert geometry** (layout, sizes, `getBoundingClientRect`, `getComputedStyle`) **and do not assert callback spies** (`toHaveBeenCalledWith` and similar); assert the visible result.
+- **A test that fails intermittently leaves the gating suite.** Quarantine it, give it an owner and a deadline, and fix or delete it. Never mask a flake with retries.
 - **Routed page, routed-flow step, or section of a routed page**: Playwright UI suite covers per-data-state rendering, gating, navigation, payloads. Its component test keeps only validation gates (error / `aria-invalid` / submit blocked on invalid input) and states the routed app cannot reach (redirect-unreachable prop combos, pre-hydration frames, tracking-callback contracts).
-- **Below page level** (fields, pickers, overlays, sheets, tables): component test. A Playwright assertion on single-component behavior is a smell; push it down.
+- **Below page level** (fields, pickers, overlays, sheets, tables): a unit test on extracted logic, or a UI spec through the page that renders it; existing component tests are not extended. A Playwright assertion on single-component behavior is a smell; push the logic down into a unit test.
 - Component tests use accessible-name queries (Testing Library), so they survive DOM-shape drift that breaks xpath/CSS locators.
 - "Integration tests" in the frontend means the UI Playwright suite, never a vitest suite.
 

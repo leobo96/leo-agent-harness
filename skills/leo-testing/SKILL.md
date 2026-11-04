@@ -1,6 +1,6 @@
 ---
 name: leo-testing
-description: Use when writing, reviewing or restructuring tests: vitest unit tests, vitest browser-mode component tests over Storybook stories, Playwright UI/e2e specs, spies and mocks, or choosing which test layer covers a behavior. Leo's result-over-interaction assertion style and layer rules.
+description: Use when writing, reviewing or restructuring tests: vitest unit tests, vitest browser-mode component tests over Storybook stories (being retired), Playwright UI/e2e specs, spies and mocks, or choosing which test layer covers a behavior. Leo's result-over-interaction assertion style and layer rules.
 ---
 
 # Testing conventions
@@ -8,7 +8,7 @@ description: Use when writing, reviewing or restructuring tests: vitest unit tes
 Layers, spec organization, locators: `references/layers-and-e2e.md`. False greens, required-field e2e fallout, test invocation and harness traps: `references/test-traps.md`.
 
 ## Assertions
-- **Assert results, not interactions** (units and backend code; a component test may assert a callback contract, e.g. `onSubmit` receives the payload). A test asserts what a unit returned or persisted. `toHaveBeenCalledWith` is allowed only when (1) the call IS the contract, a payload leaving the system to a third party (assert the wire shape), or (2) the absence of a call is the behavior (`not.toHaveBeenCalled()` proving a guard held, e.g. no double charge).
+- **Assert results, not interactions** (units and backend code; in any new UI test assert the visible result, never a callback spy). A test asserts what a unit returned or persisted. `toHaveBeenCalledWith` is allowed only when (1) the call IS the contract, a payload leaving the system to a third party (assert the wire shape), or (2) the absence of a call is the behavior (`not.toHaveBeenCalled()` proving a guard held, e.g. no double charge).
 - **Judge each `expect`, not the file.** One file may legitimately hold a wire-payload assertion next to internal ones.
 - **Never spy on observability** (`captureException`, `captureMessage`, `logSpy`, `consoleSpy`), not even with `.not.toHaveBeenCalled()`. Inject a `Logger` port, pass a `RecordingLogger`, assert on its `entries`.
 - **Don't test a library.** If the assertion holds only when a third-party package behaves as documented, you are testing the vendor. Extract the logic of your own (unit conversion, attribute mapping, guard) into a pure function and test that.
@@ -36,8 +36,12 @@ Layers, spec organization, locators: `references/layers-and-e2e.md`. False green
 - **A shared vitest config at repo root must be in the task runner's cache inputs** (turbo `globalDependencies`), or remote cache replays results from the old config.
 
 ## Layers (summary)
-- **Decide by what is rendered, not by what is asserted.** A routed page, a step of a routed flow, or a section of a routed page is tested in the Playwright UI suite. Below page level (fields, pickers, overlays, sheets, tables) it is a co-located component test (`*.ct.test.tsx` over `composeStories`).
-- **A user goal belongs in the UI suite at any level.** Fill a form and assert the submitted payload: that is a goal, even inside an overlay. The overlay's component test keeps validation gates, prefill and dirtiness, and stops at the enabled submit.
+- **One layer per behavior.** Assert each behavior at exactly one layer, the cheapest that can fail for that reason: static (tsc, Biome) before unit (vitest) before UI (Playwright). Never repeat the same assertion at two layers.
+- **Component tests (CT: vitest browser mode over Storybook stories) are being retired from CI. Do not add new CT.** Test new behavior as a unit test (extract the logic) or a Playwright UI spec. The one exception is a design-system primitive in `packages/fe-common` with no page to test through.
+- **In any new test, do not assert geometry** (layout, sizes, `getBoundingClientRect`, `getComputedStyle`) **and do not assert callback spies** (`toHaveBeenCalledWith` and similar); assert the visible result.
+- **A test that fails intermittently leaves the gating suite.** Quarantine it, give it an owner and a deadline, and fix or delete it. Never mask a flake with retries.
+- **Decide by what is rendered, not by what is asserted.** A routed page, a step of a routed flow, or a section of a routed page is tested in the Playwright UI suite. Below page level (fields, pickers, overlays, sheets, tables) the behavior goes in a unit test or a UI spec; existing co-located component tests (`*.ct.test.tsx` over `composeStories`) stay until retired but are not extended.
+- **A user goal belongs in the UI suite at any level.** Fill a form and assert the submitted payload: that is a goal, even inside an overlay. An existing overlay component test keeps validation gates, prefill and dirtiness, and stops at the enabled submit.
 - **Story `play` functions only drive a story into a UI state; they never assert.** Not every story is a test: no "it renders" smoke tests (visual regression owns that).
 - **The UI suite mocks everything external** (API, auth, analytics, flags). A spec needing a real provider or backend moves to its own suite folder + config. A live-backend suite stays thin, asserts invariants never seeded values, cleans up in `finally`, never targets staging/prod.
 - **Playwright specs are organized by user goal**: folder = product area, file = verb + object (`update-family-details.spec.ts`), never a mechanism or ticket (`*-matrix`, `*-layout`, `DEV-123`).

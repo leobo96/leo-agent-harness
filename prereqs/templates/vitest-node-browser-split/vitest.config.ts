@@ -1,3 +1,4 @@
+// NOTE: for repos that still use browser-mode CT; Plannix retired it (no `component` project, no CT in CI). Do not copy into a repo without existing *.ct.test.tsx files.
 // Serves testing: the Node vitest config runs everything except *.ct.test.tsx, which belongs to the browser config.
 import { defineConfig } from "vitest/config";
 

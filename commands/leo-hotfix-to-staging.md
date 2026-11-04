@@ -48,7 +48,6 @@ dev-based green results do not carry over.
 
 ```bash
 TURBO_FORCE=true pnpm check          # from repo root of the worktree; forced (shared contracts cache stale-green)
-pnpm exec vitest run --project=component <changed paths>   # from apps/web
 pnpm test <changed paths>                                  # unit
 ```
 

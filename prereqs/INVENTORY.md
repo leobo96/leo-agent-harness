@@ -379,6 +379,7 @@ export const main = wrapHandler({ envVarNames, logger, handler: async (event, { 
 
 ## vitest-node-browser-split
 - **required-by**: testing, "Node and browser-mode configs split by filename; each excludes the other's files".
+- **status**: for repos that still use browser-mode CT; Plannix retired it, and new repos should not adopt it.
 - **why**: otherwise the Node run fails on a missing `document` and the browser run re-runs Node tests.
 - **detection**: `grep -lE '\*\.ct\.test\.tsx' vitest*.ts vitest.*.config.ts vite*.ts 2>/dev/null` (skip when the repo has no component tests).
 - **kind** config · **mode** ASK · **questions**: browser provider and browser; CSS pipeline plugin; Storybook vitest plugin; task-runner cache inputs.

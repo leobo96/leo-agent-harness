@@ -52,11 +52,11 @@ Find the design-system package (`rg -l "Typography|NumberText" --glob "**/compon
 
 ## Step 4: Extraction pass
 
-Only two things justify a new component: Storybook-worthy states, or a loosely coupled reusable UX pattern (props in, no section knowledge). Reject a thin wrapper `<div className>` with variant props and no states; width and gap that vary on every use are the tell. Accept when the sites are identical modulo data and the component carries an invariant that call sites keep breaking. Build it locally in the module; promote to the design system only when a second unrelated domain needs it. A new component needs a story, and a component test when it has behavior beyond rendering.
+Only two things justify a new component: Storybook-worthy states, or a loosely coupled reusable UX pattern (props in, no section knowledge). Reject a thin wrapper `<div className>` with variant props and no states; width and gap that vary on every use are the tell. Accept when the sites are identical modulo data and the component carries an invariant that call sites keep breaking. Build it locally in the module; promote to the design system only when a second unrelated domain needs it. A new component needs a story; behavior beyond rendering is covered by a unit test or a UI spec, not a new component test.
 
 ## Step 5: Verify
 
-Run the repo's typecheck and lint (documented scripts, usually `pnpm check` and `pnpm lint` from the root) and the component tests of each touched package. Fix a red test; never weaken the assertion. For a real bug, add the failing test first and prove it fails on the broken version, then fix.
+Run the repo's typecheck and lint (documented scripts, usually `pnpm check` and `pnpm lint` from the root) and the tests of each touched package. Fix a red test; never weaken the assertion. For a real bug, add the failing test first and prove it fails on the broken version, then fix.
 
 ## Step 6: Report
 

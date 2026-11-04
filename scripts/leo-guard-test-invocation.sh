@@ -2,7 +2,7 @@
 # Blocks the two test invocations that hang or misbehave on this machine: watch-mode `pnpm test-ct`, and local Playwright with more than one worker.
 cmd=$(jq -r '.tool_input.command // empty')
 if printf '%s' "$cmd" | grep -Eq '(^|[;&|] *)pnpm( +-C +[^ ]+)?( +run)? +test-ct( |$|;|&|\|)'; then
-  echo "[leo] Blocked: 'pnpm test-ct' is watch mode and never exits. From apps/web run: pnpm exec vitest run --project=component <file>, or use test-ct:ci." >&2
+  echo "[leo] Blocked: 'pnpm test-ct' is watch mode and never exits. Run a one-shot command instead (vitest run --project=<name> <file>, or test-ct:ci); only repos that still have browser-mode CT define these scripts." >&2
   exit 2
 fi
 playwright_direct='playwright +test( |$)'

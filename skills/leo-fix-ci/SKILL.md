@@ -88,8 +88,9 @@ gh run view <id> --json jobs --jq '.jobs[] | select(.conclusion=="failure") | "\
 **Note:** `pr-checks.yml` (the actual PR gate — Tier 1/2/3 + UI tests) has
 no `workflow_dispatch` trigger. You cannot manually re-run it standalone —
 a `git push` is the only way to re-trigger it. (`post-push.yml` and
-`pr-checks-tier2.yml` *do* accept `workflow_dispatch`, but that's for
-manual debugging off-PR, not for re-verifying this fix.)
+the reusable PR-check workflows with a `workflow_dispatch` input *can* be
+dispatched by hand, but that's for manual debugging off-PR, not for
+re-verifying this fix.)
 
 For each failing row, pull its log:
 

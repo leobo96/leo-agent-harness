@@ -13,6 +13,7 @@ Assume TypeScript, one folder per module, constructor DI. Detail lives in `refer
 - **File name carries its kind**, kebab-case: `.engine.ts`, `.ch.ts`, `.qh.ts`, `.schema.ts`, `.aggregate.ts`, `.entity.ts`, `.repo.ts`, `.table.ts`, `.serializer.ts`. Never PascalCase class-named files.
 - **Modules, folders and repositories are plural; what they hold is singular.** The module follows its aggregate: name the aggregate first, the module is its plural (`PortfolioProduct` -> `portfolio-products/`, `IPortfolioProductsRepository`); if they don't pluralise to each other, one is misnamed, so fix it before the PR. Tests live in `__tests__/` beside their subject and mirror its name, kind included.
 - Layout and placement rules: `references/module-layout.md`.
+- **A file named for a class matches that class.** `WealthDates` lives in `wealth-dates.ts` (kebab-case of the main class); rename the file with the class, since a mismatch hides the symbol from search.
 
 ## Aggregates, entities, serializers
 - **The aggregate owns all state (private).** Mutators are `void` and record events; events dispatch after `repo.save()`.

@@ -19,9 +19,10 @@ Branch names below (`staging`, `master`, `dev`) are Leo's defaults; a repo's own
 - **Keep PR descriptions true without asking.** When a description no longer matches its code, rewrite it (`gh pr edit --body`) and say so in one line.
 
 ## Consent and pushing
-- **One consent = one merge, in the current turn.** Opening, pushing and marking ready need no consent; merging does. On consent wait for green, then squash. Consent from an earlier ship invocation expires once other turns intervene: stop at "CI green, ready to merge" and ask. Never auto-merge from a background CI notification.
+- **Consent is for shared branches only** (`dev`, `staging`, `master`): merging a PR into one, or pushing to one directly. Feature branches never need it: create, push, open, mark ready, and merge a stacked PR into another feature branch without asking.
+- **One consent = one merge into a shared branch, in the current turn.** On consent wait for green, then squash. Consent from an earlier ship invocation expires once other turns intervene: stop at "CI green, ready to merge" and ask. Never auto-merge from a background CI notification.
 - **A promotion PR is the user's to merge.** Open it as a draft with a ships / risk / what-to-watch body and hand it over; never mark it ready or merge it, even after "safe enough". After the user reports the merge, verify the production deploy.
-- **Once a PR exists for the branch, push follow-up commits without asking, and "done" means pushed**, not committed. A new branch or PR still asks first.
+- **On a feature branch, "done" means pushed**, not committed; push follow-up commits without asking, new branches and PRs included.
 
 ## Rebase and force-push
 - **Bring a feature branch current by rebasing, never by merging the base in.** Merge-brought files pollute the PR file list. Tag a recovery point first; verify with `git log --merges origin/<base>..HEAD` empty and an empty diff against the tag.

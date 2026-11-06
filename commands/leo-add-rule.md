@@ -13,5 +13,5 @@ Add this rule: $ARGUMENTS
    The rule is one imperative bullet in the skill's voice: bold lead phrase, then the why in one clause, no history, at most 2 lines.
 2. If it fits no section, or a similar bullet already exists, ask which one to extend or replace instead of adding a near-duplicate.
 3. Dry-run and show the result: `python3 SCRIPT <skill> "<section>" "<bullet>" --dry-run`.
-4. After the user confirms, run it again without `--dry-run`. It edits files only and never stages or commits.
+4. If the dry-run result looks right, run it again without `--dry-run` straight away. It edits files only and never stages or commits.
 5. Report the files changed. Remind that the repo copy still needs the user's own commit, and that a matching Grit rule or hook is a separate step (`leo-explore-grit-hook-opportunities`).

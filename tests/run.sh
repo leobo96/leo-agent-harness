@@ -191,7 +191,7 @@ check "aws-stripe guard asks on s3 rm with a flag after the service" "$(decision
 check "aws-stripe guard asks on a Stripe live call" "$(decision leo-guard-aws-stripe-destructive.sh 'stripe customers create --live')" "ask"
 check "aws-stripe guard allows a read-only aws call" "$(runs leo-guard-aws-stripe-destructive.sh 'aws sts get-caller-identity')" ""
 check "prod-curl-pkill guard asks on a prod write" "$(decision leo-guard-prod-curl-pkill.sh 'curl -X POST https://api.plannix.co/x')" "ask"
-check "prod-curl-pkill guard asks on pkill" "$(decision leo-guard-prod-curl-pkill.sh 'pkill node')" "ask"
+check "prod-curl-pkill guard denies pkill" "$(decision leo-guard-prod-curl-pkill.sh 'pkill node')" "deny"
 check "prod-curl-pkill guard allows a prod GET" "$(runs leo-guard-prod-curl-pkill.sh 'curl https://api.plannix.co/x')" ""
 linear() { jq -nc --arg s "$2" '{tool_input:{id:"DEV-1",state:$s}}' | bash "$ROOT/scripts/$1" 2>/dev/null; }
 check "linear guard blocks Released Prod" "$(jq -nc '{tool_input:{id:"DEV-1",state:"Released Prod"}}' | bash "$ROOT/scripts/leo-guard-linear-released-prod.sh" >/dev/null 2>&1; echo $?)" "2"

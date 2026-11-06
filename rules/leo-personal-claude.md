@@ -78,7 +78,7 @@ Never claim a fix works from static reading alone.
 
 - **Plan before code, then wait for "go".** Before writing code, give a 5-bullet plan:
   scope (which modules), architecture choice with 1 alternative, whether behavior
-  changes, tests you'll add, and PR split. Don't write code until Leo says "go".
+  changes, tests you'll add, and PR split. Don't write code until Leo says "go". Small = one module, at most 3 files, no new abstraction, dependency, schema, persisted shape or infra change: state a one-line plan and proceed.
 - **Checkpoint ticket work in `.claude/handoff/<ticket>.md`** (primary repo, never a worktree
   that cleanup deletes): done so far, open PRs/branches/worktrees, open design questions, an exact next-step kickoff prompt. Update after each PR.
 - **No feature flags, rollout gates, or config toggles unless I explicitly ask.**

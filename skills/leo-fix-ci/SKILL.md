@@ -28,12 +28,12 @@ Everything else is verified by pushing and reading CI back. If you catch
 yourself about to run a full build or full suite "just to be sure," stop —
 push instead and read the run.
 
-## 0. Triage first — list recent failures on dev AND staging, then ask
+## 0. Triage first — list recent failures on dev AND staging, then fix
 
 **Unless the user named a single specific target (a PR number, a run URL, or
 one branch), always open with a triage list.** Don't assume the current
-branch. Sweep both long-lived branches and present what's red, then ask
-which to tackle.
+branch. Sweep both long-lived branches and present what's red, then fix every
+independent failure without asking which to tackle.
 
 ```bash
 for BR in dev staging; do
@@ -63,9 +63,9 @@ missing permission) rather than a code defect — those are reported to the
 user, never "fixed" by weakening the check.
 
 Present the findings as a compact list — branch, suite, how many
-tests/jobs, and whether it looks like code or environment — then use
-AskUserQuestion to let the user pick. Offer "all of them" as an option
-when the failures are independent.
+tests/jobs, and whether it looks like code or environment — then start on
+all independent code failures. Ask (AskUserQuestion) only when the
+failures conflict or the target is genuinely unclear.
 
 ## 1. Get the failing run — SHA-specific, not `gh run list`
 
@@ -208,8 +208,8 @@ Finish with a compact table, one row per shard:
 
 - **Root cause, not suppression.** Never `--no-verify`, never delete/skip a
   test to make CI pass, never add a silent-pass guard (testing-guidelines.md).
-- **Confirm scope before pushing.** Print staged files; if unrelated commits
-  or files appear, stop and ask.
+- **Check scope before pushing.** Print staged files; unstage unrelated
+  files and commits, push only the in-scope ones, and report what was left out.
 - **Don't "fix" the intentional.** Sequential Stripe calls and FE/BE Zod
   duplication are deliberate (CLAUDE.md) — leave them.
 - **Handler files aren't unit-tested** — if a test targets a Lambda handler

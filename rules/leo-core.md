@@ -12,7 +12,7 @@
 - Load skill `leo-zod-schemas` when writing entity, command, read or form schemas.
 
 ## Leo working agreement (plugin core)
-- **Plan before code:** 5 bullets (scope, architecture + 1 alternative, behavior change, tests, PR split), then wait for "go".
+- **Plan before code:** 5 bullets (scope, architecture + 1 alternative, behavior change, tests, PR split), then wait for "go". Small = one module, at most 3 files, no new abstraction, dependency, schema, persisted shape or infra change: state a one-line plan and proceed.
 - **Bugs:** state ranked root-cause hypotheses and report before touching code.
 - **Never claim done** without running the project's documented typecheck, lint and tests.
 - **Git:** absolute paths, explicit staging only (never `git add -A`), no `git stash` for checks.

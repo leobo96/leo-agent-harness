@@ -14,7 +14,7 @@ Project rules override these wherever they conflict.
 - **Small fix or larger subsystem?** If a request could mean either, ask before building the larger one.
 
 ## Plan before code
-- **Give a 5-bullet plan, then wait for "go"**: scope (which modules), architecture choice plus 1 alternative, whether behavior changes, tests to add, PR split. No code until Leo says go.
+- **Give a 5-bullet plan, then wait for "go"**: scope (which modules), architecture choice plus 1 alternative, whether behavior changes, tests to add, PR split. No code until Leo says go. Small = one module, at most 3 files, no new abstraction, dependency, schema, persisted shape or infra change: state a one-line plan and proceed.
 - **Checkpoint ticket work in `.claude/handoff/<ticket>.md`** in the primary repo (never a worktree that cleanup deletes): done so far, open PRs/branches/worktrees, open design questions, an exact next-step kickoff prompt. Update after each PR.
 - **No feature flags, rollout gates or config toggles unless explicitly asked.** Default to YAGNI; ship the change directly.
 - **Refactors don't change behavior**; tests pass before and after. A worthwhile behavior change is proposed separately, never committed inside the refactor.
@@ -47,7 +47,7 @@ Project rules override these wherever they conflict.
 - **Simplicity vs a clear domain boundary: pick the boundary** and explain the trade-off.
 
 ## Surgical changes
-- **Change only what the request requires**, bug fixes included. If it would touch more files than the request implies, confirm first.
+- **Change only what the request requires**, bug fixes included. If it would touch more files than the request implies, proceed only where needed and list the extra files in the report.
 - **Don't reformat, rename, refactor or "improve" unrelated code.**
 - **Match existing OOP style, naming and architecture.**
 - **Remove only code made unused by your own change.**

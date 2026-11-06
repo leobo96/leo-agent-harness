@@ -20,6 +20,8 @@ description: Use when spawning subagents, fanning out parallel work, scoping a l
 
 ## Working with requests
 - **Never change a stated requirement unilaterally**, including an answer just picked in a question. If blocked, stop and put the concrete obstacle to the user with real options; "a function can't call a hook" means convert it.
+- **Don't ask for confirmation the harness would auto-approve in bypass mode** (running a command, writing or installing a file, picking among independent targets). Ask only for real ambiguity, destructive or outward actions, and the explicit gates (5-bullet plan then "go", merge or push to a shared branch (`dev`, `staging`, `master`), report-then-wait on bugs).
+- **Avoid the commands that still prompt in bypass mode:** no `cd` (use absolute paths, `git -C`, `pnpm -C`) and no `pkill`/`killall` (kill by PID or port; the guard hook denies it).
 - **Put decisions to the user via the question tool** when one is available: up to 4 per call, recommended option first with its trade-off. Verifiable facts are checked, not asked. In a headless or non-interactive run there is no one to ask: list the ambiguity under OPEN_QUESTIONS in the final reply and continue on the stated default.
 - **Resolve ambiguous referents from evidence.** With 2+ candidate files, run `git status --porcelain` on the dir and name the file back before touching anything; "not committed" points at the untracked one.
 - **For a topic spanning subsystems, read the plan or doc named in the request before choosing a target**; a truncated `ls` can hide it.

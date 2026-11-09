@@ -224,6 +224,13 @@ check "merge gate uses the current branch without a selector" "$(gate_args 'gh p
 check "merge gate stops the selector at a chained command" "$(gate_args 'gh pr merge --squash && git pull origin main')" "pr checks"
 printf '#!/usr/bin/env bash\nexit 0\n' > "$FAKEBIN/gh"
 check "merge gate allows a merge with green checks" "$(gate_pr 'gh pr merge 1 --squash')" ""
+printf '#!/usr/bin/env bash\nprintf "bug\\nHOLD\\n"\n' > "$FAKEBIN/gh"
+mp_hold() { cmdin "$1" | (cd "$CREPO0" && PATH="$FAKEBIN:$PATH" bash "$ROOT/scripts/leo-check-merge-preconditions.sh") | jq -r '.hookSpecificOutput.additionalContext // ""'; }
+CREPO0="$WORK/crepo0"; mkdir -p "$CREPO0"; git -C "$CREPO0" init -q -b main; git -C "$CREPO0" -c user.email=t@t -c user.name=t commit -q --allow-empty -m i
+mp_hold 'gh pr merge --squash 123' | grep -q "PR 123 is labelled HOLD" && ok || bad "merge preconditions should warn on a HOLD-labelled PR"
+mp_hold 'gh pr merge --squash --body "fix 12" 123' | grep -q "PR 123 is labelled HOLD" && ok || bad "HOLD warning should find the PR after a quoted value flag"
+printf '#!/usr/bin/env bash\nprintf "bug\\n"\n' > "$FAKEBIN/gh"
+check "merge preconditions stay silent on a PR without HOLD" "$(mp_hold 'gh pr merge 123')" ""
 wtc() { echo '{}' | CLAUDE_PROJECT_DIR="$1" bash "$ROOT/scripts/leo-check-worktree-clean.sh" | jq -r '.hookSpecificOutput.additionalContext // ""'; }
 wtc "$HREPO" | grep -q "uncommitted changes" && ok || bad "worktree-clean should report a dirty tree"
 CREPO="$WORK/crepo"; mkdir -p "$CREPO"; git -C "$CREPO" init -q -b main; git -C "$CREPO" -c user.email=t@t -c user.name=t commit -q --allow-empty -m i

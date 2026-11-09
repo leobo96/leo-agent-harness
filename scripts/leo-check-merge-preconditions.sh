@@ -15,6 +15,37 @@ common=$(git rev-parse --git-common-dir 2>/dev/null)
 gitdir=$(git rev-parse --git-dir 2>/dev/null)
 [ -n "$common" ] && [ "$common" != "$gitdir" ] && warnings="${warnings}running INSIDE a worktree (cd to the primary repo before merge/cleanup); "
 
+# A PR labelled HOLD names a deploy gate that must be met first. Advisory only: the label
+# often stays on after the gate clears, so a warning, never a block.
+case "$cmd" in
+  *"gh pr merge"*)
+    selector=""
+    skip=0
+    inquote=""
+    set -f
+    for tok in $(printf '%s\n' "$cmd" | sed -E 's/.*gh pr merge//; s/[;&|#].*//'); do
+      if [ -n "$inquote" ]; then
+        case "$tok" in *"$inquote") inquote="" ;; esac
+        continue
+      fi
+      for q in '"' "'"; do
+        n=$(printf '%s' "$tok" | tr -cd "$q" | wc -c)
+        [ $((n % 2)) -eq 1 ] && inquote="$q"
+      done
+      if [ $skip -eq 1 ]; then skip=0; continue; fi
+      case "$tok" in
+        --body|-b|--subject|-t|--match-head-commit|--body-file|-F|-R|--repo) skip=1 ;;
+        -*) ;;
+        *) selector="$tok"; break ;;
+      esac
+    done
+    set +f
+    if gh pr view $selector --json labels --jq '.labels[].name' 2>/dev/null | grep -qx HOLD; then
+      warnings="${warnings}PR ${selector:-for this branch} is labelled HOLD: confirm its deploy gate is met, then remove the label; "
+    fi
+    ;;
+esac
+
 # A dev server started inside a worktree outlives the directory: it keeps its port
 # (6006-6008, 3000) bound to a path that no longer exists, so the Storybook MCP
 # servers connect and 500 every session until it is killed by hand.

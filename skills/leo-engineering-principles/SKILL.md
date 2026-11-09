@@ -19,6 +19,7 @@ Project rules override these wherever they conflict.
 - **No feature flags, rollout gates or config toggles unless explicitly asked.** Default to YAGNI; ship the change directly.
 - **Refactors don't change behavior**; tests pass before and after. A worthwhile behavior change is proposed separately, never committed inside the refactor.
 - **Refactors stay inside the modules the current PR or ticket touches.** No codebase-wide extension unless asked.
+- **Group PRs of one change that can deploy together under one umbrella branch**: sub-PRs squash into it and it ships to staging once (open the umbrella PR when its first sub-PR lands, GitHub refuses one with no commits); split into separate ships only where a deploy gate sits between them (a migration or backfill that must run on staging and prod first), and label gated PRs `HOLD` naming the gate.
 
 ## Code style
 - **Avoid** nested ternaries, clever one-liners, excessive chaining, premature abstraction.

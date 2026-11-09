@@ -33,6 +33,7 @@ Leo's TypeScript coding preferences, grouped by technology, plus his working sty
 - **Backend:** `leo-ddd-fcis`, `leo-aws-lambda-hono-sst`
 - **Context and CI:** `leo-skill-installation` (weigh per-session token cost), `leo-fix-ci` (parallel CI diagnose-and-fix)
 - **Working style:** `leo-engineering-principles`, `leo-debugging-and-verification`, `leo-git-and-release-workflow`, `leo-agent-working-style`, `leo-monorepo-and-dependencies`
+- **Session:** `leo-check-learnings`, `leo-triage-insights`
 - **Setup:** `leo-bootstrap` (installs missing prerequisites)
 
 ## Prerequisites

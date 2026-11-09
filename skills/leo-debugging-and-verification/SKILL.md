@@ -26,6 +26,9 @@ Never claim a fix works from static reading alone.
 - **Secrets / SSM**: before concluding a parameter is missing, confirm the account and region (`aws sts get-caller-identity`) and print the exact path queried.
 - **Sentry and prod investigations** state the environment tag being filtered on.
 - **Never read an exit code through a pipe or trailing `echo`** (see git-and-release-workflow): a masked exit is a false "verified".
+- **Measure CPU, not wall time, for a perf change:** a CI runner has about 2 slower cores, so a laptop mispredicts it. Time `user+sys` before and after, and scale by one real CI run.
+- **Validate a counter against raw output before reporting it:** a count identical across rows is counting the wrong thing (75 unused-suppression warnings read as plugin hits).
+- **A new HTTP route is not done until called over HTTP on a deployed stage;** a `{"message":"Not Found"}` 404 is the API Gateway, not the app.
 
 ## References
 - `references/verify-before-asserting.md`: stale sources (memory, plans, explorer agents), reading and reproducing, tests as evidence (false RED, dead-gate oracle, behavior preservation), branch and CI health.

@@ -29,6 +29,7 @@ Details in `references/`; read the one matching the file you touch.
 - **Instantiate handlers per request**, no singletons.
 - **A new endpoint ships with its API-client request** (Bruno/HTTP file) in the same change, URL matching the real mount including `basePath`.
 - **Never HTTP-test a route.** Extract the logic into a pure function and test that.
+- **Check which verbs the gateway routes before picking one:** an HTTP API whose catch-alls are only `GET` and `POST` 404s a `PATCH`/`PUT`/`DELETE` before the Lambda runs; use POST unless the verb is listed.
 
 ## DynamoDB (`references/dynamodb.md`)
 - **Point read = `GetItem`, list = key-condition `Query`, never `Scan`** (enforced by the `leo-no-dynamodb-scan` plugin, not a source rule). Use the query builder only when filtering a non-key attribute.

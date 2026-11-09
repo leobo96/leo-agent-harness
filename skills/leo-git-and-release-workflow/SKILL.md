@@ -37,6 +37,7 @@ Worktree/cwd drift and blanket staging have caused real accidents (a 206-file mi
 - **Before destructive git** (`rm`, `branch -D`, `worktree remove`, push): verify `pwd` and `git worktree list`, confirm merge status (including squash-merges), and eyeball the `To ... <branch>` line after push.
 - **No `git stash` for "does this fail clean?" checks**: pop can restore an unrelated stash and cleanup then deletes untracked files. Use a temp `git worktree add`. The same ban applies under lint-staged, whose stash cycles silently revert in-progress edits.
 - **Never read an exit code through a pipe or trailing `echo`.** `$?` after `A | B` is B's; after `A; echo "EXIT=$?"` it is echo's, so a failing check reads green. Run the command bare and read the tool's own exit report, grep the log for the failure signature (`error TS`, `Failed:`, `ELIFECYCLE`), or `set -o pipefail`. `${PIPESTATUS[0]}` only on its own line.
+- **A fresh worktree needs `pnpm install --frozen-lockfile` before its first commit or push:** the hooks resolve Biome and the type roots from `node_modules`, so a bare worktree fails them; never answer with `--no-verify`.
 
 ## Polling and background jobs
 - **Never poll with repeated no-op Bash calls.** Block on a single command: `gh run watch <id> --exit-status` for CI, a foreground run with a long timeout for tests.

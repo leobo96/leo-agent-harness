@@ -41,7 +41,7 @@ def insert_bullet(path, section, bullet):
     begin = marks[start][0]
     end = marks[start + 1][0] if start + 1 < len(marks) else len(lines)
     last = max((i for i in range(begin + 1, end) if lines[i].strip()), default=begin)
-    if not lines[last].lstrip().startswith(("- ", "* ", "  ")) and last != begin:
+    if not lines[last].startswith(("- ", "* ", "  ", "\t")) and last != begin:
         fail(f"section '{section}' in {path} does not end in a bullet list; pick another section")
     lines.insert(last + 1, bullet)
     return "\n".join(lines) + "\n", "added"

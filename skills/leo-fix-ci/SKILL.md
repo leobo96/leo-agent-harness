@@ -169,7 +169,7 @@ pushing to an integration branch rather than push autonomously.
 ## 6. Poll — bounded, foreground, no orphaned processes
 
 ```bash
-timeout 600 gh run watch <run-id> --exit-status --interval 15
+timeout 600 gh run watch <run-id> --exit-status --interval 60
 ```
 
 If you need custom backoff instead of `gh run watch`'s fixed interval, poll
@@ -216,3 +216,8 @@ Finish with a compact table, one row per shard:
   file, fix the underlying domain service/repo instead (testing-guidelines.md).
 - **Subagents never edit files or run builds/tests** — they return diffs
   and explanations only; the coordinator is the sole writer.
+- **Spend GitHub API calls once per wait.** One `gh run watch <id> --interval 60` per run, never a
+  `gh pr checks --watch` plus parallel `gh run list/view` polls, and read job logs once at completion. After a 403,
+  check `gh api rate_limit` and sleep until `reset` instead of retrying (the 5000 requests/hour cap killed the watcher twice).
+- **Post-Push cancels itself.** `cancel-in-progress` means a later push to staging cancels the earlier run: watch the
+  run for the current staging head, and treat `cancelled` as superseded, not failed.

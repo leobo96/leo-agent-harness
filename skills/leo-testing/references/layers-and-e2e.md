@@ -18,13 +18,14 @@
 - Shared fixtures sit beside every suite (no cross-folder reach-in); suite-specific fixtures sit next to their specs. Before deleting a shared page object as orphaned, grep every suite.
 
 ## Spec organization
+- **`ui-ux/` holds UX behavior checks** (scroll restore, sticky headers, prefetch, caching, view counts) beside `ui/`; `ui/` is for user goals only.
 - Top-level `describe` = the goal; nested describes = scenarios (entry point, data state, branch); edge cases in a sibling `describe("<goal> · edge cases")`.
 - Access/redirect guards live in the goal they guard; a section's autosave payloads live in that section's goal file.
 - **Form-thoroughness tests are a sibling top-level `describe`** (`"<Section> · form (thorough)"`) with its own `beforeEach`, not nested in the flow describe. Grouping by field within it is fine.
 - Use the mock helper's delay option for in-flight states.
 - **No `waitForTimeout` in `e2e/ui`** (a Biome rule bans it). Use web-first assertions, `expect.poll`, or `mockApi` `holdUntil`/`createGate` to hold and release a pending state; `networkidle` only to prove a request never fires.
 - **Assert a dispatched command with one idiom:** `expectCommandDispatched(captured, name, data, { exact? })`, built on `expect.poll`. Never `toPass` for payloads.
-- **Flake control:** retries 0 locally and 1 on CI, trace on first retry. Every `test.skip`/`test.fixme` carries a one-line reason or ticket id.
+- **Flake control:** one retry on CI with trace on first retry. Every `test.skip`/`test.fixme` carries a one-line reason or ticket id.
 - **Pyramid:** `ui/` mocks every API, one user goal per spec named verb-noun; `live/` is a thin real-backend read plus write path. Anything provable with a fixture belongs in `ui/`. Destructive flows use `confirmDestructive(scope, buttonName)` in page objects.
 
 ## Locator gotchas

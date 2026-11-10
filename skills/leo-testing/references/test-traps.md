@@ -15,5 +15,4 @@
 ## Running tests
 - **Run component tests in run mode, never watch.** A watch-mode script never exits, so a background run hangs with no summary. Use `vitest run --project=<name> <file>` from the app directory; from the wrong cwd the project is not found, which is a startup error, not a test failure.
 - **Run vitest from the package root.** Path aliases resolve relative to cwd; a drifted cwd fails every file with "Cannot find package" on files you never touched. Use an absolute `cd` in a subshell. Don't diagnose it as a real failure.
-- **Never run Playwright with multiple workers locally**: `--workers=1`. CI may use more.
 - **Before trusting an e2e result from a worktree, check who owns the port.** `reuseExistingServer: true` silently reuses a dev server from another checkout, so the test exercises stale code. Check `lsof -i :<port>` and that the listener's cwd is this tree; kill it and rerun immediately, since an IDE may respawn it.

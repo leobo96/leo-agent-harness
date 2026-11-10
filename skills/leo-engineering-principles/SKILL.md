@@ -12,6 +12,7 @@ Project rules override these wherever they conflict.
 - **State the definition of done before implementing.**
 - **Features get tests** for the requested behavior and important edge cases.
 - **Small fix or larger subsystem?** If a request could mean either, ask before building the larger one.
+- **A temp worktree is set up in the creating command:** `git worktree add <path> <ref> && pnpm -C <path> install --offline --frozen-lockfile`, then copy `.turbo/config.json`, before any commit or push. The pre-push hook runs a root `pnpm check`, which fails with TS2307 in a bare worktree.
 
 ## Plan before code
 - **Give a 5-bullet plan, then wait for "go"**: scope (which modules), architecture choice plus 1 alternative, whether behavior changes, tests to add, PR split. No code until Leo says go. Small = one module, at most 3 files, no new abstraction, dependency, schema, persisted shape or infra change: state a one-line plan and proceed.

@@ -221,3 +221,4 @@ Finish with a compact table, one row per shard:
   check `gh api rate_limit` and sleep until `reset` instead of retrying (the 5000 requests/hour cap killed the watcher twice).
 - **Post-Push cancels itself.** `cancel-in-progress` means a later push to staging cancels the earlier run: watch the
   run for the current staging head, and treat `cancelled` as superseded, not failed.
+- **A run that skips the suite never shares a cancel-in-progress group with runs that execute it.** Give back-port merges (and docs-only pushes) their own concurrency group suffix, or a cheap skipped run cancels the real run it replaces.

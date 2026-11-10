@@ -1,4 +1,7 @@
 language js
+// Scope in biome.json: production code only. Skip tests, stories, e2e, mocks/fixtures, scripts/ and seed tools,
+// where a dynamic message is the only debugging output. Where a consumer classifies errors by message text
+// (status-prefixed fetch errors, Sentry grouping keys), use a reasoned biome-ignore until it reads fields instead.
 
 `new $ctor($msg, $...)` where {
   $ctor <: r"^(?:\w*Error)$",

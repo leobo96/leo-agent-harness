@@ -18,3 +18,6 @@ Hits per rule measured on one mature monorepo (8,500 `.ts`/`.tsx` files, 2026-11
 | 0 | leo-no-use-mock-data-toggle, leo-no-route-factory-test-deps-seam, leo-no-returntype-of-module-factory, leo-no-repo-private-normalize, leo-no-list-by-method, leo-no-handler-free-function-with-deps, leo-no-handler-deps-on-handler, leo-no-fields-update, leo-no-enabled-on-is-valid, leo-no-bare-use-require-permission |
 
 A rule with hundreds or thousands of existing hits cannot be switched on as an error in an existing repo. Adopt it for new code only (`biome lint --changed` in CI), or leave it unregistered until the backlog is paid down.
+
+## Suggested scope per rule
+- `leo-no-dynamic-error-message`: production code only. Exempt tests, stories, e2e, mocks/fixtures, `scripts/` and seed tools by path in `overrides[].includes`.

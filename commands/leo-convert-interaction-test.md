@@ -5,6 +5,8 @@ argument-hint: <path to the test file>
 
 Convert this test file from interaction assertions to result assertions: $ARGUMENTS
 
+This is mandatory for UI tests. In non-UI tests (backend, packages) a `toHaveBeenCalledWith` is acceptable when it makes sense: convert only where a natural result assertion exists, otherwise leave it.
+
 1. Read the test. Classify each `toHaveBeenCalledWith`:
    - **third-party wire payload**: KEEP
    - **guard proving absence** (`not.toHaveBeenCalled`): KEEP

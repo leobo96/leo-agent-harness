@@ -5,5 +5,7 @@ or {
   TsTypeAssertionExpression(ty = $type)
 } where {
   $type <: not r"^const$",
+  // `import { a as b }` and `export { a as b }` rename a binding; they are not type assertions.
+  $type <: not within or { JsNamedImportSpecifier(), JsExportNamedFromSpecifier(), JsExportNamedSpecifier() },
   register_diagnostic(span = $type, message = "[leo] No `as` casts except `as const`; narrow with safeParse or fix the upstream type.", severity = "error")
 }

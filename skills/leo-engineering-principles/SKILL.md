@@ -77,3 +77,4 @@ Project rules override these wherever they conflict.
 - **Scaffolding and refactors keep files inside the target module folder** unless approved otherwise.
 - **Construct repos, clients and config inside the module**; expose sealed catalog facades, not raw DI tokens.
 - **Pre-push hook fails with hundreds of unrelated Zod type errors?** Suspect duplicate zod versions in the local pnpm store: `pnpm store prune && pnpm install` before investigating code.
+- **Specs: `.docs/spec/DEV-<n>-spec.md` only, never a plan file there; Italian prose, English identifiers, guesses "ipotesi", human calls "DECISIONE", under ~150 lines.** Deliver spec and plan to Linear as two documents on the issue ("Spec DEV-<n>", "Piano DEV-<n>"), not as comments or description edits.

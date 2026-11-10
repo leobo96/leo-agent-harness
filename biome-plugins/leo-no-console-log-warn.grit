@@ -2,5 +2,5 @@ language js
 
 `console.$method($...)` as $call where {
   $method <: r"^(?:log|warn)$",
-  register_diagnostic(span = $call, message = "[leo] No console.log/warn in production code (apply to non-test files via biome overrides); use the Logger port.", severity = "error")
+  register_diagnostic(span = $call, message = "[leo] No console.log/warn in production code; use the Logger port, or delete debug chatter. Apply to non-test files via biome overrides and scope scripts, CLIs and seed tools out (console is their interface).", severity = "error")
 }

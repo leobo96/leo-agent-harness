@@ -13,6 +13,7 @@ Project rules override these wherever they conflict.
 - **Features get tests** for the requested behavior and important edge cases.
 - **Small fix or larger subsystem?** If a request could mean either, ask before building the larger one.
 - **A temp worktree is set up in the creating command:** `git worktree add <path> <ref> && pnpm -C <path> install --offline --frozen-lockfile`, then copy `.turbo/config.json`, before any commit or push. The pre-push hook runs a root `pnpm check`, which fails with TS2307 in a bare worktree.
+- **Be proactive: do the obvious next step instead of asking to be told.** Check CI, read the result, fix a red you own, run the back-port and clean up the worktree without waiting for "check" or "ship"; ask only for decisions that are the user's and for destructive or outward-facing actions. The user stops you if wrong.
 
 ## Plan before code
 - **Give a 5-bullet plan, then wait for "go"**: scope (which modules), architecture choice plus 1 alternative, whether behavior changes, tests to add, PR split. No code until Leo says go. Small = one module, at most 3 files, no new abstraction, dependency, schema, persisted shape or infra change: state a one-line plan and proceed.
@@ -62,6 +63,7 @@ Project rules override these wherever they conflict.
 - **Never change a stated requirement without consent**; if blocked, ask with real options.
 - **Leo's decisions go through the question tool** (options, recommended first), not prose.
 - **Name defects you notice in WIP edits**; never bury them.
+- **Be proactive on the next obvious step of an agreed task** (check the deploy or CI, run the dry run, continue the pipeline); never end a turn asking Leo to tell you to. Stop only for destructive or outward-facing actions not already authorized.
 
 ## References
 - `references/change-safety-and-refactoring.md`: scoped cleanups, copy-rename scope, not softening signals, async-gate evidence, refactor plan/step workflow, AST codemods.

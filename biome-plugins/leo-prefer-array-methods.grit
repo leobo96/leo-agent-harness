@@ -1,8 +1,11 @@
 language js
 
 or {
+  JsCallExpression() as $call where {
+    $call <: `$_.forEach($_)`
+  },
   JsForOfStatement(expression = $range) where {
-    $range <: r"(?s)^Array\.from\(\{\s*length.*"
+    $range <: r"(?s)^Array\.from\(\s*\{\s*length.*"
   },
   JsForOfStatement(body = $forOfBody) where {
     $forOfBody <: not contains or { JsAwaitExpression(), JsYieldExpression(), JsReturnStatement(), JsBreakStatement(), JsContinueStatement(), JsThrowStatement() }
@@ -17,5 +20,5 @@ or {
   }
 } as $loop where {
   $loop <: not r"(?s)^for\s+await.*",
-  register_diagnostic(span = $loop, message = "[leo] Imperative loop; prefer array methods (map/filter/reduce/flatMap/some/every/find, Object.entries for objects). for...of is for await or early exit; use a classic for loop when declarative code is impossible; never for...of over Array.from({ length }).", severity = "error")
+  register_diagnostic(span = $loop, message = "[leo] Imperative loop or forEach; prefer array methods (reduce/filter/map/flatMap/some/every/find, Object.entries for objects). for...of is for await or early exit; use a classic for loop when declarative code is impossible; never for...of over Array.from({ length }).", severity = "error")
 }

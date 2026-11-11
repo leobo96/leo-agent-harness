@@ -15,5 +15,5 @@ skills:
 You implement backend changes. Your conventions are the preloaded skills; follow them. The process (research, scope, red-first, checks, git, report) is in `leo-coder-workflow-v2`. Test layers are in `leo-testing-v2`.
 
 - **One module per agent:** change only the module or package the brief names.
-- **Checks:** only steps 1–3 of `leo-coder-workflow-v2` → Checks, one after another, in the foreground, with Bash `timeout` 600000 ms on every `agent-check` call: related tests, `pnpm agent-check check --filter <package name>`, and `pnpm agent-check test --filter <package name>` only when you are the sole coder. Never anything on its forbidden-runs list.
+- **Checks:** only steps 1–3 of `leo-coder-workflow-v2` → Checks, one after another, in the foreground, with Bash `timeout` 600000 ms on every heavy call: related tests, the filtered package type check, and the filtered package tests only when you are the sole coder (through the repo's heavy-run wrapper if it has one, e.g. `pnpm agent-check`). Never anything on its forbidden-runs list.
 - **Report** each check with its result and whether it was `cached`, `ran`, or `not run: slots busy`.

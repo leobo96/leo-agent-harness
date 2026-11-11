@@ -23,18 +23,18 @@ Domain conventions come from the agent's other preloaded skills. Test layers and
 ## Checks
 - **Run checks when all edits are done**, not between edits; re-run only after a fix.
 - **One after another, in the foreground.** Never run two checks at once, never `run_in_background` a check. The one exception is `pnpm e2e:ci`, which only waits on CI.
-- **Heavy checks go only through `pnpm agent-check`.** It is cache-aware (a turbo cache hit takes no slot) and waits up to 60 s for one of 2 machine-wide slots. Always call it with the Bash tool `timeout` set to 600000 ms: slot wait + run + the 15 s kill grace exceed the default 120 s, and a tool timeout would kill the wrapper mid-run.
+- **Heavy checks:** use the repo's heavy-run wrapper (e.g. `pnpm agent-check`) if it provides one; otherwise run the narrowest check yourself (filtered to the package, 1–2 workers, never the full suite, never more than one heavy job at a time). Give the Bash call a generous `timeout` (600000 ms) so a tool timeout does not kill the run mid-way.
 - **Name the model on every subagent dispatch.** Never inherit it: `haiku` for 1–2 file mechanical edits, `sonnet` for implementers and reviewers, `opus` only for the whole-branch review.
-- **Sole coder or parallel coder: the brief says which.** If it does not say, act as a parallel coder (single related test file, no `agent-check test`) and say so in the report.
+- **Sole coder or parallel coder: the brief says which.** If it does not say, act as a parallel coder (single related test file, no package-wide test run) and say so in the report.
 - Run, in this order:
   1. **The tests related to your change:** `pnpm -C <package dir> exec vitest related --run <abs paths of changed files>`. In `apps/web` and `packages/fe-common` add `--config vitest.unit.config.ts` (the default config there is the Storybook browser config). A parallel coder runs only its single related test file: `pnpm -C <package dir> exec vitest run [--config vitest.unit.config.ts] <that test file>`.
-  2. **Package type check:** `pnpm agent-check check --filter <package name>` (for example `web`, `fe-common`, `@plannix/plannix-services`, `@plannix/wealth-es`). It checks the package and its dependents.
-  3. **Package unit tests, sole coder only:** `pnpm agent-check test --filter <package name>` (runs that package's tests only, not its dependents).
+  2. **Package type check**, filtered to your package (for example `web`, `fe-common`, `@plannix/plannix-services`, `@plannix/wealth-es`; checks the package and its dependents). Through the repo's heavy-run wrapper if it has one (e.g. `pnpm agent-check check --filter <package name>`), else the package's own filtered type check.
+  3. **Package unit tests, sole coder only:** that package's tests only, not its dependents, through the heavy-run wrapper if the repo has one (e.g. `pnpm agent-check test --filter <package name>`).
   4. **UI specs, frontend coder, any user-visible change:** see UI specs below.
-- **Exit code 3 from `agent-check check` or `test`** means both slots stayed busy for 60 s. Do not retry in a loop and do not use `pnpm e2e:ci` for it (that is for UI specs only). Report the check as `not run: slots busy`; PR Checks runs it.
-- **The root type check is not yours.** The pre-push hook runs `pnpm check` on every push, and PR Checks runs `turbo run check --affected`. Never run an unfiltered `pnpm agent-check check`.
+- **If the wrapper reports that no run slot is free,** do not retry in a loop and do not use `pnpm e2e:ci` for it (that is for UI specs only). Report the check as `not run: slots busy`; PR Checks runs it.
+- **The root type check is not yours.** The pre-push hook runs `pnpm check` on every push, and PR Checks runs `turbo run check --affected`. Never run an unfiltered type check.
 - **Biome:** the post-edit hook fixes each edited file and lint-staged formats staged files. Never run a whole-repo `pnpm lint`.
-- **Stalled cache:** if `agent-check` reports every task as `MISS` on packages you did not touch, `.turbo/config.json` (turbo's gitignored remote-cache link) is missing in this checkout: stop and report it.
+- **Stalled cache:** if a turbo run reports every task as `MISS` on packages you did not touch, `.turbo/config.json` (turbo's gitignored remote-cache link) is missing in this checkout: stop and report it.
 - **Never claim a check passed without running it.**
 
 ### Forbidden runs (the one list; other v2 files point here)
@@ -42,15 +42,15 @@ Domain conventions come from the agent's other preloaded skills. Test layers and
 - `turbo run check`, `turbo run test`, `pnpm check`, `pnpm test`, or a package's `test` script (full-package `vitest run`)
 - `vitest` without `run` or `related --run` (watch mode never exits), `test-ct`, `test-storybook`
 - `pnpm build`, `build:app`, `next build`, or any other local production build
-- `playwright test` or `pnpm -C apps/web e2e:ui…` directly, the full UI suite, more than 3 spec files, `--repeat-each`
+- `playwright test` or `pnpm -C apps/web e2e:ui…` directly (except the no-wrapper fallback for at most 3 specs with `--workers=1`), the full UI suite, more than 3 spec files, `--repeat-each`
 - a Storybook build, a whole-repo `pnpm lint`
 - any check in the background or in parallel with another check
 
 ## UI specs (required for any user-visible change)
 - **Pick 1–3 spec files.** Use the specs the brief names (from `leo-e2e-test-updater-v2`). Without names, grep `apps/web/e2e/ui/` for the changed route, component, testid and copy, and pick the 1–3 specs that exercise the change. If none does, write a new spec (rules in `leo-testing-v2`) before implementing, and see it fail first.
 - **Paths are relative to `apps/web`:** `e2e/ui/<area>/<goal>.spec.ts`. The file must exist. A spec whose tests are all tagged `@quarantine` runs 0 tests locally and in the targeted run: pick another or say so.
-- **Run them locally:** `pnpm agent-check ui --specs e2e/ui/<area>/<a>.spec.ts [<b> <c>]`. It runs with 1 worker, no retries, `ui-chromium`; it warns at 30 s and kills the run at 60 s. It refuses (exit 3) when 5 or more agents are active or both slots stay busy. It exits 4 when port 3000 is already served from another checkout (for example `/dev-servers` on the main checkout): stop that server or use `pnpm e2e:ci --specs …`; never rerun in a loop.
-- **On exit 3, use the targeted CI run.** It tests a pushed branch, so your change must be committed and pushed.
+- **Run them locally** (at most 3 specs, `--workers=1`, no retries, `ui-chromium`), never when many agents are already running: through the repo's heavy-run wrapper if it has one (e.g. `pnpm agent-check ui --specs e2e/ui/<area>/<a>.spec.ts [<b> <c>]`), else `pnpm -C apps/web exec playwright test --workers=1 --retries=0 --project=ui-chromium <specs>` yourself. If the dev-server port is already served from another checkout, stop that server or use `pnpm e2e:ci --specs …`; never rerun in a loop.
+- **If the local run is refused or not possible, use the targeted CI run** (when the repo has `pnpm e2e:ci`). It tests a pushed branch, so your change must be committed and pushed.
   - If the brief allows you to push this feature branch: commit, push, then run `pnpm e2e:ci --specs <same files> --ref <branch>` once with `run_in_background`, keep working, and read its output when it finishes. It prints the run URL and either `All passed` or the failing tests.
   - Otherwise stop and report `UI specs pending, targeted CI run needed: <files>`. The orchestrator pushes and runs it.
   - If the dispatch fails because `ui-targeted.yml` is not on `master` yet, report the same pending line; the orchestrator uses the label trigger.

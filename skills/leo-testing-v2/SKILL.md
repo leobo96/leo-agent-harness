@@ -30,7 +30,7 @@ This skill is the only home of the test layer rules; other v2 files point here. 
 - **PR Checks** (non-draft PRs to `dev` or `staging`): Biome, Grit plugins on changed files, type check and unit tests of affected packages, `pnpm test:scripts`, the services bundle check. No UI specs.
 - **UI suite:** after pushes to `dev` and `staging`, after deploys, and nightly. Tests tagged `@quarantine` are skipped there and run only in the nightly quarantine job.
 - **Targeted UI run:** 1–3 specs on demand (`pnpm e2e:ci --specs …`), on the dev server, no production build.
-- **Locally:** 1–3 specs through `pnpm agent-check ui --specs …`, only when fewer than 5 agents are active.
+- **Locally:** at most 3 specs with `--workers=1`, through the repo's heavy-run wrapper if it has one (e.g. `pnpm agent-check ui --specs …`), only when few agents are active.
 
 ## Flaky tests
 - **A test that fails intermittently is quarantined:** add `@quarantine` to its `test`/`describe` title plus `annotation: { type: "quarantine", description: "owner=<name> until=<YYYY-MM-DD>" }`, then fix or delete it before that date.

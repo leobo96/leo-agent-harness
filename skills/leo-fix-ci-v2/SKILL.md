@@ -15,8 +15,8 @@ Diagnose and fix red CI in this monorepo without supervision. Root-cause every f
 - **Verification is CI-only.** Never run anything on the forbidden-runs list in `leo-coder-workflow-v2` → Checks. Push and read CI back instead.
 - **Locally allowed, one after another, in the foreground:**
   - the failing test file: `pnpm -C <package dir> exec vitest run [--config vitest.unit.config.ts] <file>` (the `--config` flag for `apps/web` and `packages/fe-common`)
-  - the package type check: `pnpm agent-check check --filter <package name>`
-  - 1–3 failing UI specs: `pnpm agent-check ui --specs e2e/ui/<area>/<goal>.spec.ts …`; on exit 3, after the push, `pnpm e2e:ci --specs <same files> --ref <branch>`
+  - the package type check, filtered to the package, through the repo's heavy-run wrapper if it has one (e.g. `pnpm agent-check check --filter <package name>`)
+  - 1–3 failing UI specs (`--workers=1`), through the repo's heavy-run wrapper if it has one (e.g. `pnpm agent-check ui --specs e2e/ui/<area>/<goal>.spec.ts …`); if the local run is refused, after the push use `pnpm e2e:ci --specs <same files> --ref <branch>` when the repo has it
 
 ## Where CI runs what
 - **PR Checks** (`pr-checks.yml`, non-draft PRs to `dev` or `staging`; drafts never run it): Static (Biome, Grit plugins on changed files, skeleton story coverage), Types (`turbo run check --affected`), Types strict (advisory ratchet, outside Tier 1), Units (`turbo run test --affected` and `pnpm test:scripts`), Bundle (only when `apps/plannix-services` or its packages changed), and the aggregate `Tier 1`. **No UI tests.** It has a `workflow_dispatch` with a `base` input: `gh workflow run pr-checks.yml --ref <branch> -f base=staging`.
@@ -26,9 +26,9 @@ Diagnose and fix red CI in this monorepo without supervision. Root-cause every f
 
 ## 0. Second pass for a pushed commit
 1. Wait for the runs on the SHA with one background watch: `gh run watch <run-id> --exit-status` with `run_in_background` (or one Monitor), and keep working. `gh run list --commit <sha>` can be empty for ~2 minutes after a push; `gh api "repos/{owner}/{repo}/commits/<sha>/check-runs"` sees the runs at once.
-2. When the runs finish: `pnpm harvest <sha>` (add `--base dev` for a `dev` commit; default base `staging`). It prints `NEW` and `Known` failures and always exits 0.
-3. `pnpm harvest` lists **Playwright test failures only**. For every other failed job (Biome, Types, Units, Bundle, Bruno), list the failing check runs (§ 1) and compare by hand against the latest run on the base branch.
-4. Fix only the `NEW` ones, with § 2–5.
+2. When the runs finish, read the pushed commit's results with `gh run view <id> --log-failed`; compare them to the base branch's latest run by hand (default base `staging`, `dev` for a `dev` commit).
+3. For every failed job (Playwright, Biome, Types, Units, Bundle, Bruno), list the failing check runs (§ 1) and compare against that base run.
+4. Fix only the new failures, with § 2–5.
 
 ## Triage sweep (when no single target was named)
 Unless the user named one target (a PR number, a run URL, one branch, or one SHA), open with a triage list of `dev` and `staging`, then fix every independent new failure without asking which to tackle.

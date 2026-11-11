@@ -207,13 +207,13 @@ Finish with a compact table, one row per shard:
 ## Guardrails
 
 - **Root cause, not suppression.** Never `--no-verify`, never delete/skip a
-  test to make CI pass, never add a silent-pass guard (testing-guidelines.md).
+  test to make CI pass, never add a silent-pass guard (test-value.md).
 - **Check scope before pushing.** Print staged files; unstage unrelated
   files and commits, push only the in-scope ones, and report what was left out.
 - **Don't "fix" the intentional.** Sequential Stripe calls and FE/BE Zod
   duplication are deliberate (CLAUDE.md) — leave them.
 - **Handler files aren't unit-tested** — if a test targets a Lambda handler
-  file, fix the underlying domain service/repo instead (testing-guidelines.md).
+  file, fix the underlying domain service/repo instead (test-value.md).
 - **Subagents never edit files or run builds/tests** — they return diffs
   and explanations only; the coordinator is the sole writer.
 - **Spend GitHub API calls once per wait.** One `gh run watch <id> --interval 60` per run, never a

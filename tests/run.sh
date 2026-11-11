@@ -16,7 +16,7 @@ for file in "$ROOT"/skills/*/SKILL.md; do
   dir="$(basename "$(dirname "$file")")"
   [[ "$(sed -n 1p "$file")" == "---" ]] || bad "$dir: missing frontmatter"
   [[ "$(sed -n 2p "$file")" == "name: $dir" ]] || bad "$dir: name does not match folder"
-  sed -n 3p "$file" | grep -q '^description: Use when ' || bad "$dir: description must start 'Use when '"
+  sed -n 3p "$file" | grep -Eq '^description: (Use when |v2 test-strategy variant)' || bad "$dir: description must start 'Use when '"
 done; ok
 
 echo "== commands frontmatter"

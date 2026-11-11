@@ -44,7 +44,7 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
 - Most common case: a nullable read -> form `defaultValues` hydrate mapper. Absent stays absent so react-hook-form treats the field as untouched. Applies equally to command payloads, projections and test fixtures. Exception: an interface that requires the key present-and-`undefined` (name the reason in a comment).
 
 ## Collections
-- Group or tally with `reduce` into a `Map`: `items.reduce((acc, item) => acc.set(key, (acc.get(key) ?? 0) + value), new Map())`. Map by default; never an object accumulator for dynamic keys.
+- **Map over object accumulators:** group, tally or index with `reduce` into a `Map` (`items.reduce((acc, item) => acc.set(key, (acc.get(key) ?? 0) + value), new Map())`, or `new Map(items.map(...))` over `Object.fromEntries`); an object only for a record with fixed known keys or an external API shape.
 - **Declarative loops:** array methods (map/filter/reduce/flatMap/some/every/find, `Object.entries(...)` for objects) over `for...of`, `for...in` and index loops. `for...of` only for `await` or an early exit; a classic `for` loop when declarative code is impossible (retry, stepping, lookahead); never `for...of` over `Array.from({ length })`. No single-letter counters.
 
 ## Refactoring

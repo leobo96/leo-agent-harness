@@ -9,5 +9,10 @@ or {
   JsIdentifierBinding() as $binding where $binding <: within or { JsObjectBindingPattern(), JsArrayBindingPattern() }
 } where {
   $binding <: r"^[A-Za-z]$",
+  not {
+    $binding <: r"^t$",
+    $binding <: within JsVariableDeclarator() as $declarator,
+    $declarator <: r"(?s)^\{[^}]*\bt\b[^}]*\}\s*=\s*useTranslation\(.*"
+  },
   register_diagnostic(span = $binding, message = "[leo] No single-letter names (`_` is allowed); name the value for what it is.", severity = "error")
 }

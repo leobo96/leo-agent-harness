@@ -4,3 +4,9 @@ export const jsx = (
     <a href="x">link</a>
   </div>
 );
+export function useCopy() {
+  const { t } = useTranslation();
+  const { t: translate, i18n } = useTranslation("ns");
+  const { i18n: instance, t: tt } = useTranslation();
+  return [t("a"), translate("b"), instance, tt("c"), i18n];
+}

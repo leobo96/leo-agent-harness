@@ -20,7 +20,7 @@ Produce an evidence-based audit: industry baseline, what the repo does today (me
 3. **Measure:** PR checks wall time per job (last 20–30 runs), cache hit vs miss for the type check, peak RSS of each heavy local run at default and capped workers, flaky history (failed runs, which specs repeat). Never run a full production build or long e2e locally to measure; use CI run data.
 4. **Audit the agent infrastructure too:** rules, skills, agents, hooks, memory. Find stale facts (where tests run, dead links), instructions that make agents run heavy jobs unbounded, and duplicated personal vs repo copies.
 5. **Rank opportunities** by effect on feedback time or trust in the signal, with effort, risk and the evidence line. Keep to ten; separate non-test items.
-6. **Report** as an artifact in three parts (structure: `references/report-structure.md`). Say what you did not verify.
+6. **Publish the report as an artifact** and return its link as the result. Load the artifact-design skill first (and dataviz for the charts), build the page from `references/report-structure.md`, publish it with the Artifact tool, then give the user the URL with a short summary. Update the same artifact (same file path or URL) on revisions; do not paste the report into the reply. Say what you did not verify.
 7. **Hand off:** offer the plan step (brainstorm the ranked list, then a plan); do not start fixing.
 
 ## Pitfalls

@@ -45,8 +45,8 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
 
 ## Collections
 - **Map over object accumulators:** group, tally or index with `reduce` into a `Map` (`items.reduce((acc, item) => acc.set(key, (acc.get(key) ?? 0) + value), new Map())`, or `new Map(items.map(...))` over `Object.fromEntries`); an object only for a record with fixed known keys or an external API shape.
-- **Declarative loops:** `reduce`, `filter`, `map`, `flatMap` (and `Object.entries(...)`, `new Map(...)`) over `for...of`, `for...in`, index loops and `forEach`; `for...of` only for `await` or an early exit; a classic `for` when declarative code is impossible (retry, stepping, lookahead); never `for...of` over `Array.from({ length })`. No single-letter counters.
-- **No `forEach`; keep side effects out of loops:** build values with `reduce`/`map`/`flatMap`/`Object.fromEntries`/`new Map(...)`; collect effects as data (a list of writes, calls or `expect`ed values) and run them together once (`await Promise.all(items.map(...))`, one batch call, one assertion on the whole array).
+- **Declarative loops:** `reduce`, `filter`, `map`, `flatMap` (and `Object.entries(...)`, `new Map(...)`) over `for...of`, `for...in`, index loops and `forEach`; `for...of` only for `await`, an early exit, or pure side effects (call statements that build no value); a classic `for` when declarative code is impossible (retry, stepping, lookahead); never `for...of` over `Array.from({ length })`. No single-letter counters.
+- **No `forEach`; keep side effects out of loops:** build values with `reduce`/`map`/`flatMap`/`Object.fromEntries`/`new Map(...)`; collect effects as data (a list of writes, calls or `expect`ed values) and run them together once (`await Promise.all(items.map(...))`, one batch call, one assertion on the whole array); an irreducible per-item effect (aggregate mutator, DOM, observer) is a `for...of` of call statements.
 
 ## Refactoring
 - Abstract only with 3+ production call sites (a test importing it doesn't count).

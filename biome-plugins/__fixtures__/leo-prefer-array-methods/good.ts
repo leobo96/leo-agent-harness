@@ -27,3 +27,9 @@ export function parse(line: string) {
   }
   return cells;
 }
+
+export const notify = (listeners: readonly (() => void)[]) => {
+  for (const listener of listeners) {
+    listener();
+  }
+};

@@ -23,3 +23,11 @@ export const retry = (max: number) => {
     console.info(attempt);
   }
 };
+
+export const collect = (items: readonly string[]) => {
+  const out: string[] = [];
+  for (const item of items) {
+    out.push(item);
+  }
+  return out;
+};

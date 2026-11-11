@@ -34,6 +34,7 @@ Layers, spec organization, locators: `references/layers-and-e2e.md`. False green
 - **Browser-mode projects keep `optimizeDeps: { force: true }`**: CI restores a stale `node_modules/.vite` and a stale prebundle reloads the iframe mid-run. Component-test files that mutate page globals get an `*.ct.isolated.test.tsx` escape hatch, which slows CI, so use sparingly.
 - **Browser-mode CT needs the real CSS pipeline** (e.g. the Tailwind plugin) or layout assertions pass against unstyled DOM.
 - **A shared vitest config at repo root must be in the task runner's cache inputs** (turbo `globalDependencies`), or remote cache replays results from the old config.
+- **Run only the surface you touched at the end of frontend work.** `pnpm -C apps/web e2e:ui --only-changed=origin/staging` plus the specs that visit the changed route; `--list` first, max 10 specs (never above 15), `--workers=1 --retries=0`, ui-chromium, never the full suite (CI runs it). Over the cap, keep `@critical` and the specs named after the feature; report what ran and what was skipped.
 
 ## Layers (summary)
 - **One layer per behavior.** Assert each behavior at exactly one layer, the cheapest that can fail for that reason: static (tsc, Biome) before unit (vitest) before UI (Playwright). Never repeat the same assertion at two layers.

@@ -45,7 +45,7 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
 
 ## Collections
 - Group or tally with `reduce` into a `Map`: `items.reduce((acc, item) => acc.set(key, (acc.get(key) ?? 0) + value), new Map())`. Map by default; never an object accumulator for dynamic keys.
-- **Array methods over index loops:** use map/filter/reduce/flatMap/some/every/find instead of `for (let i = 0; ...)`; `for...of` only for `await` or early exit. No single-letter counters.
+- **Array methods over index loops:** use map/filter/reduce/flatMap/some/every/find instead of `for (let i = 0; ...)`; `for...of` only for `await` or early exit, `while` for stateful loops (retry, pagination, lookahead). Any classic `for(;;)` is flagged. No single-letter counters.
 
 ## Refactoring
 - Abstract only with 3+ production call sites (a test importing it doesn't count).

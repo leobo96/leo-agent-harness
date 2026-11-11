@@ -14,15 +14,9 @@ export const keys = (record: Record<string, number>) => {
   return out;
 };
 export async function inBatches(items: string[], size: number, send: (batch: string[]) => Promise<void>) {
-  for (let start = 0; start < items.length; start += size) {
+  let start = 0;
+  while (start < items.length) {
     await send(items.slice(start, start + size));
+    start += size;
   }
-}
-export function splitCells(line: string) {
-  const cells: string[] = [];
-  for (let index = 0; index < line.length; index++) {
-    if (line[index] === "\\") index++;
-    cells.push(line[index]);
-  }
-  return cells;
 }

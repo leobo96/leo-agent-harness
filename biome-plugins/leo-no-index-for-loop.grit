@@ -1,8 +1,5 @@
 language js
 
-JsForStatement(test = $test, update = $update, body = $body) as $loop where {
-  $test <: `$_ < $_.length`,
-  $update <: r"(?s).*\+\+.*",
-  $body <: not r"(?s).*\+\+.*",
-  register_diagnostic(span = $loop, message = "[leo] Index loop over a collection; prefer array methods (map/filter/reduce/flatMap/some/every/find), for...of only for await or early exit.", severity = "error")
+JsForStatement() as $loop where {
+  register_diagnostic(span = $loop, message = "[leo] Classic for loop; prefer array methods (map/filter/reduce/flatMap/some/every/find), for...of for await or early exit, while for stateful loops.", severity = "error")
 }

@@ -48,6 +48,7 @@ Project rules override these wherever they conflict.
 - **Prefer small edits to existing files** over new files.
 - **No speculative features, configurability or handling of impossible cases.**
 - **Simplicity vs a clear domain boundary: pick the boundary** and explain the trade-off.
+- **Think twice before adding a script or custom tooling:** it is code that goes stale or unused; prefer config, an existing command or a one-off migration, and keep machine-local tools out of the repo.
 
 ## Surgical changes
 - **Change only what the request requires**, bug fixes included. If it would touch more files than the request implies, proceed only where needed and list the extra files in the report.

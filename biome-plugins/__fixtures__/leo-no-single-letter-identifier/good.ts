@@ -1,3 +1,12 @@
+import { Hono } from "hono";
+import { createMiddleware } from "hono/factory";
+
+export const routes = new Hono().get("/ping", (c) => c.json({ ok: true }));
+export const guard = createMiddleware(async (c, next) => {
+  c.set("seen", true);
+  await next();
+});
+
 export const amount = 1;
 export function format(value: number) { return value; }
 export const ignore = (_: number) => 0;

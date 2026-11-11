@@ -14,5 +14,10 @@ or {
     $binding <: within JsVariableDeclarator() as $declarator,
     $declarator <: r"(?s)^\{[^}]*\bt\b[^}]*\}\s*=\s*useTranslation\(.*"
   },
+  not {
+    $binding <: r"^c$",
+    $binding <: within JsModule() as $module,
+    $module <: r"(?s).*from ['\"]hono['\"/].*"
+  },
   register_diagnostic(span = $binding, message = "[leo] No single-letter names (`_` is allowed); name the value for what it is.", severity = "error")
 }

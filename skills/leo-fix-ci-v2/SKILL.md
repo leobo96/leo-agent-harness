@@ -15,8 +15,8 @@ Diagnose and fix red CI in this monorepo without supervision. Root-cause every f
 - **Verification is CI-only.** Never run anything on the forbidden-runs list in `leo-coder-workflow-v2` → Checks. Push and read CI back instead.
 - **Locally allowed, one after another, in the foreground:**
   - the failing test file: `pnpm -C <package dir> exec vitest run [--config vitest.unit.config.ts] <file>` (the `--config` flag for `apps/web` and `packages/fe-common`)
-  - the package type check, filtered to the package, through the repo's heavy-run wrapper if it has one (e.g. `pnpm agent-check check --filter <package name>`)
-  - 1–3 failing UI specs (`--workers=1`), through the repo's heavy-run wrapper if it has one (e.g. `pnpm agent-check ui --specs e2e/ui/<area>/<goal>.spec.ts …`); if the local run is refused, after the push use `pnpm e2e:ci --specs <same files> --ref <branch>` when the repo has it
+  - the package type check, filtered to the package
+  - 1–3 failing UI specs (`--workers=1`), run locally with `pnpm -C apps/web exec playwright test --project=ui-chromium --retries=0 <files>`; if the local run is not possible, after the push use `pnpm e2e:ci --specs <same files> --ref <branch>` when the repo has it
 
 ## Where CI runs what
 - **PR Checks** (`pr-checks.yml`, non-draft PRs to `dev` or `staging`; drafts never run it): Static (Biome, Grit plugins on changed files, skeleton story coverage), Types (`turbo run check --affected`), Types strict (advisory ratchet, outside Tier 1), Units (`turbo run test --affected` and `pnpm test:scripts`), Bundle (only when `apps/plannix-services` or its packages changed), and the aggregate `Tier 1`. **No UI tests.** It has a `workflow_dispatch` with a `base` input: `gh workflow run pr-checks.yml --ref <branch> -f base=staging`.

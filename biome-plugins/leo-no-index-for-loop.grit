@@ -1,5 +1,0 @@
-language js
-
-JsForStatement() as $loop where {
-  register_diagnostic(span = $loop, message = "[leo] Classic for loop; prefer array methods (map/filter/reduce/flatMap/some/every/find), for...of for await or early exit, while for stateful loops.", severity = "error")
-}

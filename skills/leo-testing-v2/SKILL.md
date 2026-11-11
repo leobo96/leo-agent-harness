@@ -28,13 +28,13 @@ This skill is the only home of the test layer rules; other v2 files point here. 
 
 ## Where tests run (all advisory: nothing blocks a merge)
 - **PR Checks** (non-draft PRs to `dev` or `staging`): Biome, Grit plugins on changed files, type check and unit tests of affected packages, `pnpm test:scripts`, the services bundle check. No UI specs.
-- **UI suite:** after pushes to `dev` and `staging`, after deploys, and nightly. Tests tagged `@quarantine` are skipped there and run only in the nightly quarantine job.
+- **UI suite:** after pushes to `dev` and `staging`, after deploys, and nightly.
 - **Targeted UI run:** 1–3 specs on demand (`pnpm e2e:ci --specs …`), on the dev server, no production build.
 - **Locally:** at most 3 specs with `--workers=1` (`pnpm -C apps/web exec playwright test --project=ui-chromium --retries=0 <specs>`), only when few agents are active.
 
 ## Flaky tests
-- **A test that fails intermittently is quarantined:** add `@quarantine` to its `test`/`describe` title plus `annotation: { type: "quarantine", description: "owner=<name> until=<YYYY-MM-DD>" }`, then fix or delete it before that date.
-- **Retries are never a fix.** A test that needs them is quarantined.
+- **A test that fails intermittently is fixed or deleted:** there is no quarantine mechanism yet; open a Linear ticket and fix it, never mask it.
+- **Retries are never a fix.** A test that needs them has a bug to fix.
 
 ## Assertions
 - **Assert results, not interactions in UI tests**: a UI test (components, pages, stories, Playwright) asserts the visible result, never a callback spy. Outside the UI (units, backend, packages) `toHaveBeenCalledWith` is fine when it makes sense: the call IS the contract (a payload leaving the system to a third party, assert the wire shape), a collaborator call whose arguments are the behavior, or the absence of a call is the behavior (`not.toHaveBeenCalled()` proving a guard held, e.g. no double charge). Prefer a result assertion (returned value, persisted state, a recording fake) when one exists naturally, but do not contort a test to avoid a spy that says it best. The `leo-no-called-with-assertion` rule is meant to run on UI tests only: scope it to the UI test globs in the consumer's lint config; it still exempts spies on boundary names (Slack, Stripe, Mixpanel, ActiveCampaign, Airtable, Flanks, Intercom, Helix, Spoki, SQS, DynamoDB, Redis, Sentry, scheduler, notifier, fetch, publish) by name.

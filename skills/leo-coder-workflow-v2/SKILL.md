@@ -17,7 +17,7 @@ Domain conventions come from the agent's other preloaded skills. Test layers and
 - **Superpowers if present.** When the skill list has `superpowers:test-driven-development`, `superpowers:systematic-debugging` or `superpowers:verification-before-completion`, invoke the matching one. Without them, the Red first and Checks sections here and `leo-debugging-and-verification` are the equivalent. On conflict, this skill's check commands and no-worktree rule win.
 - **Static first, then one layer per behavior:** follow `leo-testing-v2`.
 - **Red first.** Run each new test and see it fail for the stated reason before implementing; report the failure line. A test that passes before the implementation is vacuous: fix the fixture.
-- **Flaky test:** quarantine it as `leo-testing-v2` says; never mask a flake with retries.
+- **Flaky test:** fix it at its root (no quarantine mechanism yet); never mask a flake with retries.
 - **Don't "fix" intentional code** the brief or the repo's CLAUDE.md marks as intentional.
 
 ## Checks
@@ -48,7 +48,7 @@ Domain conventions come from the agent's other preloaded skills. Test layers and
 
 ## UI specs (required for any user-visible change)
 - **Pick 1–3 spec files.** Use the specs the brief names (from `leo-e2e-test-updater-v2`). Without names, grep `apps/web/e2e/ui/` for the changed route, component, testid and copy, and pick the 1–3 specs that exercise the change. If none does, write a new spec (rules in `leo-testing-v2`) before implementing, and see it fail first.
-- **Paths are relative to `apps/web`:** `e2e/ui/<area>/<goal>.spec.ts`. The file must exist. A spec whose tests are all tagged `@quarantine` runs 0 tests locally and in the targeted run: pick another or say so.
+- **Paths are relative to `apps/web`:** `e2e/ui/<area>/<goal>.spec.ts`. The file must exist.
 - **Run them locally** (at most 3 specs, `--workers=1`, no retries, `ui-chromium`), never when many agents are already running: `pnpm -C apps/web exec playwright test --workers=1 --retries=0 --project=ui-chromium <specs>` yourself. If the dev-server port is already served from another checkout, stop that server or use `pnpm e2e:ci --specs …`; never rerun in a loop.
 - **If the local run is not possible, use the targeted CI run** (when the repo has `pnpm e2e:ci`). It tests a pushed branch, so your change must be committed and pushed.
   - If the brief allows you to push this feature branch: commit, push, then run `pnpm e2e:ci --specs <same files> --ref <branch>` once with `run_in_background`, keep working, and read its output when it finishes. It prints the run URL and either `All passed` or the failing tests.

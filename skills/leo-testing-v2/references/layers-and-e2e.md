@@ -21,7 +21,7 @@ Which layer covers a behavior: `SKILL.md` → Layers (the only home of those rul
 - Use the mock helper's delay option for in-flight states.
 - **No `waitForTimeout` in `e2e/ui`** (a Biome rule bans it). Use web-first assertions, `expect.poll`, or `mockApi` `holdUntil`/`createGate` to hold and release a pending state; `networkidle` only to prove a request never fires.
 - **Assert a dispatched command with one idiom:** `expectCommandDispatched(captured, name, data, { exact? })`, built on `expect.poll`. Never `toPass` for payloads.
-- **Flake control:** one retry on CI with trace on first retry; a test that needs it is quarantined (`SKILL.md` → Flaky tests). Every `test.skip`/`test.fixme` carries a one-line reason or ticket id.
+- **Flake control:** one retry on CI with trace on first retry; a test that needs it is fixed or deleted (`SKILL.md` → Flaky tests). Every `test.skip`/`test.fixme` carries a one-line reason or ticket id.
 - `ui/` mocks every API, one user goal per spec named verb-noun; `live/` is a thin real-backend read plus write path. Anything provable with a fixture belongs in `ui/`. Destructive flows use `confirmDestructive(scope, buttonName)` in page objects.
 
 ## Locator gotchas

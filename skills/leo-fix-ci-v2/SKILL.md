@@ -11,7 +11,7 @@ Diagnose and fix red CI in this monorepo without supervision. Root-cause every f
 
 ## Rules
 - **Tests are advisory.** Nothing blocks a merge, and a push never waits for UI tests. Fixes for what CI finds land as a second pass after the push.
-- **Fix only new failures.** A failure that is quarantined or already red on the base branch is known: report its count, do not fix it here.
+- **Fix only new failures.** A failure that is already red on the base branch is known: report its count, do not fix it here.
 - **Verification is CI-only.** Never run anything on the forbidden-runs list in `leo-coder-workflow-v2` → Checks. Push and read CI back instead.
 - **Locally allowed, one after another, in the foreground:**
   - the failing test file: `pnpm -C <package dir> exec vitest run [--config vitest.unit.config.ts] <file>` (the `--config` flag for `apps/web` and `packages/fe-common`)
@@ -20,7 +20,7 @@ Diagnose and fix red CI in this monorepo without supervision. Root-cause every f
 
 ## Where CI runs what
 - **PR Checks** (`pr-checks.yml`, non-draft PRs to `dev` or `staging`; drafts never run it): Static (Biome, Grit plugins on changed files, skeleton story coverage), Types (`turbo run check --affected`), Types strict (advisory ratchet, outside Tier 1), Units (`turbo run test --affected` and `pnpm test:scripts`), Bundle (only when `apps/plannix-services` or its packages changed), and the aggregate `Tier 1`. **No UI tests.** It has a `workflow_dispatch` with a `base` input: `gh workflow run pr-checks.yml --ref <branch> -f base=staging`.
-- **UI suite:** `post-push-ui-tests.yml` after pushes to `dev` and `staging` and nightly at 04:00 (which also runs the `@quarantine` tests), `post-deploy-ui-tests.yml` after deploys. Both advisory.
+- **UI suite:** `post-push-ui-tests.yml` after pushes to `dev` and `staging` and nightly at 04:00, `post-deploy-ui-tests.yml` after deploys. Both advisory.
 - **Targeted UI run:** `ui-targeted.yml`, 1–3 specs on the dev server, started by `pnpm e2e:ci --specs …`. Until that workflow is on `master`, `gh workflow run` cannot dispatch it: use the label trigger in `plannix-orchestrator-v2` step 4.
 - **API regression (Bruno)** and other post-deploy jobs: `post-deploy.yml`.
 
@@ -106,7 +106,7 @@ Finish with a compact table, one row per shard:
 |---|---|---|---|---|
 
 ## Guardrails
-- **Root cause, not suppression.** Never `--no-verify`, never delete or skip a test to make CI pass, never add a silent-pass guard (`.claude/rules/test-value.md`, `leo-testing-v2`). A flaky test is quarantined as `leo-testing-v2` says.
+- **Root cause, not suppression.** Never `--no-verify`, never delete or skip a test to make CI pass, never add a silent-pass guard (`.claude/rules/test-value.md`, `leo-testing-v2`). A flaky test is fixed at its root (no quarantine mechanism yet).
 - **Check scope before pushing.** Print staged files; unstage unrelated files and commits, push only the in-scope ones, and report what was left out.
 - **Don't "fix" the intentional.** Sequential Stripe calls and FE/BE Zod duplication are deliberate (CLAUDE.md): leave them.
 - **Handler files aren't unit-tested.** If a test targets a Lambda handler file, fix the underlying domain service or repo instead (`leo-testing-v2` → Don't test wiring).

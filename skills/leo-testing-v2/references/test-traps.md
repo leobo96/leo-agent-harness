@@ -11,7 +11,6 @@
 - **A new required form field breaks every existing e2e spec that submits the form.** The submit never fires and the failure shows up as a null payload or a locator that never appears. Type-check cannot see it and PR Checks run no UI specs, so nothing flags it before the post-push run. When a field becomes required, grep the whole e2e tree (submit button copy, overlay URL param, shared page objects), add the fill (preferably in the shared page object), and run the affected specs (`leo-coder-workflow-v2` → UI specs). An edit form opens empty when the mock row has the field `null`, so edit specs need it too.
 - **`userEvent.clear` does not clear number-format inputs.** Click, then `{Control>}a{/Control}{Backspace}`. Touch-then-clear is needed before `aria-invalid` flushes.
 - **Clearing a number field short-circuits an array-level `.refine`.** The per-element parse fails first. To test the refine, enter a valid-but-refine-failing value (e.g. `0` where `>0` is required).
-- **A spec tagged `@quarantine` is skipped** by the UI config everywhere except the nightly quarantine job. A run of only quarantined tests reports 0 tests, not a pass.
 
 ## Running tests
 - Commands and the forbidden-runs list: `leo-coder-workflow-v2` → Checks.

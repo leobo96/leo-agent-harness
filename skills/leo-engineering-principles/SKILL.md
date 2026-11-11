@@ -63,7 +63,7 @@ Project rules override these wherever they conflict.
 - **Never change a stated requirement without consent**; if blocked, ask with real options.
 - **Leo's decisions go through the question tool** (options, recommended first), not prose.
 - **Name defects you notice in WIP edits**; never bury them.
-- **Be proactive on the next obvious step of an agreed task** (check the deploy or CI, run the dry run, continue the pipeline); never end a turn asking Leo to tell you to. Stop only for destructive or outward-facing actions not already authorized.
+- **Be proactive on the next obvious step of an agreed task** (check the deploy or CI, run the dry run, continue the pipeline, verify a merged promotion's deploy and resolve its Sentry issues); never end a turn asking Leo to say "promote merged" or "ship". Stop only for destructive or outward-facing actions not already authorized, and ask through the question tool, never prose, whenever a decision is Leo's.
 
 ## References
 - `references/change-safety-and-refactoring.md`: scoped cleanups, copy-rename scope, not softening signals, async-gate evidence, refactor plan/step workflow, AST codemods.

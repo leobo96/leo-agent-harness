@@ -2,5 +2,7 @@ language js
 
 `Sentry.$method($...)` as $call where {
   $method <: r"^capture\w*$",
-  register_diagnostic(span = $call, message = "[leo] No Sentry.capture* in app code; report through the Logger port (exempt the adapter via biome overrides).", severity = "error")
+  // The Logger adapter is the one place that reports to Sentry.
+  not $filename <: r".*/[^/]*(?:sentry[^/]*(?:logger|runtime)|logger[^/]*adapter)[^/]*$",
+  register_diagnostic(span = $call, message = "[leo] No Sentry.capture* in app code; report through the Logger port (the Logger adapter file itself is exempt).", severity = "error")
 }

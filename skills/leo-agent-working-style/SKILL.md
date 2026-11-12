@@ -34,6 +34,7 @@ description: Use when spawning subagents, fanning out parallel work, scoping a l
 - **Chat replies: TL;DR first, then themed headings** (root cause / changes / tests / deviations / outstanding), not chronology. One-theme answers skip headings.
 - **Specs/plans have two parts**: Part 1 for the engineer (new files, changed files with risk, what to watch, under a screen, never a feature pitch), Part 2 for agents (reasoning, evidence, rejected options). Write Part 2 first, distil Part 1.
 - **Never commit plan/spec/design markdown**; skip any skill step that says to, and don't ask.
+- **On a one-to-three-word design correction** ("keep label", "progress"), state in one line which side is the source of truth (canvas or component) and the literal reading, then make the minimal edit.
 
 ## Pointers to other skills
 - **Before dispatching 2+ agents in parallel, a multi-module audit, or a migration fan-out**, invoke skill `parallel-agent-dispatch` (output contract, no clarifying questions, auditor + verifier split, pre-fan-out proof).
@@ -41,6 +42,7 @@ description: Use when spawning subagents, fanning out parallel work, scoping a l
 
 ## Environment gotchas
 - **The shell is zsh**: quote globs (`'**/*.ts'`) and use arrays, since unquoted variables are not word-split.
+- **macOS ships BSD sed**: `-i` needs `''`, no `\+` or `\n` in replacements; use the Edit tool for multi-line or regex-heavy changes.
 - **Absolute paths**: cwd resets between Bash calls.
 - **Several worktree sessions run at once.** Confirm which Storybook/dev-server port belongs to THIS worktree before measuring anything.
 - **The Playwright MCP browser may be locked by another session**; if so, start an isolated browser instance.

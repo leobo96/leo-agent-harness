@@ -1,6 +1,6 @@
 ---
 name: leo-ship
-description: Open (base staging), merge, and back-port a PR following repo release rules — worktree sweep, root type-check, squash-merge, branch + worktree cleanup, staging→dev back-port, Linear issue + project documentation. Use when asked to "ship", "ship it", "merge and clean up", or via /leo-ship or /leo-squash-merge-cleanup.
+description: Use when asked to "ship", "ship it" or "merge and clean up" a PR (also /leo-ship): opens the PR against staging if none exists, runs the local gates, squash-merges, cleans up branch and worktree, back-ports staging to dev, opens the draft promotion PR and documents the work in Linear.
 ---
 
 Ship a **feature** PR end to end. `$ARGUMENTS` = the PR number (or nothing — then
@@ -468,7 +468,7 @@ Checks failed, merge withheld (step 5 stop — no further steps run):
 ✅ opened #3230 "fix(cash): dedupe reconcile events" → dev (draft)
 ❌ checks 11/12 (e2e-ui red) → not merged, fix or confirm override
 
-Next: fix e2e-ui red, then re-run /leo-squash-merge-cleanup 3230
+Next: fix e2e-ui red, then re-run /leo-ship 3230
 ```
 
 Rules:
@@ -488,7 +488,7 @@ Rules:
 - **Always end with one `Next:` line** after a blank line: the single most useful
   follow-up, concrete and actionable now. **Never the promotion**: a prod promotion is
   rarely urgent, so it is not a next action. Pick it from this order:
-  1. A `❌` stop → the fix (`Next: fix e2e-ui red, then re-run /leo-squash-merge-cleanup 3230`).
+  1. A `❌` stop → the fix (`Next: fix e2e-ui red, then re-run /leo-ship 3230`).
   2. What this work unblocks or leaves open, if the conversation names one: the next PR
      in a ship order or umbrella, a gated Linear issue, a pending review comment, a
      follow-up PR the developer mentioned, a dirty worktree worth finishing.

@@ -303,7 +303,7 @@ for file in "$ROOT"/commands/leo-*.md; do
   done < <(grep -oE '/leo:leo-[a-z0-9-]+' "$file" | sed 's|^/leo:||' | sort -u)
   while read -r ref; do
     [[ -f "$ROOT/commands/$ref.md" || -d "$ROOT/skills/$ref" ]] || bad "$base: bare /$ref has no command or skill"
-  done < <(grep -oE '(^|[ `(])/(leo-)?(squash-merge-cleanup|backport-staging-dev|dev-servers|promote|prune-landed-branches|triage-dependabot|ship|[a-z]+-[a-z-]+)([ `).,:]|$)' "$file" | grep -vE '/(tmp|sst|mcp|canonical|abs)' | sed -E 's|^[ `(]?/||; s|[ `).,:]$||' | grep -E '^(leo-|squash-|backport-|dev-servers|promote|prune-|triage-|ship$)' | sort -u)
+  done < <(grep -oE '(^|[ `(])/(leo-)?(backport-staging-dev|dev-servers|promote|prune-landed-branches|triage-dependabot|ship|[a-z]+-[a-z-]+)([ `).,:]|$)' "$file" | grep -vE '/(tmp|sst|mcp|canonical|abs)' | sed -E 's|^[ `(]?/||; s|[ `).,:]$||' | grep -E '^(leo-|squash-|backport-|dev-servers|promote|prune-|triage-|ship$)' | sort -u)
   grep -nE 'memory `[a-z_]+\.md`' "$file" >/dev/null && bad "$base: references a private memory file"
   [[ $FAIL -eq $before ]] && ok
 done

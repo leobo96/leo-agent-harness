@@ -1,0 +1,27 @@
+---
+name: leo-release-sequencing
+description: Use when planning how to split a change into PRs in a repo with backfills, projections or schema changes, or deciding whether two PRs must ship separately or can share an umbrella.
+---
+
+# Release sequencing
+
+Split by deploy, not by file or layer.
+
+## Rule
+1. Order the candidate PRs in the sequence they would ship.
+2. Test each adjacent pair for a real deploy gate: something that must happen between the two before the second is safe.
+3. A pair with a gate becomes two PRs. A pair without one goes in the same umbrella PR.
+
+## Real deploy gates
+- **Production deploy:** the second PR depends on the first being live (new table, new event, new endpoint the second calls).
+- **Backfill at 0:** the first PR starts writing new data and a backfill must run, or reach zero remaining, before the second reads it.
+- **Soak:** the first PR changes behavior that needs time under real traffic before the second removes the old path.
+
+## Not gates
+Review size, layer boundaries (backend vs frontend with no deploy dependency), and "cleaner history" are not gates. Merge those into one umbrella.
+
+## Where it applies
+Repos with backfills, projections, event-sourced writes or schema and persisted-shape changes. A repo without them rarely has a gate: default to one PR.
+
+## In the plan
+State the PR split as a list: each PR, the gate that separates it from the next, or "umbrella" when none.

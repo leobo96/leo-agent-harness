@@ -36,6 +36,11 @@ for file in "$ROOT"/agents/*.md; do
   done < <(sed -n '/^skills:/,/^---/p' "$file" | grep '^  - ' | sed 's/^  - //')
 done; ok
 
+echo "== repo-neutral orchestrator and git skills"
+for file in "$ROOT/agents/orchestrator.md" "$ROOT/skills/leo-git-and-release-workflow/SKILL.md" "$ROOT/skills/leo-release-sequencing/SKILL.md"; do
+  grep -n -iE 'plannix|apps/web|apps/plannix|staging|origin/dev' "$file" >/dev/null && bad "$(basename "$(dirname "$file")")/$(basename "$file"): repo-specific literal (plannix, apps/web, apps/plannix, staging, origin/dev)"
+done; ok
+
 echo "== manifest"
 jq -e . "$ROOT/prereqs/manifest.json" >/dev/null || bad "manifest.json invalid"
 while read -r template; do

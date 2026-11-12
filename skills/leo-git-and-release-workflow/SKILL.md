@@ -1,37 +1,44 @@
 ---
 name: leo-git-and-release-workflow
-description: Use when committing, branching, rebasing, force-pushing, opening or merging a PR, promoting staging to master, back-porting, waiting on or triaging CI, working with git worktrees, or running destructive or long-running git/shell commands.
+description: Use when committing, branching, rebasing, force-pushing, opening or merging a PR, promoting to the release branch, back-porting, waiting on or triaging CI, working with git worktrees, or running destructive or long-running git/shell commands.
 ---
 
 # Git and release workflow
 
-Branch names below (`staging`, `master`, `dev`) are Leo's defaults; a repo's own CLAUDE.md may override them.
+## Fallback flow (by roles)
+This flow applies unless the repo's CLAUDE.md specifies its own flow, or the user has a personal preference for the base (saved memory or personal CLAUDE.md), which wins. It is described by three roles; the repo or the user names them:
+- **Integration branch:** where feature PRs land (the feature base).
+- **Release branch:** where production ships from.
+- **Back-port branch (optional):** a long-lived branch that must receive every integration-branch merge.
+
+If a role has no name from config, ask once.
 
 ## Branch and release flow
-- **Check the PR base before opening it**, and verify with `gh pr view --json baseRefName` before a squash-merge.
-- **Promotion PRs go `staging` to `master`.** Merge into `master` only when explicitly told to.
-- **Wait for CI to finish before merging** unless told to skip. Draft PRs may skip the first CI tier; mark the PR ready when CI needs to run.
-- **Back-port after every `staging` merge.** Once a PR lands in `staging`, back-port to `dev` in the same session. Never abandon the back-port.
+- **Check the PR base before opening it**, and verify with `gh pr view --json baseRefName` before a squash-merge. Feature PRs target the integration branch.
+- **Release PRs go integration to release, as drafts.** Never merge one or mark it ready unless explicitly told to.
+- **Wait for CI to finish before merging** unless told to skip. If the repo's CI skips drafts, a draft has no check results: mark the PR ready when CI needs to run.
+- **Back-port after every integration-branch merge**, when a back-port branch exists, in the same session. Never abandon the back-port.
 - **Check every worktree before work that will end in a merge**: `git worktree list`, then `git -C <path> status --porcelain` each; report dirty trees.
-- **A dirty primary tree does not block a back-port**: use a temp worktree (`git worktree add --detach <tmp> origin/dev`, merge `origin/staging`, `pnpm install`, `git push origin HEAD:dev`, remove it). Never touch, stash or commit dirty files.
-- **After merge**: delete the remote and local branch, remove the worktree, kill any Storybook/dev servers started from it.
-- **Name PRs with a topic.** Never a bare `PR #NNN` or `#NNN` in a reply; add one or two words saying what it is about, e.g. `#4590 (tutor from Helix)`, `#4615 (staging promotion)`.
+- **A dirty primary tree does not block a back-port**: use a temp worktree (`git worktree add --detach <tmp> origin/<back-port>`, merge `origin/<integration>`, install dependencies, `git push origin HEAD:<back-port>`, remove it). Never touch, stash or commit dirty files.
+- **After merge**: delete the remote and local branch, remove the worktree, kill any dev servers started from it.
+- **Name PRs with a topic.** Never a bare `PR #NNN` or `#NNN` in a reply; add one or two words saying what it is about, e.g. `#4590 (tutor from Helix)`, `#4615 (release promotion)`.
 - **Keep PR descriptions true without asking.** When a description no longer matches its code, rewrite it (`gh pr edit --body`) and say so in one line.
 
 ## Consent and pushing
-- **Consent is for shared branches only** (`dev`, `staging`, `master`): merging a PR into one, or pushing to one directly. Feature branches never need it: create, push, open, mark ready, and merge a stacked PR into another feature branch without asking.
+- **Consent is for shared branches only** (the integration, release and back-port branches): merging a PR into one, or pushing to one directly. Feature branches never need it: create, push, open, mark ready, and merge a stacked PR into another feature branch without asking.
 - **One consent = one merge into a shared branch, in the current turn.** On consent wait for green, then squash. Consent from an earlier ship invocation expires once other turns intervene: stop at "CI green, ready to merge" and ask. Never auto-merge from a background CI notification.
 - **A promotion PR is the user's to merge.** Open it as a draft with a ships / risk / what-to-watch body and hand it over; never mark it ready or merge it, even after "safe enough". After the user reports the merge, verify the production deploy.
 - **On a feature branch, "done" means pushed**, not committed; push follow-up commits without asking, new branches and PRs included.
 
 ## Rebase and force-push
 - **Bring a feature branch current by rebasing, never by merging the base in.** Merge-brought files pollute the PR file list. Tag a recovery point first; verify with `git log --merges origin/<base>..HEAD` empty and an empty diff against the tag.
+- **Rebase a PR onto its base once it is more than ~10 commits behind.**
 - **Rebase feature branches autonomously, including a PR that went CONFLICTING because its base moved.** Resolve toward the base, audit `git diff --name-only origin/<base> HEAD` for strays, run the full root check, then `--force-with-lease`. Never on shared branches. Stop on an unclear conflict or when the base implements the same behavior differently. In a rebase `ours` is the base.
 - **`git fetch` immediately before any force-push**: the lease compares against your last fetch, so a stale one approves overwriting newer commits. If `merge-base --is-ancestor origin/<branch> HEAD` holds, plain `git push` suffices. Re-fetch after any multi-minute history operation.
 - **After a rerere-assisted rebase**, diff the touched files and grep for duplicated blocks; rerere replays fingerprints, not correctness.
 
 ## Git safety
-Worktree/cwd drift and blanket staging have caused real accidents (a 206-file mis-push, deleted untracked files).
+Worktree/cwd drift and blanket `git add` have caused real accidents (a 206-file mis-push, deleted untracked files).
 - **Absolute paths everywhere.** Bash cwd silently reverts between calls; prefer `git -C /abs/path <cmd>`. Background commands run from the primary repo, so use `pnpm -C /abs/worktree`. Lead long/background commands with `pwd`, but verify the tree from the tool's own banner path (e.g. the pnpm workspace line), not `pwd`.
 - **Never `git add -A` / `-u` for scoped work**; stage explicit paths. After committing, eyeball `git show --stat HEAD`; `git add a b c` stages NOTHING if one pathspec doesn't match (e.g. a `git mv`-renamed path).
 - **Before destructive git** (`rm`, `branch -D`, `worktree remove`, push): verify `pwd` and `git worktree list`, confirm merge status (including squash-merges), and eyeball the `To ... <branch>` line after push.

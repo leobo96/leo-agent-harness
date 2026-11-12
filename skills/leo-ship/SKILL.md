@@ -386,7 +386,8 @@ Skip when the issue already has a project.
   leave unattached. Create only on an explicit yes, then set it on the issue.
 - **Single PR** → `list_projects` (active statuses: Backlog, Planned, In Progress) and rank by fit
   against the PR title, touched paths and the issue's area. `AskUserQuestion` with the top ≤3
-  candidates (best first, one-line why each) plus "leave unattached". Never create a project
+  candidates (best first, one-line why each) plus `Chores` (the catch-all project for CI, tooling and
+  housekeeping PRs; suggest it instead of "leave unattached", and rank it first for such PRs). Never create a project
   for a single PR, and never attach to a guess without the answer.
 
 ### 8d. Status

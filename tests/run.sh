@@ -96,7 +96,8 @@ gate | grep -q unwrap-nullable && ok || bad "gate should fire for unwrap-nullabl
 check "gate fires once per session" "$(gate)" ""
 rm -rf "${TMPDIR:-/tmp}/leo-prereqs-suite-$$"
 mkdir -p src/shared; printf 'export function unwrapNullable() {}\n' > src/shared/unwrap-nullable.ts; git add src/shared/unwrap-nullable.ts
-python3 "$ROOT/scripts/leo-prereqs.py" session | jq -r '.hookSpecificOutput.additionalContext' | grep -q unwrap-nullable && bad "installed util must count as present" || ok
+mkdir -p "$WORK/fresh-tmp"
+TMPDIR="$WORK/fresh-tmp" python3 "$ROOT/scripts/leo-prereqs.py" session | jq -r '.hookSpecificOutput.additionalContext' | grep -q unwrap-nullable && bad "installed util must count as present" || ok
 
 echo "== installer"
 IREPO="$WORK/irepo"; mkdir -p "$IREPO"; cd "$IREPO" || exit 1
@@ -124,7 +125,8 @@ check "allows rm -rf elsewhere" "$(guard leo-guard-worktree-rm.sh 'rm -rf /tmp/x
 echo '{"tool_input":{"file_path":"/r/pnpm-lock.yaml"}}' | bash "$ROOT/scripts/leo-guard-lockfiles.sh" | grep -q '"ask"' && ok || bad "lockfile edit should ask"
 check "lockfile guard ignores other files" "$(echo '{"tool_input":{"file_path":"/r/a.ts"}}' | bash "$ROOT/scripts/leo-guard-lockfiles.sh")" ""
 GREPO="$WORK/grepo"; mkdir -p "$GREPO"; git -C "$GREPO" init -q -b main; git -C "$GREPO" -c user.email=t@t -c user.name=t commit -q --allow-empty -m i
-pushed() { jq -nc --arg c "$1" --arg d "$GREPO" '{tool_input:{command:$c},cwd:$d}' | bash "$ROOT/scripts/leo-report-push-sha.sh"; }
+GSHA="$(git -C "$GREPO" rev-parse --short HEAD)"
+pushed() { jq -nc --arg c "$1" --arg d "$GREPO" --arg o "   ${GSHA}..${GSHA}  x -> x" '{tool_input:{command:$c},cwd:$d,tool_response:{stdout:$o}}' | bash "$ROOT/scripts/leo-report-push-sha.sh"; }
 pushed "git push origin x" | grep -q "gh run list --commit" && ok || bad "a push should report the CI lookup"
 check "push report ignores other commands" "$(pushed 'git status')" ""
 echo '{"scripts":{}}' > "$GREPO/package.json"

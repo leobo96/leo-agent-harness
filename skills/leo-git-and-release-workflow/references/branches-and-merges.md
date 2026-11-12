@@ -4,7 +4,7 @@
 - **Long-lived into long-lived** (promotion, back-port, either direction): merge commit (`gh pr merge --merge`). Squashing collapses shared history and causes spurious divergence on the next promotion.
 - **Feature or hotfix branch into its base**: `git rebase --onto origin/<base> origin/<other-long-lived>` so only your commits replay, then squash. Squashing a branch carrying the other long-lived branch's commits is the real danger.
 - **Hotfix**: verify `git log origin/<base>..HEAD` shows only your commits; re-verify on the base with the root check (it may run more tasks than the other branch, so green elsewhere does not carry); `--force-with-lease`, `gh pr edit --base`, squash.
-- **Back-port = merge** (`git merge --no-ff origin/staging` into dev), never cherry-pick (a divergent duplicate). A base-only commit is absent downstream, so the bug looks unfixed there: always flag the need and offer to do it.
+- **Back-port = merge** (`git merge --no-ff origin/<integration>` into the back-port branch), never cherry-pick (a divergent duplicate). A base-only commit is absent downstream, so the bug looks unfixed there: always flag the need and offer to do it.
 - **Never force-push a shared long-lived branch to unwind a mistake**; recover with a fast-forward or a new commit.
 
 ## Before landing a fix on branch X
@@ -12,12 +12,12 @@
 - Check the buggy code exists on X (`git log X -- <file>`). If not, the fix depends on an unpromoted PR: say so and ask instead of merging broadly.
 - If the branch fails the base check and the user still wants to proceed, ask; do not auto-create a branch.
 - `gh run view <id> --json headSha` when a CI failure looks impossible: the branch may have moved.
-- Direct push to the integration branch: base the work on `origin/<branch>`, cherry-pick only the scoped commit, never push local dev HEAD (drags the backlog), check `git log origin/<branch>..HEAD`, push `HEAD:<branch>`, eyeball the `To` line.
+- Direct push to the integration branch: base the work on `origin/<branch>`, cherry-pick only the scoped commit, never push the local back-port branch HEAD (drags the backlog), check `git log origin/<branch>..HEAD`, push `HEAD:<branch>`, eyeball the `To` line.
 
 ## Rebasing onto a divergent base
 - Scope what the base changed in your area first (`git log --oneline <base> -- <dirs>`, `git show <base>:<file>`); it may already implement your feature differently. Decide redundant vs novel and tell the user before grinding conflicts.
 - Tip-level diffs do not prove touched files match: `git diff origin/<a> origin/<b> -- <your files>`. `--onto` can auto-merge into a semantic conflict with no markers (two `const header`); run the root check and touched tests right after.
-- Blanket staging across repeated `--amend` cycles sweeps the base's newer files in as deletions. Before the first push audit `git diff --name-only origin/<base> HEAD`; restore strays with `git checkout origin/<base> -- <files>`.
+- Blanket `git add` across repeated `--amend` cycles sweeps the base's newer files in as deletions. Before the first push audit `git diff --name-only origin/<base> HEAD`; restore strays with `git checkout origin/<base> -- <files>`.
 
 ## Is it landed?
 - **Never judge "landed" by `git diff base..branch` size** against a moving base: the base's newer commits show as the branch's deletions. Use `git rev-list --count origin/<base>..<branch>` (0) plus `merge-base --is-ancestor`; for a squash, `git diff --name-only <branch> origin/<base>` empty or the named squash commit in the base log; `git cherry` is squash-tolerant but rebase-fooled, so corroborate.
@@ -30,6 +30,6 @@
 - **Deploy-ordered PRs** (needs a secret, env var or another service first) get a `HOLD` label and target the integration branch directly, runbook in their own body. This is a default: flag the ordering once, then follow the user's call.
 
 ## Direct pushes of test and CI fixes
-- A verified fix to a test, test-runner or CI config, or a red CI run on an integration branch may be fast-forward pushed to the red branch without a PR, then back-ported if the branch is staging. Scope covers every test/story/CI fix; a fix whose only purpose is turning a run green counts even when it touches source. Product-behavior changes still use a draft PR.
+- A verified fix to a test, test-runner or CI config, or a red CI run on an integration branch may be fast-forward pushed to the red branch without a PR, then back-ported if the branch is the integration branch. Scope covers every test/story/CI fix; a fix whose only purpose is turning a run green counts even when it touches source. Product-behavior changes still use a draft PR.
 - Verify first (root check, branch CI via `workflow_dispatch` on a scratch branch is fine). Detached worktree at `origin/<red branch>`, confirm ancestor, `git push origin HEAD:<red branch>`, never force, eyeball the `To` line. An already-open PR for the fix is rebased, pushed, then closed with a one-line comment. This overrides a skill's "stop and ask before pushing" gate for this case only.
 - **Deferring UI tests until after push is feature-branch-only.** A direct push to a shared integration branch must be green locally first; no gate exists after it.

@@ -1,6 +1,6 @@
 ---
 name: leo-stored-shape-migration
-description: Run a multi-PR migration of a persisted DynamoDB row shape plus its web wire (storage → dual wire → web switch → drop old wire → heal → cleanup) with deploy-safe gates. Use when changing a DAO's stored shape, flattening/nesting a row, or renaming persisted keys the web reads or writes.
+description: Use when changing a DAO's stored shape, flattening/nesting a row, or renaming persisted keys the web reads or writes. Runs a multi-PR migration of a persisted DynamoDB row shape plus its web wire (storage → dual wire → web switch → drop old wire → heal → cleanup) with deploy-safe gates.
 ---
 
 Drive a stored-shape migration for `$ARGUMENTS` (the DAO or row being reshaped).

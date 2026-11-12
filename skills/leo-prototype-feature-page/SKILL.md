@@ -1,11 +1,6 @@
 ---
 name: leo-prototype-feature-page
-description: >
-  Turn meeting notes or a raw feature brief into a Design-canvas prototype that shows
-  what a user can DO. Covers requirement extraction, the grill-before-you-draw loop,
-  anchoring on the real design system, and the action-queue page shape. Use when asked
-  to prototype a page or feature from notes, a kickoff doc, or a list of requirements —
-  especially when the prototype is a decision aid, not a build spec.
+description: Use when asked to prototype a page or feature from meeting notes, a kickoff doc, or a list of requirements, especially when the prototype is a decision aid, not a build spec. Turns notes or a raw feature brief into a Design-canvas prototype that shows what a user can DO: requirement extraction, the grill-before-you-draw loop, anchoring on the real design system, and the action-queue page shape.
 ---
 
 # Prototyping a feature page from notes

@@ -1,6 +1,6 @@
 ---
 name: leo-unattended-workflows
-description: Use before writing the spec for anything scheduled, headless, cron-driven, or cloud-run (routines, remote triggers, scheduled agents). Probes and reports the real capability surface before the spec is written.
+description: Use when writing the spec for anything scheduled, headless, cron-driven, or cloud-run (routines, remote triggers, scheduled agents). Probes and reports the real capability surface before the spec is written.
 ---
 
 # Unattended and cloud workflows

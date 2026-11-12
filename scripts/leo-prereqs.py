@@ -13,13 +13,18 @@ import fnmatch
 import json
 import os
 import re
+import hashlib
 import subprocess
 import sys
 import tempfile
+import time
 
 PLUGIN = os.environ.get("CLAUDE_PLUGIN_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
 SKIP_DIRS = ("node_modules", ".git", "dist", ".next", "build", ".turbo")
+RUN_TIMEOUT_SECONDS = 20
+SESSION_RUN_TIMEOUT_SECONDS = 4
+SESSION_CACHE_TTL_SECONDS = 1800
 
 
 def load_json(path, default):
@@ -35,7 +40,7 @@ def is_git_repo():
 
 
 def run(cmd):
-    return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=20)
+    return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=RUN_TIMEOUT_SECONDS)
 
 
 def list_files(patterns):
@@ -130,10 +135,36 @@ def is_ts_project():
     return bool(list_files(["tsconfig.json"]))
 
 
+def session_cache_path():
+    stamp = "|".join(str(os.path.getmtime(path)) if os.path.exists(path) else "-" for path in (
+        os.path.join(PLUGIN, "prereqs", "manifest.json"),
+        os.path.join(ROOT, ".claude", "prereqs.json"),
+    ))
+    key = hashlib.sha1(f"{ROOT}|{stamp}".encode()).hexdigest()[:16]
+    return os.path.join(tempfile.gettempdir(), f"leo-prereqs-session-{key}.json")
+
+
+def cached_missing():
+    path = session_cache_path()
+    try:
+        if time.time() - os.path.getmtime(path) < SESSION_CACHE_TTL_SECONDS:
+            return load_json(path, None)
+    except OSError:
+        pass
+    return None
+
+
 def session():
-    if not is_ts_project():
-        return
-    missing = missing_prereqs()
+    global RUN_TIMEOUT_SECONDS
+    RUN_TIMEOUT_SECONDS = SESSION_RUN_TIMEOUT_SECONDS
+    missing = cached_missing()
+    if missing is None:
+        try:
+            missing = missing_prereqs() if is_ts_project() else []
+        except subprocess.TimeoutExpired:
+            return
+        with open(session_cache_path(), "w") as handle:
+            json.dump(missing, handle)
     if not missing:
         return
     auto = ", ".join(item["id"] for item in missing if item["mode"] == "AUTO")

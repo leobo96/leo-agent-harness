@@ -24,3 +24,4 @@
 ## PR screenshots
 - Never commit binaries; the CLI cannot upload to the web UI's attachment host. Host in a secret gist (clone, add the image, push; `curl` the raw URL for 200 before embedding) or a dedicated review-assets branch, then `gh pr edit --body-file` with the raw URL. A gist clone under the project tree triggers the repo's hooks: clone to an absolute scratch path and pass `-c core.hooksPath=/dev/null`.
 - Capture from the isolated story with a tight viewport, not full page.
+- **For large visual refactors ship one draft PR per chunk,** each branched independently off the base, with per-file inline review comments carrying before and after images; no story means author a minimal one.

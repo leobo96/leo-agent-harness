@@ -50,6 +50,8 @@ Project rules override these wherever they conflict.
 - **No speculative features, configurability or handling of impossible cases.**
 - **Simplicity vs a clear domain boundary: pick the boundary** and explain the trade-off.
 - **Think twice before adding a script or custom tooling:** it is code that goes stale or unused; prefer config, an existing command or a one-off migration, and keep machine-local tools out of the repo.
+- **When a fix needs a new dependency, say so before installing:** name, why, footprint, channel and the no-dependency alternative, then get buy-in. Never let it surface only in the diff.
+- **Never delete a script because grep finds no caller:** hosting and CI configs live out of tree (`build:*`, `vercel-build`). Confirm with the developer first.
 
 ## Surgical changes
 - **Change only what the request requires**, bug fixes included. If it would touch more files than the request implies, proceed only where needed and list the extra files in the report.

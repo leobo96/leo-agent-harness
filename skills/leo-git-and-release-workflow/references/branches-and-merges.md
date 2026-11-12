@@ -18,6 +18,7 @@
 - Scope what the base changed in your area first (`git log --oneline <base> -- <dirs>`, `git show <base>:<file>`); it may already implement your feature differently. Decide redundant vs novel and tell the user before grinding conflicts.
 - Tip-level diffs do not prove touched files match: `git diff origin/<a> origin/<b> -- <your files>`. `--onto` can auto-merge into a semantic conflict with no markers (two `const header`); run the root check and touched tests right after.
 - Blanket `git add` across repeated `--amend` cycles sweeps the base's newer files in as deletions. Before the first push audit `git diff --name-only origin/<base> HEAD`; restore strays with `git checkout origin/<base> -- <files>`.
+- **Bring a feature branch current by rebase, never by merging the base:** the PR Files tab lists merge-brought files even at net-zero diff. In a rebase, HEAD/ours is the base and incoming is your commit (swapped vs a merge).
 
 ## Is it landed?
 - **Never judge "landed" by `git diff base..branch` size** against a moving base: the base's newer commits show as the branch's deletions. Use `git rev-list --count origin/<base>..<branch>` (0) plus `merge-base --is-ancestor`; for a squash, `git diff --name-only <branch> origin/<base>` empty or the named squash commit in the base log; `git cherry` is squash-tolerant but rebase-fooled, so corroborate.
@@ -28,6 +29,7 @@
 - **"Ship" a sub-PR = squash into the umbrella**, never retarget it. Skip back-port, promotion and ticket steps there; the umbrella owes them. Never delete the umbrella branch during cleanup. Detect a sub-PR by its base: not a long-lived branch, and itself the head of an open PR.
 - **Group by deploy, not topic.** All web-only changes share one umbrella; anything needing a backend deploy gets its own.
 - **Deploy-ordered PRs** (needs a secret, env var or another service first) get a `HOLD` label and target the integration branch directly, runbook in their own body. This is a default: flag the ordering once, then follow the user's call.
+- **Landing a draft sub-PR into an umbrella:** GitHub cannot merge a draft and `gh pr ready` fires CI, so `git merge --squash origin/<sub>` in the umbrella worktree, push, verify an empty diff vs the sub branch, then `gh pr close --delete-branch`; the sub-PR ends CLOSED, not MERGED. Never rename a branch with an open PR (it closes the PR).
 
 ## Direct pushes of test and CI fixes
 - A verified fix to a test, test-runner or CI config, or a red CI run on an integration branch may be fast-forward pushed to the red branch without a PR, then back-ported if the branch is the integration branch. Scope covers every test/story/CI fix; a fix whose only purpose is turning a run green counts even when it touches source. Product-behavior changes still use a draft PR.

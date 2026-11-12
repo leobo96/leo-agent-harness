@@ -16,6 +16,8 @@
   - `UPDATE_ROLLBACK_COMPLETE` is stable and updatable; only `UPDATE_ROLLBACK_FAILED` is stuck (`continue-update-rollback`).
   - `DEPENDENCY_FAILED` masks siblings that also rolled back; list them with `list-stacks --stack-status-filter`.
 - **After a failed deploy leaves rollback or dependency-failed stacks, `sst remove` the stage (or the failed stacks) before retrying**, then verify no orphans remain (queues, event-source mappings, tables, Lambdas). Deleting only the orphan the last error named whack-a-moles one resource type per attempt.
+- **A "full sweep" or clean-baseline teardown deletes stacks AND stage-named leftovers** (retain-policy tables, buckets, roles, queues, buses, Lambdas); stack removal alone leaves orphans that collide on the next deploy.
+- **Renaming an SST Table construct id changes the deployed name:** grep the old name repo-wide and move every name constant and seed with it. `ResourceNotFoundException` means a wrong table name (not IAM); `sst dev` does not provision new infra, only `sst deploy` does.
 
 ## IAM
 - **IAM before/after diffs union inline policies with CDK overflow managed policies** (`...OverflowPolicy<N>`). `get-role-policy` returns only the inline document, so statements that merely moved read as deleted. Whether a role overflows depends on its total size, so one refactor can overflow one role and not another.

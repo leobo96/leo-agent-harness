@@ -95,6 +95,8 @@ key (`Fixes BACKENDV2-21N`) when the work closes a tracked issue. Add
 
 It is NOT consent to invent scope: commit only what is already changed.
 
+- **After opening a PR with non-trivial changes, run read-only reviewer subagents and apply their fixes before shipping;** never end a turn asking whether to review (trivial docs-only PRs skip).
+
 ## 3. Local gates
 
 ```bash

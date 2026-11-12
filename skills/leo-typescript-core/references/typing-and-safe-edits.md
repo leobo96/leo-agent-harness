@@ -8,3 +8,4 @@
 
 ## Bulk edits
 - **Never blind-replace a string literal across files.** One literal can belong to two vocabularies (an old field value that is also a valid id in an unrelated union), and a value-level replace cannot tell which. Use targeted edits; if a scoped replace is unavoidable, run `tsc` immediately. It only protects type-checked slots: an `any` or loosely typed slot hides the corruption.
+- **Remove or change a JSON key with a surgical Edit, never a whole-file serialize:** reindenting turns a small deletion into a huge noise diff; if it landed, restore from the parent commit and re-edit.

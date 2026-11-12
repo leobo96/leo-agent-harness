@@ -49,7 +49,7 @@ Worktree/cwd drift and blanket `git add` have caused real accidents (a 206-file 
 ## Polling and background jobs
 - **Never poll with repeated no-op Bash calls.** Block on a single command: `gh run watch <id> --exit-status` for CI, a foreground run with a long timeout for tests.
 - **Resolve CI runs by the pushed SHA**, never bare `gh run list` (stale runs): `gh run list --commit $(git rev-parse HEAD)`.
-- **Use the CI wait.** Run the watch in the background and propose ONE concrete task meanwhile (next PR in the series, an open review comment, a dirty worktree, a ticket), one line with a time estimate. Start it only on a yes, never on the branch under CI.
+- **Use the CI wait.** Run the watch in the background and start the next chunk meanwhile, without asking: when the next PR in the series is already specified, begin it in a separate worktree (never on the branch under CI). Otherwise pick ONE concrete task (an open review comment, a dirty worktree, a ticket) and start it. Idle watching wastes wall-clock.
 - **Check CI once at the end of multi-step work.** Per step run local gates and push; a step only CI can verify (workflow file, container tag) is the exception.
 
 ## Deeper references

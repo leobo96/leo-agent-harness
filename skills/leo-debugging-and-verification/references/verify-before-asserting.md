@@ -29,3 +29,20 @@ Each rule came from a confident false claim that reached a PR, plan or decision.
 ## Branch and CI health
 - **Shared-branch health = that branch's own CI**, never a feature branch's red or an inference about squashes. If local `git status` contradicts, suspect concurrent edits and anchor on `origin/*` plus CI.
 - **Local green on a lagging branch is meaningless**: CI checks the PR merged with base. Run `git rev-list --count HEAD..origin/<base>` first; non-zero means sync before trusting local, then regenerate generated fixtures. Before mechanically adapting to a new base parameter, check whether it gates your feature's output.
+
+## Tooling and environment traps
+- **Before a scripted multi-file rewrite of a tree not under git (memory dir, ~/.claude), copy it to scratch first.** Use a narrow exact-target regex and diff 3 files; a cleanup regex once silently stripped every `()` with no way back.
+- **If rg/grep match-line output through the Bash tool looks mangled (identifiers as single letters), locate with `rg -l`/`-c` and read with the Read tool.** Display-only; `sed -i` edits are safe.
+- **Never blind find-replace a string literal across files:** it may be shared by two vocabularies (an old value and a valid id). Use targeted edits and rerun tsc right after, which only catches typed slots.
+- **Never pipe a possibly-prompting command through tail/head:** output is buffered, the prompt is invisible, stdin EOF takes the default and exits 0 with nothing done. Redirect to a file and tail that; confirm via a side channel (CPU delta, cloud state).
+- **When a topic is ambiguous across subsystems, or the opening message names a plan or doc, read that reference (or ask which target) before choosing one and deep-reading it;** a wrong-target dive is wasted.
+- **A peer range is not the installed version:** read the lockfile or the consumer's resolved package.json (pnpm nests the lowest fit) before claiming two packages share a major, and verify with the real edit, not a probe.
+- **Close fixed Sentry issues as resolved or resolvedInNextRelease, never ignore-forever;** "downgrade to info" means snooze via resolvedInNextRelease. Mute unchanged noise with ignored (forever or untilEscalating) and a proof-backed reason; real unfixed bugs stay open.
+- **A real defect in the user's WIP edit that tsc and lint miss (discarded immutable return, wrong void propagation) is named plainly in the reply,** never silenced as "respect intentional edits"; fix it if inside code you rewrite, else offer.
+- **`Cannot find module` for a workspace package during tsc or a pre-push check is usually a stale install** (missing node_modules symlink, fresh worktree): run `pnpm install` first, never call it pre-existing breakage, and confirm the lockfile is unchanged.
+- **Before removing a producer (LLM call, function, endpoint), enumerate ALL its outputs and grep each to a consumer:** one field can feed a surface unrelated to the producer's name, so a "whole thing is dead" headline must survive per-output tracing.
+- **TS2591 on `Buffer`/`process` after a dependency bump means a package free-rode on transitive `@types`:** add `types: ["node"]` to its tsconfig, not a dependency, and prove the cause with a clean baseline worktree.
+- **TS2883 "inferred type cannot be named" on handlers = several `@types/aws-lambda` copies:** pin one version via pnpm overrides and check the lockfile for a single copy.
+- **`ERR_PNPM_LOCKFILE_CONFIG_MISMATCH`: never run `--no-frozen-lockfile`** (it drops overrides). Pin the builder's pnpm via `packageManager` (Vercel needs `ENABLE_EXPERIMENTAL_COREPACK=1`) or declare overrides in both locations.
+- **WebFetch on a claude.ai artifact strips classes and the frame host is auth-gated:** for exact markup ask the user to save the frame source, and verify by grepping known copy.
+- **A Sentry view URL must not be rebuilt with `search_issues`** (it drops `issue.priority` filters and over-reports): get per-issue URLs from the user and resolve each via `get_sentry_resource` in parallel.

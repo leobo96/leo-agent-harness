@@ -222,3 +222,4 @@ Finish with a compact table, one row per shard:
 - **Post-Push cancels itself.** `cancel-in-progress` means a later push to staging cancels the earlier run: watch the
   run for the current staging head, and treat `cancelled` as superseded, not failed.
 - **A run that skips the suite never shares a cancel-in-progress group with runs that execute it.** Give back-port merges (and docs-only pushes) their own concurrency group suffix, or a cheap skipped run cancels the real run it replaces.
+- **A new workflow file cannot be dispatched until it is on the default branch,** and `workflow_dispatch` inputs are also read from it (422). Dispatch an existing default-branch orchestrator at the branch ref and gate branch-only jobs on `event_name`.

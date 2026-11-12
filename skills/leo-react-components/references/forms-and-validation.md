@@ -23,3 +23,4 @@ Schema shapes (nullable vs optional, Base/Read, forms never `.nullable()`): see 
 
 ## Hidden fields and the footer
 - **Hiding form fields behind a step or sub-state requires re-checking the shared footer in the same change.** The footer is separate JSX from the fields it submits: a still-clickable submit during the hidden state fails `handleSubmit` on paths with no rendered field and nothing happens. Ask "what if this is clicked right now, in this state?" Hide or disable the footer for that state (or make the fields non-required for a graceful partial submit), and cover the footer being absent/disabled there with a UI spec (or a unit test on the extracted gate).
+- **An alert that depends on unsaved form state:** the hook exposes only the persisted fact and the section derives the show-flag from `useWatch`. A pre-decided anomaly list can suppress but never re-raise live.

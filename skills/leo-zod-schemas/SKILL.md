@@ -13,6 +13,7 @@ description: Use when writing or reviewing zod schemas for entities, add/edit co
 - **Write schemas use `.optional()` for absent-or-a-value. Form schemas use `.optional()` only for fields the user may leave empty, and are never `.nullable()`.** Optionality is a per-boundary contract.
 - **Shared chunks (`addressSchema`, `partnerSchema`) are required and non-nullable.** The consuming boundary adds `.optional()` / `.nullable()`.
 - The producer's projection schema and the client's query schema for the same read must agree.
+- **When a producer can emit null for a degenerate case (0/0, unfilled input), fix both ends:** coalesce at the producer and model it faithfully in the read schema, and guard display code with `x != null`, not a NaN or undefined check.
 
 ## Entity schema pair
 - `<entity>Schema = <entity>BaseSchema.extend({ ...computed })`. Base holds exactly the fields an add/edit command validates; Read adds everything server-computed or joined (ids, timestamps, conversions, counts).

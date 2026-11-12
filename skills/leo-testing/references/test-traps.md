@@ -11,6 +11,7 @@
 - **A new required form field breaks every existing e2e spec that submits the form.** The submit never fires and the failure shows up as a null payload or a locator that never appears; type-check cannot see it and PR-tier CI stays green. When a field becomes required, grep the whole e2e tree (submit button copy, overlay URL param, shared page objects) and add the fill, preferably in the shared page object. An edit form opens empty when the mock row has the field `null`, so edit specs need it too.
 - **`userEvent.clear` does not clear number-format inputs.** Click, then `{Control>}a{/Control}{Backspace}`. Touch-then-clear is needed before `aria-invalid` flushes.
 - **Clearing a number field short-circuits an array-level `.refine`.** The per-element parse fails first. To test the refine, enter a valid-but-refine-failing value (e.g. `0` where `>0` is required).
+- **When a Playwright test times out at an action whose own wait ladder is 1-3s, the budget was spent upstream:** aggregate trace network by host before touching locators (external latency looks like a flaky locator; bimodal durations are the tell).
 
 ## Running tests
 - **Run component tests in run mode, never watch.** A watch-mode script never exits, so a background run hangs with no summary. Use `vitest run --project=<name> <file>` from the app directory; from the wrong cwd the project is not found, which is a startup error, not a test failure.

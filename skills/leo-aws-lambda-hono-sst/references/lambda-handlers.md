@@ -33,3 +33,5 @@ if (failures.length > 0) {
 ## Placement
 - Glue is its own subtree; repos and domain logic stay in the domain source tree. Glue reaches domain code through the same alias every other consumer uses.
 - A file exports what it defines. Never `import { x }` then `export { x }`. The single carve-out is a module's own `index.ts` (its export list); keep module-scope side effects out of anything reachable from an index and use `import type` where only the shape is needed.
+- **To drop aws-sdk v2, migrate the imports to v3, never just delete the dependency** (clean resolve failure; v2 is untree-shakable at ~88% of a bundle). v3 needs `return await` inside `try` or the rejection escapes the catch; an export-star barrel propagates a heavy dependency to every consumer.
+- **Sentry AI "Degraded HTTP"/"Blocking" hits on fire-and-forget egress in Lambda (SDK diagnostics, beacons) are freeze/thaw span artifacts:** latency exceeding the parent transaction is the tell; ignore them.

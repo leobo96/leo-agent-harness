@@ -2,5 +2,5 @@ language js
 
 TsReferenceType() as $type where {
   $type <: r"^z\.infer\s*<\s*typeof\s+\w+(?:Type|Kind)Schema\s*>$",
-  register_diagnostic(span = $type, message = "[leo] Enum types come from the const array: `(typeof X)[number]`, not z.infer of a z.enum schema.", severity = "warn")
+  register_diagnostic(span = $type, message = "[leo] Enum types come from the const array: `(typeof X)[number]`, not z.infer of a z.enum schema.", severity = "error")
 }

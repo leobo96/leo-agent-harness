@@ -1,5 +1,5 @@
 language js
 
 `static async $name($...) { $... }` as $method where {
-  register_diagnostic(span = $method, message = "[leo] Candidate: static async method; prefer an injected instance method.", severity = "warn")
+  register_diagnostic(span = $method, message = "[leo] Candidate: static async method; prefer an injected instance method.", severity = "error")
 }

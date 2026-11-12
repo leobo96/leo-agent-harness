@@ -47,6 +47,7 @@ export const xBaseSchema = z.object({ ...xRequiredSchema.shape, ...xNullableSche
 
 ## Repo and API input types
 - A repo method's input type is declared in the repo file as a derivation of the record (`Omit<X, "id">`, `Partial<X>`), never a hand-copied literal, and without importing zod into the repo layer.
+- Before adding a translator between two shapes, check they are not already identical; an identity mapper is dead code that drifts.
 - Reserve the `*Row` suffix for the stored item. A client-side input type is named for what it is (`PolicyInput`), and its mapper is exported from the same file.
 
 ## Removing a persisted variant (`references/removal-and-composition.md`)

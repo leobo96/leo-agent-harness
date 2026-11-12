@@ -16,6 +16,7 @@
   - `save`: the single write. `publish`: emit events after it.
   - A query is load -> (validate) -> derive; no save or publish.
 - **Smells**: a read after a decision, a write before validation, IO inside the logic step, an `execute` that is branching and awaits.
+- **Event handlers split in three:** a deletable Lambda entry (wrapper only), a pure static-method decisions class (envelope to write-intent) and a constructor-DI shell that loads and applies. Keep it uniform even for trivial decode-to-write handlers, so each piece stays deletable and testable.
 - **A command reads, mutates, saves, nothing else**: `find` -> `entity.mutation(payload)` -> `save`. In prototype backends the mutation is a `void` in-place entity method; the handler never maps or filters a collection (production entities may return a fresh entity). A create branch is `Entity.create(...)` -> `save`. If a branch can't be written that way, the mutation is missing from the entity.
 - **Loaders are IO shells** named `load<Thing>Bundle`.
 

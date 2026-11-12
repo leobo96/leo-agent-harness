@@ -374,6 +374,7 @@ not just the shipped PR (8a).
    `file → change → risk` table from the PR diff; `# ⚙️ PER GLI AGENTI` part = root cause, fix,
    verification from the PR body), team `DEV`, assignee `me`, one Type label, PR in `links`.
    Never reference `.claude/plans/` paths — inline instead.
+   If the PR follows up a feature that has its own tracker issue, file it as a sub-issue of that issue and inherit its project instead of asking which project.
 
 Then attach the PR link(s) (shipped PR + back-port commit when step 7 produced one) if missing.
 

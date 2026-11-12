@@ -40,6 +40,7 @@ then use `ship`. PRs target `staging`, open as drafts, and back-port to `dev`.
 
 1. The developer sends the Bruno requests from the Bruno app. You have no prod `ID_TOKEN`, and
    `bruno/.env` points at a personal stage.
+   With read-only prod access a backfill cannot be a local `--apply` runner: ship it as an API-triggered, idempotent, deletable migration with dry-run and apply requests and a cursor for the lambda time budget.
 2. **Test one user first:** pick one legacy row (read-only scan), ask for `Reconcile App Data
    (single user)`, then `get-item` it (key names only) and confirm marker, new keys and no old
    keys.

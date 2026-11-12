@@ -1,5 +1,5 @@
 language js
 
 `$page.waitForTimeout($...)` where {
-  register_diagnostic(span = $page, message = "[leo] Fixed sleep in a Playwright spec races the page; use a web-first assertion, waitForLoadState, expect.poll, or hold the mock until released.", severity = "error")
+  register_diagnostic(span = $page, message = "[leo] Fixed sleep in a Playwright spec races the page; use a web-first assertion, waitForLoadState, expect.poll, or hold the mock with a gate (e.g. createGate()) until released.", severity = "error")
 }

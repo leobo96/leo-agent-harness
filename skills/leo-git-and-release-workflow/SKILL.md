@@ -17,7 +17,7 @@ If a role has no name from config, ask once.
 - **Check the PR base before opening it**, and verify with `gh pr view --json baseRefName` before a squash-merge. Feature PRs target the integration branch.
 - **Release PRs go integration to release, as drafts.** Never merge one or mark it ready unless explicitly told to.
 - **Wait for CI to finish before merging** unless told to skip. If the repo's CI skips drafts, a draft has no check results: mark the PR ready when CI needs to run.
-- **Back-port after every integration-branch merge**, when a back-port branch exists, in the same session. Never abandon the back-port.
+- **Back-port after every integration-branch merge or direct push**, when a back-port branch exists, in the same turn and without waiting to be asked. Never abandon the back-port.
 - **Check every worktree before work that will end in a merge**: `git worktree list`, then `git -C <path> status --porcelain` each; report dirty trees.
 - **A dirty primary tree does not block a back-port**: use a temp worktree (`git worktree add --detach <tmp> origin/<back-port>`, merge `origin/<integration>`, install dependencies, `git push origin HEAD:<back-port>`, remove it). Never touch, stash or commit dirty files.
 - **After merge**: delete the remote and local branch, remove the worktree, kill any dev servers started from it.

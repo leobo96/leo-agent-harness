@@ -24,6 +24,7 @@ If a role has no name from config, ask once.
 - **Name PRs with a topic.** Never a bare `PR #NNN` or `#NNN` in a reply; add one or two words saying what it is about, e.g. `#4590 (tutor from Helix)`, `#4615 (release promotion)`.
 - **Keep PR descriptions true without asking.** When a description no longer matches its code, rewrite it (`gh pr edit --body`) and say so in one line.
 - **Create the feature worktree before dispatching a coder and pass its absolute path with "work only here".** A coder dispatched without it edits the primary tree and leaves it dirty; the primary stays on `staging` for merges and back-ports.
+- **Linear issues from any flow (e.g. a promotion):** invoke `leo-create-linear-issue` before the first `save_issue` and write the two-part body (TL;DR, body, `---`, `# PER GLI AGENTI`); a bare PR list is not an issue.
 
 ## Consent and pushing
 - **Consent is for shared branches only** (the integration, release and back-port branches): merging a PR into one, or pushing to one directly. Feature branches never need it: create, push, open, mark ready, and merge a stacked PR into another feature branch without asking.

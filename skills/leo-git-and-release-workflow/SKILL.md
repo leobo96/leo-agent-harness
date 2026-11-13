@@ -23,8 +23,9 @@ If a role has no name from config, ask once.
 - **After merge**: delete the remote and local branch, remove the worktree, kill any dev servers started from it.
 - **Name PRs with a topic.** Never a bare `PR #NNN` or `#NNN` in a reply; add one or two words saying what it is about, e.g. `#4590 (tutor from Helix)`, `#4615 (release promotion)`.
 - **Keep PR descriptions true without asking.** When a description no longer matches its code, rewrite it (`gh pr edit --body`) and say so in one line.
-- **Create the feature worktree before dispatching a coder and pass its absolute path with "work only here".** A coder dispatched without it edits the primary tree and leaves it dirty; the primary stays on `staging` for merges and back-ports.
-- **Linear issues from any flow (e.g. a promotion):** invoke `leo-create-linear-issue` before the first `save_issue` and write the two-part body (TL;DR, body, `---`, `# PER GLI AGENTI`); a bare PR list is not an issue.
+- **Every code-editing coder gets its own worktree, never the primary tree.** The orchestrator creates it (Agent `isolation: "worktree"`, or `git worktree add` under `plannix.worktrees`) and the brief names its absolute path and branch with "work only here"; coders never create worktrees themselves. A coder dispatched without one edits the primary tree and leaves it dirty; the primary stays on `staging` for merges and back-ports.
+- **Linear issues from any flow (e.g. a promotion, `leo-ship` step 8):** invoke `leo-create-linear-issue` before the first `save_issue` and write the two-part body (TL;DR, body, `---`, `# PER GLI AGENTI`); never a collapsible `+++ Agent notes` section, and a bare PR list is not an issue.
+- **Name a workflow only other workflows call** (`workflow_call`, never triggered on its own) with the `ops-` prefix in `.github/workflows`; a step sequence with no jobs, matrix or per-job timeouts is a composite action in `.github/actions` instead, because a reusable workflow cannot live there.
 
 ## Consent and pushing
 - **Consent is for shared branches only** (the integration, release and back-port branches): merging a PR into one, or pushing to one directly. Feature branches never need it: create, push, open, mark ready, and merge a stacked PR into another feature branch without asking.

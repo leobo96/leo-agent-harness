@@ -23,6 +23,7 @@ If a role has no name from config, ask once.
 - **After merge**: delete the remote and local branch, remove the worktree, kill any dev servers started from it.
 - **Name PRs with a topic.** Never a bare `PR #NNN` or `#NNN` in a reply; add one or two words saying what it is about, e.g. `#4590 (tutor from Helix)`, `#4615 (release promotion)`.
 - **Keep PR descriptions true without asking.** When a description no longer matches its code, rewrite it (`gh pr edit --body`) and say so in one line.
+- **Create the feature worktree before dispatching a coder and pass its absolute path with "work only here".** A coder dispatched without it edits the primary tree and leaves it dirty; the primary stays on `staging` for merges and back-ports.
 
 ## Consent and pushing
 - **Consent is for shared branches only** (the integration, release and back-port branches): merging a PR into one, or pushing to one directly. Feature branches never need it: create, push, open, mark ready, and merge a stacked PR into another feature branch without asking.
@@ -44,7 +45,7 @@ Worktree/cwd drift and blanket `git add` have caused real accidents (a 206-file 
 - **Before destructive git** (`rm`, `branch -D`, `worktree remove`, push): verify `pwd` and `git worktree list`, confirm merge status (including squash-merges), and eyeball the `To ... <branch>` line after push.
 - **No `git stash` for "does this fail clean?" checks**: pop can restore an unrelated stash and cleanup then deletes untracked files. Use a temp `git worktree add`. The same ban applies under lint-staged, whose stash cycles silently revert in-progress edits.
 - **Never read an exit code through a pipe or trailing `echo`.** `$?` after `A | B` is B's; after `A; echo "EXIT=$?"` it is echo's, so a failing check reads green. Run the command bare and read the tool's own exit report, grep the log for the failure signature (`error TS`, `Failed:`, `ELIFECYCLE`), or `set -o pipefail`. `${PIPESTATUS[0]}` only on its own line.
-- **A fresh worktree needs `pnpm install --offline --frozen-lockfile` (and `.turbo/config.json` copied from the primary repo) in the same command that creates it, before any commit or push:** the pre-commit and pre-push hooks run Biome and a root `pnpm check`, and a bare worktree fails them with TS2307 "Cannot find module". This covers back-port, vendor-sync and hotfix temp worktrees too; never answer with `--no-verify`.
+- **A fresh worktree needs `pnpm install --offline --frozen-lockfile` (and `.turbo/config.json` copied from the primary repo) in the same command that creates it, before any commit or push:** the pre-commit and pre-push hooks run Biome and a root `pnpm check`, and a bare worktree fails them with TS2307 "Cannot find module". This covers back-port, vendor-sync and hotfix temp worktrees too; never answer with `--no-verify`. The same-command rule covers every worktree you create, including a coder's feature worktree and a one-line rule edit: install before applying a patch or committing, and on a hook failure install and retry instead of bypassing.
 
 ## Polling and background jobs
 - **Never poll with repeated no-op Bash calls.** Block on a single command: `gh run watch <id> --exit-status` for CI, a foreground run with a long timeout for tests.

@@ -42,6 +42,7 @@ Project rules override these wherever they conflict.
 - **Domain logic is independent of HTTP, databases, frameworks and external services.**
 - **Dependencies point inward**: delivery (HTTP, CLI, UI) and infrastructure (DB, external clients) depend on use-case code, which depends on the domain. The domain never imports delivery or infrastructure.
 - **Follow the project's layer layout**; put new code in the layer that owns it and mirror the source structure in tests.
+- **Internal workspace packages expose files through `exports` subpaths, never a root barrel**: tests and dev servers do not tree-shake, so a barrel loads every re-export (~15s cold measured). Use pattern exports with one string target per condition (no array fallbacks) and one extension per folder; ban the root with Biome `noRestrictedImports`. Published libraries keep one root barrel and `sideEffects: false`.
 
 ## Simplicity and scope
 - **Check first** whether existing code, the stdlib, the platform or an installed dependency already solves it.

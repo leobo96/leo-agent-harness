@@ -11,7 +11,7 @@ description: Use when investigating a bug, failing test, a monitored issue marke
 - **Time-box the hunt.** After ~4 dead-end theories, stop and report what was ruled out. A handoff beats a longer detour.
 - **Report, then wait for the go-ahead.** Hypotheses and findings go in the response; code waits for an explicit yes. Only orientation (locating files, opening the page) precedes the list. A red *test* is the exception: investigate-and-fix stays the default.
 - **Falsify with ground truth.** Try to disprove the root cause with prod DB queries, CloudWatch or the Sentry event payload before writing a fix or reverting work.
-- **Prod tickets: logs and data first.** On customer reports, go to CloudWatch and prod data early, unprompted; if Sentry returns 403, fall back to CloudWatch at once.
+- **Logs: CloudWatch first.** Check any log question (prod tickets, staging, a suspected backend warning) in CloudWatch before Sentry, with prod data early and unprompted; Sentry logs only hold what the backend forwards, so an empty Sentry result proves nothing.
 - **Root cause before a hotfix.** Check upstream payloads (e.g. a provider's response) before shipping a symptom patch.
 - **Take the customer's report at face value.** Don't reinterpret the field or metric they name.
 - **Never claim "doesn't exist" without proof** (historical data, traces, config entries): run a query or grep and show the command.

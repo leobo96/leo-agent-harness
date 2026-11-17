@@ -9,6 +9,7 @@
 - **Below page level** (fields, pickers, overlays, sheets, tables): a unit test on extracted logic, or a UI spec through the page that renders it; existing component tests are not extended. A Playwright assertion on single-component behavior is a smell; push the logic down into a unit test.
 - Component tests use accessible-name queries (Testing Library), so they survive DOM-shape drift that breaks xpath/CSS locators.
 - "Integration tests" in the frontend means the UI Playwright suite, never a vitest suite.
+- **Never spend e2e on what a lower layer proves**: no sweep over many routes, validation matrices, hover/prefetch or pixel checks, "page loads" smokes or copies of another spec; one journey per spec, grouped by user journey, not by area.
 
 ## Suite tiers
 - **UI suite**: everything external mocked (API, auth, analytics, flag provider). Hermetic, deterministic, fast.
@@ -16,9 +17,9 @@
 - **Live suite**: real backend on a personal stage, real signed-in user, nothing mocked, serial, no retries, own global setup that signs in once and reuses `storageState`. One read path, one write path. Assert invariants; a write spec cleans up in `finally`. Keep response-schema validation on (no test-only flag that bypasses the validated fetch).
 - A spec in the UI suite must not touch real providers or backends. When one needs to: move it to a sibling folder named after the provider class, add a Playwright config for it, add a package script, document the split.
 - Shared fixtures sit beside every suite (no cross-folder reach-in); suite-specific fixtures sit next to their specs. Before deleting a shared page object as orphaned, grep every suite.
+- **Place every e2e spec in a tier and keep the pyramid thin**: critical (auth, purchase, core saves, app boot) is `core/<journey>/*.t0.spec.ts`, other journeys `core/`, edge cases and UX/routing behavior `extra/`, layout and geometry `cosmetic/`. Only core earns e2e; the rest belongs to unit, component or visual tests (Fowler, Google 80/15/5), and the audit scored cosmetic and edge specs 4.1 and 6.4 against 7.4 to 8.0.
 
 ## Spec organization
-- **`ui-ux/` holds UX behavior checks** (scroll restore, sticky headers, prefetch, caching, view counts) beside `ui/`; `ui/` is for user goals only.
 - Top-level `describe` = the goal; nested describes = scenarios (entry point, data state, branch); edge cases in a sibling `describe("<goal> · edge cases")`.
 - Access/redirect guards live in the goal they guard; a section's autosave payloads live in that section's goal file.
 - **Form-thoroughness tests are a sibling top-level `describe`** (`"<Section> · form (thorough)"`) with its own `beforeEach`, not nested in the flow describe. Grouping by field within it is fine.
@@ -27,6 +28,7 @@
 - **Assert a dispatched command with one idiom:** `expectCommandDispatched(captured, name, data, { exact? })`, built on `expect.poll`. Never `toPass` for payloads.
 - **Flake control:** one retry on CI with trace on first retry. Every `test.skip`/`test.fixme` carries a one-line reason or ticket id.
 - **Pyramid:** `ui/` mocks every API, one user goal per spec named verb-noun; `live/` is a thin real-backend read plus write path. Anything provable with a fixture belongs in `ui/`. Destructive flows use `confirmDestructive(scope, buttonName)` in page objects.
+- **A stub never decides the outcome**: no catch-all route answering anything, no asserting mock data back (mock-echo), no `waitForTimeout` as sync, no skipped body; fixtures are typed from the real read model, so a pass means the app worked.
 
 ## Locator gotchas
 - **Custom inputs not `<label htmlFor>`-associated** (some money/number fields): `getByLabel` fails though the label renders. Locate by id in component tests; in Playwright scope to the dialog and use `getByRole("textbox")`. Assert a machine-readable value (`data-numeric-value`), never the formatted display string.

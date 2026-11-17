@@ -13,6 +13,11 @@
 - **`userEvent.clear` does not clear number-format inputs.** Click, then `{Control>}a{/Control}{Backspace}`. Touch-then-clear is needed before `aria-invalid` flushes.
 - **Clearing a number field short-circuits an array-level `.refine`.** The per-element parse fails first. To test the refine, enter a valid-but-refine-failing value (e.g. `0` where `>0` is required).
 - **When a Playwright test times out at an action whose own wait ladder is 1-3s, the budget was spent upstream:** aggregate trace network by host before touching locators (external latency looks like a flaky locator; bimodal durations are the tell).
+- **Trap, brittle locators (163 of 374 specs lost a point):** CSS, XPath or `data-testid` where a role or label exists breaks on every layout refactor; fix the accessible name in the UI and select by role in the page object.
+- **Trap, spy and geometry assertions (82 specs, the biggest score loss):** a click happened, a callback was called, a width or colour was measured: none proves the user outcome. Assert the visible result or the sent payload, and move layout checks to `e2e/cosmetic/` then to a visual or component test.
+- **Trap, sweeps, duplicates and smoke-only specs (25, 24 and 21):** walking many routes, repeating another spec or only asserting a page loads costs CI minutes and proves nothing; one journey per spec, merge or delete the copy.
+- **Trap, vacuous passes (mock-echo 14, skipped bodies 12, sleeps 2):** asserting the mock's own data back, a `.fixme` body or a `waitForTimeout` as sync can never go red for the right reason; assert what the app did with the data and wait on a condition.
+- **Trap, flaky by construction (33 specs):** a catch-all stub, shared mutable state between tests, conditional assertions or order dependence fail intermittently; give each test its own typed fixtures and fail loudly.
 
 ## Running tests
 - **Run component tests in run mode, never watch.** A watch-mode script never exits, so a background run hangs with no summary. Use `vitest run --project=<name> <file>` from the app directory; from the wrong cwd the project is not found, which is a startup error, not a test failure.

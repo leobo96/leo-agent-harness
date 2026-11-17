@@ -35,6 +35,7 @@ Assume TypeScript, one folder per module, constructor DI. Detail lives in `refer
 - **A module method is a read of state or a `void` mutation, never both.** Projections joining modules, and any DTO built over one module's state, live in composed views.
 - **No static config, env or user identity in a factory's args**; identity rides on the method (except a partition-key repo's constructor state).
 - Detail: `references/di-and-module-interfaces.md`.
+- **Removing an aggregate other modules reference emits a domain event; a listener in the referencing module clears the reference.** The remove handler never calls across modules, and the idempotent listener survives redelivery.
 
 ## CQRS and FCIS
 - **Commands never return data**; data-returning operations are queries with their own handler and route.

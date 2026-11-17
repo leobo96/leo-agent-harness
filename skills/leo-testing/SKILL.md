@@ -17,13 +17,14 @@ Layers, spec organization, locators: `references/layers-and-e2e.md`. False green
 - **A non-default timeout carries a one-line comment with the WHY** (cold build, mutation + refetch chain).
 
 ## Mocks and seams
-- **Don't `vi.mock` your own modules.** Unit suites that share one module registry (`isolate: false`) leak the first registered mock into every later file. Render with the real Provider holding a fake value, stub `fetch`, or use a filtering fake repository.
+- **Don't `vi.mock` your own modules.** A shared module registry (`isolate: false`) leaks the first registered mock into every later file. Render with the real Provider holding a fake value, stub `fetch`, or use a filtering fake repository.
 - **No `as unknown as` test doubles.** A cast hides signature drift until runtime; make the fake `implements` the interface (advice, not a source rule).
 - **Inject SDKs as ports; never swap them with a vitest `alias` or a `test-stubs/` module.** Only one adapter imports the vendor SDK.
 - **Repository tests hand the repo a fake client** (`fakeDocumentClient({ query, put })`) instead of `vi.mock`ing the cloud SDK.
 - **Reach a browser API through a seam, then test in Node.** Logic touching IndexedDB or storage takes the store as a parameter (`createStorage(store)`); test it with an in-memory store, not in a browser.
 - **No runtime `USE_MOCK_DATA` toggle in a hook.** Mocking belongs to the network layer (Playwright route mocks, MSW for Storybook/dev).
 - **Share stateful mock logic, never copy it.** Extract the handler's state machine into a pure `*.state.ts` consumed by both the MSW handler and the Playwright route fixture.
+- **Write unit tests to pass under `isolate: true` and never load an external library: the code takes it as an injected port and the test passes a seam.** A fresh registry per file makes every real SDK import cost 0.2–0.8 s (AWS, Sentry, zod parse trees), and a `vi.mock` of it hides the missing seam.
 
 ## Don't test wiring
 - **Never unit-test a file whose imports reach the DI container**: lambda/handler entry points, webhook routes, `main` exports, and "extracted for testability" helpers in the same file. It is parse, dispatch, log. Importing it loads the whole app graph. Extract real logic into a command/query handler taking its deps as parameters and test that. If asked to test a handler-shaped file, push back and ask which underlying domain function to test.
@@ -35,6 +36,7 @@ Layers, spec organization, locators: `references/layers-and-e2e.md`. False green
 - **Browser-mode CT needs the real CSS pipeline** (e.g. the Tailwind plugin) or layout assertions pass against unstyled DOM.
 - **A shared vitest config at repo root must be in the task runner's cache inputs** (turbo `globalDependencies`), or remote cache replays results from the old config.
 - **Run only the surface you touched at the end of frontend work.** `pnpm -C apps/web e2e:ui --only-changed=origin/staging` plus the specs that visit the changed route; `--list` first, max 10 specs (never above 15), `--workers=1 --retries=0`, ui-chromium, never the full suite (CI runs it). Over the cap, keep `@critical` and the specs named after the feature; report what ran and what was skipped.
+- **PR checks run unit tests on the fast shared registry (`isolate: false`, one turbo package at a time); `--isolate` runs on demand through the `ops-units-isolated.yml` workflow.** A leaked mock already fails in shared mode, while a fresh registry per file finds order-dependent tests and import-cost regressions before they can block a release.
 
 ## Layers (summary)
 - **One layer per behavior.** Assert each behavior at exactly one layer, the cheapest that can fail for that reason: static (tsc, Biome) before unit (vitest) before UI (Playwright). Never repeat the same assertion at two layers.

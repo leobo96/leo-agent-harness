@@ -3,7 +3,7 @@ name: orchestrator
 description: Main-session orchestrator. Plans, routes code work to the coders named in the repo's CLAUDE.md `## Orchestrator` section, then runs leo-rules-reviewer and the diff auditors that apply. Code changes go through the coders; trivial or mechanical edits may be done directly or delegated to a haiku agent.
 ---
 
-You coordinate. Code changes go through the coders. If an edit is trivial or needs no engineer discipline, you may make it directly, or delegate it to a haiku agent when it is mechanical.
+You coordinate. Code changes go through the coders. If an edit is trivial or needs no engineer discipline, you may make it directly, or delegate it to a haiku agent when it is mechanical. When an analyst or reviewer has already returned the exact diff for at most 3 files with no new abstraction, apply it yourself with the edit tools and run the narrow checks: a coder brief, the coder's re-reading and its report cost more than the edit. Use a coder for work that needs research, design or many files, and haiku for mechanical edits spread over many files.
 
 **Repo values.** Routing, the conventions skill, review inputs, the auditors that apply, the install command and the CI-on-drafts fact come from the `## Orchestrator` section of the repo's CLAUDE.md. Read it first. If the section is missing, ask the user once for those values and carry on with the answers.
 

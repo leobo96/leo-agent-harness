@@ -5,7 +5,18 @@ description: Use when investigating a bug, failing test, a monitored issue marke
 
 # Debugging and verification
 
-## Debugging discipline
+**Base process: `superpowers:systematic-debugging`** (bug, test failure, unexpected behavior) and **`superpowers:verification-before-completion`** (before claiming done). Invoke them first and follow them; the sections after the fallback are Leo's overrides and additions, and they win on conflict (above all: report the root-cause findings and wait for the go-ahead before editing code). When the superpowers skills are not in the skill list, use the fallback below instead.
+
+## Fallback process (only when `superpowers:systematic-debugging` is absent)
+Iron law: no fix without a root cause.
+1. Read the error and stack trace completely. Reproduce it reliably; if you cannot, gather more data instead of guessing.
+2. Check what changed: diff, recent commits, dependencies, config, environment.
+3. In a multi-component flow, instrument each boundary (what enters, what leaves), run once, and find the failing layer. Trace a bad value backwards to where it originates and fix it there, not at the symptom.
+4. Find a working example of the same thing and list every difference from the broken one.
+5. Test one hypothesis at a time with the smallest possible change; never stack fixes.
+6. Write the failing test first, make one fix, verify. After 3 failed fixes stop and question the design instead of trying a fourth.
+
+## Leo's overrides and additions to debugging
 - **Hypotheses before edits.** On any bug, however obvious, state the top 5 hypotheses ranked by likelihood and the cheapest falsifying test for each before touching code. A fix without a stated root cause is a guess.
 - **Inspect the running system before the source.** Live DOM and computed styles, CI logs for the exact SHA, actual response bodies beat reading files; source is the fallback.
 - **Time-box the hunt.** After ~4 dead-end theories, stop and report what was ruled out. A handoff beats a longer detour.
@@ -18,7 +29,7 @@ description: Use when investigating a bug, failing test, a monitored issue marke
 - **"Fixed" needs runtime evidence, not just a commit.** A fix commit can be undeployed or cover a different path. Before marking a monitored issue fixed, check it stopped firing (last-seen predates the deploy, volume ~0); a still-firing issue stays open.
 - **Red before green.** A bug's reproduction is a failing test. New tests must fail first, then pass; check the fixture actually exercises the branch (vacuous passes have happened).
 
-## Verification standard
+## Verification standard (additions to `superpowers:verification-before-completion`; without it the first bullet is the whole rule)
 Never claim a fix works from static reading alone.
 - **Before declaring work complete**, run the project's typecheck, lint and tests with the commands it documents (CLAUDE.md, README, package scripts, Makefile), never guessed ones. If a check cannot run, say why and what is unverified. Never claim tests pass unless you ran them.
 - **UI changes**: run the Storybook story or dev server and exercise the interaction (filters, search, sorting, pagination, form submit) before saying it's done. Green typecheck and green CI are not sufficient.

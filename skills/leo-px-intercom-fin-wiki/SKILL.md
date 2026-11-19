@@ -1,5 +1,5 @@
 ---
-name: leo-intercom-fin-wiki
+name: leo-px-intercom-fin-wiki
 description: Use when writing or revising Intercom Help Center articles so Plannix's Fin AI agent can auto-answer recurring, self-resolvable support tickets (connection/import errors, login, missing instruments, feature/provider requests) and deflect them from human teams. Covers evidence-based authoring, ticket-vs-bug triage, and the Plannix data-source model.
 allowed-tools:
   - mcp__intercom__search_conversations

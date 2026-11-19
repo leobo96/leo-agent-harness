@@ -14,6 +14,6 @@ Run each command bare, in the foreground, with a long timeout, one at a time —
 
 Also: `git status --porcelain` (dirty?), current branch vs `origin/<branch>`, base is `staging`.
 
-Then dispatch in parallel, Sonnet, read-only: `leo-copy-conformance-reviewer` and `leo-e2e-test-updater` if the diff touches `apps/web` or `packages/fe-common`; `leo-be-guidelines-auditor` if it touches backend paths; `leo-secrets-exposure-reviewer` if it touches `infra/`, env files, auth, API keys or webhooks. Add their verdicts to the table.
+Then dispatch one `leo-reviewer` (Sonnet, read-only); it applies the backend, copy and secrets checklists the diff needs. Add its verdict to the table.
 
 Output a table: step | pass/fail | first failing line (`error TS…`, `Failed:`, `ELIFECYCLE`). If something could not run, say why and what stays unverified. End with the single first fix.

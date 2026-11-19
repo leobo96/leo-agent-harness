@@ -54,11 +54,11 @@ pnpm test <changed paths>                                  # unit
 `e2e/ui` **works** — run the specs covering the change; don't cite it as a gap:
 
 ```bash
-pnpm exec playwright test --config playwright.ui.config.ts --workers=1 \
+pnpm exec playwright test --config playwright.ui.config.ts --workers=<confirmed N> \
   --project=ui-chromium ui/<area>/<spec>.spec.ts
 ```
 
-Always `--workers=1` on this machine. hono-apps vitest must run from that package root.
+The worker count is confirmed with the user before any local Playwright run (default 1 on a dev server; see `leo-testing` → E2E runs). hono-apps vitest must run from that package root.
 
 Prefer a **falsification pass** on each behavioral fix: revert the fix, confirm the new test goes
 RED, restore it. A green suite alone doesn't prove the test detects the bug.

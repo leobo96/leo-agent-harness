@@ -1,6 +1,6 @@
 ---
-name: leo-ship
-description: Use when asked to "ship", "ship it" or "merge and clean up" a PR (also /leo-ship): opens the PR against staging if none exists, runs the local gates, squash-merges, cleans up branch and worktree, back-ports staging to dev, opens the draft promotion PR and documents the work in Linear.
+name: leo-px-ship
+description: Use when asked to "ship", "ship it" or "merge and clean up" a PR (also /leo-px-ship): opens the PR against staging if none exists, runs the local gates, squash-merges, cleans up branch and worktree, back-ports staging to dev, opens the draft promotion PR and documents the work in Linear.
 ---
 
 Ship a **feature** PR end to end. `$ARGUMENTS` = the PR number (or nothing — then
@@ -291,13 +291,13 @@ Squash-merging into `staging` leaves the commit **absent from `dev`**, silently
 diverging the two long-lived branches.
 
 - `staging` → **run the back-port now**, don't just flag it. Invoking this skill is
-  the consent, same as for the merge. Follow `/leo-backport-staging-dev`
-  (`.agents/commands/leo-backport-staging-dev.md`) step by step — it merges ALL of
+  the consent, same as for the merge. Follow `/leo-px-backport-staging-dev`
+  (`.agents/commands/leo-px-backport-staging-dev.md`) step by step — it merges ALL of
   `origin/staging` into `dev` with a real merge commit (never a squash) and pushes.
   - A dirty primary tree is not a stop: the command's step 1 routes the back-port
     through a temporary worktree. It STOPS on a merge conflict or a rejected push.
     Honour those stops: emit `❌ back-port stopped (<reason>) → run
-    /leo-backport-staging-dev manually`. Never resolve a back-port conflict blind.
+    /leo-px-backport-staging-dev manually`. Never resolve a back-port conflict blind.
   - Success → `✅ back-ported staging → dev (N commits, <sha>)`. The count comes from
     `origin/dev..origin/staging`, so it can exceed this PR's one commit — other
     un-back-ported work rides along. When N > 1 say so:
@@ -471,13 +471,13 @@ Checks failed, merge withheld (step 5 stop — no further steps run):
 ✅ opened #3230 "fix(cash): dedupe reconcile events" → dev (draft)
 ❌ checks 11/12 (e2e-ui red) → not merged, fix or confirm override
 
-Next: fix e2e-ui red, then re-run /leo-ship 3230
+Next: fix e2e-ui red, then re-run /leo-px-ship 3230
 ```
 
 Rules:
 - A `❌` line MUST name the cause on the same line — `❌ checks 11/12 (e2e-ui red)`,
   `❌ worktree kept (uncommitted changes)`, `❌ back-port stopped (dirty tree) → run
-  /leo-backport-staging-dev manually`.
+  /leo-px-backport-staging-dev manually`.
 - Dirty non-blocking worktrees get one line naming them:
   `⚠️ 2 worktrees dirty (gen-module, model-ptf-reframe) — not blocking`.
 - Killed dev servers get their own line, only when some were found:
@@ -491,7 +491,7 @@ Rules:
 - **Always end with one `Next:` line** after a blank line: the single most useful
   follow-up, concrete and actionable now. **Never the promotion**: a prod promotion is
   rarely urgent, so it is not a next action. Pick it from this order:
-  1. A `❌` stop → the fix (`Next: fix e2e-ui red, then re-run /leo-ship 3230`).
+  1. A `❌` stop → the fix (`Next: fix e2e-ui red, then re-run /leo-px-ship 3230`).
   2. What this work unblocks or leaves open, if the conversation names one: the next PR
      in a ship order or umbrella, a gated Linear issue, a pending review comment, a
      follow-up PR the developer mentioned, a dirty worktree worth finishing.

@@ -1,5 +1,5 @@
 ---
-name: leo-refactor-wealth-pillar
+name: leo-px-refactor-wealth-pillar
 description: Use when refactoring a Plannix wealth pillar (liabilities, wrappers, real estate, holdings/dossiers, instruments) onto the entity + serializer + thin-repo + handlers shape that cash (pillar 1) and alternatives (pillar 2) established. Covers the target structure, the order that avoids rework, the traps that cost rounds, and the verification gates.
 ---
 

@@ -1,5 +1,5 @@
 ---
-name: leo-plannix-tracking-quality
+name: leo-px-tracking-quality
 description: Use when auditing, planning or implementing Mixpanel tracking for any Plannix feature, or when asked whether a flow's tracking works, scoring tracking quality, or answering product questions (time to completion, drop-off, where users get stuck) from Mixpanel. Covers a tracking plan, implementation, prod QA via the Mixpanel MCP, and a 0-10 scorecard.
 ---
 

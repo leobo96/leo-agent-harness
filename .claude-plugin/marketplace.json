@@ -8,7 +8,7 @@
       "name": "leo",
       "source": "./",
       "description": "Leo's TypeScript coding preferences grouped by technology: always-loaded core, post-edit style checks, and on-demand skills.",
-      "version": "0.1.0"
+      "version": "0.2.1"
     }
   ]
 }

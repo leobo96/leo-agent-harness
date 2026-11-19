@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Prod Sentry triage for plannix-inc. Run by /leo:leo-sentry-triage-prod.
+// Prod Sentry triage for plannix-inc. Run by /leo:leo-px-sentry-triage-prod.
 // Token: ~/.claude/.sentry-triage-token (user token, sntryu_, scopes org:read project:read event:read)
 // Usage: node leo-sentry-triage.mjs [--period 7d] [--all]
 

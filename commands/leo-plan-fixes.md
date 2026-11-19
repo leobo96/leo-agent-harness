@@ -4,7 +4,7 @@ description: Turn the findings already in this conversation (Sentry triage, audi
 
 # Plan fixes (umbrella PR)
 
-Input = the findings already in this conversation (e.g. `/leo:leo-sentry-triage-prod` output, an audit, a review). If there are none, run the matching triage first. **Read-only until Leo approves** — no branch, worktree, PR, or code.
+Input = the findings already in this conversation (e.g. `/leo:leo-px-sentry-triage-prod` output, an audit, a review). If there are none, run the matching triage first. **Read-only until Leo approves** — no branch, worktree, PR, or code.
 
 Umbrella rule: multi-PR work that deploys independently gets one umbrella PR into `staging` plus sub-PRs. "Ship" on a sub-PR = squash it into the umbrella, with no back-port. PRs that must deploy in order get `HOLD` and target `staging` directly.
 

@@ -36,8 +36,17 @@ for file in "$ROOT"/agents/*.md; do
   done < <(sed -n '/^skills:/,/^---/p' "$file" | grep '^  - ' | sed 's/^  - //')
 done; ok
 
+echo "== rename dictionary is fully applied"
+[[ "$(python3 "$ROOT/scripts/leo-apply-renames.py" "$ROOT" --dry-run | tail -1)" == "0 change(s) (dry run)" ]] || bad "scripts/leo-renames.tsv has renames not yet applied in this repo"
+ok
+
+echo "== agents listed in README"
+for file in "$ROOT"/agents/*.md; do
+  grep -q "$(basename "$file" .md)" "$ROOT/README.md" || bad "$(basename "$file" .md): not listed in README"
+done; ok
+
 echo "== repo-neutral orchestrator and git skills"
-for file in "$ROOT/agents/orchestrator.md" "$ROOT/skills/leo-git-and-release-workflow/SKILL.md" "$ROOT/skills/leo-release-sequencing/SKILL.md"; do
+for file in "$ROOT/agents/leo-orchestrator.md" "$ROOT/skills/leo-git-and-release-workflow/SKILL.md" "$ROOT/skills/leo-release-sequencing/SKILL.md"; do
   grep -n -iE 'plannix|apps/web|apps/plannix|staging|origin/dev' "$file" >/dev/null && bad "$(basename "$(dirname "$file")")/$(basename "$file"): repo-specific literal (plannix, apps/web, apps/plannix, staging, origin/dev)"
 done; ok
 
@@ -314,7 +323,7 @@ for file in "$ROOT"/commands/leo-*.md; do
   grep -nE 'memory `[a-z_]+\.md`' "$file" >/dev/null && bad "$base: references a private memory file"
   [[ $FAIL -eq $before ]] && ok
 done
-[[ -f "$ROOT/scripts/leo-sentry-triage.mjs" ]] && grep -q 'CLAUDE_PLUGIN_ROOT}/scripts/leo-sentry-triage.mjs' "$ROOT/commands/leo-sentry-triage-prod.md" && ok || bad "sentry-triage-prod should run the plugin script"
+[[ -f "$ROOT/scripts/leo-sentry-triage.mjs" ]] && grep -q 'CLAUDE_PLUGIN_ROOT}/scripts/leo-sentry-triage.mjs' "$ROOT/commands/leo-px-sentry-triage-prod.md" && ok || bad "sentry-triage-prod should run the plugin script"
 grep -rqE '/Users/|~/\.claude/scripts' "$ROOT"/commands/leo-*.md && bad "commands must not carry personal paths" || ok
 jq -e 'has("extraKnownMarketplaces")' "$ROOT/settings/leo-settings.template.json" >/dev/null && bad "settings template must not carry extraKnownMarketplaces" || ok
 jq -e 'has("env") or has("hooks") or has("pluginConfigs") or (.permissions | has("allow") or has("deny"))' "$ROOT/settings/leo-settings.template.json" >/dev/null && bad "settings template must hold only portable keys" || ok

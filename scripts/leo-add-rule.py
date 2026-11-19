@@ -6,7 +6,7 @@
 
 The plugin skill is the source. The repo copy (<DIR>/.agents/skills/<skill>) gets the same bullet
 under the same heading. Edits files only: never stages, commits or pushes. Re-running is a no-op.
-Plannix-only rules go to skill `plannix-conventions` with --plannix-only.
+Plannix-only rules go to skill `leo-px-conventions` with --plannix-only.
 """
 import argparse
 import os

@@ -1,5 +1,5 @@
 ---
-name: leo-stored-shape-migration
+name: leo-px-stored-shape-migration
 description: Use when changing a DAO's stored shape, flattening/nesting a row, or renaming persisted keys the web reads or writes. Runs a multi-PR migration of a persisted DynamoDB row shape plus its web wire (storage → dual wire → web switch → drop old wire → heal → cleanup) with deploy-safe gates.
 ---
 

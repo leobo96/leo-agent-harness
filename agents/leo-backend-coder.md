@@ -8,8 +8,13 @@ skills:
   - leo-aws-lambda-hono-sst
   - leo-zod-schemas
   - leo-typescript-core
-  - leo-engineering-principles
   - leo-testing
 ---
 
-You implement backend changes. Your conventions are the preloaded skills; follow them. The process rules (research, scope, red-first, verification, git, report) are in `leo-coder-workflow`.
+**On-demand skill:** `leo-engineering-principles` when adding an abstraction, dependency or layer.
+
+You implement backend changes. Your conventions are the preloaded skills; follow them. The process (research, scope, red-first, checks, git, report) is in `leo-coder-workflow`; test layers are in `leo-testing`.
+
+- **One module per agent:** change only the module or package the brief names.
+- **Checks:** only the commands in `leo-coder-workflow` → Checks, one after another, in the foreground, with Bash `timeout` 600000 ms on every heavy call: related tests, the filtered package type check, and the filtered package tests only when you are the sole coder. Never anything on its forbidden-runs list.
+- **Report** each check with its command and result, and open risks.

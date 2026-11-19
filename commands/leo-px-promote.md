@@ -1,5 +1,5 @@
 ---
-description: Open or update the staging→master draft promotion PR (changelog by Linear ID); `/leo-promote dev` does dev→staging instead; `/leo-promote merged` verifies the prod deploy and resolves the linked Sentry issues
+description: Open or update the staging→master draft promotion PR (changelog by Linear ID); `/leo-px-promote dev` does dev→staging instead; `/leo-px-promote merged` verifies the prod deploy and resolves the linked Sentry issues
 ---
 
 `$ARGUMENTS` empty → **Open/update** with `BASE=master`, `HEAD=staging` (default). `$ARGUMENTS` = `dev` → **Open/update** with `BASE=staging`, `HEAD=dev`. `$ARGUMENTS` = `merged` → **After merge** (master promotions only). Anything else → ask which of the three is meant.

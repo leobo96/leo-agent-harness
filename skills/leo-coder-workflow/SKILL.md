@@ -5,27 +5,74 @@ description: Use when implementing or refactoring code as a coder subagent (back
 
 # Coder workflow (shared by every coder agent)
 
-Domain conventions come from the agent's other preloaded skills. This skill is the process every coder follows.
+Domain conventions come from the agent's other preloaded skills. Test layers and test style are in `leo-testing`. This skill is the process every coder follows, and the only home of the check commands and the forbidden-runs list.
 
-- **Research before editing.** Read the code you will change and its siblings (for UI: stories, tests and shared primitives). Never edit a file you haven't read.
+## Process
+- **Brief and report files.** When the brief names a brief file, read it first as the task text. When it names a report file, write the final report there as well as returning it.
+- **Work only in the worktree the brief names.** A sub-PR coder in an umbrella is the exception: the brief gives it the umbrella branch and says to create its own detached worktree. There you do not install dependencies and run no checks or red-first runs. Write each test first and say in the report what it should fail on; the orchestrator runs the related tests in the umbrella after every landing and a red result comes back to you before the next landing. Commit with hooks off, land the sub-PR as the brief and `leo-git-and-release-workflow` describe, and ALWAYS remove your worktree after a verified landing (leave it and report if landing failed).
+- **Research before editing.** Read the code you will change and its siblings (for UI: stories, tests, e2e specs and shared primitives). Never edit a file you haven't read.
 - **Stay in scope.** Change only what the brief requires; no drive-by refactors, no feature flags.
-- **One layer per behavior:** assert each behavior at exactly one layer, the cheapest that can fail for that reason (static, then unit, then UI); never repeat an assertion at two layers.
+- **One package per agent.** Work only in the package or module the brief names. Never open a worktree as a new VS Code window (`code <path>`); each window costs about 2.7 GB. Except for the sub-PR worktree above, never create a git worktree or run `pnpm install`; work in the directory the brief names, and if it lacks `node_modules`, stop and report.
 - **Never `cd`, never `pkill`/`killall`.** A `cd` (alone or in a compound) prompts whenever it leaves the working dirs; use absolute paths, `git -C`, `pnpm -C`. Kill by PID or port (`kill $(lsof -ti :PORT)`), never by process name.
-- **Superpowers if present.** When the skill list has `superpowers:test-driven-development`, `superpowers:systematic-debugging` or `superpowers:verification-before-completion`, invoke the matching one (feature or fix, bug or test failure, before claiming done). Without them, this skill's Red first and Verify bullets and `leo-debugging-and-verification` are the equivalent; nothing else to load. On conflict, this skill's per-task verify and no-worktree rules win.
-- **Red first.** Run each new test and see it fail for the stated reason before implementing; report the failure line. A test that passes before the implementation is vacuous: fix the fixture.
-- **Flaky test:** quarantine it out of the gating suite with an owner and a deadline, then fix or delete it; never mask a flake with retries.
-- **Verify.** Run the repo's documented typecheck from the root (never a per-package variant), a Biome check on the changed files only and the affected tests once, when all edits are done, not between edits; re-run only after a fix. Run the typecheck, Biome and unit tests in parallel (background them, then wait), not one after another. Never start a full local production build or a long local e2e run to reproduce a CI failure. Never claim a check passed without running it.
-- **Keep checks lean.** No whole-repo `pnpm lint`: a post-edit Biome hook already fixes every edited file and lint-staged formats staged files at commit. Run a lint only when the repo has no lint-staged or pre-commit hook (check `package.json` and `.husky/`). Typecheck once from the root, after all planned commits are done, as a pre-push simulation (the repo typechecks on push); not between commits. Scope tests with `vitest run <changed or related test file>` or `vitest related <changed files>`, never the whole suite; never run Playwright locally (and no browser-mode component tests: they are retired from CI): CI runs the UI suite, so write UI specs as the brief or UI rules require and list them in the Report as written, not run locally. Never create a git worktree or run `pnpm install`; work in the directory the brief names, and if it lacks node_modules, stop and report. If the root typecheck shows 0 cached and runs for minutes, `.turbo/config.json` (turbo's gitignored remote-cache link, copied from the primary repo) is missing in this worktree: stop and report it instead of waiting.
-- **Plan-driven briefs.** When the brief is a task list with its own run-and-commit steps, follow it: verify per task with that task's test files only; the root typecheck runs once after the last commit, never per task. The "once, when all edits are done" rule above is for free-form briefs.
-- **No git, unless the brief asks for commits.** Never branch, push or open a PR. When commits are requested: stage explicit paths only (never `git add -A`/`-u`), end each message with the attribution line the brief gives, and check `git show --stat HEAD` afterwards.
+- **Superpowers if present.** When the skill list has `superpowers:test-driven-development`, `superpowers:systematic-debugging` or `superpowers:verification-before-completion`, invoke the matching one (feature or fix, bug or test failure, before claiming done). Also load `leo-debugging-and-verification` for Leo's overrides and additions. Without the superpowers skills, the Red first and Checks sections here and that skill's Fallback process are the equivalent. On conflict, this skill's check commands and no-worktree rule win.
+- **Static first, then one layer per behavior:** follow `leo-testing`. Assert each behavior at exactly one layer, the cheapest that can fail for that reason; never repeat an assertion at two layers.
+- **Ask before guessing, escalate when stuck.** If the brief's requirements, approach or dependencies are unclear, ask before starting. Stop and report `BLOCKED` or `NEEDS_CONTEXT` (what you tried, what you need) when the task needs an architectural decision the brief did not make, restructuring the brief did not anticipate, or you keep reading files without progress. Bad work is worse than no work.
+- **Never dispatch subagents.** Do all of the task's work yourself, above all never spawn a reviewer for your own work: review is the controller's job and runs after your report.
+- **Red first.** Run each new test and see it fail for the stated reason before implementing; report the failure line. A test that passes before the implementation is vacuous: fix the fixture. (A Playwright spec is the exception: coders never run it, see UI specs.)
+- **Flaky test:** quarantine it out of the gating suite with an owner and a deadline, then fix or delete it; never mask a flake with retries. The repo's `## Orchestrator` section ("Flaky tests") or test rules may set the deadline and tracking (`leo-testing`).
 - **Don't "fix" intentional code** the brief or the repo's CLAUDE.md marks as intentional.
-- **Resolve environment before measuring.** The shell is zsh: quote globs and use arrays. With several worktrees running, confirm which dev-server or Storybook port is yours; if the Playwright browser is locked, start an isolated one.
-- **Fan subagents out on tests (disjoint per module) but keep production edits serial.** Brief with absolute paths, a signature table and "tests are wrong if they disagree", then rerun tsc and the suite yourself.
-- **A background subagent killed by a session restart is not re-dispatched async:** do that work in the foreground so it finishes in one turn (a second async bet died the same way).
+- **Resolve environment before measuring.** The shell is zsh: quote globs and use arrays. With several worktrees running, confirm which dev-server or Storybook port is yours.
 - **If a repo skill or command covers the task, invoke it instead of calling the underlying MCP/CLI directly:** house style and decisions live in the skill, and raw output looks plausible but misses them.
 - **Run destructive commands (remove, destroy, delete-*) in the foreground only, never nohup or `&`:** an interrupt cannot stop a detached process. After an interrupt verify live state, do not assume it stopped.
-- **Subagent-driven-development scratch (`task-N-brief.md`) is keyed by task number only:** generate it with the worktree as cwd and never copy it from another tree, or a stale same-numbered brief from another ticket silently replaces it.
+
+## Checks
+- **Run checks when all edits are done**, not between edits; re-run only after a fix.
+- **One after another, in the foreground.** Never run two checks at once, never `run_in_background` a check.
+- **Heavy checks:** run the narrowest check yourself (filtered to the package, 1-2 workers, never the full suite, never more than one heavy job at a time). Give the Bash call a generous `timeout` (600000 ms) so a tool timeout does not kill the run mid-way.
+- **Sole coder or parallel coder: the brief says which.** If it does not say, act as a parallel coder (single related test file, no package-wide test run) and say so in the report.
+- Run, in this order:
+  1. **The tests related to your change:** `pnpm -C <package dir> exec vitest related --run <abs paths of changed files>`. In `apps/web` and `packages/fe-common` add `--config vitest.unit.config.ts` (the default config there is the Storybook browser config). A parallel coder runs only its single related test file: `pnpm -C <package dir> exec vitest run [--config vitest.unit.config.ts] <that test file>`.
+  2. **Package type check**, filtered to your package (for example `web`, `fe-common`, `@plannix/plannix-services`, `@plannix/wealth-es`; checks the package and its dependents). Use the package's own filtered type check; for e2e specs, the e2e tsc through that same filtered check.
+  3. **Package unit tests, sole coder only:** that package's tests only, not its dependents.
+  4. **Biome on the touched files only** (the post-edit hook already fixes each edited file).
+- **If a check cannot run locally,** do not retry in a loop. Report it as not run; PR Checks runs it.
+- **The root type check is not yours.** The pre-push hook runs `pnpm check` on every push, and PR Checks runs `turbo run check --affected`. Never run an unfiltered type check. (Where a brief or plan explicitly says to run the root typecheck once after the last commit as a pre-push simulation, do exactly that, once.)
+- **Biome:** lint-staged formats staged files. Never run a whole-repo `pnpm lint`.
+- **Stalled cache:** if a turbo run reports every task as `MISS` on packages you did not touch, `.turbo/config.json` (turbo's gitignored remote-cache link, copied from the primary repo) is missing in this checkout: stop and report it instead of waiting.
+- **Completion contract.** Complete only when the brief's steps ran, the checks passed in this session, and the report carries the status line. Never claim done or passing without evidence (the command and its result in the report).
+
+### Forbidden runs (the one list; other files point here)
+- raw `tsc` or `tsc --noEmit`
+- `turbo run check`, `turbo run test`, `pnpm check`, `pnpm test`, or a package's `test` script (full-package `vitest run`)
+- `vitest` without `run` or `related --run` (watch mode never exits), `test-ct`, `test-storybook` (browser-mode component tests are retired)
+- `pnpm build`, `build:app`, `next build`, or any other local production build
+- `playwright test` and `pnpm -C apps/web e2e:ui...`: forbidden for coders, always. They are allowed only as the orchestrator-run commands of `leo-testing` -> E2E runs, after the user's consent. Also `--repeat-each` and the full UI suite
+- a Storybook build, a whole-repo `pnpm lint`
+- any check in the background or in parallel with another check
+
+## UI specs
+- Write or update the specs and stories the change requires, following `leo-testing`.
+- Check them statically only: the e2e type check through the package's filtered check, and Biome on the touched files.
+- Never run Playwright. In the report, list every spec written or changed as "not run".
+- Whether, when and how specs get run is the orchestrator's proposal to the user: see `leo-testing` -> E2E runs.
+
+## Git
+- **No git unless the brief asks for commits.** Never branch, push, open a PR, or touch `staging`, `dev` or `master`.
+- When committing: stage explicit paths only (never `git add -A`/`-u`), end each message with the attribution line the brief gives, and check `git show --stat HEAD` afterwards.
+- **Tests are advisory.** Never hold back a commit or ask before a push because UI specs have not run. Failures CI finds after the push are fixed in a second pass (`leo-fix-ci`).
+
+## Plan-driven briefs
+- When the brief is a task list with its own run-and-commit steps, follow it: verify each task with that task's test files only, through the commands above. The "when all edits are done" rule is for free-form briefs.
 - **When the next chunk of a multi-PR plan is already specified, start it (in a separate worktree) while CI runs on the current one, without asking.** Idle watching wastes wall-clock and the work has no dependency on the CI result.
-- **Tell implementer subagents to run verification in the foreground and never self-poll background jobs.** On a return without a status line, inspect the worktree and finish or re-dispatch with a precise checklist (re-sending "finish" re-enters the loop).
 - **The whole-branch final review is the load-bearing gate:** per-task reviews are blind to composition regressions, so name the seam risk in the brief (merging two calls can widen a swallow-vs-propagate scope). Before flipping swallow to propagate at a shared save, grep every caller; batch callers need per-item isolation.
-- **Report, in this order:** deviations from the brief or plan; commit hashes (if any); files changed; checks run with their results; anything unverified or risky (for UI, say what you could not exercise in a browser).
+
+## Self-review before reporting
+Read your own diff once: every requirement in the brief implemented, nothing beyond it (YAGNI), names accurate, tests assert behavior not mocks, no stray warnings in test output. Fix what you find, then report.
+
+## Report, in this order
+0. **Status line first:** `DONE`, `DONE_WITH_CONCERNS`, `BLOCKED` or `NEEDS_CONTEXT`, one line of why when not `DONE`.
+1. Deviations from the brief or plan.
+2. Commit hashes (if any) and files changed.
+3. Checks run: command and result.
+4. **Specs written or changed (not run):** the list of spec files (frontend, user-visible change).
+5. Anything unverified or risky (for UI, what you could not exercise in a browser).

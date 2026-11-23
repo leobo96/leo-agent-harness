@@ -34,6 +34,7 @@ If a role has no name from config, ask once.
 - **One consent = one merge into a shared branch, in the current turn.** On consent wait for green, then squash. Consent from an earlier ship invocation expires once other turns intervene: stop at "CI green, ready to merge" and ask. Never auto-merge from a background CI notification.
 - **A promotion PR is the user's to merge.** Open it as a draft with a ships / risk / what-to-watch body and hand it over; never mark it ready or merge it, even after "safe enough". After the user reports the merge, verify the production deploy.
 - **On a feature branch, "done" means pushed**, not committed; push follow-up commits without asking, new branches and PRs included.
+- **The plugin repo (`leo-coding-preferences`) needs no consent**: when a session changes it, commit only your own edits (stage by explicit path or hunk, leave others' uncommitted changes) and push `main` straight away, never ask first.
 
 ## Rebase and force-push
 - **Bring a feature branch current by rebasing, never by merging the base in.** Merge-brought files pollute the PR file list. Tag a recovery point first; verify with `git log --merges origin/<base>..HEAD` empty and an empty diff against the tag.

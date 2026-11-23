@@ -34,7 +34,7 @@ Assume TypeScript, one folder per module, constructor DI. Detail lives in `refer
 - **One public interface per module** (`XModule`); consumers narrow with `Pick<XModule, ...>`, one dep key per module. No `*Port` subset types.
 - **A module method is a read of state or a `void` mutation, never both.** Projections joining modules, and any DTO built over one module's state, live in composed views.
 - **No static config, env or user identity in a factory's args**; identity rides on the method (except a partition-key repo's constructor state).
-- **Command and query handlers (application layer) are injected with repositories only** (the data access layer): another module's facts and the clock are read-only repositories in `core/repos`, never a service or any other collaborator dep, so the application layer depends on one kind of port.
+- **Command and query handlers (application layer) are injected with repositories only** (the data access layer): another module's facts are read-only repositories in `core/repos`, never a service or any other collaborator dep. The current time is not a dep either: it arrives as `now` on the command or query input, set by the route or endpoint. So the application layer depends on one kind of port.
 - Detail: `references/di-and-module-interfaces.md`.
 - **Removing an aggregate other modules reference emits a domain event; a listener in the referencing module clears the reference.** The remove handler never calls across modules, and the idempotent listener survives redelivery.
 

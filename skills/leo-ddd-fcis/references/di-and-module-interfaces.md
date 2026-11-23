@@ -7,7 +7,7 @@
   - Pure helpers in the same file (predicates, formatters with no deps) stay functions, exported beside the class and unit-tested directly.
   - The entry method is `execute` for a command, `handle` for a query.
 - **One `private readonly deps` parameter property**, never declare-then-assign. Name the type `<ClassName>Deps`, declared above the class. A field derived from inputs (a composite key) stays a separate `private readonly` assigned in the body; that is the one reason for a constructor body.
-- **A handler never takes another handler as a dependency**, nor a factory that builds one. It is injected with repositories only (SKILL.md, DI and module interfaces): other modules' facts and the clock are read-only repos. A command that only looks something up to run a second command is one command: merge them. A query needing another query's result reads it through a composed view method. Tests then fake a one-method interface.
+- **A handler never takes another handler as a dependency**, nor a factory that builds one. It is injected with repositories only (SKILL.md, DI and module interfaces): other modules' facts are read-only repos, and the current time is `now` on the input. A command that only looks something up to run a second command is one command: merge them. A query needing another query's result reads it through a composed view method. Tests then fake a one-method interface.
 
 ## What a module factory may be handed
 Target shape: `createXModule({ db, otherModule: () => ... })`.

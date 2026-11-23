@@ -25,6 +25,7 @@ Assumes TypeScript, React 19 (compiler on), Tailwind, react-hook-form + zod. Det
 - **Never `form.watch()` / `form.formState.*`** (stale under the compiler). Use `useWatch`, `useFormState`, `form.getValues()`.
 - **Style and motion use the project's tokens**, never raw palette/spacing/arbitrary values or literal durations (see `references/design-tokens-and-layout.md`).
 - **Max ~500 lines per component.** Each commented section block is an extraction candidate.
+- **A part split into its own file only for readability is a compound sub-component, not a standalone one:** file `gift-share.slot.tsx`, attached as `GiftShare.Slot = GiftShareSlot` (like `Card.Header`), imported only through its parent, with no story or export of its own.
 
 ## References
 - `references/components.md`: shared primitives, lists/tables/dividers, footers, overlays, formatting, money display.

@@ -27,6 +27,7 @@ Three tiers. Pick the closest match; never split one domain's copy across tiers.
 - **A `play` function only drives a story into a UI state** (open an overlay, advance a step) and never asserts. Tag overlay-opening stories (e.g. `overlay-state`) so they can be listed.
 - **Test behaviors, not renders**: validation gates, conditional visibility; assert the visible result, not geometry or callback spies. One layer per behavior. A routed page's behavior goes in e2e; an existing component test keeps only validation gates and component-only states.
 - **No `title:` in story meta.** Let Storybook auto-title from the file path so the sidebar mirrors the folder tree; a story sits next to the component it renders.
+- **One story per state, at the highest level that shows it.** When a parent's stories already render a child's states (a share section rendering every slot state), the child gets no story; give a child one only for states its parent cannot reach.
 
 ## Review handoff
 - **Showing UI, story links, before/after pairs, bulk screenshots:** `references/review-workflow.md`.

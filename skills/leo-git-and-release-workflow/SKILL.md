@@ -41,6 +41,7 @@ If a role has no name from config, ask once.
 - **Rebase feature branches autonomously, including a PR that went CONFLICTING because its base moved.** Resolve toward the base, audit `git diff --name-only origin/<base> HEAD` for strays, run the full root check, then `--force-with-lease`. Never on shared branches. Stop on an unclear conflict or when the base implements the same behavior differently. In a rebase `ours` is the base.
 - **`git fetch` immediately before any force-push**: the lease compares against your last fetch, so a stale one approves overwriting newer commits. If `merge-base --is-ancestor origin/<branch> HEAD` holds, plain `git push` suffices. Re-fetch after any multi-minute history operation.
 - **After a rerere-assisted rebase**, diff the touched files and grep for duplicated blocks; rerere replays fingerprints, not correctness.
+- **When a pull or rebase brings in changed rules (skills, `CLAUDE.md`, `.claude/rules`, vendored plugin), run a full review of the branch diff against them** (one `leo-reviewer` pass): code written before the rules landed is checked against the new ones, not only the new commits.
 
 ## Git safety
 Worktree/cwd drift and blanket `git add` have caused real accidents (a 206-file mis-push, deleted untracked files).

@@ -34,6 +34,7 @@ Assume TypeScript, one folder per module, constructor DI. Detail lives in `refer
 - **One public interface per module** (`XModule`); consumers narrow with `Pick<XModule, ...>`, one dep key per module. No `*Port` subset types.
 - **A module method is a read of state or a `void` mutation, never both.** Projections joining modules, and any DTO built over one module's state, live in composed views.
 - **No static config, env or user identity in a factory's args**; identity rides on the method (except a partition-key repo's constructor state).
+- **Command and query handlers (application layer) are injected with repositories only** (the data access layer): another module's facts and the clock are read-only repositories in `core/repos`, never a service or any other collaborator dep, so the application layer depends on one kind of port.
 - Detail: `references/di-and-module-interfaces.md`.
 - **Removing an aggregate other modules reference emits a domain event; a listener in the referencing module clears the reference.** The remove handler never calls across modules, and the idempotent listener survives redelivery.
 
@@ -42,6 +43,7 @@ Assume TypeScript, one folder per module, constructor DI. Detail lives in `refer
 - **Every handler is load -> (validate) -> business logic -> save -> (publish).** `load`/`validate` are private; validation is sync over fetched data.
 - **Engines are static classes of pure math**; lookups and mappings are not engines. Return raw domain values; scaling and formatting are presentation.
 - **Per-command folder** `core/commands/<name>/<name>.ch.ts`, one class each; the route switches on the discriminator into named module methods, ending with an exhaustiveness guard.
+- **Name commands and queries as use cases in the product's own words (screaming architecture).** Someone new to the codebase must grasp the processes by reading the `commands/` and `queries/` folder names alone (`buy-gift-pack`, `give-roadmap-to-friend-by-email`), never a CRUD or technical verb (`get`, `handle`, `process`, `update`, `manage`), a storage noun or a page name. Length is fine: 4-5 words (`see-gift-waiting-for-friend`) beat a short name that hides the use case.
 - Detail: `references/cqrs-and-fcis.md`.
 
 ## Before wiring or designing (`references/design-evidence.md`)

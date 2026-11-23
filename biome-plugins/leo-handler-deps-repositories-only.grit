@@ -1,0 +1,9 @@
+language js
+
+or { TsTypeAliasDeclaration(binding_identifier = $name), TsInterfaceDeclaration(id = $name) } as $declaration where {
+  $name <: r".*(?:Command|QueryHandler)Deps\s*",
+  $declaration <: contains TsPropertySignatureTypeMember() as $dependency where {
+    $dependency <: not r"[^:]*:\s*(?:I\w+Repository|\w+Repo)\b.*",
+    register_diagnostic(span = $dependency, message = "[leo] A module handler is injected with repositories only; another module's facts and the clock are read-only repos in core/repos.", severity = "warn")
+  }
+}

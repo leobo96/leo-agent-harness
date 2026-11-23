@@ -31,6 +31,7 @@ Default (no package): get the diff against the base the caller names (else the r
 6. DI: a module factory gets only what it uses; consumers narrow with `Pick`.
 7. `as` casts without an invariant comment, `key: x ?? undefined`, `!x` where `0` or `""` are valid.
 8. For any renamed or removed symbol, grep every source tree (`src/` and `functions/src/`).
+9. Handler deps: open the `*Deps` type of every new or changed command and query handler; flag any member that is not a repository (neighbour, clock, service, module, another handler). `leo-ddd-fcis` → DI and module interfaces.
 
 ## Copy
 1. Added localized copy: a straight `'` inside a sentence where the language uses the typographic one (curly `’` for Italian).

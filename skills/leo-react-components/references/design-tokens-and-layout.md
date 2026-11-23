@@ -4,13 +4,14 @@
 - **Colors come from the project's token set only**, never raw palette values or default-Tailwind hexes. Text hierarchy through tokens (default, secondary, muted, subtle); the disabled step is never for readable text.
 - **Spacing uses the semantic scale** (`gap-xl`, `p-3xl`), never raw numeric utilities (`gap-4`, `p-6`).
 - **Sizing uses named tokens** (`max-w-560p`), never arbitrary values (`max-w-[560px]`).
-- **Text goes through the typography component with a `preset`**, never ad-hoc `size`/`weight` props. `colorScheme` only for semantic overrides (feedback colors, on-accent text on solid fills).
+- **Text goes through the typography component with a `preset`**, never ad-hoc `size`/`weight` props. `colorScheme` only for semantic overrides (feedback colors, on-accent text on solid fills). Title scale: page `title-1` 24, section `title-2` 20, card and list heading `title-3` 16 (there is no `heading` preset); `numeric-*` figures are 600.
 - **Interactive selectors with state use the shared toggle-group or radio-group**, not custom buttons.
 - **Dates**: `date-fns` `format()`, never `toLocaleDateString()`.
 - **Fields match buttons' corner radius.** Input, textarea and field-shaped triggers share the button radius; library primitives default to a larger one, so a new wrapper must override it.
 
 ## Layout
 - **New pages declare their layout wrapper** (e.g. a `getLayout` that supplies the sidebar shell).
+- **Stacked UI blocks always get a gap** (a list then an alert, a card then a card, a form then a note): wrap siblings in a flex/grid container with a spacing token (`gap-xl`, `gap-3xl`), never rely on adjacency or a block's own margin.
 
 ## Motion
 - **Time motion with tokens, never a literal**: `duration-(--duration-*)` / `ease-*` tokens in CSS, shared duration and easing constants in JS animation. Nothing above 280ms in product UI.

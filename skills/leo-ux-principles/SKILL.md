@@ -40,6 +40,7 @@ description: Use when building or reviewing user-facing forms, entity add/edit/r
 - **An `onClick` advance button validates first**: `if (await form.trigger()) onNext()`.
 - **An array-level `.refine` with no field renderer needs a visible error alert** reading `errors.<field>?.message ?? errors.<field>?.root?.message`: array errors land on the array node, not a field. A clickable button that shows nothing is worse than a disabled one.
 - **Never mark progress (ticks, hashes) before the server confirms without a rollback path.** Optimistic-update sequence and error toasts: see skill `leo-react-query-and-forms`.
+- **Form inputs are the `XxxField` components** (`TextField`, `PasswordField`, `NumberField`, `MoneyField`), never a bare `Input` inside `FormField`: they own label, description, error and aria wiring; a gap in one is fixed in the component or logged, not worked around locally.
 
 ## Gated actions and screen composition
 - **A CTA gated on data that may be absent fails safe, never to a plausible-wrong fallback.** Three states: feature off, known generic fallback; on with data, the specific destination; on with data absent, disabled and inert (no navigation, no tracking), plus a loud signal so the gap is observable. Never collapse the last two into `specific ?? fallback`.

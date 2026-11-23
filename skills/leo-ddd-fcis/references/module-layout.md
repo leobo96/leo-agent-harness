@@ -38,7 +38,7 @@ modules/<plural>/
 - **A command file is the kebab-case of its class** (`CancelAllNurtureEmailsCommand` -> `cancel-all-nurture-emails.ch.ts`), never the triggering event. The event is the likeliest thing to change.
 - **Per-command folder** equals the file stem; schema and tests beside it. Helpers shared by several commands go in `core/commands/_shared/`. The discriminated union of all commands lives in `core/commands/<context>-commands.schema.ts`.
 - **The module follows its aggregate.** Name the aggregate for what it is; the module is its plural (`PortfolioProduct` -> `portfolio-products/`, `IPortfolioProductsRepository`). If the names do not pluralise to each other, one is misnamed; fix before the PR.
-- **Tests**: `__tests__/` (never `__test__/`), mirroring the subject (`get-insights.qh.ts` -> `get-insights.qh.test.ts`). Shared fixtures in `__fixtures__/`.
+- **Tests**: `__tests__/` (never `__test__/`), mirroring the subject (`get-insights.qh.ts` -> `get-insights.qh.test.ts`). Shared fixtures, mocks and test-only in-memory repos live in `internal/testing/` (an in-memory repo that production or a prototype's runtime uses stays in `implementations/`).
 
 ## Static data
 - **`core/constants/` holds data only.** A constants file exporting functions with query parameters (`getX(includeInternal)`, `getXBySlug`) is a repo, entity and query in disguise.

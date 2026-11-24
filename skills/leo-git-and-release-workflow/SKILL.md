@@ -29,6 +29,7 @@ If `Base branch` has no value, ask the user once via AskUserQuestion and suggest
 - **Tracker issues from any flow (e.g. a promotion, `leo-px-ship` step 8):** with the Orchestrator section's `Tracker` set, invoke `leo-create-linear-issue` (the Linear flow; with another tracker, follow its equivalent) before the first `save_issue` and write the two-part body (TL;DR, body, `---`, the separator heading in the Issue language); never a collapsible `+++ Agent notes` section, and a bare PR list is not an issue.
 - **Name a workflow only other workflows call** (`workflow_call`, never triggered on its own) with the `ops-` prefix in `.github/workflows`; a step sequence with no jobs, matrix or per-job timeouts is a composite action in `.github/actions` instead, because a reusable workflow cannot live there.
 - **Never wait for CI on a sub-PR into an umbrella:** merge it on the local gates (filtered checks run in the umbrella after landing); full CI runs once, on the umbrella PR.
+- **Work asked "on PR N" lands in PR N's umbrella branch as sub-PRs, never on a parallel umbrella merged in later.** A parallel base inflates the diff and needs a late merge of a stale branch.
 
 ## Consent and pushing
 - **Consent is for shared branches only** (the base branch and, when set, the integration and release branches): merging a PR into one, or pushing to one directly. Feature branches never need it: create, push, open, mark ready, and merge a stacked PR into another feature branch without asking.

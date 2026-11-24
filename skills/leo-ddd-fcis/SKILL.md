@@ -22,6 +22,12 @@ Assume TypeScript, one folder per module, constructor DI. Detail lives in `refer
 - **The serializer is the only row-to-domain converter**, exposing `fromRow` and `toRow` only, both naming every Row field (no spread, no `return entity.toSnapshot()`). `core/` never calls it.
 - **An aggregate is built by its own `static create(...)`** (mints a prefixed id); no `<X>Factory`. Rehydrating goes through the constructor.
 - Detail: `references/aggregates-entities-serializers.md`.
+- **Model an identity-less domain concept as an immutable value object, not a bare primitive.** Equal by value (`equals()`), no id, no setters; a "change" returns a new instance.
+- **A value object validates itself at construction and is never invalid.** A private constructor plus `static create(...)` throws or returns a result on bad input, so no caller re-checks it.
+- **Keep a value object small, single-concept and side-effect free.** Behavior is pure methods on its own data (`add`, `isBefore`, `format`); no I/O, clock, DI or other-module calls, since it must stay trivially testable.
+- **Parse raw input into value objects once, at the boundary (handler or route), and pass the typed object inward.** Core code never takes the primitive again, so validation is not repeated.
+- **A value object crosses the persistence edge only through the serializer** (`toRow` writes its primitive, `fromRow` rehydrates it); `toSnapshot()` and events carry primitives, never VO instances.
+- **Prefer a value object to a free helper function when the logic belongs to one domain concept.** `Instant.plusDays(n)` over `addDays(iso, n)`: the rule then lives with the data and is found by autocomplete; keep a function only for logic spanning several concepts.
 
 ## Repositories
 - **Standard surface is `find` / `list` / `save`.** `find` returns the entity or `undefined`; `list` returns live ones, soft-deleted only on request; every method returns the entity the repo manages.
@@ -38,6 +44,7 @@ Assume TypeScript, one folder per module, constructor DI. Detail lives in `refer
 - **Command and query handlers (application layer) are injected with repositories only** (the data access layer): another module's facts are read-only repositories in `core/repos`, never a service or any other collaborator dep. The current time is not a dep either: it arrives as `now` on the command or query input, set by the route or endpoint. So the application layer depends on one kind of port.
 - Detail: `references/di-and-module-interfaces.md`.
 - **Removing an aggregate other modules reference emits a domain event; a listener in the referencing module clears the reference.** The remove handler never calls across modules, and the idempotent listener survives redelivery.
+- **A side effect on another module (email, analytics, a credit grant) is an event effect or a cron step, not a module dependency.** The command publishes a fact (ids only); keep a read port only when its answer decides the synchronous outcome.
 
 ## CQRS and FCIS
 - **Commands never return data**; data-returning operations are queries with their own handler and route.

@@ -68,6 +68,7 @@ Project rules override these wherever they conflict.
 - **Mention unrelated issues** instead of fixing them.
 - **Don't modify generated files, vendored code, migrations or lockfiles** unless explicitly asked.
 - **After implementing, simplify what you changed** for clarity, preserving behavior exactly.
+- **Before a risky refactor, commit a test that pins the current behavior and passes on the old code, then refactor with it unchanged.** Boundary maths, stored keys and byte-identical output are risky; a copy whose pinned behavior differs from the shared version stays.
 
 ## Conduct
 - **Exploratory questions ("what could/how would/what if") get a chat answer**, no files or commits.

@@ -43,6 +43,20 @@ case "$cmd" in
     if gh pr view $selector --json labels --jq '.labels[].name' 2>/dev/null | grep -qx HOLD; then
       warnings="${warnings}PR ${selector:-for this branch} is labelled HOLD: confirm its deploy gate is met, then remove the label; "
     fi
+    info=$(gh pr view $selector --json number,baseRefName,title,headRefName,files 2>/dev/null)
+    if printf '%s' "$info" | jq -e .number >/dev/null 2>&1; then
+      key=$(printf '%s' "$info" | jq -r '[.title,.headRefName]|join(" ")' | grep -Eio 'DEV-[0-9]+' | head -1)
+      [ -z "$key" ] && warnings="${warnings}no DEV key in the PR title or branch (ask Leo which Linear issue or project it belongs to); "
+      num=$(printf '%s' "$info" | jq -r .number)
+      base=$(printf '%s' "$info" | jq -r .baseRefName)
+      mine=$(printf '%s' "$info" | jq -r '.files[].path' | sort -u)
+      others=$(gh pr list --base "$base" --state open --limit 30 --json number,files 2>/dev/null \
+        | jq -r --argjson n "$num" '.[] | select(.number != $n) | .number as $o | .files[].path | "\(.)\t#\($o)"')
+      if [ -n "$mine" ] && [ -n "$others" ]; then
+        hits=$(printf '%s\n' "$others" | awk -F'\t' 'NR==FNR{m[$0]=1;next} ($1 in m){print $2}' <(printf '%s\n' "$mine") - | sort -u | head -5 | tr '\n' ' ')
+        [ -n "$hits" ] && warnings="${warnings}open PR(s) into ${base} touch the same files: ${hits}(expect a conflict or duplicate work); "
+      fi
+    fi
     ;;
 esac
 

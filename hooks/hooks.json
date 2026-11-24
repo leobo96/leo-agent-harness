@@ -30,6 +30,11 @@
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/leo-check-worktree-deps.sh\"",
             "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/leo-check-staging-behind.sh\"",
+            "timeout": 5
           }
         ]
       }
@@ -81,7 +86,7 @@
           {
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/leo-check-merge-preconditions.sh\"",
-            "timeout": 5
+            "timeout": 20
           },
           {
             "type": "command",

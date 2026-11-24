@@ -247,6 +247,9 @@ mp_hold 'gh pr merge --squash 123' | grep -q "PR 123 is labelled HOLD" && ok || 
 mp_hold 'gh pr merge --squash --body "fix 12" 123' | grep -q "PR 123 is labelled HOLD" && ok || bad "HOLD warning should find the PR after a quoted value flag"
 printf '#!/usr/bin/env bash\nprintf "bug\\n"\n' > "$FAKEBIN/gh"
 check "merge preconditions stay silent on a PR without HOLD" "$(mp_hold 'gh pr merge 123')" ""
+printf '#!/usr/bin/env bash\nif [ "$2" = list ]; then printf "[{\\"number\\":9,\\"files\\":[{\\"path\\":\\"a.ts\\"}]}]"; else printf "{\\"number\\":1,\\"baseRefName\\":\\"staging\\",\\"title\\":\\"x\\",\\"headRefName\\":\\"b\\",\\"files\\":[{\\"path\\":\\"a.ts\\"}]}"; fi\n' > "$FAKEBIN/gh"
+mp_hold 'gh pr merge 1' | grep -q "no DEV key" && ok || bad "merge preconditions should warn when the PR has no DEV key"
+mp_hold 'gh pr merge 1' | grep -q "same files: #9" && ok || bad "merge preconditions should warn on an open PR touching the same files"
 wtc() { echo '{}' | CLAUDE_PROJECT_DIR="$1" bash "$ROOT/scripts/leo-check-worktree-clean.sh" | jq -r '.hookSpecificOutput.additionalContext // ""'; }
 wtc "$HREPO" | grep -q "uncommitted changes" && ok || bad "worktree-clean should report a dirty tree"
 CREPO="$WORK/crepo"; mkdir -p "$CREPO"; git -C "$CREPO" init -q -b main; git -C "$CREPO" -c user.email=t@t -c user.name=t commit -q --allow-empty -m i

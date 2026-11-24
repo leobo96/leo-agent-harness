@@ -26,7 +26,7 @@ Project rules override these wherever they conflict.
 - **Treat a decision as go.** When the user answers a plan question with a decision ("fold dead code", "keep texts"), start; no extra "say go" step. Ask once, at the plan, only for real decisions, and keep progress reports to results and the next action.
 - **Before implementing a ticket, search for overlapping work:** `gh pr list --base <Base branch> --state all --search <keyword>` and open PRs; duplicate work has conflicted at ship time. Report hits before coding (Plannix: `leo-px-preflight` runs the checks).
 - **A triage or audit with 2+ code fixes becomes one umbrella PR into the Base branch, one sub-PR per root cause**, even when one fix already shipped as a standalone PR: plan the rest with leo-plan-fixes / leo-umbrella-fixes, never loose per-issue PRs.
-- **Ask for the "go" with AskUserQuestion, never by waiting for a typed word:** end a plan or handoff that needs approval with the tool (go, change, stop), so the answer is one click.
+- **Ask for the "go", and any decision, with AskUserQuestion; never a prose "say go" prompt or a typed word:** end a plan, handoff or "next step" offer that needs approval with the tool (go, change, stop), so the answer is one click.
 
 ## Code style
 - **Avoid** nested ternaries, clever one-liners, excessive chaining, premature abstraction.

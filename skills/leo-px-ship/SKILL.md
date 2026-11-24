@@ -42,6 +42,7 @@ to an existing one is NOT covered — step 8 asks. Everything else stops and rep
 - Never `git add -A`, never `git stash`.
 - Never read an exit code through a pipe or trailing `echo` — run the command bare
   and read the tool's own exit report.
+- **Resolve the Sentry issues the shipped work fixes yourself (`resolvedInNextRelease`, reason = PR + Linear ID), never leave it as a `Next:` for the user:** the ship is consent, and a repeated prompt costs a turn.
 
 ## 1. Sweep every worktree
 

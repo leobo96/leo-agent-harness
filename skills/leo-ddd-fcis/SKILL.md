@@ -65,6 +65,7 @@ Assume TypeScript, one folder per module, constructor DI. Detail lives in `refer
 - **A mutator never mints randomness.** A token or id a mutation needs is generated in the handler and passed in; only `static create` mints its own id.
 - **No `process.env` in `core/`.** Stage, flags and config are read by the wiring layer or the adapter that needs them (the event publisher stamps the stage), never by a handler, entity or engine.
 - **Every command handler is load a bundle, then a pure decision, then save and publish.** `execute` reads as those three visible steps: all facts are read up front into one bundle, entity/engine/VO methods decide without I/O, then one save and the publish; no read after a decision, no write before validation.
+- **Every query handler is load a bundle, then a pure projection, then return.** All facts are read up front into one bundle and the shaping, filtering and derivation is a pure function over it (no read after a decision, no I/O or logging in the projection); the same shape as a command minus save and publish.
 
 ## Before wiring or designing (`references/design-evidence.md`)
 - **Grep an existing repo's writers and other consumers before wiring it into a new read**; zero consumers means orphaned scaffolding.

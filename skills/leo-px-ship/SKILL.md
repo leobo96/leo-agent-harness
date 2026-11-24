@@ -507,4 +507,4 @@ Rules:
 - Besides the `Next:`/`Then:`/`Opportunity:` lines, the ONLY text allowed outside the checklist is a
   blocked-guard-rail stop (step 1, 2, or 4) or the step-5 checks-failed stop, each a
   single `❌ <reason>` line followed by its `Next:` line.
-- **Prefix the closing lines with an emoji:** `➡️ Next:` and `💡 Opportunity:`, so the follow-up and the promotion offer stand out at a glance; the `Then:` line stays plain.
+- **Prefix the closing lines with an emoji:** `➡️ Next:`, `↪️ Then:` and `💡 Opportunity:`, so the follow-up, the second step and the promotion offer stand out at a glance.

@@ -1,6 +1,6 @@
 ---
 name: leo-react-query-and-forms
-description: Use when writing or reviewing TanStack Query hooks, query/command files, cache keys, mock fixtures for fetched shapes, optimistic mutations, mutation toasts, react-hook-form field naming, or frontend error reporting. Leo's API-layer conventions.
+description: Use when writing or reviewing TanStack Query hooks, query/command files, cache keys, mock fixtures for fetched shapes, optimistic mutations, mutation toasts, react-hook-form field naming, or frontend error reporting. The user's API-layer conventions.
 ---
 
 # React Query API layer, mutations, error reporting

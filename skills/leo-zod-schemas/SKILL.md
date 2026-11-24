@@ -1,6 +1,6 @@
 ---
 name: leo-zod-schemas
-description: Use when writing or reviewing zod schemas for entities, add/edit commands, read models, forms, or repo input types. Leo's Base/Read pair, Required/Clearable/Stated split, nullable vs optional rules.
+description: Use when writing or reviewing zod schemas for entities, add/edit commands, read models, forms, or repo input types. The user's Base/Read pair, Required/Clearable/Stated split, nullable vs optional rules.
 ---
 
 # Zod schema conventions

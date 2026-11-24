@@ -1,6 +1,6 @@
 ---
 name: leo-react-components
-description: Use when writing or reviewing React 19 + TypeScript + Tailwind UI code: components, pages, containers/presentational splits, forms, contexts, module layout, design tokens, layout or motion. Leo's component, page-architecture and styling conventions.
+description: Use when writing or reviewing React 19 + TypeScript + Tailwind UI code: components, pages, containers/presentational splits, forms, contexts, module layout, design tokens, layout or motion. The user's component, page-architecture and styling conventions.
 ---
 
 # React component conventions

@@ -1,6 +1,6 @@
 ---
 name: leo-testing
-description: Use when writing, reviewing or restructuring tests: vitest unit tests, vitest browser-mode component tests over Storybook stories (being retired), Playwright UI/e2e specs, spies and mocks, or choosing which test layer covers a behavior. Leo's result-over-interaction assertion style and layer rules.
+description: Use when writing, reviewing or restructuring tests: vitest unit tests, vitest browser-mode component tests over Storybook stories (being retired), Playwright UI/e2e specs, spies and mocks, or choosing which test layer covers a behavior. The user's result-over-interaction assertion style and layer rules.
 ---
 
 # Testing conventions

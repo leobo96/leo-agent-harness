@@ -1,6 +1,6 @@
 ---
 name: leo-nextjs
-description: Use when writing or reviewing Next.js Pages Router code that touches routing, query params, auth, navigation callbacks, or links between pages. Leo's split between the pages layer and framework-agnostic modules.
+description: Use when writing or reviewing Next.js Pages Router code that touches routing, query params, auth, navigation callbacks, or links between pages. The user's split between the pages layer and framework-agnostic modules.
 ---
 
 # Next.js (Pages Router) conventions

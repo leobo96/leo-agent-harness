@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Blocks force-push or deletion of the repo's long-lived branches (Base/Integration/Release branch keys, plus main/master) and --no-verify (or commit -n) on commit/push (skips the type-check hook).
 . "$(dirname "$0")/leo-lib.sh"
-protected=$(leo_protected_branches)
 input=$(cat)
 cmd=$(printf '%s' "$input" | jq -r '.tool_input.command // empty')
 cwd=$(printf '%s' "$input" | jq -r '.cwd // empty')
@@ -34,6 +33,7 @@ while IFS= read -r line; do
 
   dir=$(printf '%s' "$line" | sed -nE 's/.*git +-C +([^ ]+).*/\1/p')
   dir="${dir:-${cwd:-.}}"
+  protected=$(leo_protected_branches "$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null || printf .)")
 
   positional=()
   skip=0

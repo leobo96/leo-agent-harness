@@ -1,6 +1,6 @@
 ---
 name: leo-ux-principles
-description: Use when building or reviewing user-facing forms, entity add/edit/remove flows, empty states, destructive actions, info callouts, validation and submit buttons, or scroll-spy table-of-contents navigation. Leo's interaction standards that decide WHICH pattern to use.
+description: Use when building or reviewing user-facing forms, entity add/edit/remove flows, empty states, destructive actions, info callouts, validation and submit buttons, or scroll-spy table-of-contents navigation. The user's interaction standards that decide WHICH pattern to use.
 ---
 
 # UX principles

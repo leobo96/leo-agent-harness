@@ -185,13 +185,15 @@ rm -rf "$FPREPO"
 check "pr-create guard blocks a non-draft PR" "$(rc leo-guard-pr-create.sh 'gh pr create --base staging --title x')" "2"
 check "pr-create guard blocks a missing base" "$(rc leo-guard-pr-create.sh 'gh pr create --draft --title x')" "2"
 check "pr-create guard allows a draft PR on staging" "$(rc leo-guard-pr-create.sh 'gh pr create --draft --base staging --title x')" "0"
-PKREPO="$(mktemp -d)"; git -C "$PKREPO" init -q -b main
+PKREPO="$(mktemp -d)"; git -C "$PKREPO" init -q -b main; printf 'Linear: team `DEV`.\n' > "$PKREPO/CLAUDE.md"
 inpk() { (cd "$PKREPO" && cmdin "$1" | bash "$ROOT/scripts/leo-guard-pr-parent-key.sh" 2>/dev/null); }
 check "pr-parent-key guard asks on two DEV keys" "$(inpk 'gh pr edit 1 --body "closes DEV-100, DEV-101"' | jq -r '.hookSpecificOutput.permissionDecision // ""')" "ask"
 check "pr-parent-key guard asks on part-of a key" "$(inpk 'gh pr edit 1 --body "part of DEV-100"' | jq -r '.hookSpecificOutput.permissionDecision // ""')" "ask"
 check "pr-parent-key guard allows one key" "$(inpk 'gh pr edit 1 --body "closes DEV-100"')" ""
 git -C "$PKREPO" checkout -q -b feat/DEV-7
 check "pr-parent-key guard counts the branch key" "$(inpk 'gh pr edit 1 --body "closes DEV-100"' | jq -r '.hookSpecificOutput.permissionDecision // ""')" "ask"
+rm "$PKREPO/CLAUDE.md"
+check "pr-parent-key guard is silent without a configured team key" "$(inpk 'gh pr edit 1 --body "closes DEV-100, DEV-101"')" ""
 rm -rf "$PKREPO"
 pw="playwright"
 check "test-invocation guard blocks watch-mode test-ct" "$(rc leo-guard-test-invocation.sh 'pnpm test-ct')" "2"
@@ -206,6 +208,7 @@ check "aws-stripe guard allows a read with global flags" "$(runs leo-guard-aws-s
 check "aws-stripe guard asks on s3 rm with a flag after the service" "$(decision leo-guard-aws-stripe-destructive.sh 'aws s3 --profile x rm s3://b/k')" "ask"
 check "aws-stripe guard asks on a Stripe live call" "$(decision leo-guard-aws-stripe-destructive.sh 'stripe customers create --live')" "ask"
 check "aws-stripe guard allows a read-only aws call" "$(runs leo-guard-aws-stripe-destructive.sh 'aws sts get-caller-identity')" ""
+export LEO_PROD_HOST_PATTERN='(api|app)\.plannix\.co'
 check "prod-curl-pkill guard asks on a prod write" "$(decision leo-guard-prod-curl-pkill.sh 'curl -X POST https://api.plannix.co/x')" "ask"
 check "prod-curl-pkill guard denies pkill" "$(decision leo-guard-prod-curl-pkill.sh 'pkill node')" "deny"
 check "prod-curl-pkill guard allows a prod GET" "$(runs leo-guard-prod-curl-pkill.sh 'curl https://api.plannix.co/x')" ""
@@ -242,7 +245,7 @@ printf '#!/usr/bin/env bash\nexit 0\n' > "$FAKEBIN/gh"
 check "merge gate allows a merge with green checks" "$(gate_pr 'gh pr merge 1 --squash')" ""
 printf '#!/usr/bin/env bash\nprintf "bug\\nHOLD\\n"\n' > "$FAKEBIN/gh"
 mp_hold() { cmdin "$1" | (cd "$CREPO0" && PATH="$FAKEBIN:$PATH" bash "$ROOT/scripts/leo-check-merge-preconditions.sh") | jq -r '.hookSpecificOutput.additionalContext // ""'; }
-CREPO0="$WORK/crepo0"; mkdir -p "$CREPO0"; git -C "$CREPO0" init -q -b main; git -C "$CREPO0" -c user.email=t@t -c user.name=t commit -q --allow-empty -m i
+CREPO0="$WORK/crepo0"; mkdir -p "$CREPO0"; git -C "$CREPO0" init -q -b main; printf 'Linear: team `DEV`.\n' > "$CREPO0/CLAUDE.md"; git -C "$CREPO0" -c user.email=t@t -c user.name=t commit -q --allow-empty -m i
 mp_hold 'gh pr merge --squash 123' | grep -q "PR 123 is labelled HOLD" && ok || bad "merge preconditions should warn on a HOLD-labelled PR"
 mp_hold 'gh pr merge --squash --body "fix 12" 123' | grep -q "PR 123 is labelled HOLD" && ok || bad "HOLD warning should find the PR after a quoted value flag"
 printf '#!/usr/bin/env bash\nprintf "bug\\n"\n' > "$FAKEBIN/gh"

@@ -58,6 +58,12 @@ Assume TypeScript, one folder per module, constructor DI. Detail lives in `refer
 - Detail: `references/cqrs-and-fcis.md`.
 - **No try/catch in application or domain code: errors propagate and are caught once in the wiring layer (router, listener, cron entry).** The wiring layer maps, reports and isolates per item (one aggregate error), so handlers stay pure and no failure is swallowed in the middle.
 - **A no-op is decided inside the command, not by a pre-check in the effect or route.** The handler returns the `noop` outcome itself, so every caller gets the same guard and the wiring stays a one-line call.
+- **An adapter fetches and maps; a rule over the fetched facts is a pure function in `core/domain`.** What counts as a paid plan or a first-year window is decided there and called by the adapter or view, so it is testable without I/O.
+- **Optimistic-lock retry belongs to the wiring layer.** A handler lets `ConcurrentUpdateError` propagate; listener redelivery or the cron rerun replays the whole load-decide-save.
+- **An expected business refusal is a returned status (`Result` or a string union) that the wiring maps and logs.** A handler throws only for broken invariants and infrastructure failures, and never logs.
+- **A port whose answer depends on time takes `now` as a required parameter.** An adapter never defaults it to the clock, so the answer is reproducible.
+- **A mutator never mints randomness.** A token or id a mutation needs is generated in the handler and passed in; only `static create` mints its own id.
+- **No `process.env` in `core/`.** Stage, flags and config are read by the wiring layer or the adapter that needs them (the event publisher stamps the stage), never by a handler, entity or engine.
 
 ## Before wiring or designing (`references/design-evidence.md`)
 - **Grep an existing repo's writers and other consumers before wiring it into a new read**; zero consumers means orphaned scaffolding.

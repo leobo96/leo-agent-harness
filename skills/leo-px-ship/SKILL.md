@@ -42,7 +42,7 @@ to an existing one is NOT covered — step 8 asks. Everything else stops and rep
 - Never `git add -A`, never `git stash`.
 - Never read an exit code through a pipe or trailing `echo` — run the command bare
   and read the tool's own exit report.
-- **Resolve the Sentry issues the shipped work fixes yourself (`resolvedInNextRelease`, reason = PR + Linear ID), never leave it as a `Next:` for the user:** the ship is consent, and a repeated prompt costs a turn.
+- **Resolve the Sentry issues the shipped work fixes yourself (`resolvedInNextRelease`, reason = PR + Linear ID), never leave it for the user:** the ship is consent, and a repeated prompt costs a turn.
 
 ## 1. Sweep every worktree
 
@@ -409,7 +409,7 @@ Skip when the issue already has a project.
 
 ## Report
 
-**Emit ONLY the checklist below plus a closing `Next:` line — no prose, no preamble, no summary paragraph.** One
+**Emit ONLY the checklist below — no prose, no preamble, no summary paragraph, no closing line.** One
 line per item, `✅` succeeded / `❌` failed, skipped, or owed. Under ~80 chars, detail
 inline.
 
@@ -438,9 +438,6 @@ Base `staging` (back-port ran):
 ✅ back-ported staging → dev (2 commits incl. this PR, 9abc012)
 ✅ opened promotion #3212 staging → master (draft, 3 commits)
 ✅ linear DEV-2971 → project "Cash" (existing) → Released Staging
-
-Next: /ship 3214 (the next PR in the order)
-Opportunity: promotion #3212 (draft, 3 commits) can go now; worth it if #3210 is part of a multi-deploy change
 ```
 
 Umbrella sub-PR (squashed into the umbrella, stacked siblings rebased):
@@ -452,8 +449,6 @@ Umbrella sub-PR (squashed into the umbrella, stacked siblings rebased):
 ✅ rebased 4 stacked sub-PRs onto umbrella (#4552 #4553 #4554 #4555; 0 context-shifted)
 ✅ no back-port owed (umbrella #4550 owes it on landing)
 ✅ linear DEV-3020 (umbrella #4550's issue) ← #4551 linked
-
-Next: /ship 4552
 ```
 
 Step 2 ran (no PR existed):
@@ -471,8 +466,6 @@ Checks failed, merge withheld (step 5 stop — no further steps run):
 ```
 ✅ opened #3230 "fix(cash): dedupe reconcile events" → dev (draft)
 ❌ checks 11/12 (e2e-ui red) → not merged, fix or confirm override
-
-Next: fix e2e-ui red, then re-run /leo-px-ship 3230
 ```
 
 Rules:
@@ -489,22 +482,6 @@ Rules:
   `❌ linear DEV-3013 created, project left unattached (declined)`.
 - The merge line and the back-port line are mandatory whenever the merge happened.
   Other lines appear only for steps that actually ran — never pad.
-- **Always end with one `Next:` line** after a blank line: the single most useful
-  follow-up, concrete and actionable now. **Never the promotion**: a prod promotion is
-  rarely urgent, so it is not a next action. Pick it from this order:
-  1. A `❌` stop → the fix (`Next: fix e2e-ui red, then re-run /leo-px-ship 3230`).
-  2. What this work unblocks or leaves open, if the conversation names one: the next PR
-     in a ship order or umbrella, a gated Linear issue, a pending review comment, a
-     follow-up PR the developer mentioned, a dirty worktree worth finishing.
-  3. Nothing named → `Next: nothing owed — #<n> is shipped`.
-  A second item, if any, goes on a `Then:` line — never more than two.
-- **Promotion is an `Opportunity:` line, not a `Next:`**, and only when the base was
-  `staging` and a promotion PR is open (opened in 7b or already there): after the
-  `Next:`/`Then:` lines, `Opportunity: promotion #<p> (draft, N commits) can go now;
-  worth it if <the work> is part of a multi-deploy change`. Say why it matters when the
-  conversation shows it does (a series with a prod-ordered PR, something gated on prod);
-  otherwise keep the generic wording. Still Leo's call — never ready/merge it.
-- Besides the `Next:`/`Then:`/`Opportunity:` lines, the ONLY text allowed outside the checklist is a
-  blocked-guard-rail stop (step 1, 2, or 4) or the step-5 checks-failed stop, each a
-  single `❌ <reason>` line followed by its `Next:` line.
-- **End the report after the checklist: no `Next:`, `Then:` or `Opportunity:` lines.** The reader asks for the next step when they want it; this overrides every closing-line rule and example above.
+- **End the report after the checklist.** No `Next:`, `Then:` or `Opportunity:` line: the reader asks for the next step
+  when they want it. The ONLY text allowed outside the checklist is a blocked-guard-rail stop (step 1, 2, or 4) or the
+  step-5 checks-failed stop, each a single `❌ <reason>` line.

@@ -21,7 +21,7 @@ Split by deploy, not by file or layer.
 Review size, layer boundaries (backend vs frontend with no deploy dependency), and "cleaner history" are not gates. Merge those into one umbrella.
 
 ## Where it applies
-Repos with backfills, projections, event-sourced writes or schema and persisted-shape changes. A repo without them rarely has a gate: default to one PR.
+Repos with backfills, projections, event-sourced writes or schema and persisted-shape changes. A repo without them rarely has a gate: default to one PR. In any repo, group PRs that can ship in one deploy into one umbrella, and split only at a real deploy gate.
 
 ## In the plan
 State the PR split as a list: each PR, the gate that separates it from the next, or "umbrella" when none.

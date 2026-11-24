@@ -60,6 +60,7 @@ Worktree/cwd drift and blanket `git add` have caused real accidents (a 206-file 
 - **Resolve CI runs by the pushed SHA**, never bare `gh run list` (stale runs): `gh run list --commit $(git rev-parse HEAD)`.
 - **Use the CI wait.** Run the watch in the background and start the next chunk meanwhile, without asking: when the next PR in the series is already specified, begin it in a separate worktree (never on the branch under CI). Otherwise pick ONE concrete task (an open review comment, a dirty worktree, a ticket) and start it. Idle watching wastes wall-clock.
 - **Check CI once at the end of multi-step work.** Per step run local gates and push; a step only CI can verify (workflow file, container tag) is the exception.
+- **A saved test-run or CI preference binds every later run, plan and compaction:** re-read it before any CI dispatch, and fix a plan step that contradicts it. A one-off option choice ("try-and-verify rounds") or a "go" never extends to later waves.
 
 ## Deeper references
 - `references/branches-and-merges.md`: merge shape per branch type, hotfix flow, back-port by merge, landed-branch checks, divergent bases, umbrella PRs, direct pushes of test/CI fixes.

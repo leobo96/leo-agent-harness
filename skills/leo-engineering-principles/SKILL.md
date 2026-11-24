@@ -81,6 +81,7 @@ Project rules override these wherever they conflict.
 ## Learnings capture
 - **Never proactively suggest `check-learnings`**; run it only when asked by name.
 - **Offer `/guidelines-opportunity` instead**, in one line at the end of the turn, when a correction looks like a convention a future PR could break the same way (most often a refactor asked for after a PR is open). Skip one-off preferences and anything the linter or type-checker already enforces.
+- **When a rule is added in a session about another task, ask via AskUserQuestion whether to fold it into that task's PR**, since the rule edit lands uncommitted in the repo copy and otherwise ships separately or gets forgotten.
 
 ## Project-specific defaults (Plannix; apply only in that repo)
 - **Zod: `.nullable()` for optional DB-backed fields**, not `.nullish()`, unless asked.

@@ -266,7 +266,7 @@ for hook in leo-guard-force-push leo-guard-aws-stripe-destructive leo-guard-line
 done
 for hook in leo-guard-pr-create leo-guard-pr-parent-key leo-guard-prod-curl-pkill leo-guard-test-invocation; do
   [[ -f "$ROOT/scripts/$hook.sh" ]] && ok || bad "scripts/$hook.sh should ship in the plugin"
-  grep -q "$hook" "$ROOT/hooks/hooks.json" && bad "hooks.json should not register $hook" || ok
+  grep -q "$hook" "$ROOT/hooks/hooks.json" && ok || bad "hooks.json should register $hook"
 done
 jq -e '.hooks.SessionStart' "$ROOT/hooks/hooks.json" >/dev/null && ok || bad "hooks.json should register session hooks"
 while read -r hookcmd; do

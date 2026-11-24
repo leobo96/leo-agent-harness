@@ -21,6 +21,17 @@ import time
 
 PLUGIN = os.environ.get("CLAUDE_PLUGIN_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
+def _vendored_duplicate():
+    if "/.agents/plugins/leo/" not in os.path.abspath(__file__):
+        return False
+    try:
+        cfg = os.path.join(os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude"), "settings.json")
+        plugins = json.load(open(cfg)).get("enabledPlugins") or {}
+        return any(k.startswith("leo@") and v for k, v in plugins.items())
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
 SKIP_DIRS = ("node_modules", ".git", "dist", ".next", "build", ".turbo")
 RUN_TIMEOUT_SECONDS = 20
 SESSION_RUN_TIMEOUT_SECONDS = 4
@@ -221,4 +232,6 @@ def list_missing():
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] in (["session"], ["gate"]) and _vendored_duplicate():
+        sys.exit(0)
     {"session": session, "gate": gate, "list": list_missing}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: sys.exit("usage: leo-prereqs.py session|gate"))()

@@ -29,3 +29,10 @@ leo_linear_key() {
   fi
   printf '%s' "$key"
 }
+# leo_skip_vendored_dup "$0": a repo that vendors the plugin wires the same hooks as the enabled plugin, so each would fire twice.
+# The vendored copy (path contains /.agents/plugins/leo/) steps aside when the user has the plugin enabled; the plugin's own copy runs.
+leo_skip_vendored_dup() {
+  case "$1" in */.agents/plugins/leo/*) ;; *) return 0 ;; esac
+  jq -e '[.enabledPlugins // {} | to_entries[] | select(.key | startswith("leo@")) | .value] | any' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json" >/dev/null 2>&1 && exit 0
+  return 0
+}

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+. "$(dirname "$0")/leo-lib.sh"; leo_skip_vendored_dup "$0"
 # PostToolUse hook: grep-level checks for TS-core preferences on the edited file.
 # Heuristic and best-effort; Biome is the proper home for the casts/naming rules.
 

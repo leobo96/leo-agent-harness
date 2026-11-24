@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+. "$(dirname "$0")/leo-lib.sh"; leo_skip_vendored_dup "$0"
 # Worktrees hold huge node_modules; a foreground recursive delete times out. Require the background form.
 cmd=$(jq -r '.tool_input.command // empty')
 unquoted=$(printf '%s' "$cmd" | sed -E "s/'[^']*'//g; s/\"[^\"]*\"//g")

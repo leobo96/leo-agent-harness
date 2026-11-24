@@ -168,7 +168,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PostToolUse\",\"additionalContext\":\"Plan just approved. Per Leo'\"'\"'s standing rule, COMPACT THE SESSION before starting execution. Stop now, tell Leo to run /compact, and only begin implementing the plan after context is compacted.\"}}'",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/leo-plan-compact-reminder.sh\"",
             "timeout": 5
           }
         ]

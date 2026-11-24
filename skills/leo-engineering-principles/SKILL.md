@@ -23,6 +23,7 @@ Project rules override these wherever they conflict.
 - **Refactors stay inside the modules the current PR or ticket touches.** No codebase-wide extension unless asked.
 - **Group PRs of one change that can deploy together under one umbrella branch**: sub-PRs squash into it and it ships to staging once (open the umbrella PR when its first sub-PR lands, GitHub refuses one with no commits); split into separate ships only where a deploy gate sits between them (a migration or backfill that must run on staging and prod first), and label gated PRs `HOLD` naming the gate. One umbrella per deployable unit when work spans several PRs; skip the umbrella when the unit is a single PR. **Test every adjacent pair of planned PRs when you write the plan's PR split:** does B need A deployed to prod, a migration or backfill at 0 left, or a soak window first? Only a yes justifies a separate ship, and you name that gate next to the split. No gate means the same umbrella (stacked sub-PRs, e.g. an additive read path plus the engine change that feeds it). Never default to one PR per step.
 - **Treat a decision as go.** When the user answers a plan question with a decision ("fold dead code", "keep texts"), start; no extra "say go" step. Ask once, at the plan, only for real decisions, and keep progress reports to results and the next action.
+- **Before implementing a ticket, search for overlapping work:** `gh pr list --base staging --state all --search <keyword>` and open PRs; duplicate work has conflicted at ship time. Report hits before coding.
 
 ## Code style
 - **Avoid** nested ternaries, clever one-liners, excessive chaining, premature abstraction.
@@ -69,6 +70,8 @@ Project rules override these wherever they conflict.
 - **Leo's decisions go through the question tool** (options, recommended first), not prose.
 - **Name defects you notice in WIP edits**; never bury them.
 - **Be proactive on the next obvious step of an agreed task** (check the deploy or CI, run the dry run, continue the pipeline, verify a merged promotion's deploy and resolve its Sentry issues); never end a turn asking Leo to say "promote merged" or "ship". Stop only for destructive or outward-facing actions not already authorized, and ask through the question tool, never prose, whenever a decision is Leo's.
+- **Take odd wording literally:** an instruction that looks like a typo ("dev->staging") is a question to confirm through the question tool, never silently reinterpreted or skipped.
+- **Bulk tracker changes (Linear moves, restructures):** restate the exact filter (cycle, status, parent state, project) and show a dry-run table of every issue and its destination; write nothing until Leo approves the table.
 
 ## References
 - `references/change-safety-and-refactoring.md`: scoped cleanups, copy-rename scope, not softening signals, async-gate evidence, refactor plan/step workflow, AST codemods.

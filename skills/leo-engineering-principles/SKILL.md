@@ -14,7 +14,6 @@ Project rules override these wherever they conflict.
 - **Small fix or larger subsystem?** If a request could mean either, ask before building the larger one.
 - **A temp worktree is set up in the creating command:** `git worktree add <path> <ref>`, then the repo's install (`Package manager`, offline, frozen lockfile) in it and copy `.turbo/config.json`, before any commit or push. The pre-push hook runs the root `Typecheck command`, which fails with TS2307 in a bare worktree.
 - **Be proactive: do the obvious next step instead of asking to be told.** Check CI, read the result, fix a red you own, run the back-port and clean up the worktree without waiting for "check" or "ship"; ask only for decisions that are the user's and for destructive or outward-facing actions. The user stops you if wrong.
-- **A needed decision or go is asked with AskUserQuestion, never a prose "say go" prompt:** the user answers from options instead of typing, including for "next step" offers.
 - **Ask every decision with AskUserQuestion, including "which next" at the end of a report, never as a prose question:** the answer is then one click and nothing is lost in text.
 
 ## Plan before code

@@ -14,8 +14,10 @@ echo "$COMMAND" | grep -qE 'push[^|]*(--delete|--prune|[[:space:]]:)' && exit 0
 PROJECT_DIR="$(git rev-parse --show-toplevel 2>/dev/null || echo "${CLAUDE_PROJECT_DIR}")"
 [ -z "$PROJECT_DIR" ] && exit 0
 
-# Only repos that define a root `check` script (e.g. `pnpm check`) opt in.
-jq -e '.scripts.check' "$PROJECT_DIR/package.json" >/dev/null 2>&1 || exit 0
+# Only repos with a typecheck command opt in: Orchestrator `Typecheck command`, else a root `check` script in package.json.
+. "$(dirname "$0")/leo-lib.sh"
+TYPECHECK_CMD=$(leo_typecheck_cmd "$PROJECT_DIR")
+[ -n "$TYPECHECK_CMD" ] || exit 0
 
 # A tree that already passed needs no re-check; only trusted when tracked files match HEAD.
 PASSED_FILE="$(cd "$PROJECT_DIR" && cd "$(git rev-parse --git-common-dir)" && pwd)/pre-push-typecheck-passed"
@@ -31,15 +33,15 @@ fi
 
 echo "🔍 [leo] Running type check before push..." >&2
 
-# Repo-root `pnpm check` runs all packages through turbo — unchanged packages hit the cache.
+# The repo-root check runs all packages (a turbo setup caches unchanged ones).
 CHECK_STATUS=0
-CHECK_OUTPUT=$(cd "$PROJECT_DIR" && pnpm check 2>&1) || CHECK_STATUS=$?
+CHECK_OUTPUT=$(cd "$PROJECT_DIR" && eval "$TYPECHECK_CMD" 2>&1) || CHECK_STATUS=$?
 if [ "$CHECK_STATUS" -ne 0 ]; then
   # Non-TS failures (missing install, ELIFECYCLE, turbo crash) print no `error TS`; show the output tail instead.
   ERRORS=$(printf '%s\n' "$CHECK_OUTPUT" | grep "error TS" | head -5)
   [ -z "$ERRORS" ] && ERRORS=$(printf '%s\n' "$CHECK_OUTPUT" | tail -n 5)
   # Use jq to build valid JSON — TS errors routinely contain quote chars that break a raw heredoc.
-  jq -nc --arg errors "$ERRORS" '{decision:"block",reason:("[leo] `pnpm check` FAILED — fix before pushing:\n" + $errors)}'
+  jq -nc --arg errors "$ERRORS" --arg cmd "$TYPECHECK_CMD" '{decision:"block",reason:("[leo] `" + $cmd + "` FAILED — fix before pushing:\n" + $errors)}'
   exit 0
 fi
 

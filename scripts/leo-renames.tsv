@@ -35,3 +35,5 @@ command	cfn-export-removal	leo-px-cfn-export-removal	slash
 command	ci-wait	leo-ci-wait	slash
 command	pr-body-check	leo-pr-body-check	slash
 command	pre-pr	leo-pre-pr	slash
+script	leo-check-staging-behind	leo-check-base-behind	word
+script	leo-guard-linear-released-prod	leo-guard-tracker-status	word

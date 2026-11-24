@@ -12,7 +12,7 @@ Details in `references/`; read the one matching the file you touch.
 - **Wrap every handler in the shared observability wrapper**; it owns env vars, auth, body/query validation, response formatting and error reporting.
 - **No try/catch around repo calls.** Optional reads use `find()` (returns `undefined` on a miss); the wrapper reports errors.
 - **Static error messages, data in the context object**: `throw new InternalError("Order not found", { orderId })`.
-- **Log through an injected `Logger` port**, never `console.warn` or the vendor SDK in domain/route code. Only two files import the error-reporting SDK: the logger adapter and the runtime init/wrapper. Scripts, CLIs and seed tools (`scripts/` and similar) are exempt: console output is their interface, so scope them out of the console rule in the lint config instead of suppressing line by line. Debug and trace chatter is deleted, not logged: a Sentry-backed `Logger` turns every call into an event, so inject a logger only for anomalies (warnings and errors) worth an alert.
+- **Log through an injected `Logger` port**, never `console.warn` or the vendor SDK in domain/route code. Only two files import the error-reporting SDK: the logger adapter and the runtime init/wrapper. Scripts, CLIs and seed tools (`scripts/` and similar) are exempt: console output is their interface, so scope them out of the console rule in the lint config instead of suppressing line by line. Debug and trace chatter is deleted, not logged: an error-monitoring-backed (e.g. Sentry) `Logger` turns every call into an event, so inject a logger only for anomalies (warnings and errors) worth an alert.
 - **`level` = should a human look?** `warning` is a genuine anomaly; a legitimate outcome is `info`.
 - **No per-iteration logs. One aggregate log per loop**, after it, with `extra: { failures }`. Only exemption: a loop over a fixed source-declared array.
 
@@ -57,4 +57,4 @@ Details in `references/`; read the one matching the file you touch.
 
 ## Type check
 - **Run the repo-root check, never per-package filters**: a filtered run silently misses sibling packages (e.g. the Lambda glue, which has its own tsconfig).
-- **After changing a cross-package contract (schema, engine input, exported type), force a fresh run** (`TURBO_FORCE=true pnpm check`): a cached consumer package stays green while failing against the new type.
+- **After changing a cross-package contract (schema, engine input, exported type), force a fresh run** (`TURBO_FORCE=true` plus the `Typecheck command`): a cached consumer package stays green while failing against the new type.

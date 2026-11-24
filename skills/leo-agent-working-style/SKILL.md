@@ -20,8 +20,8 @@ description: Use when spawning subagents, fanning out parallel work, scoping a l
 
 ## Working with requests
 - **Never change a stated requirement unilaterally**, including an answer just picked in a question. If blocked, stop and put the concrete obstacle to the user with real options; "a function can't call a hook" means convert it.
-- **Don't ask for confirmation the harness would auto-approve in bypass mode** (running a command, writing or installing a file, picking among independent targets). Ask only for real ambiguity, destructive or outward actions, and the explicit gates (5-bullet plan then "go", merge or push to a shared branch (`dev`, `staging`, `master`), report-then-wait on bugs).
-- **Avoid the commands that still prompt in bypass mode:** no `cd` (use absolute paths, `git -C`, `pnpm -C`) and no `pkill`/`killall` (kill by PID or port; the guard hook denies it).
+- **Don't ask for confirmation the harness would auto-approve in bypass mode** (running a command, writing or installing a file, picking among independent targets). Ask only for real ambiguity, destructive or outward actions, and the explicit gates (5-bullet plan then "go", merge or push to a shared branch (the Base, Integration and Release branches), report-then-wait on bugs).
+- **Avoid the commands that still prompt in bypass mode:** no `cd` (use absolute paths, `git -C`, `pnpm -C` or the Package manager's equivalent) and no `pkill`/`killall` (kill by PID or port; the guard hook denies it).
 - **Put decisions to the user via the question tool** when one is available: up to 4 per call, recommended option first with its trade-off. Verifiable facts are checked, not asked. In a headless or non-interactive run there is no one to ask: list the ambiguity under OPEN_QUESTIONS in the final reply and continue on the stated default.
 - **Resolve ambiguous referents from evidence.** With 2+ candidate files, run `git status --porcelain` on the dir and name the file back before touching anything; "not committed" points at the untracked one.
 - **For a topic spanning subsystems, read the plan or doc named in the request before choosing a target**; a truncated `ls` can hide it.
@@ -46,11 +46,11 @@ description: Use when spawning subagents, fanning out parallel work, scoping a l
 - **Absolute paths**: cwd resets between Bash calls.
 - **Several worktree sessions run at once.** Confirm which Storybook/dev-server port belongs to THIS worktree before measuring anything.
 - **The Playwright MCP browser may be locked by another session**; if so, start an isolated browser instance.
-- **Sentry API auth** uses a personal user token stored outside the repo (read-only scopes: org, project, event). Never use build-plugin or org-level tokens.
+- **Error-monitoring API auth (e.g. Sentry)** uses a personal user token stored outside the repo (read-only scopes: org, project, event). Never use build-plugin or org-level tokens.
 - **Install skills and plugins at user level** unless told project level. For skill discovery run `npx skills find <query>` instead of listing already-loaded skills.
 
 ## Disabled plugin skills
-- **Sentry, Vercel, Slack and PostHog plugins are off**; their MCP tools come from claude.ai connectors. When a task needs one of their workflows, open the plugin-skills index kept in the user's Claude config dir and read the matching SKILL.md.
+- **Some plugins may be off (e.g. Sentry, Vercel, Slack, PostHog)**; their MCP tools come from claude.ai connectors. When a task needs one of their workflows, open the plugin-skills index kept in the user's Claude config dir and read the matching SKILL.md.
 
 ## Deeper references
 - `references/subagents.md`: briefing and verifying subagents, async vs foreground, fan-out limits, final whole-branch review.

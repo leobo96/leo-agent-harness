@@ -1,6 +1,6 @@
 ---
 name: leo-engineering-principles
-description: Use when planning or starting a feature or refactor, writing a plan or PR description, designing classes or layers, deciding whether to add an abstraction, dependency, flag or config option, or when a correction suggests a convention worth recording. Leo's working agreement, OOP/architecture, simplicity and surgical-change rules.
+description: Use when planning or starting a feature or refactor, writing a plan or PR description, designing classes or layers, deciding whether to add an abstraction, dependency, flag or config option, or when a correction suggests a convention worth recording. The user's working agreement, OOP/architecture, simplicity and surgical-change rules.
 ---
 
 # Engineering principles
@@ -12,19 +12,19 @@ Project rules override these wherever they conflict.
 - **State the definition of done before implementing.**
 - **Features get tests** for the requested behavior and important edge cases.
 - **Small fix or larger subsystem?** If a request could mean either, ask before building the larger one.
-- **A temp worktree is set up in the creating command:** `git worktree add <path> <ref> && pnpm -C <path> install --offline --frozen-lockfile`, then copy `.turbo/config.json`, before any commit or push. The pre-push hook runs a root `pnpm check`, which fails with TS2307 in a bare worktree.
+- **A temp worktree is set up in the creating command:** `git worktree add <path> <ref>`, then the repo's install (`Package manager`, offline, frozen lockfile) in it and copy `.turbo/config.json`, before any commit or push. The pre-push hook runs the root `Typecheck command`, which fails with TS2307 in a bare worktree.
 - **Be proactive: do the obvious next step instead of asking to be told.** Check CI, read the result, fix a red you own, run the back-port and clean up the worktree without waiting for "check" or "ship"; ask only for decisions that are the user's and for destructive or outward-facing actions. The user stops you if wrong.
 
 ## Plan before code
-- **Give a 5-bullet plan, then wait for "go"**: scope (which modules), architecture choice plus 1 alternative, whether behavior changes, tests to add, PR split. No code until Leo says go. Small = one module, at most 3 files, no new abstraction, dependency, schema, persisted shape or infra change: state a one-line plan and proceed.
+- **Give a 5-bullet plan, then wait for "go"**: scope (which modules), architecture choice plus 1 alternative, whether behavior changes, tests to add, PR split. No code until the user says go. Small = one module, at most 3 files, no new abstraction, dependency, schema, persisted shape or infra change: state a one-line plan and proceed.
 - **Checkpoint ticket work in `.claude/handoff/<ticket>.md`** in the primary repo (never a worktree that cleanup deletes): done so far, open PRs/branches/worktrees, open design questions, an exact next-step kickoff prompt. Update after each PR.
 - **No feature flags, rollout gates or config toggles unless explicitly asked.** Default to YAGNI; ship the change directly.
 - **Refactors don't change behavior**; tests pass before and after. A worthwhile behavior change is proposed separately, never committed inside the refactor.
 - **Refactors stay inside the modules the current PR or ticket touches.** No codebase-wide extension unless asked.
-- **Group PRs of one change that can deploy together under one umbrella branch**: sub-PRs squash into it and it ships to staging once (open the umbrella PR when its first sub-PR lands, GitHub refuses one with no commits); split into separate ships only where a deploy gate sits between them (a migration or backfill that must run on staging and prod first), and label gated PRs `HOLD` naming the gate. One umbrella per deployable unit when work spans several PRs; skip the umbrella when the unit is a single PR. **Test every adjacent pair of planned PRs when you write the plan's PR split:** does B need A deployed to prod, a migration or backfill at 0 left, or a soak window first? Only a yes justifies a separate ship, and you name that gate next to the split. No gate means the same umbrella (stacked sub-PRs, e.g. an additive read path plus the engine change that feeds it). Never default to one PR per step.
+- **Group PRs of one change that can deploy together under one umbrella branch**: sub-PRs squash into it and it ships to the Base branch once (open the umbrella PR when its first sub-PR lands, GitHub refuses one with no commits); split into separate ships only where a deploy gate sits between them (a migration or backfill that must run on a non-prod environment and prod first), and label gated PRs `HOLD` naming the gate. One umbrella per deployable unit when work spans several PRs; skip the umbrella when the unit is a single PR. **Test every adjacent pair of planned PRs when you write the plan's PR split:** does B need A deployed to prod, a migration or backfill at 0 left, or a soak window first? Only a yes justifies a separate ship, and you name that gate next to the split. No gate means the same umbrella (stacked sub-PRs, e.g. an additive read path plus the engine change that feeds it). Never default to one PR per step.
 - **Treat a decision as go.** When the user answers a plan question with a decision ("fold dead code", "keep texts"), start; no extra "say go" step. Ask once, at the plan, only for real decisions, and keep progress reports to results and the next action.
-- **Before implementing a ticket, search for overlapping work:** `gh pr list --base staging --state all --search <keyword>` and open PRs; duplicate work has conflicted at ship time. Report hits before coding (`leo-px-preflight` runs the checks).
-- **A triage or audit with 2+ code fixes becomes one umbrella PR into staging, one sub-PR per root cause**, even when one fix already shipped as a standalone PR: plan the rest with leo-plan-fixes / leo-umbrella-fixes, never loose per-issue PRs.
+- **Before implementing a ticket, search for overlapping work:** `gh pr list --base <Base branch> --state all --search <keyword>` and open PRs; duplicate work has conflicted at ship time. Report hits before coding (Plannix: `leo-px-preflight` runs the checks).
+- **A triage or audit with 2+ code fixes becomes one umbrella PR into the Base branch, one sub-PR per root cause**, even when one fix already shipped as a standalone PR: plan the rest with leo-plan-fixes / leo-umbrella-fixes, never loose per-issue PRs.
 
 ## Code style
 - **Avoid** nested ternaries, clever one-liners, excessive chaining, premature abstraction.
@@ -68,11 +68,11 @@ Project rules override these wherever they conflict.
 ## Conduct
 - **Exploratory questions ("what could/how would/what if") get a chat answer**, no files or commits.
 - **Never change a stated requirement without consent**; if blocked, ask with real options.
-- **Leo's decisions go through the question tool** (options, recommended first), not prose.
+- **The user's decisions go through the question tool** (options, recommended first), not prose.
 - **Name defects you notice in WIP edits**; never bury them.
-- **Be proactive on the next obvious step of an agreed task** (check the deploy or CI, run the dry run, continue the pipeline, verify a merged promotion's deploy and resolve its Sentry issues); never end a turn asking Leo to say "promote merged" or "ship". Stop only for destructive or outward-facing actions not already authorized, and ask through the question tool, never prose, whenever a decision is Leo's.
-- **Take odd wording literally:** an instruction that looks like a typo ("dev->staging") is a question to confirm through the question tool, never silently reinterpreted or skipped.
-- **Bulk tracker changes (Linear moves, restructures):** restate the exact filter (cycle, status, parent state, project) and show a dry-run table of every issue and its destination; write nothing until Leo approves the table.
+- **Be proactive on the next obvious step of an agreed task** (check the deploy or CI, run the dry run, continue the pipeline, when the Orchestrator section sets a Release branch, verify a merged promotion's deploy and resolve its error-monitoring issues); never end a turn asking the user to say "promote merged" or "ship". Stop only for destructive or outward-facing actions not already authorized, and ask through the question tool, never prose, whenever a decision is the user's.
+- **Take odd wording literally:** an instruction that looks like a typo (an odd branch pair) is a question to confirm through the question tool, never silently reinterpreted or skipped.
+- **Bulk tracker changes (moves, restructures in the `Tracker`):** restate the exact filter (cycle, status, parent state, project) and show a dry-run table of every issue and its destination; write nothing until the user approves the table.
 
 ## References
 - `references/change-safety-and-refactoring.md`: scoped cleanups, copy-rename scope, not softening signals, async-gate evidence, refactor plan/step workflow, AST codemods.
@@ -83,11 +83,4 @@ Project rules override these wherever they conflict.
 - **Offer `/guidelines-opportunity` instead**, in one line at the end of the turn, when a correction looks like a convention a future PR could break the same way (most often a refactor asked for after a PR is open). Skip one-off preferences and anything the linter or type-checker already enforces.
 - **When a rule is added in a session about another task, ask via AskUserQuestion whether to fold it into that task's PR**, since the rule edit lands uncommitted in the repo copy and otherwise ships separately or gets forgotten.
 
-## Project-specific defaults (Plannix; apply only in that repo)
-- **Zod: `.nullable()` for optional DB-backed fields**, not `.nullish()`, unless asked.
-- **Preserve wire contracts when refactoring types**; a wire-shape change needs explicit sign-off.
-- **Inside a module import via internal relative paths**, never the module's own barrel (`index.ts`): self-imports create cycles.
-- **Scaffolding and refactors keep files inside the target module folder** unless approved otherwise.
-- **Construct repos, clients and config inside the module**; expose sealed catalog facades, not raw DI tokens.
-- **Pre-push hook fails with hundreds of unrelated Zod type errors?** Suspect duplicate zod versions in the local pnpm store: `pnpm store prune && pnpm install` before investigating code.
-- **Specs: `.docs/spec/DEV-<n>-spec.md` only, never a plan file there; Italian prose, English identifiers, guesses "ipotesi", human calls "DECISIONE", under ~150 lines.** Deliver spec and plan to Linear as two documents on the issue ("Spec DEV-<n>", "Piano DEV-<n>"), not as comments or description edits.
+Repo-specific defaults (module imports, schema nullability, spec location) live in the repo's conventions skill (the Orchestrator `Conventions skill` key).

@@ -7,7 +7,7 @@ description: Use when planning, executing, reviewing or finishing a non-trivial 
 
 The `superpowers` plugin is a recommended companion of `leo`, not a hard dependency: the plugin manifest cannot declare an optional dependency, and a hard one would disable `leo` whenever `superpowers` is off. This skill is the fallback.
 
-**Rule:** for each step below, if the matching `superpowers:*` skill is in the skill list, invoke it and ignore the stand-in. If it is not, use the stand-in. Leo's rules win on any conflict, with or without superpowers (5-bullet plan and "go" gate, no per-task typecheck, coders never create worktrees, consent only for shared branches).
+**Rule:** for each step below, if the matching `superpowers:*` skill is in the skill list, invoke it and ignore the stand-in. If it is not, use the stand-in. the user's rules win on any conflict, with or without superpowers (5-bullet plan and "go" gate, no per-task typecheck, coders never create worktrees, consent only for shared branches).
 
 ## Coverage map
 
@@ -93,8 +93,8 @@ The user's Agent budget answer (orchestrator) decides between inline (3b) and su
 
 1. Confirm the filtered type checks and the affected tests passed in this session.
 2. On a feature branch, "done" means pushed. Open the PR as a draft against the right base (verify with `gh pr view --json baseRefName`), then mark it ready only when CI should run.
-3. Merging into `dev`, `staging` or `master` needs consent in the current turn; wait for green CI, then squash. A promotion PR is the user's to merge.
-4. After merge: delete the remote and local branch, remove the worktree, stop any servers started from it, and back-port `staging` to `dev` in the same session. Details in `leo-git-and-release-workflow`.
+3. Merging into a shared branch (the Orchestrator section's `Base branch`, and `Integration branch` or `Release branch` when set) needs consent in the current turn; wait for green CI, then squash. A promotion PR is the user's to merge.
+4. After merge: delete the remote and local branch, remove the worktree, stop any servers started from it, and, when the Orchestrator section sets an Integration branch, back-port the base branch to it in the same session. Details in `leo-git-and-release-workflow`.
 
 ## 7. Write or change a skill
 

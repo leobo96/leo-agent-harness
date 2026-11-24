@@ -52,6 +52,6 @@ useMutation({
 - **`onSuccess` and `onError` toasts are mandatory.** A submit failure must always surface as an error toast. An `onMutate` info toast is optional.
 
 ## Error reporting
-- **Report through an injected logger interface, never `Sentry.capture*` (or any vendor SDK) directly.** Hooks and components get it from a context hook; plain functions take a `logger` parameter (never buried in a payload object that gets serialised).
+- **Report through an injected logger interface, never the Error monitoring SDK (e.g. `Sentry.capture*`) or any vendor SDK directly.** Hooks and components get it from a context hook; plain functions take a `logger` parameter (never buried in a payload object that gets serialised).
 - **Tests wrap the logger context with a recording logger** and assert on its entries.
 - **Exempt: the vendor boundary** itself (the logger adapter, the fetch layer's reporter, the app entry, and session-level `setUser`, which a per-event logger cannot do).

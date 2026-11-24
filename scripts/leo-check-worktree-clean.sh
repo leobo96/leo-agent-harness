@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SessionStart hook: report worktrees with uncommitted changes.
-# A dirty tree in an unrelated worktree has repeatedly blocked the staging→dev
+# A dirty tree in an unrelated worktree has repeatedly blocked the integration-branch
 # back-port mid-task; surfacing it up front turns a late failure into a known
 # precondition. Nudge only, never auto-stash (a stash pop can restore unrelated changes).
 set -uo pipefail

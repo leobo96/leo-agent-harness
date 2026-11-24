@@ -9,10 +9,10 @@ Audit frontend code against the [Front-End Checklist](https://frontendchecklist.
 privacy, i18n) using its hosted MCP server.
 
 `$ARGUMENTS` = optional scope. A path, a glob, a workflow slug, or empty.
-Empty = the current branch's frontend diff vs the repo's base branch (`origin/staging` for Plannix).
+Empty = the current branch's frontend diff vs the repo's base branch (`origin/<Base branch>`, Orchestrator key).
 
 **Report-only.** Never edit, stage, or commit. Findings go in the response; fixes wait for
-Leo's explicit go-ahead (personal CLAUDE.md § Debugging discipline).
+the user's explicit go-ahead (the user's personal CLAUDE.md § Debugging discipline).
 
 ## Precondition: the MCP server
 
@@ -29,12 +29,12 @@ claude mcp add --transport http frontend-checklist https://mcp.frontendchecklist
 
 | `$ARGUMENTS` | Scope |
 |---|---|
-| empty | `git -C <repo> diff --name-only origin/staging...HEAD` filtered to `.tsx`, `.ts`, `.css`, `.html` under `apps/web/`, `apps/plannix-internal-web/`, `packages/fe-common/`, `packages/shadcn-primitives/` |
+| empty | `git -C <repo> diff --name-only origin/<Base branch>...HEAD` filtered to `.tsx`, `.ts`, `.css`, `.html` under the frontend roots named in the Orchestrator `Frontend paths` key (detected from package.json workspaces when unset) |
 | a path/glob | Just those files |
 | `launch-checklist`, `seo-audit`, `performance-quick-wins`, `accessibility-essentials` | Run `get_checklist_rules` for that workflow and assess the branch diff against it |
 | a URL | `audit_url` against the live page instead of source |
 
-Use absolute paths and `git -C` (personal CLAUDE.md § Git safety). If the diff is empty,
+Use absolute paths and `git -C` (the user's personal CLAUDE.md § Git safety). If the diff is empty,
 say so and stop. Cap at ~15 files — if the diff is larger, audit the 15 with the most
 changed lines and name what you skipped.
 
@@ -54,22 +54,23 @@ non-exhaustive, so a clean result is "no provable static issue", not "clean":
 
 Drop findings before reporting when:
 
-- **Biome already enforces it.** `preset: "recommended"` is on, so the a11y group is live
+- **The repo's linter already enforces it.** Check the lint config: an a11y rule it enforces is
+  already a lint error, so reporting it is noise; one it switches off is fair game. Plannix: Biome
+  `preset: "recommended"` is on, so the a11y group is live
   except these, switched off per-package in `biome.json`: `noSvgWithoutTitle`,
   `useKeyWithClickEvents`, `useButtonType`, `noStaticElementInteractions` (web + fe-common),
   plus `useSemanticElements`, `useFocusableInteractive` (fe-common). Those six ARE fair game —
-  nothing catches them today. Anything else in the a11y group is already a lint error;
-  reporting it is noise.
+  nothing catches them today.
 - **It's a Next.js metadata false positive.** Missing `<head>`/canonical/OG tags in a
   component file is not a finding — check for `metadata` / `generateMetadata` exports first.
 - **It's a React fragment judged as a document.** No `<html>`/`<head>`/`<body>` in the
   snippet means document-level rules don't apply.
 - **It's a decorative image.** `alt="" aria-hidden="true"` is correct, not a defect.
-- **It contradicts a repo convention.** `next/image` is banned here in favour of the
+- **It contradicts a repo convention.** Plannix: `next/image` is banned in favour of the
   fe-common `<Image>` wrapper; a rule demanding raw `<img>` attributes may already be
   handled inside that wrapper — check before reporting.
-- **It's sandbox code.** `apps/web/src/@/modules/sandbox/**` is exempt from lint and
-  dead-code rules; skip it unless `$ARGUMENTS` names it explicitly.
+- **It's sandbox code.** Plannix: `apps/web/src/@/modules/sandbox/**` is exempt from lint and
+  dead-code rules (generally: any path the repo exempts from lint); skip it unless `$ARGUMENTS` names it explicitly.
 
 Be conservative. The upstream skill's own stance: prefer fewer strong findings over
 speculative breadth, and prefer silence over weak nitpicks.
@@ -81,7 +82,7 @@ list at 5; if more survived the filter, say how many and offer the rest.
 
 Per finding: `file:line`, the rule title, one line on why it matters *here*, and the fix.
 Use `fix_rule` for remediation steps rather than improvising, and `explain_rule` only if
-Leo asks why.
+the user asks why.
 
 Close with one concrete next action — the single highest-value fix, named as a file and
 an edit. If nothing survived, say "clean" plus which categories were actually covered,
@@ -93,5 +94,5 @@ Say so explicitly when reporting, so it isn't read as a full audit:
 
 - **Runtime/rendered checks** — Core Web Vitals, real contrast ratios, computed styles,
   focus order in a live DOM. Static source review can't see them. That needs Lighthouse CI
-  or axe-core in the Playwright suite — both new dependencies, both a separate decision.
+  or axe-core in the e2e suite — both new dependencies, both a separate decision.
 - **A CI gate.** This runs when invoked. It will not block a bad PR at 2am.

@@ -33,7 +33,7 @@
           },
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/leo-check-staging-behind.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/leo-check-base-behind.sh\"",
             "timeout": 5
           }
         ]
@@ -117,11 +117,11 @@
         ]
       },
       {
-        "matcher": "mcp__claude_ai_Linear__save_issue",
+        "matcher": "mcp__.*__(save_issue|update_issue|update_issues|create_issue)",
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/leo-guard-linear-released-prod.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/leo-guard-tracker-status.sh\"",
             "timeout": 5
           }
         ]

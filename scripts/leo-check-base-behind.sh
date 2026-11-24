@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SessionStart: warn when the repo's base branch is behind its remote (already-fetched refs, no network).
+# SessionStart: warn when the repo's base branch (Orchestrator key `Base branch`) is behind its remote (already-fetched refs, no network).
 # Base branch: CLAUDE.md "PRs target `<branch>`" (or "base branch: `<branch>`"), else origin/HEAD, else main/master/develop.
 # A stale local base misleads diffs and branch bases.
 set -uo pipefail

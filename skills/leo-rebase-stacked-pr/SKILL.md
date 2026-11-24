@@ -1,6 +1,6 @@
 ---
 name: leo-rebase-stacked-pr
-description: Use when a PR is CONFLICTING against its base and must be rebased, and ESPECIALLY when another PR is stacked on top of it (its base is a feature branch, not dev/staging/master). Rebasing the lower branch silently closes the upper PR as "merged" and strands its commits. Covers the safe order, the recovery, and the verification.
+description: Use when a PR is CONFLICTING against its base and must be rebased, and ESPECIALLY when another PR is stacked on top of it (its base is a feature branch, not the base, integration or release branch). Rebasing the lower branch silently closes the upper PR as "merged" and strands its commits. Covers the safe order, the recovery, and the verification.
 ---
 
 # Rebasing a PR that has another PR stacked on it
@@ -19,14 +19,14 @@ pruned first, it would be gone.
 
 ```bash
 gh pr list --state open --json number,headRefName,baseRefName \
-  --jq '.[] | select(.baseRefName | test("^(dev|staging|master)$") | not)'
+  --jq '.[] | select(.baseRefName | test("^(<base>|<integration>|<release>)$") | not)'
 ```
 
 Any row here is a stacked PR. Note which branch is whose base.
 
 ## Safe order
 
-1. **Rebase the LOWEST branch first** (the one based on `staging`/`dev`).
+1. **Rebase the LOWEST branch first** (the one based on the base or integration branch from the Orchestrator section).
 2. **Immediately rebase every branch stacked on it**, before anything else:
    ```bash
    git -C <worktree> rebase --onto origin/<base-branch> <old-base-sha> <upper-branch>
@@ -59,7 +59,7 @@ Skipping step 2 is what strands the work.
 
 - Rebase in a **dedicated worktree**, never the primary tree and never the
   worktree holding a different branch.
-- A fresh worktree has no `node_modules` — `pnpm install --frozen-lockfile`
+- A fresh worktree has no `node_modules` — the repo's frozen install (`Package manager`)
   before any verification, or every check fails for the wrong reason.
 - Resolve conflicts by checking who **consumes** the disputed symbol on the new
   base, not by preferring a side:
@@ -69,7 +69,7 @@ Skipping step 2 is what strands the work.
   A symbol your branch deleted may have gained a consumer on the base while you
   worked. Keep it; delete only what your change genuinely replaced.
 - Verify before force-pushing — a hand-resolved conflict is unproven code:
-  `TURBO_FORCE=true pnpm -C <worktree> check`, then the suite.
+  the repo's `Typecheck command` run in the worktree (uncached; Plannix: `TURBO_FORCE=true pnpm -C <worktree> check`), then the suite.
 - `--force-with-lease`, never bare `--force`.
 
 ## After the merge

@@ -47,7 +47,7 @@ case "$cmd" in
     if printf '%s' "$info" | jq -e .number >/dev/null 2>&1; then
       lk=$(. "$(dirname "$0")/leo-lib.sh"; leo_linear_key)
       key=$(printf '%s' "$info" | jq -r '[.title,.headRefName]|join(" ")' | grep -Eio "${lk:-NOKEY}-[0-9]+" | head -1)
-      [ -n "$lk" ] && [ -z "$key" ] && warnings="${warnings}no ${lk} key in the PR title or branch (ask Leo which Linear issue or project it belongs to); "
+      [ -n "$lk" ] && [ -z "$key" ] && warnings="${warnings}no ${lk} key in the PR title or branch (ask the user which tracker issue or project it belongs to); "
       num=$(printf '%s' "$info" | jq -r .number)
       base=$(printf '%s' "$info" | jq -r .baseRefName)
       mine=$(printf '%s' "$info" | jq -r '.files[].path' | sort -u)

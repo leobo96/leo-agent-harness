@@ -1,6 +1,6 @@
 ---
 name: leo-declutter
-description: Use when asked to declutter, tidy, "marie kondo", prune or clean up the plannix repo, its branches/worktrees, dead code, unused dependencies, stale comments, Claude config, or the memory dir — or when a periodic hygiene sweep is due.
+description: Use when asked to declutter, tidy, "marie kondo", prune or clean up the repo, its branches/worktrees, dead code, unused dependencies, stale comments, Claude config, or the memory dir — or when a periodic hygiene sweep is due.
 ---
 
 # Declutter
@@ -30,23 +30,23 @@ here; an unlanded branch is deleted only when the developer names it (patches fi
 
 One message, ≤3 Sonnet scouts, strict output contracts, OPEN_QUESTIONS instead of
 questions:
-- **Dead code:** `pnpm knip` + `pnpm sherif`; grep each hit in BOTH `src/` and
-  `functions/src/`, SST handler strings, workflows. Bucket SAFE / SUSPECT.
+- **Dead code:** the repo's Dead-code command (Orchestrator key; e.g. `pnpm knip` + `pnpm sherif`); grep each hit in
+  every source root, handler/entry-point strings and workflows. Bucket SAFE / SUSPECT.
 - **Comments:** `node ${CLAUDE_PLUGIN_ROOT}/skills/leo-declutter/scripts/scan-comments.mjs <repo> <scratchpad>/comments.txt`
   then hand-sort hits against codestyle § Comments (history, plan pointers, dividers,
   commented-out code, orphan `.docs` paths).
 - **Setup + memory:** always-loaded token budget, broken symlinks, dead hooks, memory
   duplicates / redundant-with-rules / shipped / contradicted (verify each with one command).
 
-## 3. Edit in batches — one commit each, `TURBO_FORCE=true pnpm check` green before each
+## 3. Edit in batches — one commit each, the repo's Typecheck command (forced past the cache) green before each
 
-Work in a fresh worktree off `origin/dev` (`staging` only if the developer wants the prod
-path), `pnpm install` first. Run knip there, never in the primary checkout.
+Work in a fresh worktree off `origin/<Integration branch>` (the Base branch when unset, or when the
+developer wants the prod path), install dependencies first. Run the dead-code tool there, never in the primary checkout.
 
 1. **Files + deps.** Lockfile diff must be deletions only. Keep anything tied to an open
-   ticket (`@deprecated … DEV-NNNN`, a pending backfill) or a branch in flight.
-2. **Un-export.** `pnpm knip --fix --fix-type exports,types`, then `git checkout --` every
-   `index.ts` barrel, file declaring a TS `namespace` (e.g. ActiveCampaign `*.types.ts`) and
+   ticket (`@deprecated … <ticket id>`, a pending backfill) or a branch in flight.
+2. **Un-export.** the Dead-code command's autofix for exports and types (e.g. `pnpm knip --fix --fix-type exports,types`), then `git checkout --` every
+   `index.ts` barrel, file declaring a TS `namespace` (e.g. a vendor `*.types.ts`) and
    `*.events.ts`. A barrel type error → restore that
    one `export`. Then `biome lint --only=correctness/noUnusedVariables --max-diagnostics=500`
    on the touched files and delete the locals that just died.
@@ -74,10 +74,10 @@ Open one draft PR with deliberately-skipped items listed; land via `ship`.
 | Trap | Fix |
 |---|---|
 | `git add a b c` where one path is already `git rm`-ed → stages nothing, so `&& git commit` never runs | add only live paths, commit, check `git show --stat HEAD` |
-| Pre-commit Biome `--unsafe` rewrites after your check | re-run `pnpm check` after the commit; no `--no-verify` |
-| GitHub CONFLICTING on a file the base renamed, local merge clean | rebase the feature branch (standing consent, feature branches only), re-run `pnpm check`, `--force-with-lease`; a real rebase conflict → stop |
+| Pre-commit Biome `--unsafe` rewrites after your check | re-run the Typecheck command after the commit; no `--no-verify` |
+| GitHub CONFLICTING on a file the base renamed, local merge clean | rebase the feature branch (standing consent, feature branches only), re-run the Typecheck command, `--force-with-lease`; a real rebase conflict → stop |
 | `gh pr merge --delete-branch` from a worktree checks out the base there | merge without the flag, delete local + remote by hand |
-| New worktree pre-push hook fails on otel types | it lacks `node_modules`: `pnpm install` |
+| New worktree pre-push hook fails on otel types | it lacks `node_modules`: run the install command |
 
 ## Report
 

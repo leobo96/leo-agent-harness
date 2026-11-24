@@ -3,7 +3,7 @@
 Which layer covers a behavior, flaky-test policy and how specs get run: `SKILL.md` (Layers, Flaky tests, E2E runs; the only home of those rules).
 
 ## Remaining component tests
-- Component tests (CT) exist only for design-system primitives in `packages/fe-common`, plus legacy ones awaiting retirement (not extended). On a routed page, a routed-flow step or a section of a routed page, a legacy component test keeps only validation gates (error / `aria-invalid` / submit blocked on invalid input) and states the routed app cannot reach (redirect-unreachable prop combos, pre-hydration frames, tracking-callback contracts); the Playwright UI suite covers per-data-state rendering, gating, navigation and payloads.
+- Component tests (CT) exist only for design-system primitives in the shared UI package, plus legacy ones awaiting retirement (not extended). On a routed page, a routed-flow step or a section of a routed page, a legacy component test keeps only validation gates (error / `aria-invalid` / submit blocked on invalid input) and states the routed app cannot reach (redirect-unreachable prop combos, pre-hydration frames, tracking-callback contracts); the Playwright UI suite covers per-data-state rendering, gating, navigation and payloads.
 - Component tests use accessible-name queries (Testing Library), so they survive DOM-shape drift that breaks xpath/CSS locators.
 - "Integration tests" in the frontend means the UI Playwright suite, never a vitest suite.
 
@@ -20,12 +20,12 @@ Which layer covers a behavior, flaky-test policy and how specs get run: `SKILL.m
 - Access/redirect guards live in the goal they guard; a section's autosave payloads live in that section's goal file.
 - **Form-thoroughness tests are a sibling top-level `describe`** (`"<Section> · form (thorough)"`) with its own `beforeEach`, not nested in the flow describe. Grouping by field within it is fine.
 - Use the mock helper's delay option for in-flight states.
-- **No `waitForTimeout` in `e2e/ui`** (a Biome rule bans it). Use web-first assertions, `expect.poll`, or `mockApi` `holdUntil`/`createGate` to hold and release a pending state; `networkidle` only to prove a request never fires.
+- **No `waitForTimeout` in the UI spec folder** (`E2E values` key) (a Biome rule bans it). Use web-first assertions, `expect.poll`, or `mockApi` `holdUntil`/`createGate` to hold and release a pending state; `networkidle` only to prove a request never fires.
 - **Assert a dispatched command with one idiom:** `expectCommandDispatched(captured, name, data, { exact? })`, built on `expect.poll`. Never `toPass` for payloads.
 - **Flake control:** one retry on CI with trace on first retry; a test that needs it is fixed or deleted (`SKILL.md` -> Flaky tests). Every `test.skip`/`test.fixme` carries a one-line reason or ticket id.
 - **Pyramid:** `ui/` mocks every API, one user goal per spec named verb-noun; `live/` is a thin real-backend read plus write path. Anything provable with a fixture belongs in `ui/`. Destructive flows use `confirmDestructive(scope, buttonName)` in page objects.
 - **A stub never decides the outcome**: no catch-all route answering anything, no asserting mock data back (mock-echo), no `waitForTimeout` as sync, no skipped body; fixtures are typed from the real read model, so a pass means the app worked.
-- **Write `e2e/ui` specs as behavior (BDD)**: the goal is the `describe`, each test a scenario titled as the user-visible behavior ("a user with no budget adds a first income and sees it as a row") with arrange, act, assert in that order, so the spec reads as the requirement and a failure names the broken behavior.
+- **Write UI specs as behavior (BDD)**: the goal is the `describe`, each test a scenario titled as the user-visible behavior ("a user with no budget adds a first income and sees it as a row") with arrange, act, assert in that order, so the spec reads as the requirement and a failure names the broken behavior.
 
 ## Locator gotchas
 - **Custom inputs not `<label htmlFor>`-associated** (some money/number fields): `getByLabel` fails though the label renders. In Playwright scope to the dialog and use `getByRole("textbox")`. Assert a machine-readable value (`data-numeric-value`), never the formatted display string.

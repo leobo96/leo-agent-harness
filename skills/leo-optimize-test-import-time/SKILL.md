@@ -1,12 +1,12 @@
 ---
 name: leo-optimize-test-import-time
-description: Use when a test suite is slow and the cost looks like module loading rather than assertions — profiling import time, finding what drags the module graph in, and deciding which tests should not exist. Derived from cutting apps/plannix-services from 495s to 73s of import.
+description: Use when a test suite is slow and the cost looks like module loading rather than assertions — profiling import time, finding what drags the module graph in, and deciding which tests should not exist. Derived from cutting a backend services package from 495s to 73s of import.
 ---
 
 # Optimizing test import time
 
 A suite whose cost is module loading, not assertions. The method below took
-`apps/plannix-services` from **495s to 73s** of summed import (CI Tier 1
+a backend services package from **495s to 73s** of summed import (CI Tier 1
 9m25s → 5m38s) across three changes. Every number here was measured; the two
 hypotheses that felt most obvious were both wrong.
 
@@ -28,7 +28,7 @@ before writing a spec around it.
 ## Step 1: is it imports at all?
 
 ```bash
-pnpm -C <pkg> exec vitest run 2>&1 | grep Duration
+pnpm -C <pkg> exec vitest run 2>&1 | grep Duration   # or the repo's Related-test/test command
 ```
 
 Vitest reports `import`, `transform`, `tests` separately, summed across worker
@@ -79,7 +79,7 @@ symbols had **4 consumers** (three app entry points and one test), and taxed
 ## Step 4: the fixes, in order of payoff
 
 1. **Move the heavy thing out of the barrel.** Routers left `modules/` for
-   `src/apps/<app>/routes/`. Graph 84 → 30 average; import 495s → 136s.
+   a routes folder (e.g. `src/apps/<app>/routes/`). Graph 84 → 30 average; import 495s → 136s.
 2. **Extract logic out of wiring files** so tests import the logic, not the
    entry point. A `main`/`handler` file's pure functions belong in a
    `.ch.ts`/`.qh.ts` taking deps as parameters.

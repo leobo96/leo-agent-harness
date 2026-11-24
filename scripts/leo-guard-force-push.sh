@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Blocks force-push or deletion of staging/dev/master/main and --no-verify (or commit -n) on commit/push (skips the type-check hook).
+# Blocks force-push or deletion of the repo's long-lived branches (Base/Integration/Release branch keys, plus main/master) and --no-verify (or commit -n) on commit/push (skips the type-check hook).
+. "$(dirname "$0")/leo-lib.sh"
+protected=$(leo_protected_branches)
 input=$(cat)
 cmd=$(printf '%s' "$input" | jq -r '.tool_input.command // empty')
 cwd=$(printf '%s' "$input" | jq -r '.cwd // empty')
@@ -55,7 +57,7 @@ while IFS= read -r line; do
   for ref in "${refs[@]}"; do
     target=$(refspec_target "$ref" "$dir")
     case "$target" in
-      staging|dev|master|main) block "force-push or delete of a protected branch (staging/dev/master/main)." ;;
+      *) printf '%s' "$target" | grep -Eqx "$protected" && block "force-push or delete of a protected branch ($target)." ;;
     esac
   done
 done < <(printf '%s\n' "$cmd" | tr ';&|' '\n\n\n')

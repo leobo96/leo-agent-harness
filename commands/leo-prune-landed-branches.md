@@ -32,7 +32,7 @@ may exist nowhere else. Only a positive landed proof authorizes deletion.
 
 - Absolute paths everywhere (`git -C <repo>`, where `<repo>` is the primary checkout root from `git worktree list`). Bash cwd
   reverts between calls — never trust an earlier `cd`.
-- **Never delete `dev`, `staging`, `master`** — skip them without comment.
+- **Never delete the long-lived branches** (the Orchestrator section's `Base branch`, `Integration branch` and `Release branch`, where set) — skip them without comment.
 - **Never delete a branch checked out in a worktree** — worktree first, branch second.
 - **Dirty worktree → HOLD**, always. Report it; never `--force` past uncommitted work
   on the audit's own initiative. Exception: deletions of tracked files that are all
@@ -65,7 +65,7 @@ a later rung** — rung 1 is nearly free and settles most branches.
    Ancestor AND count 0 ⇒ **LANDED**.
 
 2. **Squash-merged** — rung 1 never fires for these (the squash is a different commit).
-   Get the PR's **real base** and merge commit; never assume `dev`:
+   Get the PR's **real base** and merge commit; never assume the base branch:
    ```bash
    gh pr list --state all --head <br> --limit 3 \
      --json number,state,mergedAt,baseRefName,mergeCommit
@@ -74,12 +74,13 @@ a later rung** — rung 1 is nearly free and settles most branches.
    ```bash
    git -C <repo> merge-base --is-ancestor <mergeCommit> origin/<baseRefName>
    ```
-   Reachable ⇒ **LANDED**. In this repo hotfixes target `staging`, so a branch reading
-   "unmerged vs dev" is routinely merged into staging and back-ported — check the PR's
+   Reachable ⇒ **LANDED**. Where hotfixes target a different long-lived branch than the
+   one you compared against (Plannix: hotfixes target `staging`, so a branch reading
+   "unmerged vs dev" is routinely merged into staging and back-ported), check the PR's
    own base before calling anything unmerged.
 
 3. **Squash-merged into a FEATURE base** (a stacked PR — base is another feature branch,
-   not dev/staging/master). The base itself may be unmerged, and the branch looks
+   not a long-lived branch). The base itself may be unmerged, and the branch looks
    "behind" because the base advanced past it. Two proofs, either suffices:
    ```bash
    git -C <repo> diff --name-only <br> origin/<featureBase> | wc -l   # 0 ⇒ identical
@@ -93,7 +94,7 @@ a later rung** — rung 1 is nearly free and settles most branches.
 
    A **merged PR whose base was a feature branch now deleted from origin** lands here,
    not in rung 3: with the base gone there is nothing to diff against, and if the merge
-   commit is unreachable from dev/staging/master the work provably never reached a
+   commit is unreachable from every long-lived branch the work provably never reached a
    long-lived branch. Report it as `merged #NNNN → deleted base, unreachable`.
 
 ### 2b. Tag the NOT-LANDED set with staleness (report only)
@@ -103,7 +104,7 @@ can see what to act on first. For each NOT-LANDED branch:
 
 ```bash
 git -C <repo> log -1 --format='%cr' <br>                    # age of last commit
-git -C <repo> rev-list --count origin/dev..<br>             # unique commits at risk
+git -C <repo> rev-list --count origin/<base>..<br>            # unique commits at risk
 git -C <repo> branch -vv --list <br> | grep -c 'gone]'      # 1 = remote ref deleted
 ```
 
@@ -121,8 +122,8 @@ prefix.
 - `git cherry` alone. Squash-tolerant per-commit but rebase-fooled — corroborate.
 - `git branch --merged`. Never lists a squash-merged branch.
 
-If two of your own signals contradict each other (e.g. "ancestor of dev" AND "differs
-from dev"), that is a bug in the method — re-run before reporting a verdict.
+If two of your own signals contradict each other (e.g. "ancestor of the base" AND "differs
+from the base"), that is a bug in the method — re-run before reporting a verdict.
 
 ## 3. Delete the LANDED set
 
@@ -136,7 +137,7 @@ git -C <repo> branch -D <br>
 ```
 
 - **Kill dev servers running from the worktree before removing it.** A Storybook or
-  `pnpm dev` started inside a worktree keeps running after the directory is gone,
+  a dev-server command started inside a worktree keeps running after the directory is gone,
   holding its port (6006/6007/6008, 3000) against a path that no longer exists — the
   Storybook MCP servers then connect and 500 on every call, every session, until the
   process is killed by hand. Match on the **full worktree path** with a trailing
@@ -148,7 +149,7 @@ git -C <repo> branch -D <br>
   `worktree list --porcelain`; never construct it from the branch name.
 - `-D` not `-d` — a squash-merged branch makes `-d` refuse even though it landed.
 - Removing a worktree deletes its gitignored files (`node_modules`,
-  `apps/web/.env.local`) — reproducible, worth one line in the report, not a stop.
+  `.env.local`) — reproducible, worth one line in the report, not a stop.
 - Large `node_modules` trees make removal slow; give the loop a generous timeout and
   resume from where it stopped rather than restarting the batch.
 
@@ -181,8 +182,8 @@ Group under four headings, omitting any that's empty. STALE is sorted oldest-fir
 
 ```
 LANDED — deleted
-✅ fix/orphan-audit-maxbuffer          squashed #3293 → staging (worktree + branch)
-✅ leo/fix-staging-ui-specs            ancestor of dev, 0 ahead (worktree + branch)
+✅ fix/orphan-audit-maxbuffer          squashed #3293 → <base> (worktree + branch)
+✅ leo/fix-ui-specs            ancestor of <base>, 0 ahead (worktree + branch)
 ✅ leo/wealth-holdings-single-form      squashed #3338 → wealth-add-overlay-sheets
 
 STALE — outdated, NOT deleted
@@ -197,7 +198,7 @@ HELD — needs a decision
 ❌ leo/holdings-delete-naming          merged #3742 → deleted base, unreachable
 
 SKIPPED
-✅ dev / staging / master              long-lived
+✅ <base> / <integration> / <release>  long-lived
 ```
 
 Rules:

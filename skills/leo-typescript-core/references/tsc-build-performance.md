@@ -12,4 +12,4 @@ First find which command is slow: time the app's own `tsc --noEmit` against the 
 - **Do not detach a large type from `z.infer<z.discriminatedUnion(...)>`.** A tuple derivation plus hand-built intersection left wall-clock unchanged while moving the cost onto consumer files (one went 285ms to 5.3s). Real options: a CI `tsbuildinfo` cache (biggest lever, no code change), splitting the union per domain, or living with it.
 
 ## Measuring
-- Use raw `pnpm exec tsc --noEmit`, 10 cold iterations after a discarded warmup, and report the median (laptop noise is large). Filtered runs hit the turbo cache.
+- Use raw `tsc --noEmit` (e.g. `pnpm exec tsc --noEmit`), 10 cold iterations after a discarded warmup, and report the median (laptop noise is large). Filtered runs hit the turbo cache.

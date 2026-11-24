@@ -1,5 +1,5 @@
 ---
-description: Pre-PR hygiene gate — pnpm check, lint, knip, sherif; report-only
+description: Pre-PR hygiene gate — the repo's typecheck, lint and dead-code commands; report-only
 disable-model-invocation: true
 ---
 
@@ -7,12 +7,11 @@ Report-only: fix nothing. Work from the repo root of the current worktree (`pwd`
 
 Run each command bare, in the foreground, with a long timeout, one at a time — never through a pipe or a trailing `echo` (a masked exit code reads as a false green). Read the Bash tool's own exit report:
 
-1. `pnpm check` (all packages, from root; never `--filter`)
-2. `pnpm lint` is autofix — run `pnpm exec biome check .` instead so nothing is rewritten
-3. `pnpm knip`
-4. `pnpm sherif`
+1. The repo's Typecheck command (Orchestrator key; e.g. `pnpm check`; all packages, from root; never filtered)
+2. The repo's Lint command (Orchestrator key). If it autofixes (e.g. `pnpm lint`), run its check-only form instead (e.g. `pnpm exec biome check .`) so nothing is rewritten
+3. The repo's Dead-code command (Orchestrator key; e.g. `pnpm knip` and `pnpm sherif`, one step each)
 
-Also: `git status --porcelain` (dirty?), current branch vs `origin/<branch>`, base is `staging`.
+Also: `git status --porcelain` (dirty?), current branch vs `origin/<branch>`, base is the repo's Base branch (Orchestrator key).
 
 Then dispatch one `leo-reviewer` (Sonnet, read-only); it applies the backend, copy and secrets checklists the diff needs. Add its verdict to the table.
 

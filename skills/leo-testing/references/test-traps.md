@@ -9,7 +9,7 @@
 
 ## UI specs and component tests
 - **Before porting a misplaced e2e test down to a unit test, read the existing tests.** The contract is often already covered: delete the duplicate instead of re-porting. Stateful interactions and shell wiring from seeded progress stay in Playwright with a rationale comment. Push back on an audit that over-counts.
-- **A new required form field breaks every existing e2e spec that submits the form.** The submit never fires and the failure shows up as a null payload or a locator that never appears; type-check cannot see it and PR Checks run no UI specs, so nothing flags it before the post-push run. When a field becomes required, grep the whole e2e tree (submit button copy, overlay URL param, shared page objects) and add the fill, preferably in the shared page object; the affected specs are then covered by the orchestrator's run proposal (`SKILL.md` -> E2E runs). An edit form opens empty when the mock row has the field `null`, so edit specs need it too.
+- **A new required form field breaks every existing e2e spec that submits the form.** The submit never fires and the failure shows up as a null payload or a locator that never appears; type-check cannot see it and the PR gate runs no UI specs, so nothing flags it before the post-push run. When a field becomes required, grep the whole e2e tree (submit button copy, overlay URL param, shared page objects) and add the fill, preferably in the shared page object; the affected specs are then covered by the orchestrator's run proposal (`SKILL.md` -> E2E runs). An edit form opens empty when the mock row has the field `null`, so edit specs need it too.
 - **`userEvent.clear` does not clear number-format inputs.** Click, then `{Control>}a{/Control}{Backspace}`. Touch-then-clear is needed before `aria-invalid` flushes.
 - **Clearing a number field short-circuits an array-level `.refine`.** The per-element parse fails first. To test the refine, enter a valid-but-refine-failing value (e.g. `0` where `>0` is required).
 - **When a Playwright test times out at an action whose own wait ladder is 1-3s, the budget was spent upstream:** aggregate trace network by host before touching locators (external latency looks like a flaky locator; bimodal durations are the tell).
@@ -21,6 +21,6 @@
 
 ## Running tests
 - Commands and the forbidden-runs list: `leo-coder-workflow` -> Checks.
-- **Run vitest through `pnpm -C <package dir> exec vitest ...`.** Path aliases resolve relative to the package root; from another cwd every file fails with "Cannot find package" on files you never touched. Don't diagnose that as a real failure.
+- **Run vitest through the package-manager directory flag (e.g. `pnpm -C <package dir> exec vitest ...`).** Path aliases resolve relative to the package root; from another cwd every file fails with "Cannot find package" on files you never touched. Don't diagnose that as a real failure.
 - **Vitest always runs in run mode** (`vitest run` or `vitest related --run`). Watch mode never exits, so a background run hangs with no summary.
 - **Before trusting a local UI result from a worktree, check who owns the port.** `reuseExistingServer: true` silently reuses a dev server from another checkout, so the test exercises stale code. Check `lsof -i :<port>` and that the listener's cwd is this tree; kill it by PID and rerun, since an IDE may respawn it.

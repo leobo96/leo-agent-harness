@@ -12,7 +12,7 @@ or branches. This governs shape once a fan-out is warranted; § Token discipline
 CLAUDE.md still minimizes fan-out.
 
 **Multi-module audits: one auditor per module, then a separate verifier** that re-checks
-every classification before any edit. Summarize verified findings in a table and get Leo's
+every classification before any edit. Summarize verified findings in a table and get the user's
 go before implementing.
 
 **Before a mechanical migration fans out, prove the target abstraction absorbs every

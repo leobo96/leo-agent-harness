@@ -212,10 +212,23 @@ export LEO_PROD_HOST_PATTERN='(api|app)\.plannix\.co'
 check "prod-curl-pkill guard asks on a prod write" "$(decision leo-guard-prod-curl-pkill.sh 'curl -X POST https://api.plannix.co/x')" "ask"
 check "prod-curl-pkill guard denies pkill" "$(decision leo-guard-prod-curl-pkill.sh 'pkill node')" "deny"
 check "prod-curl-pkill guard allows a prod GET" "$(runs leo-guard-prod-curl-pkill.sh 'curl https://api.plannix.co/x')" ""
-linear() { jq -nc --arg s "$2" '{tool_input:{id:"DEV-1",state:$s}}' | bash "$ROOT/scripts/$1" 2>/dev/null; }
-check "linear guard blocks Released Prod" "$(jq -nc '{tool_input:{id:"DEV-1",state:"Released Prod"}}' | bash "$ROOT/scripts/leo-guard-linear-released-prod.sh" >/dev/null 2>&1; echo $?)" "2"
-check "linear guard asks on a state given as an ID" "$(linear leo-guard-linear-released-prod.sh 0b1b2c3d-0000-4000-8000-000000000000 | jq -r '.hookSpecificOutput.permissionDecision')" "ask"
-check "linear guard allows In Progress" "$(linear leo-guard-linear-released-prod.sh 'In Progress')" ""
+ORCH="$WORK/orch"; mkdir -p "$ORCH"; git -C "$ORCH" init -q -b main
+cat > "$ORCH/CLAUDE.md" <<'MD'
+## Orchestrator
+- **Base branch:** `trunk`
+- **Integration branch:** `next`
+- **Release branch:** `stable`
+- **Tracker:** Linear, team `ABC`.
+- **Human-only statuses:** `Shipped / Closed`, `Done`
+- **Copy language:** Italian
+- **Typecheck command:** `make types`
+MD
+linear() { jq -nc --arg s "$2" '{tool_name:"mcp__claude_ai_Linear__save_issue",tool_input:{id:"ABC-1",state:$s}}' | (cd "$ORCH" && bash "$ROOT/scripts/$1" 2>/dev/null); }
+check "tracker guard blocks a human-only status" "$(linear leo-guard-tracker-status.sh 'Shipped'; echo $?)" "2"
+check "tracker guard asks on a state given as an ID" "$(linear leo-guard-tracker-status.sh 0b1b2c3d-0000-4000-8000-000000000000 | jq -r '.hookSpecificOutput.permissionDecision')" "ask"
+check "tracker guard allows In Progress" "$(linear leo-guard-tracker-status.sh 'In Progress')" ""
+check "tracker guard is inert without a Tracker key" "$(jq -nc '{tool_input:{id:"X-1",state:"Done"}}' | (cd "$GREPO" && bash "$ROOT/scripts/leo-guard-tracker-status.sh" 2>&1; echo $?))" "0"
+check "tracker guard ignores another tracker's tool" "$(jq -nc '{tool_name:"mcp__jira__update_issue",tool_input:{id:"X-1",state:"Done"}}' | (cd "$ORCH" && bash "$ROOT/scripts/leo-guard-tracker-status.sh" 2>&1; echo $?))" "0"
 HREPO="$WORK/hrepo"; mkdir -p "$HREPO/db/migrations"; git -C "$HREPO" init -q -b main
 echo a > "$HREPO/db/migrations/001.sql"; echo a > "$HREPO/tracked.txt"
 git -C "$HREPO" add db/migrations/001.sql tracked.txt; git -C "$HREPO" -c user.email=t@t -c user.name=t commit -qm i
@@ -257,11 +270,12 @@ wtc() { echo '{}' | CLAUDE_PROJECT_DIR="$1" bash "$ROOT/scripts/leo-check-worktr
 wtc "$HREPO" | grep -q "uncommitted changes" && ok || bad "worktree-clean should report a dirty tree"
 CREPO="$WORK/crepo"; mkdir -p "$CREPO"; git -C "$CREPO" init -q -b main; git -C "$CREPO" -c user.email=t@t -c user.name=t commit -q --allow-empty -m i
 check "worktree-clean is silent on a clean tree" "$(wtc "$CREPO")" ""
-apos() { jq -nc --arg f "$1" --arg s "$2" '{tool_input:{file_path:$f,new_string:$s}}' | bash "$ROOT/scripts/leo-check-italian-apostrophe.sh" | jq -r '.hookSpecificOutput.additionalContext // ""'; }
+apos() { jq -nc --arg f "$1" --arg s "$2" '{tool_input:{file_path:$f,new_string:$s}}' | (cd "${APOS_DIR:-$ORCH}" && bash "$ROOT/scripts/leo-check-italian-apostrophe.sh") | jq -r '.hookSpecificOutput.additionalContext // ""'; }
 apos "/r/src/x.glossary.ts" "l'anno" | grep -q "Straight apostrophe" && ok || bad "apostrophe check should flag a straight apostrophe in glossary copy"
 check "apostrophe check allows the curly apostrophe" "$(apos "/r/src/x.glossary.ts" "l’anno")" ""
+APOS_DIR="$GREPO" check "apostrophe check is inert without Copy language Italian" "$(APOS_DIR="$GREPO" apos "/r/src/x.glossary.ts" "l'anno")" ""
 check "apostrophe check ignores other files" "$(apos "/r/src/x.ts" "l'anno")" ""
-for hook in leo-guard-force-push leo-guard-aws-stripe-destructive leo-guard-linear-released-prod leo-check-merge-preconditions leo-merge-ci-gate leo-check-worktree-clean leo-check-italian-apostrophe; do
+for hook in leo-guard-force-push leo-guard-aws-stripe-destructive leo-guard-tracker-status leo-check-merge-preconditions leo-merge-ci-gate leo-check-worktree-clean leo-check-italian-apostrophe; do
   grep -q "$hook\." "$ROOT/hooks/hooks.json" && ok || bad "hooks.json should register $hook"
 done
 for hook in leo-guard-pr-create leo-guard-pr-parent-key leo-guard-prod-curl-pkill leo-guard-test-invocation; do
@@ -383,6 +397,20 @@ if [[ -n "$BIOME" && -x "$BIOME" ]]; then
 else
   echo "(skipped: pass a biome binary as \$1 or BIOME=...)"
 fi
+
+echo "== repo values (## Orchestrator keys)"
+LV() { (cd "$ORCH" && . "$ROOT/scripts/leo-lib.sh" && "$@"); }
+check "repo value reads a key" "$(LV leo_repo_token 'Base branch')" "trunk"
+check "integration branch key" "$(LV leo_integration_branch)" "next"
+check "release branch key" "$(LV leo_release_branch)" "stable"
+check "tracker tool" "$(LV leo_tracker_tool)" "linear"
+check "tracker key from team token" "$(LV leo_tracker_key)" "ABC"
+check "protected branches follow the roles" "$(LV leo_protected_branches)" "main|master|trunk|next|stable"
+check "typecheck command key" "$(LV leo_typecheck_cmd)" "make types"
+check "unset key is empty" "$(LV leo_repo_value 'Error monitoring' || true)" ""
+check "force-push guard blocks the repo's own release branch" "$(cd "$ORCH" && cmdin 'git push --force origin stable' | bash "$ROOT/scripts/leo-guard-force-push.sh" >/dev/null 2>&1; echo $?)" "2"
+check "pr-create guard allows the repo's integration branch" "$(cd "$ORCH" && cmdin 'gh pr create --draft --base next --title x' | bash "$ROOT/scripts/leo-guard-pr-create.sh" >/dev/null 2>&1; echo $?)" "0"
+check "pr-create guard blocks an unknown base" "$(cd "$ORCH" && cmdin 'gh pr create --draft --base feature-z --title x' | bash "$ROOT/scripts/leo-guard-pr-create.sh" >/dev/null 2>&1; echo $?)" "2"
 
 echo; echo "passed: $PASS  failed: $FAIL"
 [[ $FAIL -eq 0 ]]

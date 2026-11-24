@@ -1,6 +1,6 @@
 ---
 name: leo-reviewer
-description: Read-only review of a diff against Leo's conventions, in one pass. Detects the areas the diff touches (backend, UI, secrets, e2e coverage) and applies only the matching checklists. Use after the coders finish and before opening a PR; never as a bulk scorer or analyst.
+description: Read-only review of a diff against the user's conventions, in one pass. Detects the areas the diff touches (backend, UI, secrets, e2e coverage) and applies only the matching checklists. Use after the coders finish and before opening a PR; never as a bulk scorer or analyst.
 model: sonnet
 tools: Read, Grep, Glob, Bash, Skill
 skills:
@@ -34,7 +34,7 @@ Default (no package): get the diff against the base the caller names (else the r
 9. Handler deps: open the `*Deps` type of every new or changed command and query handler; flag any member that is not a repository (neighbour, clock, service, module, another handler); time is `now` on the input. `leo-ddd-fcis` → DI and module interfaces.
 
 ## Copy
-1. Added localized copy: a straight `'` inside a sentence where the language uses the typographic one (curly `’` for Italian).
+1. Added localized copy: a straight `'` inside a sentence where the language uses the typographic one (per the repo's `Copy language`, e.g. curly `’` for Italian).
 2. Added `.tsx` lines: user-facing literals in JSX text or props (`label=`, `title=`, `placeholder=`, `aria-label=`); copy belongs in the message or glossary files. Ignore classNames, ids, testids, enum values.
 3. Added test and e2e lines: retyped copy (`getByText("...")`, `toHaveText("...")`) instead of an import from the message or glossary file.
 4. A new key whose text already exists among the shared action and label keys.

@@ -1,11 +1,11 @@
 ---
-description: Move a feature branch and its open PR from one base branch to another (rebase --onto, retarget the PR). Default dev to staging.
-argument-hint: [old-base] [new-base]   (default: dev staging)
+description: Move a feature branch and its open PR from one base branch to another (rebase --onto, retarget the PR). Default: the Orchestrator section's Integration branch to its Base branch.
+argument-hint: [old-base] [new-base]   (default: Integration branch, Base branch)
 ---
 
 # Retarget a branch
 
-Arguments: `$ARGUMENTS`. First word = old base (default `dev`), second = new base (default `staging`). Below, `OLD` and `NEW` are those two names.
+Arguments: `$ARGUMENTS`. First word = old base (default: the `Integration branch` in the repo's `## Orchestrator` section), second = new base (default: its `Base branch`). When either default is unset, ask the user once via AskUserQuestion and suggest saving it under that key. Below, `OLD` and `NEW` are those two names.
 
 Rewrites branch history and force-pushes. Run only the read-only scoping in Step 1 before the user confirms.
 
@@ -47,7 +47,7 @@ Resolve conflicts toward NEW's version when the same logic exists on both sides;
 
 ## Step 3: Verify
 
-A clean rebase exit is not proof. Run the repo's typecheck and the test suites of every touched package, not only the conflicted ones.
+A clean rebase exit is not proof. Run the repo's `Typecheck command` and the test suites of every touched package, not only the conflicted ones.
 
 Stray-file audit before any push:
 

@@ -15,6 +15,7 @@ Project rules override these wherever they conflict.
 - **A temp worktree is set up in the creating command:** `git worktree add <path> <ref>`, then the repo's install (`Package manager`, offline, frozen lockfile) in it and copy `.turbo/config.json`, before any commit or push. The pre-push hook runs the root `Typecheck command`, which fails with TS2307 in a bare worktree.
 - **Be proactive: do the obvious next step instead of asking to be told.** Check CI, read the result, fix a red you own, run the back-port and clean up the worktree without waiting for "check" or "ship"; ask only for decisions that are the user's and for destructive or outward-facing actions. The user stops you if wrong.
 - **Ask every decision with AskUserQuestion, including "which next" at the end of a report, never as a prose question:** the answer is then one click and nothing is lost in text.
+- **Keep every AskUserQuestion question to one or two sentences (about 30 words), with no context dump or findings list:** put the detail in the short option descriptions and report the evidence in the normal reply before asking, so the question is readable at a glance.
 
 ## Plan before code
 - **Give a 5-bullet plan, then wait for "go"**: scope (which modules), architecture choice plus 1 alternative, whether behavior changes, tests to add, PR split. No code until the user says go. Small = one module, at most 3 files, no new abstraction, dependency, schema, persisted shape or infra change: state a one-line plan and proceed.
@@ -26,6 +27,7 @@ Project rules override these wherever they conflict.
 - **Treat a decision as go.** When the user answers a plan question with a decision ("fold dead code", "keep texts"), start; no extra "say go" step. Ask once, at the plan, only for real decisions, and keep progress reports to results and the next action.
 - **Before implementing a ticket, search for overlapping work:** `gh pr list --base <Base branch> --state all --search <keyword>` and open PRs; duplicate work has conflicted at ship time. Report hits before coding (Plannix: `leo-px-preflight` runs the checks).
 - **A triage or audit with 2+ code fixes becomes one umbrella PR into the Base branch, one sub-PR per root cause**, even when one fix already shipped as a standalone PR: plan the rest with leo-plan-fixes / leo-umbrella-fixes, never loose per-issue PRs.
+- **Save specs to `.docs/spec/` (committed) and plans to `.docs/plans-local/` (gitignored), never `docs/superpowers/`:** specs are worth reviewing in the PR, plans are scratch; this overrides the superpowers default path.
 
 ## Code style
 - **Avoid** nested ternaries, clever one-liners, excessive chaining, premature abstraction.

@@ -1,9 +1,9 @@
 ---
-description: List e2e UI specs that recently merged src changes may have made stale; report-only, runs nothing
-disable-model-invocation: true
+name: leo-px-e2e-spec-drift
+description: Use when CI shows red UI or e2e specs after merges, before proposing an e2e run, or when asked which specs recently merged web changes may have made stale. Lists candidate specs from the diff; runs nothing. Report-only.
 ---
 
-Report-only: run no spec and no build. `$ARGUMENTS` = a git range (default `origin/staging@{7.days.ago}..origin/staging`) or a PR number.
+Report-only: change nothing. Input: a git range (default `origin/staging@{7.days.ago}..origin/staging`) or a PR number. Use absolute paths.
 
 1. `git fetch origin staging`, then list the changed `apps/web/src/**` files in the range (`git diff --name-only <range> -- apps/web/src`).
 2. For each changed file, grep `apps/web/e2e/ui/` for its route, component name, `data-testid`s and any visible copy it changed (read the diff for removed or reworded strings, removed props, new gates or buttons that break substring locators).

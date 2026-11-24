@@ -59,6 +59,7 @@ Project rules override these wherever they conflict.
 - **No new scripts, ratchets, impact graphs, quarantine tooling or v2 files unless explicitly asked:** they are code that goes stale; prefer a short rule in a skill or CLAUDE.md, config, an existing command or a one-off migration, and keep machine-local tools out of the repo. When a request is underspecified, propose the minimal option first and ask before building infrastructure.
 - **When a fix needs a new dependency, say so before installing:** name, why, footprint, channel and the no-dependency alternative, then get buy-in. Never let it surface only in the diff.
 - **Never delete a script because grep finds no caller:** hosting and CI configs live out of tree (`build:*`, `vercel-build`). Confirm with the developer first.
+- **Log only what an operator would act on.** An expected, handled condition (a soft-fail lookup, a skipped no-op) gets no log line.
 
 ## Surgical changes
 - **Change only what the request requires**, bug fixes included. If it would touch more files than the request implies, proceed only where needed and list the extra files in the report.

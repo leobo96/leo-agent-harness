@@ -15,6 +15,7 @@ Assume TypeScript, one folder per module, constructor DI. Detail lives in `refer
 - Layout and placement rules: `references/module-layout.md`.
 - **A file named for a class matches that class.** `WealthDates` lives in `wealth-dates.ts` (kebab-case of the main class); rename the file with the class, since a mismatch hides the symbol from search.
 - **Test-only in-memory repos, mocks and fixtures live in `internal/testing/`**, never in `implementations/` or `__fixtures__/`; an in-memory repo that production or a prototype's runtime uses stays an implementation, so `implementations/` holds only what ships.
+- **Name a command or module method for the domain concept, never for another module's feature.** `grantCredit`, not `grantGiftPackCredit`: the callee stays generic and never learns about its callers.
 
 ## Aggregates, entities, serializers
 - **The aggregate owns all state (private).** Mutators are `void` and record events; events dispatch after `repo.save()`.
@@ -35,6 +36,7 @@ Assume TypeScript, one folder per module, constructor DI. Detail lives in `refer
 - **Reads never write; writes never sanitize.** Legacy reshaping is a pure `normalizeOnRead`; write-back is a separate heal task, never an `IRepo` method.
 - **A repo composes its db handle; it never inherits persistence, and never calls an engine.**
 - Detail: `references/repositories.md`.
+- **A module's `implementations/` holds only its own persistence, never an adapter wrapping another module or an external service.** Other modules' and services' facts are read in a composed view (or the wiring layer) and passed in as input, so the module keeps no dependency on them.
 
 ## DI and module interfaces
 - **Handlers are classes**: `constructor(private readonly deps: XDeps)`, `execute` (command) or `handle` (query). Never `run(deps, arg)` free functions, never one handler depending on another.
@@ -45,6 +47,7 @@ Assume TypeScript, one folder per module, constructor DI. Detail lives in `refer
 - Detail: `references/di-and-module-interfaces.md`.
 - **Removing an aggregate other modules reference emits a domain event; a listener in the referencing module clears the reference.** The remove handler never calls across modules, and the idempotent listener survives redelivery.
 - **A side effect on another module (email, analytics, a credit grant) is an event effect or a cron step, not a module dependency.** The command publishes a fact (ids only); keep a read port only when its answer decides the synchronous outcome.
+- **Track an analytics event through a feature tracking port and adapter outside the module (`analytics/<feature>/`), fired by a listener effect.** One typed method per event, a fixed insert id per business fact, `occurredAt` as the event time, ids only in properties, and a best-effort adapter that logs without person data and never throws.
 
 ## CQRS and FCIS
 - **Commands never return data**; data-returning operations are queries with their own handler and route.
@@ -53,6 +56,8 @@ Assume TypeScript, one folder per module, constructor DI. Detail lives in `refer
 - **Per-command folder** `core/commands/<name>/<name>.ch.ts`, one class each; the route switches on the discriminator into named module methods, ending with an exhaustiveness guard.
 - **Name commands and queries as use cases in the product's own words (screaming architecture).** Someone new to the codebase must grasp the processes by reading the `commands/` and `queries/` folder names alone (`buy-gift-pack`, `give-roadmap-to-friend-by-email`), never a CRUD or technical verb (`get`, `handle`, `process`, `update`, `manage`), a storage noun or a page name. Length is fine: 4-5 words (`see-gift-waiting-for-friend`) beat a short name that hides the use case.
 - Detail: `references/cqrs-and-fcis.md`.
+- **No try/catch in application or domain code: errors propagate and are caught once in the wiring layer (router, listener, cron entry).** The wiring layer maps, reports and isolates per item (one aggregate error), so handlers stay pure and no failure is swallowed in the middle.
+- **A no-op is decided inside the command, not by a pre-check in the effect or route.** The handler returns the `noop` outcome itself, so every caller gets the same guard and the wiring stays a one-line call.
 
 ## Before wiring or designing (`references/design-evidence.md`)
 - **Grep an existing repo's writers and other consumers before wiring it into a new read**; zero consumers means orphaned scaffolding.

@@ -39,6 +39,7 @@ Details in `references/`; read the one matching the file you touch.
 - **A repo composes the DB client; it never inherits persistence.** Repo standard surface: `find` / `list` / `save` (`getById`/`safeGetById`/`safe_get` are legacy).
 - **Reads never write; writes never sanitize.** Legacy shapes are normalized in memory at the read boundary, healed by a separate task.
 - **Rows that must land together commit in one `TransactWriteItems`.** Cross-module effects are published facts, not two sequential writes.
+- **No `db.raw` in a repo: extend the db abstraction (a typed helper or client method) and call that.** A raw call hides the key and condition shape from review and tests.
 
 ## Deploys and CloudFormation (`references/sst-deploy-and-cfn.md`)
 - **Handler paths are strings; `tsc` never resolves them.** After moving or deleting a Lambda entry, grep every stack for the old path.

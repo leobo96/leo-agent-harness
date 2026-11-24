@@ -28,6 +28,7 @@ Project rules override these wherever they conflict.
 - **Before implementing a ticket, search for overlapping work:** `gh pr list --base <Base branch> --state all --search <keyword>` and open PRs; duplicate work has conflicted at ship time. Report hits before coding (Plannix: `leo-px-preflight` runs the checks).
 - **A triage or audit with 2+ code fixes becomes one umbrella PR into the Base branch, one sub-PR per root cause**, even when one fix already shipped as a standalone PR: plan the rest with leo-plan-fixes / leo-umbrella-fixes, never loose per-issue PRs.
 - **Save specs to `.docs/spec/` (committed) and plans to `.docs/plans-local/` (gitignored), never `docs/superpowers/`:** specs are worth reviewing in the PR, plans are scratch; this overrides the superpowers default path.
+- **An umbrella always has real sub-PRs, one per step, each opened into the umbrella branch with its own description:** never fold steps in as plain commits; the umbrella description describes the whole work and lists the sub-PRs, so each step is reviewable alone.
 
 ## Code style
 - **Avoid** nested ternaries, clever one-liners, excessive chaining, premature abstraction.

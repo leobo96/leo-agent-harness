@@ -50,7 +50,7 @@ Project rules override these wherever they conflict.
 - **Prefer small edits to existing files** over new files.
 - **No speculative features, configurability or handling of impossible cases.**
 - **Simplicity vs a clear domain boundary: pick the boundary** and explain the trade-off.
-- **Think twice before adding a script or custom tooling:** it is code that goes stale or unused; prefer config, an existing command or a one-off migration, and keep machine-local tools out of the repo.
+- **No new scripts, ratchets, impact graphs, quarantine tooling or v2 files unless explicitly asked:** they are code that goes stale; prefer a short rule in a skill or CLAUDE.md, config, an existing command or a one-off migration, and keep machine-local tools out of the repo. When a request is underspecified, propose the minimal option first and ask before building infrastructure.
 - **When a fix needs a new dependency, say so before installing:** name, why, footprint, channel and the no-dependency alternative, then get buy-in. Never let it surface only in the diff.
 - **Never delete a script because grep finds no caller:** hosting and CI configs live out of tree (`build:*`, `vercel-build`). Confirm with the developer first.
 

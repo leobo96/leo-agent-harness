@@ -24,6 +24,7 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
 - **Name a constant, API/wire field, glossary entry or locale key for what the data IS, never for the UI that renders it.** `coverage_explainers`, not `coverage_cards`; `disclaimer_text`, not `tooltip_copy`; `is_recommended`, not `show_badge`.
 - **Banned in such a name:** `card`, `tile`, `badge`, `modal`, `sheet`, `tooltip`, `banner`, `chip`, `row`, `column`, `page`, `screen`, and any other component or layout noun. The locale key mirrors the constant's path, so it is covered too.
 - Why: a second surface showing the same value makes the name a lie, and **renaming a shipped wire field is a migration**.
+- **Prefer a long name that reads like a sentence over a short one that needs a comment.** Code is read far more than written: `friendRefundedAfterGrant` beats `refunded`, `donorEmailAtGrantTime` beats `email`; abbreviate only the universal (`id`, `url`, loop index).
 
 ## Constants and types
 - **Value constants are camelCase** (`disabilityScopes`, `wealthTypeToCoverageType`); the derived type is PascalCase singular.

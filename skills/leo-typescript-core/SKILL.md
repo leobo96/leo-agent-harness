@@ -53,7 +53,7 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
 
 ## Refactoring
 - Abstract only with 3+ production call sites (a test importing it doesn't count).
-- A helper hides a decision. Inline one whose body is no longer than its signature or that only forwards arguments into a constructor.
+- A helper hides a decision. Inline one whose body is no longer than its signature or that only wraps one call or forwards arguments into a constructor, library or value-object method (no `daysFrom` over `Instant.plusDays`).
 - Before threading a new parameter through a call chain, check whether an existing container object already carries it.
 - **Separate a function body into paragraphs with one blank line:** a guard or control-flow statement, a multi-line statement, a change of kind (declarations, calls, return) each get air, so the steps read at a glance; same-kind one-liners stay together.
 

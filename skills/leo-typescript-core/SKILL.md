@@ -25,6 +25,7 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
 - **Banned in such a name:** `card`, `tile`, `badge`, `modal`, `sheet`, `tooltip`, `banner`, `chip`, `row`, `column`, `page`, `screen`, and any other component or layout noun. The locale key mirrors the constant's path, so it is covered too.
 - Why: a second surface showing the same value makes the name a lie, and **renaming a shipped wire field is a migration**.
 - **Prefer a long name that reads like a sentence over a short one that needs a comment.** Code is read far more than written: `friendRefundedAfterGrant` beats `refunded`, `donorEmailAtGrantTime` beats `email`; abbreviate only the universal (`id`, `url`, loop index).
+- **Name a lookup that can return nothing `find<Thing>`, never `maybe<Thing>` or `maybeGet<Thing>`.** `findBillingOutcomes` reads as a lookup that may come back empty, with no hedge word in the name.
 
 ## Constants and types
 - **Value constants are camelCase** (`disabilityScopes`, `wealthTypeToCoverageType`); the derived type is PascalCase singular.

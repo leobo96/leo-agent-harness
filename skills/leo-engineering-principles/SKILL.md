@@ -60,6 +60,7 @@ Project rules override these wherever they conflict.
 - **When a fix needs a new dependency, say so before installing:** name, why, footprint, channel and the no-dependency alternative, then get buy-in. Never let it surface only in the diff.
 - **Never delete a script because grep finds no caller:** hosting and CI configs live out of tree (`build:*`, `vercel-build`). Confirm with the developer first.
 - **Log only what an operator would act on.** An expected, handled condition (a soft-fail lookup, a skipped no-op) gets no log line.
+- **A condition an operator must act on logs at `warn`; one they would not act on logs nothing, never `info`.** An expected branch (a skipped no-op, a missing optional record) is not an event; a real anomaly that needs a human (data in a state it should never reach) is a `warn` with ids only.
 
 ## Surgical changes
 - **Change only what the request requires**, bug fixes included. If it would touch more files than the request implies, proceed only where needed and list the extra files in the report.

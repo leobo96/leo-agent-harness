@@ -32,6 +32,7 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
 - **Enum types come from the const array**, never `z.infer`: `export type X = (typeof xs)[number]`. Inline `z.enum([...])` means extract `const xs = [...] as const` first. `z.infer` stays for `z.object` and discriminated unions.
 - **Inline single-use `z.enum` schemas.** Keep a named schema only at 2+ consumers.
 - **A list used by more than one app lives in the shared constants package**, next to its guard `isXType(value: unknown): value is XType`. Consumers call the guard instead of re-writing `xs.some(...)`.
+- **Enum-like const arrays and the types derived from them live in the module's constants file, never in the entity or handler that first uses them.** One home per list, so a second consumer imports it instead of redeclaring or reaching into the entity.
 
 ## Money
 - A field shown in two currencies is two sibling keys, `xxx` + `xxx_in_display_currency`, never a `{ original, display }` wrapper.
@@ -43,6 +44,7 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
 - `x == null` when `0` or `""` are valid; a falsy check treats `0` as missing.
 - Conditional spread to omit an absent key, never `key: x ?? undefined` (nor `key: undefined`, nor `cond ? x : undefined`): `...(x != null && { key: x })`. An omitted key and a key set to `undefined` are different objects: the latter serialises into payloads, blanks a default on spread-merge, and defeats `in` checks.
 - Most common case: a nullable read -> form `defaultValues` hydrate mapper. Absent stays absent so react-hook-form treats the field as untouched. Applies equally to command payloads, projections and test fixtures. Exception: an interface that requires the key present-and-`undefined` (name the reason in a comment).
+- **A function returns `null`, never `undefined`, for "nothing" (not found, not seeded, nothing decided).** `undefined` is the absence of a value, not a result: a `T | null` return makes the empty case explicit and keeps `return undefined` out of the code.
 
 ## Collections
 - **Map over object accumulators:** group, tally or index with `reduce` into a `Map` (`items.reduce((acc, item) => acc.set(key, (acc.get(key) ?? 0) + value), new Map())`, or `new Map(items.map(...))` over `Object.fromEntries`); an object only for a record with fixed known keys or an external API shape.

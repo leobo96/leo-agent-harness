@@ -55,6 +55,7 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
 - Abstract only with 3+ production call sites (a test importing it doesn't count).
 - A helper hides a decision. Inline one whose body is no longer than its signature or that only forwards arguments into a constructor.
 - Before threading a new parameter through a call chain, check whether an existing container object already carries it.
+- **Separate a function body into paragraphs with one blank line:** a guard or control-flow statement, a multi-line statement, a change of kind (declarations, calls, return) each get air, so the steps read at a glance; same-kind one-liners stay together.
 
 ## References
 - **Typing traps and safe edits** (`references/typing-and-safe-edits.md`): `Extract` over a generic key collapses to an intersection; explicit, fail-closed lists over computed complements; YAGNI on provider-neutral types; no blind literal replace across files.

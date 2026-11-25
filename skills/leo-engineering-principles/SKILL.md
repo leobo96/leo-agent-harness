@@ -62,7 +62,7 @@ Project rules override these wherever they conflict.
 - **Never delete a script because grep finds no caller:** hosting and CI configs live out of tree (`build:*`, `vercel-build`). Confirm with the developer first.
 - **Log only what an operator would act on.** An expected, handled condition (a soft-fail lookup, a skipped no-op) gets no log line.
 - **A condition an operator must act on logs at `warn`; one they would not act on logs nothing, never `info`.** An expected branch (a skipped no-op, a missing optional record) is not an event; a real anomaly that needs a human (data in a state it should never reach) is a `warn` with ids only.
-- **Never write a wrapper:** a function, method or class that only renames, forwards to or chains one existing call (library, value object, constant) adds a name to learn and hides the real call; call it at the site. Delete such wrappers on sight, in code you edit nearby too.
+- **Abstract as an object with one responsibility, never as a wrapper function.** A function that only renames, forwards to or chains one existing call hides the real call: call it at the site and keep the chain minimal (about 3 calls). A chain that repeats or grows is a missing object (a value object or class that owns the concept), not a helper function.
 
 ## Surgical changes
 - **Change only what the request requires**, bug fixes included. If it would touch more files than the request implies, proceed only where needed and list the extra files in the report.

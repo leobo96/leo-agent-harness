@@ -68,6 +68,7 @@ Assume TypeScript, one folder per module, constructor DI. Detail lives in `refer
 - **Every command handler is load a bundle, then a pure decision, then save and publish.** `execute` reads as those three visible steps: all facts are read up front into one bundle, entity/engine/VO methods decide without I/O, then one save and the publish; no read after a decision, no write before validation.
 - **Every query handler is load a bundle, then a pure projection, then return.** All facts are read up front into one bundle and the shaping, filtering and derivation is a pure function over it (no read after a decision, no I/O or logging in the projection); the same shape as a command minus save and publish.
 - **Lay a handler's `execute` out as paragraphs split by one blank line:** load, guard (early throw), decision, save and publish; the steps then read at a glance. Never extract a destructured local used once; read it from the input where used.
+- **A handler file holds the handler class and its types, never spare functions or constants around it.** Logic the steps need is a method of the entity, engine or value object (a read's projection is an engine, `GiftProgressEngine`-style); only a type may sit beside the class.
 
 ## Before wiring or designing (`references/design-evidence.md`)
 - **Grep an existing repo's writers and other consumers before wiring it into a new read**; zero consumers means orphaned scaffolding.

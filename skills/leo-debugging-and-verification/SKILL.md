@@ -41,6 +41,7 @@ Never claim a fix works from static reading alone.
 - **Validate a counter against raw output before reporting it:** a count identical across rows is counting the wrong thing (75 unused-suppression warnings read as plugin hits).
 - **A new HTTP route is not done until called over HTTP on a deployed stage;** a `{"message":"Not Found"}` 404 is the API Gateway, not the app.
 - **Fan-out codemods:** land the lint rule that detects the pattern first, split by package into batches of ~30 files, brief each agent to change only that pattern with no behavior change and to list skipped files, then run one separate review that greps for leftover or disguised instances before the PR.
+- **A report that says "done" lists, in the same message, everything planned but skipped, deferred or left on purpose, with counts.** Never present a partial pass as the whole one: the user reads "done" as every row of the plan applied, and finds the gap only when a number does not match.
 
 ## References
 - `references/verify-before-asserting.md`: stale sources (memory, plans, explorer agents), reading and reproducing, tests as evidence (false RED, dead-gate oracle, behavior preservation), branch and CI health, tooling and environment traps (shell, pnpm/TS errors, Sentry triage).

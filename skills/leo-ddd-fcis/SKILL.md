@@ -29,6 +29,7 @@ Assume TypeScript, one folder per module, constructor DI. Detail lives in `refer
 - **Parse raw input into value objects once, at the boundary (handler or route), and pass the typed object inward.** Core code never takes the primitive again, so validation is not repeated.
 - **A value object crosses the persistence edge only through the serializer** (`toRow` writes its primitive, `fromRow` rehydrates it); `toSnapshot()` and events carry primitives, never VO instances.
 - **Prefer a value object to a free helper function when the logic belongs to one domain concept.** `Instant.plusDays(n)` over `addDays(iso, n)`: the rule then lives with the data and is found by autocomplete; keep a function only for logic spanning several concepts.
+- **Do not export a helper folded into a value object:** its non-validating variants (`normalize`, `dedupKeyOf`) are statics on the class, so callers reach the logic through the VO only.
 
 ## Repositories
 - **Standard surface is `find` / `list` / `save`.** `find` returns the entity or `undefined`; `list` returns live ones, soft-deleted only on request; every method returns the entity the repo manages.

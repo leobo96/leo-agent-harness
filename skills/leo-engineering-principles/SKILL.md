@@ -16,6 +16,7 @@ Project rules override these wherever they conflict.
 - **Be proactive: do the obvious next step instead of asking to be told.** Check CI, read the result, fix a red you own, run the back-port and clean up the worktree without waiting for "check" or "ship"; ask only for decisions that are the user's and for destructive or outward-facing actions. The user stops you if wrong.
 - **Ask every decision with AskUserQuestion, including "which next" at the end of a report, never as a prose question:** the answer is then one click and nothing is lost in text.
 - **Keep every AskUserQuestion question to one or two sentences (about 30 words), with no context dump or findings list:** put the detail in the short option descriptions and report the evidence in the normal reply before asking, so the question is readable at a glance.
+- **Finish the whole planned pass before validating it.** Every manifest row is fixed, moved or deleted (none left "on purpose" or skipped as "judgment" without doing it or asking) and committed before any validation run; on "complete all, then check together", never validate or stop on a partial pass.
 
 ## Plan before code
 - **Give a 5-bullet plan, then wait for "go"**: scope (which modules), architecture choice plus 1 alternative, whether behavior changes, tests to add, PR split. No code until the user says go. Small = one module, at most 3 files, no new abstraction, dependency, schema, persisted shape or infra change: state a one-line plan and proceed.
@@ -61,6 +62,7 @@ Project rules override these wherever they conflict.
 - **Never delete a script because grep finds no caller:** hosting and CI configs live out of tree (`build:*`, `vercel-build`). Confirm with the developer first.
 - **Log only what an operator would act on.** An expected, handled condition (a soft-fail lookup, a skipped no-op) gets no log line.
 - **A condition an operator must act on logs at `warn`; one they would not act on logs nothing, never `info`.** An expected branch (a skipped no-op, a missing optional record) is not an event; a real anomaly that needs a human (data in a state it should never reach) is a `warn` with ids only.
+- **Never write a wrapper:** a function, method or class that only renames, forwards to or chains one existing call (library, value object, constant) adds a name to learn and hides the real call; call it at the site. Delete such wrappers on sight, in code you edit nearby too.
 
 ## Surgical changes
 - **Change only what the request requires**, bug fixes included. If it would touch more files than the request implies, proceed only where needed and list the extra files in the report.

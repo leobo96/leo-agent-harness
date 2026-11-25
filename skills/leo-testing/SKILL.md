@@ -29,6 +29,7 @@ This skill is the only home of the test layer rules and of the e2e run policy; o
 - **UI suite:** after pushes to the Integration and Base branches (Orchestrator keys), after deploys, and nightly.
 - **Locally:** unit tests and static checks (`leo-coder-workflow`). Playwright runs only through an orchestrator proposal the user consented to: see E2E runs.
 - **Run e2e one context at a time, on any server (built artifact or the TanStack Start dev server): `E2E_CONTEXT=<name>`, never one command over spec paths from several contexts.** Chunk along context boundaries so a red names its context and the machine is not overloaded.
+- **Run e2e contexts through turbo (`turbo run e2e:ctx:<name>`, workers via `E2E_WORKERS`), never by calling playwright directly.** Turbo caches and shares the result; a variant server (TanStack Start dev) gets its own turbo task with declared inputs, not a bypass.
 
 ## E2E runs
 1. **Running Playwright locally is never required.** Coders never run Playwright. They write or update specs and stories as the change requires and check them statically (the e2e tsc through the package's filtered type check, Biome on the touched files). In their report they list specs written or changed as "not run".

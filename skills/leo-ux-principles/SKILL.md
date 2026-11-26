@@ -45,7 +45,7 @@ description: Use when building or reviewing user-facing forms, entity add/edit/r
 ## Gated actions and screen composition
 - **A CTA gated on data that may be absent fails safe, never to a plausible-wrong fallback.** Three states: feature off, known generic fallback; on with data, the specific destination; on with data absent, disabled and inert (no navigation, no tracking), plus a loud signal so the gap is observable. Never collapse the last two into `specific ?? fallback`.
 - **A screen holds only the elements needed to take the action**; layout of design pages and the standing exceptions: `references/screen-composition.md`.
-- **A feature's design canvas is one page of static screens in rows, never states hidden behind Play or Tweaks.** One artboard per screen or state with its state preset; happy-path rows first in order of occurrence (buyer, then recipient), then edge-case rows grouped by surface (refusals, errors, expired, blocked); superseded pages go to `Archivio · …` pages, never deleted.
+- **A feature's design is complete when its canvas has a «Schermate» page: every screen and state as its own static artboard, in rows.** Happy-path rows first in order of occurrence (buyer, then recipient), then edge-case rows by surface (refusals, errors, expired, blocked); nothing hidden behind Play or Tweaks; superseded pages move to `Archivio · …`, never deleted.
 
 ## Scroll-spy navigation
 - **Table-of-contents sidebars: see `references/scroll-spy.md`** (click lock, max-ratio active item, retained last-active).

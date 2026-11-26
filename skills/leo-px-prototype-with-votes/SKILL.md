@@ -59,5 +59,5 @@ Product work, done by the main session (no coders). Copy and issue text in Itali
 
 ## 6. Prototype complete
 
-- Every checklist screen is on «Deciso», every flow action leads somewhere in Play, and each decided board is checked at 390 px with no horizontal scroll. Resize the window to 430 × 900 and confirm the screenshot frame actually changed: if it stays 1430 wide, the resize did not apply and the check is unverified.
+- Every checklist screen is on «Deciso», every flow action leads somewhere in Play, and each decided board is checked at 390 px with no horizontal scroll. `resize_window` often does not apply (the screenshot frame stays 1430 wide). Instead, open `#play-<Board>`, wait, then narrow the canvas frame from the parent page with `javascript_tool`: `const f=document.querySelector('iframe'); f.style.width=f.style.maxWidth=f.style.minWidth='390px'`, and `zoom` on the region `[0, 0, 400, 784]`. Open menus and dialogs too: absolutely placed popovers drift away from their button when the header wraps.
 - Open points (copy owners, open PRD decisions) are listed in the Conferma issue, not left in chat.

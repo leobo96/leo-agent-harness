@@ -35,11 +35,19 @@ Rules behind the split:
 
 **Confirm before writing.** Show the proposal (milestone, target date, macro title, the issues that would move in, the issues to split) and ask with AskUserQuestion: «Create as proposed (Recommended)», «Change names or dates», «Change the split», «Skip milestones». Create nothing until the user picks. When milestones already exist, propose only the difference.
 
-Then create in this order: milestones (`save_milestone` with target date and a one-line description of what belongs there), macro issues (one per milestone), placement of existing issues (`parentId` + `milestone`), splits. Keep existing sub-macros (an issue with its own children) as one child of the macro; set the milestone on the grandchildren too. Never change a status.
+Then create in this order: milestones (`save_milestone` with target date and a one-line description of what belongs there), macro issues (one per milestone), placement of existing issues (`parentId` + `milestone`), splits. Never change a status yourself.
+
+**Exactly one macro issue per milestone, no nesting.** Every other issue in a milestone is a direct child of that milestone's macro. An existing issue that acts as a macro (it has children) is folded during placement:
+1. its children are re-parented to the macro of the milestone each child belongs to;
+2. its useful content (decisions, verification, related issues, research) moves into that macro's description, agent part, under «Da DEV-… (confluita qui il <date>)»;
+3. it gets a prepended note «confluita in DEV-…» and is marked `duplicateOf` the macro (Duplicate is not a human-only status). A completed former parent just loses its children and stays where it is.
+
+Say in the confirmation which issues will be folded, so the user sees it before anything moves.
 
 ## 2. Macro issues and sub-issues
 
-- **Macro issue per milestone**: TL;DR with the milestone, its gate and what comes before and after; sub-issue table (issue, what, due); what needs a decision; the agent part lists the milestone order.
+- **Macro issue per milestone**: TL;DR with the milestone, its gate and what comes before and after; sub-issue table listing every direct child (issue, what, due); what needs a decision; verification for the milestone; the agent part lists the milestone order and the decisions the children implement. Write issue IDs as plain `DEV-…` text in a full rewrite; Linear stores them as tags, so patches on rows that contain IDs fail or garble the table.
+- **A new requirement** becomes a child of the macro of the milestone it belongs to, never a child of another child.
 - **Sub-issues** split by package (backend, frontend), each with its due date. Work due before launch gets its own small sub-issue.
 - **A new decision from the page** changes issues: update the affected rows with a patch, or comment in two parts on issues someone is working on.
 
@@ -64,4 +72,5 @@ Implementation leaves this skill: the orchestrator sizes each sub-issue (tier S,
 | A new milestone shows last | the MCP cannot reorder milestones: tell the user to drag it into place |
 | The resource label still shows an old version | the MCP cannot rename resources: tell the user to rename it |
 | An issue's status should be Done or Released Prod | human-only: say so, change it only if the user asks |
-| An issue has two natural parents | Linear allows one: keep the sub-macro under the milestone's macro and set the milestone on its children |
+| An issue already has its own children | fold it into the milestone's macro (stage 1): children re-parented, content moved, marked duplicate |
+| A patch on a table row with issue IDs garbles the table | rewrite the whole description instead of patching it |

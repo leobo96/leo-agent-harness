@@ -5,7 +5,7 @@ description: Use when writing, reviewing or restructuring tests: vitest unit tes
 
 # Testing conventions
 
-This skill is the only home of the test layer rules and of the e2e run policy; other files point here. Check commands and the forbidden-runs list: `leo-coder-workflow`. Spec organization, locators, the 10/10 UI test rubric: `references/layers-and-e2e.md`. False greens, required-field e2e fallout, test invocation and harness traps: `references/test-traps.md`.
+This skill is the only home of the test layer rules and of the e2e run policy; other files point here. Check commands and the forbidden-runs list: `leo-coder-workflow`. Spec organization, locators, the 10/10 UI test rubric and the core, extra, other planning and scoring of e2e tests: `references/layers-and-e2e.md`. False greens, required-field e2e fallout, test invocation and harness traps: `references/test-traps.md`.
 
 ## Layers
 - **Static first.** If a type or a lint rule (tsc, Biome, a Grit plugin) can express the constraint, encode it there and write no test for it.
@@ -21,6 +21,7 @@ This skill is the only home of the test layer rules and of the e2e run policy; o
 - **The UI suite mocks everything external** (API, auth, analytics, flags). A spec needing a real provider or backend moves to its own suite folder and config. A live-backend suite stays thin, asserts invariants never seeded values, cleans up in `finally`, never targets staging or prod.
 - **Playwright specs are organized by journey, then bucket**: `e2e/ui/<journey>/core/<verb-object>.spec.ts` for the journeys that matter (critical ones carry the `.t0` suffix, `sign-in.t0.spec.ts`; the repo may override how critical journeys are marked, and what is allowed to happen to them, through the "Critical journeys" value in the `## Orchestrator` section of its CLAUDE.md) and `e2e/ui/<journey>/extra/` for edge cases plus UX and routing behavior, so importance shows in the tree. Layout checks waiting for a lower layer sit flat in `e2e/cosmetic/`; mocked is `ui/`, real backend `live/`, real analytics `tracking/`. Never name a file for a mechanism or ticket (`*-matrix`, `*-layout`, `DEV-123`).
 - **Selectors and multi-step actions live in shared page objects**, not inlined in specs.
+- **Plan every e2e test as core, extra or other with a target score, and write it to hit that score:** core is 10/10 (one test per goal), extra as high as its importance justifies, other on its own contract; the rubric and classes are in `references/layers-and-e2e.md` -> Planning and scoring e2e. The tests bullet of a plan lists them that way.
 - **The e2e folder is type-checked** (the web app's typecheck includes the e2e tsconfig): type fixtures against real output types so drift fails in the Types job. The PR gate does not run UI specs, so a UI break shows up only in an orchestrator-proposed run, the post-push run or the post-deploy run.
 - **Caching:** every check runs through turbo so its result is cached and shared. A check turbo cannot cache is moved into a turbo task with declared inputs. A shared vitest config at the repo root goes in turbo `globalDependencies`, or the remote cache replays results from the old config.
 

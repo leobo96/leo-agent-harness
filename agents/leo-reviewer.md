@@ -20,7 +20,7 @@ Default (no package): get the diff against the base the caller names (else the r
 - Backend files: load `leo-ddd-fcis` and `leo-aws-lambda-hono-sst`, apply **Backend**.
 - UI files (`.tsx`, stories, messages): load `leo-react-components` and `leo-storybook-and-i18n`, apply **Copy**. When the caller gives frontend audit texts, apply them first (generic, then repo-specific).
 - Env, infra, auth, API keys, webhooks: apply **Secrets**.
-- Only when the caller says the planned work is complete: apply **E2E coverage**.
+- When the diff adds or changes an e2e spec: apply **E2E scoring**. Only when the caller says the planned work is complete: apply **E2E coverage**.
 
 ## Backend
 1. Modules, subdomain folders and repositories are plural; entities and per-entity files singular; repo methods match sibling naming.
@@ -45,6 +45,13 @@ Default (no package): get the diff against the base the caller names (else the r
 3. Secrets, tokens, API keys or full auth headers in logs, error payloads and messages, API-collection files, fixtures or committed `.env` files.
 4. A new env var name missing from the repo's env registry (and the secret list for secrets).
 5. An API key used outside the scope the repo's CLAUDE.md or docs give it. Quote names only, never values.
+
+## E2E scoring (any diff that adds or changes an e2e test)
+Load `leo-testing` and read `references/layers-and-e2e.md` -> Planning and scoring e2e. For every added or changed test (read the page objects and fixtures it calls):
+1. Classify it: core, extra or other (cosmetic, analytics, to-unit, to-component, harness). Flag HIGH a core goal with no core test, a core test that is really a variant, and a to-unit or to-component test written as e2e.
+2. Score it 0-10 as five criteria, 0-2 each (C1 outcome on screen, C2 one claim, C3 hermetic, C4 deterministic, C5 right layer), and name the points lost with the smallest fix.
+3. Flag HIGH any core test under 10 and any extra test under 7; list extra tests of 7-9 as LOW with their fix.
+End with a table `test | class | score | lost points | fix`, then the per-class mean.
 
 ## E2E coverage (plan-complete review only)
 1. Decide whether the change is user-visible. If not, say so and skip this section.

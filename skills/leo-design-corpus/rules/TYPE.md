@@ -1,8 +1,19 @@
 # TYPE (pilot, draft)
 
-Terms: **scale** = the project's DESIGN.md type scale; a canvas's own CSS counts only if DESIGN.md is unavailable and the CSS says it copies it, and then the review header says so. **Embedded preview** (an email or page mock inside a board) is judged on its own heading, separately from the board's chrome, and is held to the app scale only if DESIGN.md says emails follow it; its size never outranks the board's title under TYPE-002; a preview board with no title of its own is judged on the preview's heading alone. **Primary heading** on an overlay board (sheet, dialog) = the overlay's title; the dimmed page behind is ignored. **Existing app chrome** (tab bar, header) is held to TYPE-004 like any text. **body** = the default paragraph and form text (labels, captions and helper text are not body; they are held to the 12px minimum only); TYPE-002 applies to every board, but a figure on an existing app surface that the board reuses unchanged (for example Home KPI cards) is not compared with the board's heading; **running text** = a paragraph of two or more lines; **column** = two or more amounts stacked in one vertical list; none on the board: TYPE-005 is n/a. A caption of two or more lines is running text. **Tie** (two elements of the same size and weight competing for first, such as heading and price): one P2 under TYPE-002, naming both. Sizes are read from the board's source or computed style; a canvas still has no scale of its own, so the project's DESIGN.md scale is the only scale (none available and the canvas CSS does not claim to copy one: TYPE-001 is n/a; where two scales coexist in the canvas CSS, the one the boards mostly use is the scale and the other is a P3 note; only the CSS's named type classes (such as `.t-*`) are the scale, any other size on a board is a TYPE-001 one-off, but TYPE-004 floors apply to every size). A size or leading that DESIGN.md lists as a scale step is not a finding under TYPE-001 or TYPE-003. TYPE-004 is not relaxed by the scale: its floors (16px body, 12px minimum) apply even to a scale step, and a scale step below a floor is reported as `corpus-conflict` (TYPE-004 vs the step) and scored for neither.
-
 Project values (sizes, families, scale) come from DESIGN.md; a rule here states the principle and cites it.
+
+## Terms
+- **Scale:** the DESIGN.md type scale. If DESIGN.md is unavailable, the canvas CSS's named type classes (such as `.t-*`) count when the CSS says it copies DESIGN.md; the review header says so. With two scales in the CSS, the one most boards use is the scale and the other is a P3 note. With neither: TYPE-001 is n/a.
+- **Body:** default paragraph and form text. Labels, captions and helper text are not body; they are held to the 12px minimum only.
+- **Running text:** a paragraph of two or more lines, captions included.
+- **Column:** two or more amounts stacked in one list. None on the board: TYPE-005 is n/a.
+- **Primary heading:** on an overlay board (sheet, dialog) the overlay's title; the dimmed page behind is ignored.
+- **Embedded preview:** an email or page mock inside a board. Judged on its own heading, separately from the board's chrome; held to the app scale only if DESIGN.md says emails follow it; never outranks the board's title; a preview board with no title is judged on the preview's heading alone.
+- **Existing app chrome** (tab bar, header) is held to TYPE-004 like any text. A figure on an existing surface the board reuses unchanged (Home KPI cards) is not compared with the board's heading.
+- **Tie:** two elements of the same size and weight competing for first (heading and price): one P2 under TYPE-002 naming both.
+
+## Reading sizes
+Sizes come from the board's source or computed style, confirmed on the screenshot. A size off the scale is a TYPE-001 one-off. A size or leading that is a scale step is not a finding under TYPE-001 or TYPE-003. TYPE-004's floors (16px body, 12px minimum) apply even to a scale step; a step below a floor is a `corpus-conflict` (TYPE-004 vs the step), scored for neither.
 
 ## TYPE-001 One scale
 Rule: set text only from the project's type scale; no one-off sizes.
@@ -15,9 +26,9 @@ Source: DESIGN.md Typography.
 ## TYPE-002 Hierarchy reads in two seconds
 Rule: each screen has one primary heading, and size or weight, not colour alone, separates heading, label and body.
 Why: the eye needs an entry point.
-Check: R. List what the plan says is primary; the largest or heaviest element on the board must be that. No plan: the board's primary action or heading.
-Severity: P1.
-Fix: raise the primary, lower the rest.
+Check: R. Each board has one heading that is larger or heavier than label and body, and colour alone never separates them. Which element is the focal point is HIER-001, not this rule; a tie is one P2 here.
+Severity: P2 (P1 if heading, label and body cannot be told apart on a primary screen).
+Fix: raise the heading or lower the rest.
 Source: leo-design-review checklist.
 
 ## TYPE-003 Line length and leading for reading text

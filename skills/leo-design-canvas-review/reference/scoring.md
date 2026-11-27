@@ -2,7 +2,7 @@
 
 U: Nielsen 10 heuristics, 0-4 each, n/a allowed for what a still canvas cannot show; U = total / applicable max, as %.
 
-C: weighted categories graded A-F as %. Start each category at A (100). Each P1 costs 15 points, each P2 7.5, floor at 0. A 90+, B 80-89, C 70-79, D 60-69, F below 60. Show the points, not only the letter. A P0 is handled by the cap and costs no category points. Letters:
+C: weighted categories graded A-F as %. Start each category at A (100). Each P1 costs 15 points, each P2 7.5, floor at 0, except that Completeness never loses more than 40 points to STATES-001 findings. A 90+, B 80-89, C 70-79, D 60-69, F below 60. Show the points, not only the letter. A P0 is handled by the cap and costs no category points. Letters:
 
 | Category | Weight |
 |---|---|

@@ -31,7 +31,7 @@ Source: leo-design-review checklist.
 ## TYPE-004 Minimum size on phone boards
 Rule: body text is at least 16px and no text is under 12px on a 390 board.
 Why: smaller text is unreadable and triggers zoom.
-Check: R. Smallest rendered size on 390 boards, read from source. Text a board only shows on touch devices counts as drawn.
+Check: R. Smallest size on 390 boards, from source or computed style, confirmed on the screenshot. Text a board only shows on touch devices counts as drawn.
 Severity: P1 under 12px, P2 under 16px for body.
 Fix: raise the size.
 Source: emil-touch-and-accessibility.

@@ -29,7 +29,7 @@ Source: leo-design-review checklist 1.
 ## HIER-004 Density fits the content
 Rule: groups are separated by space or a rule, and no board has 8 or more groups, where a group is a block with its own purpose (a label and its field are one group).
 Why: noise hides the primary.
-Check: R. Count visually distinct groups on the board.
+Check: R. Count groups on the board.
 Severity: P2.
 Fix: merge or defer groups.
 Source: leo-design-review checklist 1.

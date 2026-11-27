@@ -22,7 +22,7 @@ Severity: P0|P1|P2.
 Fix: change X to Y.
 Source: DESIGN.md ID or skill.
 ```
-IDs are stable and reuse the project's prefixes. A rule with no Check is advice and goes to `judgment/`.
+IDs are stable and reuse the project's prefixes. A rule line carries a status, `decided` or `shipped`; a `decided` value is a rule the designer follows and the reviewers accept, even if the code does not do it yet. A rule with no Check is advice and goes to `judgment/`.
 
 ## Scope: design phase only
 If a still image can prove or break the rule, it is a design rule. Motion, keyboard, focus, ARIA, screen-reader names, real touch, performance and real loading and errors belong to the frontend skills (`leo-react-components`, `leo-react-query-and-forms`, `leo-storybook-and-i18n`, `leo-testing`). A design hands those off as pointers to the owning skill.

@@ -46,14 +46,14 @@ Domain conventions come from the agent's other preloaded skills. Test layers and
 - the root Typecheck command (e.g. `pnpm check`), the root test command (`pnpm test`), `turbo run check`/`turbo run test`, or a package's `test` script (full-package `vitest run`)
 - `vitest` without `run` or `related --run` (watch mode never exits), `test-ct`, `test-storybook` (browser-mode component tests are retired)
 - any `build` or `build:*` script (Plannix: `build:app`), `next build`, or any other local production build
-- `playwright test` and the repo's e2e scripts (`E2E values` key): forbidden for coders, always. They are allowed only as the orchestrator-run commands of `leo-testing` -> E2E runs, after the user's consent. Also `--repeat-each` and the full UI suite
+- `playwright test` and the repo's e2e scripts (`E2E values` key), except ONE spec file you wrote or changed, run singly with at most 2 workers on the repo's dev server (`leo-testing` -> E2E runs). Context runs, several specs in one run, more workers, `--repeat-each` and the full UI suite need the orchestrator's consented proposal
 - a Storybook build, a whole-repo Lint command
 - any check in the background or in parallel with another check
 
 ## UI specs
 - Write or update the specs and stories the change requires, following `leo-testing`.
 - Check them statically only: the e2e type check through the package's filtered check, and Biome on the touched files.
-- Never run Playwright. In the report, list every spec written or changed as "not run".
+- Run each spec you wrote or changed singly, at most 2 workers, on the repo's dev server. In the report, give each spec's result, or "not run" with the reason.
 - Whether, when and how specs get run is the orchestrator's proposal to the user: see `leo-testing` -> E2E runs.
 
 ## Git

@@ -1,6 +1,8 @@
 # STATES (pilot, draft)
 
-Terms: **data surface** = a list, table, chart or card whose content changes per user. **Destructive** = deletes, cancels, refunds or sends something that cannot be undone. Real loading and error behaviour is a frontend matter; this file only asks that the states are drawn.
+Counting: STATES-001 applies to every data surface the board set shows, existing or new. One finding per surface, listing the missing states in it; severity by the worst missing state. STATES-002 exempt navigation is the signed-in app's own (tab bar, header, account menu); a public page's header links are not exempt.
+
+Terms: **data surface** = a list, table, chart or card whose content changes per user. **Destructive** = deletes, cancels, refunds, or sends something that cannot be undone, and any action that invalidates something the user already sent or shared (a resend that kills the old link counts). Real loading and error behaviour is a frontend matter; this file only asks that the states are drawn.
 
 What a still screen set must show. Behavior of the states (timing, focus, announcements) is a frontend hand-off.
 

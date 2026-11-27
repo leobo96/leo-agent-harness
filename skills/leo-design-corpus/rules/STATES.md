@@ -10,7 +10,7 @@ What a still screen set must show. Behavior of the states (timing, focus, announ
 Rule: a list, table, chart or card fed by data has a board or tweak for empty, loading and error.
 Why: these are the states users meet first and most often.
 Check: C. For each data surface, find the three states on the canvas.
-Severity: P1 (P0 if the error blocks the primary task and has no way out).
+Severity: P1. An error that blocks the primary task with no way out is the floor's task-completion P0, listed there and not scored twice.
 Fix: add the missing state with copy and a next step.
 Source: leo-ui-design-completeness-evaluation.
 

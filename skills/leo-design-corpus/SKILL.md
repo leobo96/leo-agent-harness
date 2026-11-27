@@ -44,6 +44,7 @@ The ideal order (codebase, static checks, rules and docs, human prompt) is docum
 - Reviewers never find conflicts. Two rules that seem to clash are a corpus defect: report `corpus-conflict` (rule IDs, subject), score neither for that element, never deduct design points.
 
 ## Corpus lint
+Run by hand before each release of the corpus (no script yet): every rule block has Rule, Why, Check, Severity, Fix, Source; every Check names a lens; no severity P0 outside what the floor owns; overlapping rules name which one scores.
 No two active rules give opposite verdicts on the same subject and scope; no value stated in two places; every rule line has a Check or is in `judgment/`.
 
 ## Status

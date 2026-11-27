@@ -9,6 +9,7 @@ Check: R. Squint test on the screenshot; name the focal point and compare with t
 Severity: P1 if the focal point is not the primary on a primary screen, else P2.
 Fix: raise the primary, lower the rest.
 Source: leo-design-review checklist 1.
+Overlap: TYPE-002 (type sizes competing) and HIER-001 (focal point) can describe the same element; score it once, under HIER-001, and cite both IDs.
 
 ## HIER-002 One primary action per view
 Rule: a view has one primary-styled action; other actions are visibly secondary.

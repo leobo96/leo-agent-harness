@@ -18,7 +18,7 @@ Run in a fresh subagent that saw none of the design work. Brief it with the targ
 ## Order
 Product index and decisions -> design floor -> design rules (cite rule IDs) -> usability heuristics (Nielsen, with n/a for what a still canvas cannot show) -> score.
 
-Design floor: task completion across screens, touch-target size, contrast, labels, destructive confirmation drawn. Any failure is P0.
+Design floor: task completion across screens, touch-target size, contrast, labels, destructive confirmation drawn (destructive as defined in `leo-design-corpus/rules/STATES.md`: a resend that invalidates the old link counts). Any failure is P0.
 
 Render: open and look at every board you score; size, line length and contrast are measured: from the board's source or computed style, confirmed against the screenshot. Where a board loads in a cross-origin frame and the browser cannot read it, use the source and say so; never estimate by eye alone. A board you could not render is listed as not rendered and its measured rules are n/a.
 

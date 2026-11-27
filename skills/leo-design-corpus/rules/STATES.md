@@ -1,8 +1,8 @@
 # STATES (pilot, draft)
 
-Counting: STATES-001 applies to every data surface the board set shows, existing or new. One finding per surface, listing the missing states in it; severity by the worst missing state. STATES-002 exempt navigation is the signed-in app's own (tab bar, header, account menu); a public page's header links are not exempt.
+Counting: STATES-001 applies to every data surface the board set shows, existing or new. Only boards and tweak states on the canvas count as drawn; a state that exists only in Play or in a note does not. One finding per surface, listing the missing states in it; severity by the worst missing state. STATES-002 exempt navigation is the signed-in app's own (tab bar, header, account menu); a public page's header links are not exempt.
 
-Terms: **data surface** = a list, table, chart or card whose content changes per user. **Destructive** = deletes, cancels, refunds, or sends something that cannot be undone, and any action that invalidates something the user already sent or shared (a resend that kills the old link counts). Real loading and error behaviour is a frontend matter; this file only asks that the states are drawn.
+Terms: **data surface** = a list, table, chart or card whose content changes per user. **Destructive** = deletes, cancels, refunds, or sends something that cannot be undone (a plain send the user composed and submitted is not destructive: the form's own submit is its confirmation; a resend, a send to a third party with no review, or an action that replaces something already sent is), and any action that invalidates something the user already sent or shared (a resend that kills the old link counts). Real loading and error behaviour is a frontend matter; this file only asks that the states are drawn.
 
 What a still screen set must show. Behavior of the states (timing, focus, announcements) is a frontend hand-off.
 
@@ -41,7 +41,7 @@ Source: leo-ui-design-completeness-evaluation.
 ## STATES-005 Permission and edge states
 Rule: where roles, limits, expiry or offline change what a user sees, each variant is drawn.
 Why: edge states carry the support tickets.
-Check: C. List the variants in the PRD; find each.
+Check: C. List the variants in the PRD; find each. No PRD: n/a, and the review header says so.
 Severity: P1.
 Fix: add the variant.
 Source: leo-ui-design-completeness-evaluation.

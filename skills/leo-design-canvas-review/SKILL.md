@@ -20,6 +20,8 @@ Product index and decisions -> design floor -> design rules (cite rule IDs) -> u
 
 Design floor: task completion across screens, touch-target size, contrast, labels, destructive confirmation drawn. Any failure is P0.
 
+Render: open and look at every board you score; line length, size and contrast are measured in the browser, never estimated from source. A board you could not render is listed as not rendered and its measured rules are n/a.
+
 Every finding: rule ID, board and element or screenshot, fix, confidence. Never edits.
 
 ## Score

@@ -15,6 +15,8 @@ Project values (sizes, families, scale) come from DESIGN.md; a rule here states 
 ## Reading sizes
 Sizes come from the board's source or computed style, confirmed on the screenshot. A size off the scale is a TYPE-001 one-off. A size or leading that is a scale step is not a finding under TYPE-001 or TYPE-003. TYPE-004's floors (16px body, 12px minimum) apply even to a scale step; a step below a floor is a `corpus-conflict` (TYPE-004 vs the step), scored for neither.
 
+A size that DESIGN.md defines only for one component (for example `tag-xs`) is a scale step on that component only; elsewhere it is off the scale. On that component a size under TYPE-004's floor is a `corpus-conflict`, scored for neither. A size set only by a touch media query (`pointer: coarse`) is not drawn and is not scored under any rule or floor check; the floor's touch-target check uses the drawn size too.
+
 ## TYPE-001 One scale
 Rule: set text only from the project's type scale; no one-off sizes.
 Why: ad-hoc sizes break rhythm and cost hierarchy.
@@ -35,7 +37,7 @@ Source: leo-design-review checklist.
 Rule: running text stays between about 45 and 80 characters per line, with leading of 1.4 or more.
 Why: shorter or longer lines slow reading.
 Check: R. Measure the widest running-text paragraph at the board's own width and at the phone board.
-Severity: P2.
+Severity: P2. Open `corpus-conflict` with DESIGN.md's Column Measure Rule (85 to 95 characters accepted inside cards): lines of 81 to 95 characters inside a card are scored for neither until Jimmy decides (same decision as TYPE-004, DEV-4205).
 Fix: cap the container width (ch units) and set leading.
 Source: leo-design-review checklist.
 

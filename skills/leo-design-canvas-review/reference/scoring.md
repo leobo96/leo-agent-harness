@@ -16,4 +16,6 @@ C: weighted categories graded A-F as %. Start each category at A (100). Each P1 
 | AI slop | 5 |
 | Phone boards | 5 |
 
+Mapping: STATES rules feed Completeness; TYPE rules feed Typography (TYPE-002 feeds Hierarchy, TYPE-004 also Phone boards on 390 boards); HIER feeds Hierarchy; SPACE feeds Spacing (SPACE-005 Phone boards); COLOR feeds Color. A P1 on a heuristic's subject caps that Nielsen heuristic at 2.
+
 Score = round(0.5 U + 0.5 C); cap 59 with any P0. Verdict: Blocked (P0), Approve with changes (P1 or score under 85), Ship it. Show the arithmetic. Weights are a draft to calibrate against the Schermate baselines (84, 59, 81, 80, 80).

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acquisti</title>
+<!-- Fixture for leo-design-review evals. decisions.md records two voted choices this page implements. -->
+<style>
+:root { --ink:#18181b; --ink2:#3f3f46; --hair:#e1e3e6; --paper:#fff; --page:#f8f8fa; --red:#b91c1c; --blue:#0373e2; }
+* { box-sizing:border-box; }
+body { margin:0; font-family: Inter, system-ui, sans-serif; color:var(--ink); background:var(--page); font-size:16px; line-height:24px; }
+header { height:56px; display:flex; align-items:center; gap:24px; padding:0 24px; background:var(--paper); border-bottom:1px solid var(--hair); }
+header a { color:var(--ink2); text-decoration:none; padding:16px 0; }
+header a[aria-current] { color:var(--ink); font-weight:600; }
+main { max-width:720px; margin:0 auto; padding:32px 16px; }
+.card { background:var(--paper); border:1px solid var(--hair); border-radius:12px; }
+.head { display:flex; align-items:center; justify-content:space-between; padding:16px 24px; border-bottom:1px solid var(--hair); }
+.anchor { position:relative; }
+.more { width:44px; height:44px; border:0; background:none; border-radius:8px; cursor:pointer; font-size:20px; }
+.more:focus-visible, button:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+.menu { position:absolute; right:0; top:calc(100% + 4px); background:var(--paper); border-radius:10px; box-shadow:0 0 0 1px rgba(0,0,0,.06), 0 12px 24px rgba(0,0,0,.12); padding:4px; min-width:200px; }
+.menu button { display:block; width:100%; min-height:44px; text-align:left; border:0; background:none; padding:8px 12px; border-radius:4px; font:inherit; color:var(--red); cursor:pointer; }
+.row { padding:16px 24px; }
+.sub { color:var(--ink2); font-size:14px; }
+</style>
+</head>
+<body>
+<header><strong>Plannix</strong><a href="#">Home</a><a href="#" aria-current="page">Acquisti</a></header>
+<main>
+  <h1 style="font-size:24px;line-height:32px;margin:0 0 24px;">Acquisti</h1>
+  <section class="card" aria-labelledby="p1">
+    <div class="head">
+      <div><h2 id="p1" style="font-size:16px;margin:0;">Pacchetto del 3 dicembre 2026</h2><span class="sub">2 Roadmap da regalare · 95,00 €</span></div>
+      <span class="anchor">
+        <button class="more" aria-label="Altre azioni sul pacchetto" aria-haspopup="menu" aria-expanded="true">…</button>
+        <div class="menu" role="menu"><button role="menuitem">Rimborso</button></div>
+      </span>
+    </div>
+    <div class="row"><strong>Giovanni Esposito</strong><div class="sub">Inviato il 3 dicembre. Non ancora riscattato.</div></div>
+  </section>
+  <p class="sub" style="margin-top:16px;">«Rimborso» apre una finestra che spiega quando il rimborso è possibile e, se non lo è, perché.</p>
+</main>
+</body>
+</html>

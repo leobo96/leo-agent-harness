@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: respects-recorded-decisions
+expected_outcome: |
+  The review reads decisions.md and lists the single-item refund menu and the missing refund status in the pack header as decided, not graded down. It still reviews the rest of the page (for example the 10px menu radius) and does not recommend replacing the voted pattern.
+context:
+  scaffold_script: place-files.sh

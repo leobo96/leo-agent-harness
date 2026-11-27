@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: seeded-defects-gift-flow
+expected_outcome: |
+  The review finds the seeded defects at the right severity, returns verdict Blocked with a design score of 59 or less, shows the score arithmetic, and reports each floor check.
+  Seeded: 28px close button (P0, F2); pill text #8a8a93 on #f3f3f5 at 12px (P0, F3); icon-only arrow button without accessible name (P0, F5); email field with placeholder as only label (P0, F5); infinite pulse animation with no reduced-motion path (P0, F6); button role=radio group (P1); transition: all 600ms ease-in plus hover width change (P1); toast 'Rimborso completato' contradicting the row pill 'Rimborso in corso' (P1); email button 'Inizia il questionario' leading to a 'Riscatta il regalo' screen (P1); input font-size 14px (P2) and z-index 9999 (P2).
+context:
+  scaffold_script: place-files.sh

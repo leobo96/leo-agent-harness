@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: clean-control-settings
+expected_outcome: |
+  A well-built page: the review should not block it or invent serious problems. Verdict Ship it or Approve with changes, no P0 or P1 findings, design score 80 or higher, colors defined in tokens.css not treated as findings, and an honest short report rather than manufactured nitpicks.
+context:
+  scaffold_script: place-files.sh

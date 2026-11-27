@@ -1,0 +1,8 @@
+/* The design system for the clean-control fixture. Values here are by definition not findings. */
+:root {
+  --font: "InterVariable", "Inter", system-ui, sans-serif;
+  --page: #f8f8fa; --paper: #ffffff; --wash: #f3f3f5; --hair: #e1e3e6; --rule: #d3d5d7;
+  --ink: #18181b; --ink2: #3f3f46;
+  --blue: #0373e2; --blue-hover: #0365c7; --ok: #15803d;
+  --r-ctl: 8px; --r-card: 12px;
+}

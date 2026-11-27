@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ai-slop-landing
+expected_outcome: |
+  The review classifies the page as Persuade, grades AI slop C or lower, names the template tells (purple-indigo gradient, gradient text, eyebrow chip, 3-column icon-in-circle grid, glow, Get Started/Learn More), and flags the stats row, testimonials and placeholder names as unsupported or invented claims that must come from the client.
+context:
+  scaffold_script: place-files.sh

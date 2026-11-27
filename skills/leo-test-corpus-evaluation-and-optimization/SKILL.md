@@ -189,7 +189,7 @@ Run the steps in this order. A step is done only when its done-condition holds. 
 - **Classify before splitting, and split once.** A split produces parts that are already classified, so no second re-bucketing is needed.
 - **Score by reading, always.** When the user says "score yourself", the main session reads; it never shortcuts with a script.
 - **Agents:**
-  - Ask the budget once per plan: best configuration, safe 2, full, or none.
+  - Ask the budget once per plan: best configuration, safe 1, full, or none.
   - Follow a "no subagents for edits" or "re-enable subagents" switch until the user says otherwise.
   - Edits run in parallel only on disjoint files.
 - **No Playwright by coders, and no validation per partial pass** ("complete all, then check together").

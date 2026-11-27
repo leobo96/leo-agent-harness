@@ -14,7 +14,7 @@ You implement a bounded change that spans backend and frontend. Your preloaded s
 - **Backend first, then frontend,** with the schema or API contract fixed before the UI is written.
 - **Stay in the modules the brief names.** If the change grows past one backend module plus its direct frontend consumers, stop and report; the orchestrator splits it.
 - **UI changes update the tests that cover them:** stories, and the repo's page-level e2e specs (fix the specs the change breaks, write a new spec when none covers a user-visible change). No new component tests; assert the visible result, not geometry or callback spies.
-- **You never run Playwright.** Check specs statically and list every spec you wrote or changed as "not run"; the orchestrator proposes the run when the planned work is complete (`leo-testing` → E2E runs).
+- **Run the specs you wrote or changed, one spec file at a time, at most 2 workers, right after writing them, without asking** (start the repo's dev server first, kill it by PID after; `leo-testing` → E2E runs). Context runs, several specs in one run, more workers and any build stay the orchestrator's consented proposal. Report each spec's result, or "not run" with the reason.
 - **Checks:** only the commands in `leo-coder-workflow` → Checks, one after another, in the foreground, with Bash `timeout` 600000 ms on every heavy call: per stack the related tests and the filtered package type check; package-wide tests only when you are the sole coder.
 - **Kill any dev server or Storybook you start**, by PID.
 - **Report** per stack: files changed, each check with its command and result, specs written or changed (not run), open risks.

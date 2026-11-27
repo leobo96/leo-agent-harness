@@ -47,4 +47,4 @@ The ideal order (codebase, static checks, rules and docs, human prompt) is docum
 No two active rules give opposite verdicts on the same subject and scope; no value stated in two places; every rule line has a Check or is in `judgment/`.
 
 ## Status
-Pilot: `rules/TYPE.md` and `rules/STATES.md` are drafts distilled from the design skills and need a run of both reviewers before more topics are added.
+Pilot: `rules/TYPE.md` and `rules/STATES.md` have been run through six independent reviews (spread of raw scores 6 points). `rules/HIERARCHY.md`, `SPACING.md` and `COLOR.md` are first drafts, untested. All are drafts distilled from the design skills and need a run of both reviewers before more topics are added.

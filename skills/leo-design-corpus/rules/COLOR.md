@@ -1,6 +1,6 @@
 # COLOR (pilot 2, draft)
 
-Terms: **palette** = the project's DESIGN.md colors, or the canvas's `:root` tokens when its CSS says it copies DESIGN.md (other CSS files are not the palette); **neutral** = grays, sand and navy ink; blue-grays count as cool. **Status colors** (success, warning, error) are not counted under COLOR-002, and a dot under 8px or a color dimmed behind an overlay is not a color for it. Token contrast values come from DESIGN.md; this file judges what composition adds.
+Terms: **palette** (DESIGN.md wins when the canvas CSS claims to copy it but its values differ: that is one Consistency finding for the canvas, P2, not a COLOR-001 finding per board) = the project's DESIGN.md colors, or the canvas's `:root` tokens when its CSS says it copies DESIGN.md (other CSS files are not the palette); **neutral** = grays, sand and navy ink; blue-grays count as cool. **Status colors** (success, warning, error) are not counted under COLOR-002, and a dot under 8px or a color dimmed behind an overlay is not a color for it. Token contrast values come from DESIGN.md; this file judges what composition adds.
 
 ## COLOR-001 Colors come from the palette
 Rule: every color on a board is a palette token; no one-off hex values.

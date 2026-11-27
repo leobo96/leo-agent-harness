@@ -16,7 +16,7 @@ C: weighted categories graded A-F as %. Start each category at A (100). Each P1 
 | AI slop | 5 |
 | Phone boards | 5 |
 
-Mapping: STATES rules feed Completeness; TYPE rules feed Typography (TYPE-002 feeds Hierarchy, TYPE-004 also Phone boards on 390 boards); HIER feeds Hierarchy; SPACE feeds Spacing (SPACE-005 Phone boards); COLOR feeds Color. A P1 on a heuristic's subject caps that Nielsen heuristic at 2.
+Mapping: STATES rules feed Completeness; TYPE rules feed Typography (TYPE-002 feeds Hierarchy, TYPE-004 also Phone boards on 390 boards); HIER feeds Hierarchy; SPACE feeds Spacing (SPACE-005 Phone boards); COLOR feeds Color. A P1 on a heuristic's subject caps that Nielsen heuristic at 2. A finding that rests only on a usability heuristic moves U and never C.
 
 Consistency is fed by unrecorded deviations from DESIGN.md (a value, component or pattern that DESIGN.md defines and the board departs from, with no resolved-conflict decision): P1 or P2 by the rule's own severity logic, 15 or 7.5 points each. Content and AI slop have no rule yet and are n/a; the report says so and lists the findings that would have fed them as P3 notes. Report Completeness twice: points before the 40-point cap and after it, so canvases stay comparable when the cap binds.
 

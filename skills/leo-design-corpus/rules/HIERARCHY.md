@@ -38,7 +38,7 @@ Source: leo-design-review checklist 1.
 ## HIER-005 Nothing unexpectedly overlaps
 Rule: no element overlaps another unintentionally, and nothing the board is named for is cropped by the frame.
 Why: overlap hides content and reads as a bug.
-Check: R. Look for overlap and cropping at the board's own width, and at 390 only if a 390 board exists (else n/a). A toast placed in a corner is intentional, not overlap; content inside a scroll area with a drawn scroll affordance is not cropped. Cropping on a 390 board is graded here and only here.
+Check: R. Two frames overlapping each other on the canvas is a P2 here (a canvas layout fault, scored once per pair). Look for overlap and cropping at the board's own width, and at 390 only if a 390 board exists (else n/a). A toast placed in a corner is intentional, not overlap; content inside a scroll area with a drawn scroll affordance is not cropped. Cropping on a 390 board is graded here and only here.
 Severity: P1 if it hides a control or the board's subject, else P2.
 Fix: resize the frame or reflow.
 Source: leo-design-review checklist 1.

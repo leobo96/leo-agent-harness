@@ -1,5 +1,7 @@
 # TYPE (pilot, draft)
 
+Terms: **body** = the default paragraph and form text; **running text** = a paragraph of two or more lines; **column** = amounts stacked in one vertical list. Sizes are read from the board's source or computed style; a canvas still has no scale of its own, so the project's DESIGN.md scale is the only scale (none available: TYPE-001 is n/a). Leading and sizes that DESIGN.md lists as a scale step are never findings under TYPE-003 or TYPE-004; where a rule and a scale step differ, the scale step wins and the rule is not scored for that element (no corpus-conflict needed).
+
 Project values (sizes, families, scale) come from DESIGN.md; a rule here states the principle and cites it.
 
 ## TYPE-001 One scale
@@ -13,7 +15,7 @@ Source: DESIGN.md Typography.
 ## TYPE-002 Hierarchy reads in two seconds
 Rule: each screen has one primary heading, and size or weight, not colour alone, separates heading, label and body.
 Why: the eye needs an entry point.
-Check: R. Name the three things the eye lands on first; they must be the intended ones.
+Check: R. List what the plan says is primary; the largest or heaviest element on the board must be that. No plan: the board's primary action or heading.
 Severity: P1.
 Fix: raise the primary, lower the rest.
 Source: leo-design-review checklist.
@@ -21,7 +23,7 @@ Source: leo-design-review checklist.
 ## TYPE-003 Line length and leading for reading text
 Rule: running text stays between about 45 and 80 characters per line, with leading of 1.4 or more.
 Why: shorter or longer lines slow reading.
-Check: R. Measure the widest paragraph at 1440 and 390.
+Check: R. Measure the widest running-text paragraph at the board's own width and at the phone board.
 Severity: P2.
 Fix: cap the container width (ch units) and set leading.
 Source: leo-design-review checklist.
@@ -29,7 +31,7 @@ Source: leo-design-review checklist.
 ## TYPE-004 Minimum size on phone boards
 Rule: body text is at least 16px and no text is under 12px on a 390 board.
 Why: smaller text is unreadable and triggers zoom.
-Check: R. Smallest rendered size on phone boards.
+Check: R. Smallest rendered size on 390 boards, read from source. Text a board only shows on touch devices counts as drawn.
 Severity: P1 under 12px, P2 under 16px for body.
 Fix: raise the size.
 Source: emil-touch-and-accessibility.

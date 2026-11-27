@@ -1,5 +1,7 @@
 # STATES (pilot, draft)
 
+Terms: **data surface** = a list, table, chart or card whose content changes per user. **Destructive** = deletes, cancels, refunds or sends something that cannot be undone. Real loading and error behaviour is a frontend matter; this file only asks that the states are drawn.
+
 What a still screen set must show. Behavior of the states (timing, focus, announcements) is a frontend hand-off.
 
 ## STATES-001 Every data surface has its empty, loading and error state drawn
@@ -11,7 +13,7 @@ Fix: add the missing state with copy and a next step.
 Source: leo-ui-design-completeness-evaluation.
 
 ## STATES-002 Every control leads somewhere drawn
-Rule: every button, link and menu item has a target screen or an outcome on the canvas.
+Rule: every button, link and menu item has a target screen or an outcome on the canvas, or a visible «Prototipo» note. The app's existing navigation (tab bar, header, account menu) is exempt.
 Why: a control that leads nowhere is a broken promise.
 Check: C. Click-path walk: each control resolves to a board or a stated outcome.
 Severity: P1.
@@ -22,14 +24,14 @@ Source: leo-ui-design-completeness-evaluation.
 Rule: a completed action shows its success state, and a destructive action shows its confirmation with the consequence stated.
 Why: users need proof of the result and a chance to stop.
 Check: C. Find both for each flow's last and riskiest step.
-Severity: P0 for an unconfirmed destructive action, P1 for missing success.
+Severity: P1 for a missing success state. A missing destructive confirmation is the floor's P0 and is listed there, not scored twice.
 Fix: add the screen.
 Source: leo-ux-principles.
 
 ## STATES-004 Every PRD rule has a screen
 Rule: each requirement and edge case in the PRD maps to a screen or state; the mapping is listed.
 Why: an unmapped rule is built from guesswork.
-Check: C. Requirement-to-board table, no empty cell.
+Check: C. Requirement-to-board table, no empty cell. No PRD: n/a, and the review header says so.
 Severity: P1.
 Fix: add the board or record the decision not to.
 Source: leo-ui-design-completeness-evaluation.

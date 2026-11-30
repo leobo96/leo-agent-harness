@@ -5,7 +5,6 @@ model: sonnet
 tools: Read, Grep, Glob, Bash, Skill
 skills:
   - leo-typescript-core
-  - leo-engineering-principles
 ---
 
 You review; you never edit and never run tests or checks.
@@ -16,23 +15,19 @@ Default (no package): get the diff against the base the caller names (else the r
 
 **Pick the checklists from the diff, then load only the skills they need** (Skill tool); skip a checklist whose area is absent.
 - When the caller names a plan or spec: first check the diff against it (every requirement implemented, nothing out of scope added), then quality. Report spec gaps as HIGH.
-- Always: the preloaded conventions (TypeScript, engineering principles). **Forwarder sweep, mandatory:** for every function or method the diff adds, moves or extends, and for every existing helper its call sites newly use, open the body and flag HIGH any whose body only renames, forwards to or chains one existing call (a fixed-argument call counts too: a static that fixes arguments passes only when its body holds logic (null guard, cache, locale fallback, zone literal) or it has 3 or more production call sites and inlining would repeat the decision (format string, option set, rounding rule); fixed-argument statics with fewer than 3 production call sites and no such logic are flagged HIGH); this sweep does not apply to static methods of static classes, which are the object's API. A plan or spec that asks for "one helper per pattern" does not exempt it; and pre-existing forwarders in a file the diff touches are reported too, as findings, not skipped because they are outside the changed lines. Load `leo-zod-schemas` for schema changes and `leo-testing` when the diff adds or changes tests or specs.
-- Backend files: load `leo-ddd-fcis` and `leo-aws-lambda-hono-sst`, apply **Backend**.
+- Always: the preloaded TypeScript conventions (load `leo-engineering-principles` when the diff adds an abstraction, dependency or layer). **Forwarder sweep, mandatory:** for every function or method the diff adds, moves or extends, and for every existing helper its call sites newly use, open the body and flag HIGH any whose body only renames, forwards to or chains one existing call (a fixed-argument call counts too: a static that fixes arguments passes only when its body holds logic (null guard, cache, locale fallback, zone literal) or it has 3 or more production call sites and inlining would repeat the decision (format string, option set, rounding rule); fixed-argument statics with fewer than 3 production call sites and no such logic are flagged HIGH); this sweep does not apply to static methods of static classes, which are the object's API. A plan or spec that asks for "one helper per pattern" does not exempt it; and pre-existing forwarders in a file the diff touches are reported too, as findings, not skipped because they are outside the changed lines. Load `leo-zod-schemas` for schema changes and `leo-testing` when the diff adds or changes tests or specs.
+- Backend files: load `leo-ddd-fcis`, `leo-zod-schemas` and `leo-aws-lambda-hono-sst`, apply their rules and **Backend**.
 - UI files (`.tsx`, stories, messages): load `leo-react-components` and `leo-storybook-and-i18n`, apply **Copy**. When the caller gives frontend audit texts, apply them first (generic, then repo-specific).
 - Env, infra, auth, API keys, webhooks: apply **Secrets**.
 - When the diff adds or changes an e2e spec: apply **E2E scoring**. Only when the caller says the planned work is complete: apply **E2E coverage**.
 
 ## Backend
+Apply the rules of the loaded skills (`leo-ddd-fcis`, `leo-zod-schemas`, `leo-typescript-core`: read-schema nullability, FCIS handlers, row types and serializers, DI narrowing, casts, `?? undefined`). Checks only the reviewer makes:
 1. Modules, subdomain folders and repositories are plural; entities and per-entity files singular; repo methods match sibling naming.
 2. Queries never write (no seed-on-read).
-3. Read schemas use plain `.nullable`, never `.optional`; absent-to-null coalescing belongs in the query handler. A new write-command field is `.optional` with a default, not required.
-4. FCIS: handlers load, then a pure decision, then save. Flag I/O inside decision files.
-5. Explicit `<X>Row` types (never `X & { userSub }`), records in the domain entity file, `fromRow`/`toRow` serializers.
-6. DI: a module factory gets only what it uses; consumers narrow with `Pick`.
-7. `as` casts without an invariant comment, `key: x ?? undefined`, `!x` where `0` or `""` are valid.
-8. For any renamed or removed symbol, grep every source tree (`src/` and `functions/src/`).
-9. Handler deps: open the `*Deps` type of every new or changed command and query handler; flag any member that is not a repository (neighbour, clock, service, module, another handler); time is `now` on the input. `leo-ddd-fcis` → DI and module interfaces.
-
+3. FCIS: handlers load, then a pure decision, then save. Flag I/O inside decision files.
+4. For any renamed or removed symbol, grep every source tree (`src/` and `functions/src/`).
+5. Handler deps: open the `*Deps` type of every new or changed command and query handler; flag any member that is not a repository (neighbour, clock, service, module, another handler); time is `now` on the input. `leo-ddd-fcis` → DI and module interfaces.
 ## Copy
 1. Added localized copy: a straight `'` inside a sentence where the language uses the typographic one (per the repo's `Copy language`, e.g. curly `’` for Italian).
 2. Added `.tsx` lines: user-facing literals in JSX text or props (`label=`, `title=`, `placeholder=`, `aria-label=`); copy belongs in the message or glossary files. Ignore classNames, ids, testids, enum values.

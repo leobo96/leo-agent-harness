@@ -4,7 +4,7 @@ Leo's TypeScript coding preferences, grouped by technology, plus his working sty
 
 | Layer | What | Where |
 |---|---|---|
-| Always loaded (~1.8KB) | Core principles and working agreement, injected at SessionStart | `rules/leo-core.md` |
+| Always loaded (~2.5KB) | Core principles and working agreement, injected at SessionStart | `rules/leo-core.md` |
 | On demand | One skill per technology or topic (+ `references/`) | `skills/*` |
 | Post-edit checks | Grep-level style checks and the prerequisite gate | `scripts/leo-check-ts-core.sh`, `scripts/leo-prereqs.py` |
 | Workflow guards | Block blanket `git add`/`git stash` and foreground worktree deletes, ask before lockfile and tracked-migration edits, typecheck before `git push`, `scripts/leo-link-team-skills.sh` links a repo's `.agents/skills` into `.claude/skills` (only repos with a root `check` script), report the pushed SHA and leftover dev-server ports, warn when the local base branch (from CLAUDE.md, else origin/HEAD) is behind its remote and when a merging PR has no tracker key or shares files with another open PR | `scripts/leo-guard-*.sh`, `leo-pre-push-typecheck.sh`, `leo-report-*.sh` |

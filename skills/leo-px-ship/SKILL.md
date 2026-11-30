@@ -246,45 +246,7 @@ For the merged branch only — never delete a worktree that isn't its:
 
 ## 6b. Rebase the umbrella's other sub-PRs (umbrella sub-PR only)
 
-Stacked sub-PRs still carry the merged sub-PR's commits under their old SHAs, so their diffs
-repeat the merged change and the next squash can conflict. Replay only their own commits.
-
-```bash
-gh pr list --base <umbrella> --state open --json number,headRefName,headRefOid
-```
-
-Rebase the stack as a **chain**, lowest first (the PR whose tip is an ancestor of the others).
-Rebasing each one independently onto the umbrella breaks the SHA ancestry between them, so
-the next ship's step 1 would read every remaining sub-PR as a sibling and skip it.
-
-- Lowest stacked PR: `onto = origin/<umbrella>`, `cut = MERGED_TIP`.
-- Each next PR: when the previous PR's OLD tip is its ancestor → `onto = <previous NEW tip>`,
-  `cut = <previous OLD tip>`. When it isn't (it forked from `MERGED_TIP` separately) →
-  `onto = origin/<umbrella>`, `cut = MERGED_TIP`.
-- A conflict or failed push stops the chain above it. The PRs below are already pushed and are fine.
-
-For each, with that `onto`/`cut`:
-
-1. **Stacked?** `git merge-base --is-ancestor <MERGED_TIP> <headRefOid>` fails → a sibling
-   forked from the umbrella; leave it alone, no line. Ancestry broken by an earlier
-   independent rebase → find the cut by tree instead: the ancestor `<headRefOid>~k` whose
-   `^{tree}` equals `MERGED_TIP^{tree}` (equal trees = same code); none → `❌ #<n> no cut found`.
-2. **Where:** the branch's own worktree if one has it checked out — must be clean and at
-   `headRefOid`, else `❌ #<n> not rebased (<dirty|local diverges>)` and move on. Otherwise
-   a temp detached worktree: `git worktree add --detach <scratchpad>/rebase-<n> <headRefOid>`
-   (no `pnpm install` needed, nothing is built).
-3. **Rebase:** `git -C <wt> rebase --onto <onto> <cut>`. Conflict →
-   `git -C <wt> rebase --abort`, `❌ #<n> rebase conflict (<files>) → resolve manually`, stop the chain.
-4. **Patches unchanged:** `git -C <wt> range-diff <cut>..<headRefOid> <onto>..HEAD`
-   — every row `=` expected. Rows with `!` (context shifted by other umbrella work) are fine
-   after a clean rebase; count them in the report line.
-5. **Push:** `git -C <wt> push --force-with-lease=<headRefName>:<headRefOid> origin HEAD:<headRefName>`.
-   The explicit SHA fails the lease if anyone pushed since `gh pr list` read it — report, never retry with a bare force.
-6. **Tidy:** remove a temp worktree (`git worktree remove <path>`). A local branch without a
-   worktree that still points at `headRefOid` → `git branch -f <headRefName> origin/<headRefName>`;
-   pointing elsewhere → leave it, `⚠️ local <branch> has its own commits — not moved`.
-
-Report: `✅ rebased N stacked sub-PRs onto umbrella (#a #b #c; M patches context-shifted)`.
+After the squash-merge of an umbrella sub-PR, replay only the other stacked sub-PRs' own commits and lease-push them. Read `references/umbrella-rebase.md` and run it in full; skipping it leaves stale SHAs that conflict at the next squash.
 
 ## 7. Back-port if the base owes one
 
@@ -309,103 +271,11 @@ diverging the two long-lived branches.
 
 ## 7b. Open the promotion PR if none is open (base `staging` only)
 
-Runs after the back-port, only when the base was `staging`. Invoking this skill is the
-consent to OPEN it as a draft — and nothing more.
-
-```bash
-gh pr list --base master --head staging --state open --json number,isDraft,url
-```
-
-- **One already open** → don't open another. `✅ promotion #<n> already open (<draft|ready>)`.
-- **None open** → open a draft with the ships / risk / what-to-watch body:
-  ```bash
-  git -C /Users/leobo/Desktop/Repos/plannix log --oneline --no-decorate origin/master..origin/staging
-  gh pr create --draft --base master --head staging --title "Staging" --body "..."
-  ```
-  Body: "Promotes staging → master (N commits)" + one bullet per commit (`#<pr> <title>`),
-  then any risk or post-deploy action the commits carry. A PR whose title, branch and
-  body carry no `DEV-\d+` goes through `list_projects` (team `DEV`, state `started`) and
-  gets asked about ONE PR AT A TIME with AskUserQuestion (up to 4 PRs per call, one
-  question each): likely 2-3 projects plus "No Linear issue". Never offer Belfort/Helix
-  projects (labels only). Group the answers per project, create one issue each
-  (`save_issue`, team `DEV`, Italian, status untouched, PR links inside), and list the PRs
-  under it; "No Linear issue" PRs stay in a `### No Linear issue` section. Add
-  `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
-  `✅ opened promotion #<n> staging → master (draft, N commits)`.
-- `origin/master..origin/staging` empty → skip, no line.
-- **Never** `gh pr ready`, watch its checks, or merge it. The prod promotion is Leo's call
-  (a master merge fires Deploy PROD); this step ends at "draft opened".
+Base `staging` only, after the back-port: open the staging→master promotion PR as a draft if none is open, never ready or merge it. Read `references/promotion-pr.md` for the exact flow.
 
 ## 8. Document in Linear
 
-Every shipped PR ends up as a Linear issue inside a project. Runs only after a successful
-merge (a step-5 stop skips it). Use the Linear MCP; resolve every team/status/project ID with
-the list tools, never guess one. Structure rules (project naming, status, labels, team `DEV`)
-come from `linear-planning` — read the `linear-planning` skill's `references/team-conventions.md`
-before creating a project. A Linear failure never undoes the merge: `❌ linear … (<reason>)`.
-
-### 8a. Is the PR part of multi-PR work?
-
-Multi-PR when ANY holds:
-- it is an umbrella sub-PR (base is an umbrella branch — see guard rails), or the umbrella itself;
-- its title/body carries a series marker (`PR 2/4`, `part 2 of 4`, `(n/N)`) or links sibling PRs
-  of the same series.
-
-The **series name** is the umbrella PR's title, else the shared title prefix of the siblings.
-
-**Multi-PR work: issue granularity follows the series' project.** Resolve the project first
-(8c multi-PR rules: an existing series issue's project, else the series-name match, else the ask):
-- Project is `Zero Bug Backlog` → **one issue per PR**, each in that project. An umbrella gets
-  no issue of its own; its ship only moves the sub-PRs' issues (8d).
-- Any other project → **one issue for the whole series**. With an umbrella, 8b runs keyed on the
-  umbrella PR (its branch/body/number), never the sub-PR. Without one, the series issue is the
-  one linking any sibling PR. Each PR's ship finds or creates that issue and just attaches its
-  own PR link. Never create a per-PR issue.
-
-### 8b. Find or create the issue
-
-Multi-PR work outside `Zero Bug Backlog`: steps 1–2 check the umbrella PR and every sibling,
-not just the shipped PR (8a).
-
-1. Branch name (`headRefName`) or PR body contains an issue ID (`DEV-2971`) → `get_issue`; that's it.
-2. Else search: `list_issues` with the PR number and title keywords; an issue already linking this
-   PR URL is it.
-3. Else create it (ship's consent covers this, no ask) following
-   `/Users/leobo/Desktop/Repos/plannix/.claude/commands/leo-create-linear-issue.md`: Italian, TL;DR + two-part body (engineer part =
-   `file → change → risk` table from the PR diff; `# ⚙️ PER GLI AGENTI` part = root cause, fix,
-   verification from the PR body), team `DEV`, assignee `me`, one Type label, PR in `links`.
-   Never reference `.claude/plans/` paths — inline instead.
-   If the PR follows up a feature that has its own tracker issue, file it as a sub-issue of that issue and inherit its project instead of asking which project.
-
-Then attach the PR link(s) (shipped PR + back-port commit when step 7 produced one) if missing.
-
-### 8c. Put it in a project
-
-Skip when the issue already has a project.
-
-- **Multi-PR** → `list_projects` with the series name. Found → set it on the issue (no ask: the
-  series already decided it). Not found → `AskUserQuestion` proposing a new project: name per
-  conventions, team `DEV`, status `In Progress` (work has started), lead `me`, description =
-  outcome + list of the series' PRs. Options: create it (Recommended) / pick an existing one /
-  leave unattached. Create only on an explicit yes, then set it on the issue.
-- **Single PR** → `list_projects` (active statuses: Backlog, Planned, In Progress) and rank by fit
-  against the PR title, touched paths and the issue's area. `AskUserQuestion` with the top ≤3
-  candidates (best first, one-line why each) plus `Chores` (the catch-all project for CI, tooling and
-  housekeeping PRs; suggest it instead of "leave unattached", and rank it first for such PRs). Never create a project
-  for a single PR, and never attach to a guess without the answer.
-
-### 8d. Status
-
-- Base `staging` → move the issue to `Released Staging` (`list_issue_statuses` to confirm it
-  exists for the team, then `save_issue`). Status missing → `❌ linear <ID> not moved (no
-  Released Staging state)`; never invent a different status.
-- Umbrella sub-PR → leave the status alone; the umbrella's ship moves it.
-- Series PR without an umbrella, outside `Zero Bug Backlog` → move the shared issue only when this
-  PR's marker is the last one (`n/N` with n = N). Otherwise, or with no marker, leave it alone:
-  `⏸ linear <ID> not moved (series PR n/N, not the last)`.
-- Shipping the umbrella itself → move the umbrella's issue; under `Zero Bug Backlog`, move every
-  issue in that project that links one of the umbrella's merged sub-PRs instead.
-- Base `dev` → leave the status alone.
+After a successful merge, create or update the PR's Linear issue and move its status; substeps 8a-8d (multi-PR detection, find or create the issue, project, status). Read `references/linear-documentation.md` before touching Linear; creating or attaching to a project still asks.
 
 ## Report
 

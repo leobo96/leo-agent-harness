@@ -35,7 +35,7 @@ to an existing one is NOT covered — step 8 asks. Everything else stops and rep
   and rebase the umbrella's other stacked sub-PRs off the squash (step 6b).
   Shipping the umbrella itself is a normal `staging` ship.
 - **PRs open as drafts** (`gh pr create --draft`) unless told otherwise.
-- Absolute paths everywhere (`git -C /Users/leobo/Desktop/Repos/plannix`). Bash cwd
+- Absolute paths everywhere (`git -C <primary repo path>`). Bash cwd
   reverts between calls — never trust an earlier `cd`.
 - Never a bare force-push. The only history rewrites are step 4's rebase and step 6b's
   sub-PR rebases, each pushed with `--force-with-lease=<branch>:<expected-sha>`.
@@ -51,7 +51,7 @@ worktree, so both must be clean — and a dirty *unrelated* worktree is worth na
 before it surprises a later step.
 
 ```bash
-git -C /Users/leobo/Desktop/Repos/plannix worktree list
+git -C <primary repo path> worktree list
 ```
 
 Then `git -C <each path> status --porcelain`.
@@ -73,8 +73,8 @@ The feature-PR guard rail applies here first: if the current branch IS `dev`,
 branch`. Never commit to a long-lived branch to manufacture a PR.
 
 ```bash
-git -C /Users/leobo/Desktop/Repos/plannix status --porcelain
-gh pr list --head "$(git -C /Users/leobo/Desktop/Repos/plannix branch --show-current)" --state open --json number
+git -C <primary repo path> status --porcelain
+gh pr list --head "$(git -C <primary repo path> branch --show-current)" --state open --json number
 ```
 
 - **Dirty tree** → stage explicit paths (never `git add -A`, never `git stash`) and
@@ -86,7 +86,7 @@ gh pr list --head "$(git -C /Users/leobo/Desktop/Repos/plannix branch --show-cur
 Base `staging` unless the developer said otherwise:
 
 ```bash
-git -C /Users/leobo/Desktop/Repos/plannix push -u origin <branch>
+git -C <primary repo path> push -u origin <branch>
 gh pr create --draft --base staging --title "..." --body "..."
 ```
 
@@ -153,7 +153,7 @@ If `isDraft`, mark it ready (`gh pr ready <n>`) and add `✅ marked ready`.
 Check how far behind base the branch is:
 
 ```bash
-git -C /Users/leobo/Desktop/Repos/plannix rev-list --count HEAD..origin/<baseRefName>
+git -C <primary repo path> rev-list --count HEAD..origin/<baseRefName>
 ```
 
 If >10, rebase before merging: fetch, rebase **in the branch's own worktree** (never
@@ -208,8 +208,8 @@ as having done it.
 ## 6. Clean up branch + worktree
 
 ```bash
-git -C /Users/leobo/Desktop/Repos/plannix fetch origin --prune
-git -C /Users/leobo/Desktop/Repos/plannix worktree list
+git -C <primary repo path> fetch origin --prune
+git -C <primary repo path> worktree list
 ```
 
 For the merged branch only — never delete a worktree that isn't its:
@@ -222,7 +222,7 @@ For the merged branch only — never delete a worktree that isn't its:
   perfectly clean run — stopping on it would halt every correct merge. Verify by
   CONTENT instead, and expect base-side work the branch never had:
   ```bash
-  git -C /Users/leobo/Desktop/Repos/plannix diff --stat <branch-tip> origin/<base> -- <paths the branch touched>
+  git -C <primary repo path> diff --stat <branch-tip> origin/<base> -- <paths the branch touched>
   ```
   Empty → fully landed, proceed. Non-empty → confirm each file is incoming base work
   (`git log <branch-tip>..origin/<base> -- <file>`) before deleting anything.
@@ -236,10 +236,10 @@ For the merged branch only — never delete a worktree that isn't its:
   Match the full path, not the bare directory name. Kill every matching PID, re-run
   `pgrep` to confirm none survive. This needs no extra consent — they belong to the
   worktree being deleted.
-- `git -C /Users/leobo/Desktop/Repos/plannix worktree remove <path>` — worktrees hold
+- `git -C <primary repo path> worktree remove <path>` — worktrees hold
   large `node_modules`; if it hangs, remove in the background
   (`rm -rf <path> >/dev/null 2>&1 &`) and verify with `test -d`.
-- `git -C /Users/leobo/Desktop/Repos/plannix branch -D <headRefName>` (safe: the
+- `git -C <primary repo path> branch -D <headRefName>` (safe: the
   squash means `-d` would refuse even though it landed).
 - Remote: if `git ls-remote --heads origin <headRefName>` still shows it,
   `git push origin --delete <headRefName>`.

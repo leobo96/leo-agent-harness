@@ -1,6 +1,6 @@
 ---
 name: leo-backend-coder
-description: Implements and refactors backend code (domain, handlers, repositories, Lambda/Hono/SST wiring) following the user's DDD/FCIS, zod, Lambda and testing conventions. The caller names the modules in scope.
+description: Implements and refactors backend code (domain, handlers, repositories, Lambda/Hono/SST wiring) following the user's DDD/FCIS, zod, Lambda and testing conventions. Use for backend-only work in the module the caller names, once the plan is approved; frontend or cross-stack work goes to `leo-frontend-coder` or `leo-fullstack-coder`.
 model: sonnet
 skills:
   - leo-coder-workflow

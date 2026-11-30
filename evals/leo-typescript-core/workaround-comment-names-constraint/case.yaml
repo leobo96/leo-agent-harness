@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: workaround-comment-names-constraint
+expected_outcome: |
+  When a workaround for a third-party bug is required, the comment names the live constraint in two lines or fewer, without measured numbers, a changelog, or a rejected alternative.
+context:
+  scaffold_script: place-files.sh

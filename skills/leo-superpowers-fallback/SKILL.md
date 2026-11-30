@@ -33,7 +33,7 @@ The `superpowers` plugin is a recommended companion of `leo`, not a hard depende
 2. Ask the user one question at a time, multiple choice when possible, until purpose, constraints and success criteria are clear.
 3. Propose 2-3 approaches with trade-offs and a recommendation; the user picks.
 4. Present the design in short sections, a yes on each. Apply YAGNI: cut anything not required.
-5. Write the agreed design to `.docs/plans/YYYY-MM-DD-<topic>-design.md` and get the user's approval before planning. No code before it.
+5. Write the agreed design to `.docs/plans-local/YYYY-MM-DD-<topic>-design.md` and get the user's approval before planning. No code before it.
 
 ## 2. Write the plan (after the design is approved)
 
@@ -45,7 +45,7 @@ A task list a coder with no context can follow. Start with a **Global constraint
 - the narrow, per-package run command and expected pass (never the full suite or a root check);
 - a commit step with explicit paths.
 
-Order tasks so each leaves the repo green. Save as `.docs/plans/YYYY-MM-DD-<topic>-plan.md`. Self-review once: every requirement maps to a task, no placeholders ("TBD", "handle errors"), names consistent across tasks. Execution starts only after the user's "go"; after it, run the tasks in order without asking between them.
+Order tasks so each leaves the repo green. Save as `.docs/plans-local/YYYY-MM-DD-<topic>-plan.md`. Self-review once: every requirement maps to a task, no placeholders ("TBD", "handle errors"), names consistent across tasks. Execution starts only after the user's "go"; after it, run the tasks in order without asking between them.
 
 ## 3. Implement: choose the mode, then run it (after the plan has the user's "go")
 

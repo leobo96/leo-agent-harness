@@ -341,7 +341,7 @@ gh pr list --base master --head staging --state open --json number,isDraft,url
 Every shipped PR ends up as a Linear issue inside a project. Runs only after a successful
 merge (a step-5 stop skips it). Use the Linear MCP; resolve every team/status/project ID with
 the list tools, never guess one. Structure rules (project naming, status, labels, team `DEV`)
-come from `linear-planning` — read `/Users/leobo/Desktop/Repos/plannix/.agents/skills/linear-planning/references/team-conventions.md`
+come from `linear-planning` — read the `linear-planning` skill's `references/team-conventions.md`
 before creating a project. A Linear failure never undoes the merge: `❌ linear … (<reason>)`.
 
 ### 8a. Is the PR part of multi-PR work?

@@ -16,6 +16,8 @@ description: Use when typechecking or speeding up a pnpm/turbo monorepo, adding 
 - **Reverting a caret range does not downgrade the lock.** To pull a floated cluster back, reset the lockfile to the base and re-apply only genuine deltas. For one dep a transitive keeps floating, use an exact override pin; overriding a meta-package can break sub-package peer resolution, so lock-reset those instead.
 - **Catalog/version drift** (a shared-version checker such as sherif): resolve to the higher version and check root overrides that may already force one.
 
+- **Internal workspace packages expose files through `exports` subpaths, never a root barrel**: tests and dev servers do not tree-shake, so a barrel loads every re-export (~15s cold measured). Use pattern exports with one string target per condition (no array fallbacks) and one extension per folder; ban the root with Biome `noRestrictedImports`. Published libraries keep one root barrel and `sideEffects: false`.
+
 ## Faster tsc
 - **First find which command is slow** (`time` the package check vs the root turbo check; `tsc --noEmit --listFiles` bucketed by dependency). Attack the process that is actually slow.
 - **Works: per-symbol `package.json` `exports`** when a workspace barrel mixes FE-safe and BE-only code; consumers otherwise pay the BE-only types' check cost even with `import type`. Trace the chain with `pnpm why <dep>`.

@@ -410,5 +410,9 @@ check "force-push guard blocks the repo's own release branch" "$(cd "$ORCH" && c
 check "pr-create guard allows the repo's integration branch" "$(cd "$ORCH" && cmdin 'gh pr create --draft --base next --title x' | bash "$ROOT/scripts/leo-guard-pr-create.sh" >/dev/null 2>&1; echo $?)" "0"
 check "pr-create guard blocks an unknown base" "$(cd "$ORCH" && cmdin 'gh pr create --draft --base feature-z --title x' | bash "$ROOT/scripts/leo-guard-pr-create.sh" >/dev/null 2>&1; echo $?)" "2"
 
+echo "== one home per core rule"
+check "plan-before-code small-change text lives only in the core, not in skills" "$(grep -rl 'at most 3 files' "$ROOT"/skills | wc -l | tr -d ' ')" "0"
+check "core does not tell every session to load three skills" "$(grep -c 'Load skills `leo-engineering-principles`' "$ROOT/rules/leo-core.md" | tr -d ' ')" "0"
+
 echo; echo "passed: $PASS  failed: $FAIL"
 [[ $FAIL -eq 0 ]]

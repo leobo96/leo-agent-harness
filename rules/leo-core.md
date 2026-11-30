@@ -18,5 +18,4 @@
 - **Never claim done** without running the project's documented typecheck, lint and tests.
 - **Git:** absolute paths, explicit staging only (never `git add -A`), no `git stash` for checks.
 - **Surgical changes;** no feature flags or speculative abstractions unless asked.
-- Load skills `leo-engineering-principles`, `leo-debugging-and-verification`, `leo-git-and-release-workflow` for the details.
 

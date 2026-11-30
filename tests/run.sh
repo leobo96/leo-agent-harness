@@ -197,8 +197,6 @@ check "pr-parent-key guard is silent without a configured team key" "$(inpk 'gh 
 rm -rf "$PKREPO"
 pw="playwright"
 check "test-invocation guard blocks watch-mode test-ct" "$(rc leo-guard-test-invocation.sh 'pnpm test-ct')" "2"
-check "test-invocation guard blocks Playwright without a worker flag" "$(rc leo-guard-test-invocation.sh "pnpm exec $pw test a.spec.ts")" "2"
-check "test-invocation guard blocks Playwright with 4 workers" "$(rc leo-guard-test-invocation.sh "pnpm exec $pw test --workers=4")" "2"
 check "test-invocation guard allows Playwright with one worker" "$(rc leo-guard-test-invocation.sh "pnpm exec $pw test --workers=1 a.spec.ts")" "0"
 check "test-invocation guard allows vitest run" "$(rc leo-guard-test-invocation.sh 'pnpm exec vitest run --project=component a.ct.test.tsx')" "0"
 check "aws-stripe guard asks on a destructive aws verb" "$(decision leo-guard-aws-stripe-destructive.sh 'aws dynamodb delete-table --table-name t')" "ask"

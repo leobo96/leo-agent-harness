@@ -19,6 +19,7 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
   - defensive hedging (`// in case this fires twice`)
 - **No history**: no "previously/formerly/used to", phase tags, "scheduled for deletion". One exception: a one-line reference when the historical fact is the reason a live constraint exists and it names that constraint (`// Old clients still send camelCase; accept both until v3 sunsets.`). Delete history comments you meet.
 - **Design rationale states the constraint, never the alternatives.** Keep a spacing/token/markup rule a reviewer would otherwise break (`// 8px under the checkbox that reveals it, so the amount reads as belonging to it`). Never: comparisons to rejected options, the mock or artifact it was ported from, or a walkthrough of the JSX anatomy below.
+- **Before writing a comment ask "does it have a reason to change?"; if yes, skip it.** Rationale, current state, numbers and workarounds go stale. A documentation need goes into a skill or skill-reference, never a comment.
 
 ## Naming data
 - **Name a constant, API/wire field, glossary entry or locale key for what the data IS, never for the UI that renders it.** `coverage_explainers`, not `coverage_cards`; `disclaimer_text`, not `tooltip_copy`; `is_recommended`, not `show_badge`.

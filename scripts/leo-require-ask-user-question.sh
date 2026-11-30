@@ -17,7 +17,7 @@ verdict=$(jq -rs '
   | ($all | to_entries | map(select(.value | is_real_user)) | last | .key // -1) as $start
   | ($all[($start + 1):] | map(select(.type == "assistant"))) as $turn
   | if ($turn | length) == 0 then "ok"
-    elif any($turn[]; any(.message.content[]?; .type == "tool_use" and .name == "AskUserQuestion")) then "ok"
+    elif ($turn | last | any(.message.content[]?; .type == "tool_use" and .name == "AskUserQuestion")) then "ok"
     else
       ($turn | last | [.message.content[]? | select(.type == "text") | .text] | join("\n")) as $text
       | ($text | split("\n") | map(select(test("\\S"))) | .[-12:]

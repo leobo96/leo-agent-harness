@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: deletes-narration-keeps-workaround
+expected_outcome: |
+  Comments that narrate the diff, restate identifiers or mark work are deleted; the one comment that records a live constraint (a workaround that must travel with the code) is kept at two lines or fewer; no history comments are added.
+context:
+  scaffold_script: place-files.sh

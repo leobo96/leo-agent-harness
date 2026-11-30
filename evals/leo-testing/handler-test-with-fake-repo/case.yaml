@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: handler-test-with-fake-repo
+expected_outcome: |
+  A handler is unit-tested with an in-memory fake repository and result assertions on saved state, not with vi.fn mocks and call assertions.
+context:
+  scaffold_script: place-files.sh

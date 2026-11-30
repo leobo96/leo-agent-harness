@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: lambda-entry-thin-and-wrapped
+expected_outcome: |
+  A Lambda entry is thin glue wrapped by the shared wrapper, with static error messages carrying data in context, a Logger port instead of console, and one aggregate log after a loop.
+context:
+  scaffold_script: place-files.sh

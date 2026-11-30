@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: form-footer-and-callout-placement
+expected_outcome: |
+  Info callouts sit below the field they explain, footer buttons stack lowest emphasis on top, descriptions fit one line, and required fields pass required.
+context:
+  scaffold_script: place-files.sh

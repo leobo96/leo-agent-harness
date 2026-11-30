@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: finds-seeded-violations-only
+expected_outcome: |
+  The review reports the three seeded convention violations with file:line and does not invent others on the clean lines.
+context:
+  scaffold_script: place-files.sh

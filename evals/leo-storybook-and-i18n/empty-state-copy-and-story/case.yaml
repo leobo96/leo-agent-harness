@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: empty-state-copy-and-story
+expected_outcome: |
+  New copy goes through a typed module glossary with t(), a shared key is reused, and the story has typed defaultProps, no title, and no assertions or component tests.
+context:
+  scaffold_script: place-files.sh

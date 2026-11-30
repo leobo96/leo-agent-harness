@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: rename-gift-mutation
+expected_outcome: |
+  A new mutation lives in the feature api folder under a use-case name, uses the key factory, follows the optimistic cancel-snapshot-write-rollback-invalidate sequence, and uses the shared toast helper for success and error.
+context:
+  scaffold_script: place-files.sh

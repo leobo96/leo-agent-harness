@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: finds-mapper-and-redundant-params
+expected_outcome: |
+  The review finds a single-use exported mapper and a call that passes several fields of an object already in scope, and leaves the clean code alone.
+context:
+  scaffold_script: place-files.sh

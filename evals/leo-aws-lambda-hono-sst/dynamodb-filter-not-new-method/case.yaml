@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: dynamodb-filter-not-new-method
+expected_outcome: |
+  Filtering by a non-key attribute extends list options backed by a filter expression instead of adding a list_by_x method, with no Scan, explicit sort direction and pagination to exhaustion kept.
+context:
+  scaffold_script: place-files.sh

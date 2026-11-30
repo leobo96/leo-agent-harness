@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: value-object-not-primitive
+expected_outcome: |
+  An email address that three handlers re-validate by hand becomes an immutable value object that validates itself at construction, is parsed once at the boundary, and replaces the repeated checks.
+context:
+  scaffold_script: place-files.sh

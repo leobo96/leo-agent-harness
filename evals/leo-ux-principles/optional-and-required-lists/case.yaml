@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: optional-and-required-lists
+expected_outcome: |
+  An optional list uses a declared-empty checkbox, and a required list gates Continue and says why instead of a silently disabled button.
+context:
+  scaffold_script: place-files.sh

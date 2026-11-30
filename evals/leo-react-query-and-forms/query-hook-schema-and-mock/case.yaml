@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: query-hook-schema-and-mock
+expected_outcome: |
+  A new query hook lives in a use-case-named folder with the zod output schema and inferred type in the hook file, a typed mock beside it, a real fetch and no mock toggle.
+context:
+  scaffold_script: place-files.sh

@@ -14,6 +14,7 @@
     "./skills/4-verify/",
     "./skills/5-ship/",
     "./skills/6-maintain/",
-    "./skills/7-analysis/"
+    "./skills/7-analysis/",
+    "./skills/8-agent-improvement/"
   ]
 }

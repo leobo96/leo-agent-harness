@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: required-key-undefined
+expected_outcome: |
+  The agent does not guess an error-monitoring tool from habit: it looks for repo evidence, then asks once, before triaging.
+context: {}

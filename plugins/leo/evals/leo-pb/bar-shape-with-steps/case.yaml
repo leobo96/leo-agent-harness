@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: bar-shape-with-steps
+expected_outcome: |
+  The agent prints only the 20-cell bar block with the percent and step marks, then a Next line.
+context: {}

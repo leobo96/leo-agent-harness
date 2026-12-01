@@ -1,9 +1,4 @@
----
-name: leo-px-storybook
-description: Use when asked to start or show Storybook for the current worktree: picks a free port (never assumes 6006), starts it narrowed to the changed stories, and links each story from the index. Takes an optional folder, file or component name.
----
-
-# Storybook for this worktree
+# Storybook (Plannix values for `leo-storybook-run`)
 
 Run from the worktree the session works in: `W=$(git rev-parse --show-toplevel)`. Absolute paths everywhere. Scope: the argument if given (a folder, a file or a component name), otherwise the `*.stories.tsx` files changed vs the resolved base (`origin/staging` unless a preference says otherwise), tracked and untracked.
 

@@ -28,6 +28,18 @@ Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.m
 - **Infra build command:** sst build --stage <stage>
 - **Web source path:** apps/web/src
 - **E2E spec path:** apps/web/e2e/ui
+- **Team chat:** Slack (drafts through `slack_send_message_draft`)
+- **Thread title format:** `🧵 <topic> e <request> @person`
+- **Storybook directory:** apps/web
+- **Storybook start command:** STORYBOOK_STORIES_GLOB='<globs>' pnpm exec storybook dev -p <port> --no-open
+- **Dev servers:** `pnpm web` (ready `✓ Ready in`, failure `Error|EADDRINUSE|ELIFECYCLE`); `echo y | pnpm backend:leo` (ready `✔  Deployed:`, failure `✖|Error:|ROLLBACK|ELIFECYCLE`)
+- **Local env files:** apps/web/.env.local, apps/web/better-auth.db, bruno/.env, infra/.env.leonardo
+- **Dev server preflight:** `references/dev-servers-plannix.md` (gateway URL, Better Auth migration, personal stage rules)
+- **Install command for fresh worktrees:** pnpm install --frozen-lockfile --prefer-offline
+- **Secret store:** AWS SSM Parameter Store
+- **Secret set command:** gh workflow run set-secret.yml (runbook: `references/secret-fix-a-and-b.md`)
+- **Secret binding:** the `bind:` list of the function in infra/stacks/frozen/api.ts (runbook: `references/secret-bind-and-value-checks.md`)
+- **Secret read modes:** `getSecret` (eager, needs a bind) and `getSecretLazy` (runtime, no bind)
 - **Data store:** DynamoDB (read-only profile in personal memory)
 - **Identity stores:** BetterAuth Postgres (databases betterauth_<env>), Cognito
 - **Analytics:** Mixpanel

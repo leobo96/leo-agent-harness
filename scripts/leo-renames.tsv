@@ -23,8 +23,6 @@ command	leo-sentry-triage-nonprod	leo-px-sentry-triage-nonprod	word
 command	leo-sentry-triage-prod	leo-px-sentry-triage-prod	word
 command	leo-hotfix-to-staging	leo-px-hotfix-to-staging	word
 command	leo-backport-staging-dev	leo-px-backport-staging-dev	word
-command	leo-fix-secret-issue	leo-px-fix-secret-issue	word
-command	leo-dev-servers	leo-px-dev-servers	word
 command	cfn-export-removal	leo-px-cfn-export-removal	slash
 command	ci-wait	leo-ci-wait	slash
 command	pr-body-check	leo-pre-pr	slash
@@ -54,3 +52,7 @@ skill	leo-px-hotfix-to-staging	leo-hotfix	word
 skill	leo-px-backport-staging-dev	leo-backport	word
 skill	leo-px-preflight	leo-preflight	word
 command	leo-px-curate-wiki	leo-curate-wiki	word
+skill	leo-px-comms	leo-team-comms	word
+skill	leo-px-storybook	leo-storybook-run	word
+skill	leo-px-dev-servers	leo-dev-servers	word
+skill	leo-px-fix-secret-issue	leo-fix-secret-issue	word

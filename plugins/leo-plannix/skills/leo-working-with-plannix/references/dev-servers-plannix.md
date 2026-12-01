@@ -1,7 +1,4 @@
----
-name: leo-px-dev-servers
-description: Use when starting the dev servers for the current worktree: web (HTTPS) plus SST dev (leonardo stage), after checking the gitignored env files and the Better Auth DB.
----
+# Dev servers (Plannix values for `leo-dev-servers`)
 
 "Start dev servers" means BOTH: `pnpm web` (HTTPS web app) and `pnpm backend:leo`
 (`sst dev --stage=leonardo`). Run them from the worktree the session works in.

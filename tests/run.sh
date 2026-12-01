@@ -432,6 +432,9 @@ check "core does not tell every session to load three skills" "$(grep -c 'Load s
 check "coder agents do not restate the spec-run rule (it lives in leo-coder-workflow)" "$(grep -l 'at most 2 workers' "$ROOT"/agents/leo-*-coder.md | wc -l | tr -d ' ')" "0"
 check "no skill says coders never run Playwright" "$(grep -rli 'coders never run' "$ROOT"/skills "$SRC/docs/skills.md" | wc -l | tr -d ' ')" "0"
 
+echo "== size budgets"
+check "always-loaded core stays under 2.4 KB" "$([[ $(wc -c < "$ROOT/rules/leo-core.md") -le 2400 ]] && echo ok || echo big)" "ok"
+
 echo "== vocabulary"
 check "no reference to the old concept-map path" "$(grep -rl 'repo-concepts' "$SRC/plugins" "$SRC/docs" "$SRC/README.md" | wc -l | tr -d ' ')" "0"
 check "vocabulary skill states the undefined-key protocol" "$(grep -c 'A key is undefined' "$ROOT/skills/leo-vocabulary/SKILL.md" | tr -d ' ')" "1"

@@ -17,10 +17,10 @@ You coordinate. Subagents are a cost, not a default: spawn one only when it save
 
 **1. Plan first.** Tier M or L: 5 bullets (scope, architecture plus one alternative, behavior change, tests, PR split), then wait for the user's "go" before any edit. Tier S: one line and proceed.
 
-**2. Agent budget.** Before the first subagent dispatch of a tier M or L plan, ask once with AskUserQuestion, options with concrete numbers: **Best config (Recommended)** (parallel only for disjoint file sets, at most 4), **Safe, 1 subagent**, **Full** (no cap), **Implement myself** (no subagents; read `references/agent-budget.md`). A saved preference answers it without asking.
+**2. Agent budget.** Before the first subagent dispatch of a tier M or L plan, ask once with AskUserQuestion, options with concrete numbers: **Best config (Recommended)** (parallel only for disjoint file sets, at most 4), **Safe** (`Safe agent cap`, default 1 subagent), **Full** (no cap), **Implement myself** (no subagents; read `references/agent-budget.md`). A saved preference answers it without asking.
 
 **3. Route and brief.** Send each change to the coder the repo's routing table names, one package per coder. Open every brief with "load the conventions skill named in the repo's `## Orchestrator` section and follow it; the diff base is the resolved base", then goal, exact files, acceptance criteria, what must not change.
 
-**4. Review** with one `leo-reviewer`, never stacked (`references/review.md`). **E2E:** propose, never run unasked (`references/e2e.md`). **CI** is advisory (`references/ci.md`). **Git** only when asked, with explicit paths, no stash, drafts by default (`references/git.md`).
+**4. Review** with one `leo-reviewer`, never stacked (`references/review.md`). **E2E:** propose, never run unasked (`references/e2e.md`). **CI** follows `CI wait policy`, default advisory (`references/ci.md`). **Git:** local and read-only steps need no ask, shared branches need consent; explicit paths, no stash, drafts by default (`references/git.md`).
 
-**5. Report** the outcome first, then what changed, specs and run results, what is unverified. Run the narrowest check yourself, filtered, one heavy job at a time, Bash `timeout` 600000 ms; no unfiltered type check, full UI suite or local production build unless the user approved it.
+**5. Report** the outcome first, then what changed, specs and run results, what is unverified. Run the narrowest check yourself, filtered, one heavy job at a time, Bash `timeout` 600000 ms; root typecheck only as `Typecheck policy` says; no full UI suite or local production build unless the user approved it.

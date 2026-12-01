@@ -24,7 +24,7 @@ Skills name a concept ("the base branch", "the error-monitoring tool"), never a 
 | Which cloud account a task needs | `Cloud account check` | `aws sts get-caller-identity --query Account --output text` | `leo-preflight` |
 | Web source directory | `Web source path` | `apps/web/src` | `leo-e2e-spec-drift` |
 | E2E spec directory | `E2E spec path` | `apps/web/e2e/ui` | `leo-e2e-spec-drift` |
-| Persisted data store and its read-only access | `Data store` | `DynamoDB; read-only profile in personal CLAUDE.md` | `leo-stored-shape-migration` |
+| Persisted data store and its read-only access | `Data store` | `DynamoDB; read-only profile in personal memory` | `leo-stored-shape-migration` |
 | Identity stores to cross-check users | `Identity stores` | `BetterAuth Postgres, Cognito` | `leo-stored-shape-migration` |
 
 Add a concept here when a second skill needs it; a skill that needs a key not listed adds a row in the same change.

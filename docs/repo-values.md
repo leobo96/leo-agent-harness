@@ -10,4 +10,4 @@ The plugin carries no repo names. A repo states its values as `- **Key:** value`
 | Language | `Issue language` (default English), `Copy language` (Italian turns on the apostrophe check) |
 | Existing | `Routing`, `Conventions skill`, `Review inputs for UI diffs`, `Reviewer`, `Install command for fresh worktrees`, `CI skips drafts`, `Flaky tests`, `Critical journeys` |
 
-Personal values (AWS read-only profile and region, personal stage names, `LEO_PROD_HOST_PATTERN`) live in the user's personal CLAUDE.md or `~/.claude/settings.json`, not in a repo.
+Personal values (AWS read-only profile and region, personal stage names, `LEO_PROD_HOST_PATTERN`) live in the user's personal memory or `~/.claude/settings.json`, not in a repo.

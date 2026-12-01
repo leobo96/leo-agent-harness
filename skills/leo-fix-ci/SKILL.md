@@ -1,11 +1,14 @@
 ---
 name: leo-fix-ci
-description: Use when CI is failing on a PR or branch, or when reading the advisory CI results of a pushed commit (second pass): diagnose each failing shard in parallel, fix only new failures, verify on CI only.
+description: Use when CI is failing on a PR or branch, or when reading the advisory CI results of a pushed commit (second pass): diagnose each failing shard in parallel, fix only new failures, verify on CI only. With the argument `watch`, only watch the running CI in the background while one proposed task is done meanwhile.
+argument-hint: [watch]
 ---
 
 # Fix CI (autonomous, parallel, second pass)
 
 Diagnose and fix red CI in this repo without supervision. Root-cause every failure; never paper over it. Announce: "Using leo-fix-ci to diagnose and fix the failing checks."
+
+**Argument `watch`:** do not diagnose or fix; follow `references/watch.md` and stop.
 
 ## Rules
 - **Tests are advisory.** Nothing blocks a merge, and a push never waits for UI tests. Fixes for what CI finds land as a second pass after the push.

@@ -1,9 +1,3 @@
----
-name: leo-new-es-module
-description: Use when scaffolding a new event-sourced subdomain with the repo's es-module generator (gen:es-module); installs the generator from the plugin if missing.
-argument-hint: <name, kebab plural> [--prefix <id prefix>]
-disable-model-invocation: true
----
 
 Scaffold a new event-sourced subdomain: $ARGUMENTS
 

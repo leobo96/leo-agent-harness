@@ -8,7 +8,7 @@ description: Use when working in the Plannix repo with the leo-orchestrator, or 
 In a Plannix session the repo's `plannix:orchestrator` leads and these lines adjust it. Resolutions of conflicts between the two are asked once and saved below, one line per topic with the repo orchestrator sha7 (an older sha7 is stale: ask again). Skill and agent names are the `plannix:` ones.
 
 ## Conflict resolutions
-- CI waiting | repo: ci-wait proposes one task, started only on a yes | personal: CI is advisory, start the next task without asking | choice: Personal wins | sha7: 58975be
+- CI waiting | repo: leo-fix-ci watch proposes one task, started only on a yes | personal: CI is advisory, start the next task without asking | choice: Personal wins | sha7: 58975be
 - Type check | repo: orchestrator runs the root Typecheck command before push | personal: never run an unfiltered type check | choice: Personal wins (rely on the pre-push hook) | sha7: 58975be
 - Safe agent budget | repo: Safe = 2 subagents | personal: Safe = 1 subagent | choice: Personal wins | sha7: 58975be
 - UI PR screenshots | repo: required, before and after at 1440 and 390 | personal: never capture or ask | choice: Repo wins | sha7: 58975be

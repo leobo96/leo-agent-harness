@@ -1,8 +1,3 @@
----
-name: leo-ci-wait
-description: Use when CI is running for the current HEAD and it should be watched in the background while one proposed task is done meanwhile.
-disable-model-invocation: true
----
 
 1. `pwd` and `git rev-parse HEAD` — use absolute paths from here on.
 2. Resolve the run by SHA, never bare `gh run list`: `gh run list --commit <sha> --json databaseId,name,status`. If empty, say CI has not started (when the Orchestrator section's `CI skips drafts` is yes, drafts skip the PR gate; mark the PR ready if CI is needed) and stop.

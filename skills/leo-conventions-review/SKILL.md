@@ -77,3 +77,7 @@ If the diff is empty, report that instead of a findings list.
   second caller — grep the export name, not just the diff.
 - Padding the report with unrelated style opinions; this skill's scope is
   exactly the rule table above.
+
+## References
+
+- `references/reviewer-areas.md`: the per-area checklists (Backend, Copy, Secrets, E2E scoring, E2E coverage) that the `leo-reviewer` agent applies.

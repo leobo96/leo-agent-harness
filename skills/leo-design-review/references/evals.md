@@ -41,7 +41,7 @@ Every 5 reviews, or when asked "improve the design review skill":
 1. **Acceptance by rule** = accepted / (accepted + rejected). A rule under 70% with ≥5 data points is reworded, demoted a severity, or scoped (which surface/mode it misfires on).
 2. **Misses by lens and rule.** A rule missed twice becomes (a) a checklist item or escalation trigger and (b) a seeded defect in case 1 or a new case, so the benchmark guards it from now on.
 3. **Cross-review agreement.** When two independent reviews ran on the same target (e.g. rendered vs code, or this skill vs emil-ui-review), log the overlap; findings only one lens caught tell you which lens to strengthen.
-4. **Score calibration.** Compare the design score with the user's own verdict ("ship it", "needs work"). Systematic over- or under-scoring means re-anchoring scoring.md, then re-running Loop A.
+4. **Score calibration.** Compare the design score with the user's own verdict ("ship it", "needs work"). Systematic over- or under-scoring means re-anchoring scoring, then re-running Loop A.
 5. Write the change, run Loop A, record metrics before/after in CHANGELOG.md.
 
 ## What the first data says (26/11/2026, Deciso canvas)

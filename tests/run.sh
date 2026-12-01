@@ -389,6 +389,10 @@ check "no --target edits the HOME settings" "$(jq -r '.model' "$NSHOME/.claude/s
 check "no --target leaves the other HOME untouched" "$(cksum < "$SHOME/.claude/settings.json")" "$HOME_SUM"
 check "the temp-file leftovers are gone" "$(ls -A "$(dirname "$STARGET")" | grep -c '\.tmp$')" "0"
 
+echo "== rule to enforcer map"
+python3 "$ROOT/scripts/leo-enforcement-map.py" --check >"$WORK/map.out" 2>&1 || bad "ENFORCEMENT.md is stale or a rule has no entry: $(head -3 "$WORK/map.out" | tr '\n' ' ')"
+ok
+
 echo "== grit rules"
 if [[ -n "$BIOME" && -x "$BIOME" ]]; then
   bash "$ROOT/biome-plugins/test.sh" "$BIOME" >"$WORK/grit.log" 2>&1 && ok || { bad "grit rules"; tail -20 "$WORK/grit.log"; }

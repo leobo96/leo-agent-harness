@@ -14,6 +14,7 @@
     "./skills/4-verify/",
     "./skills/5-ship/",
     "./skills/6-operate/",
-    "./skills/7-maintain/"
+    "./skills/7-maintain/",
+    "./skills/8-quality/"
   ]
 }

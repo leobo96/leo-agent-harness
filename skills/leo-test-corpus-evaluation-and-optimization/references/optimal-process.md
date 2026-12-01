@@ -34,7 +34,7 @@ Run the steps in this order. A step is done only when its done-condition holds. 
   - Never use `Explore`: it reads excerpts.
   - Never use the reviewer agent as a bulk scorer.
   - Never use a script or regex counter.
-- **Brief:** `references/read-pass-brief.md`.
+- **Brief:** the read pass brief listed in `SKILL.md`.
 - **Each reader:**
   - Reads every spec in full, in chunks of about 400 lines.
   - Opens every helper and page object a claim depends on.
@@ -54,7 +54,7 @@ Run the steps in this order. A step is done only when its done-condition holds. 
 - **Who:** coder agents (frontend coder on sonnet), one per journey.
   - Disjoint files; at most 4 in parallel in one worktree, or the user's budget.
   - One more coder owns the context manifest and generator files. No journey coder touches them.
-- **Brief:** `references/apply-pass-brief.md`. It covers the re-bucketing moves, the C2 splits with each part placed by its class, the trims, the quality fixes, and the unit moves.
+- **Brief:** the apply pass brief listed in `SKILL.md`. It covers the re-bucketing moves, the C2 splits with each part placed by its class, the trims, the quality fixes, and the unit moves.
 - **Rules for coders:**
   - May:
     - Move, split and trim tests.

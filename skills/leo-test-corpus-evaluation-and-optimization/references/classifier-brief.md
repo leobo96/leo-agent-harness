@@ -1,6 +1,6 @@
 # Classifier brief (reclassify into core / extra / other; read-only)
 
-Use this brief when only the class must be re-judged, for example after outside changes or a rebase. For a fresh corpus, use `read-pass-brief.md` Mode A, which classifies in the same read. Agent: `general-purpose` on sonnet. Fill every `{{...}}`, and grep for a leftover `{{` or `LIST` before dispatch. A `<...>` is a format description and stays.
+Use this brief when only the class must be re-judged, for example after outside changes or a rebase. For a fresh corpus, use the read pass brief listed in `SKILL.md` Mode A, which classifies in the same read. Agent: `general-purpose` on sonnet. Fill every `{{...}}`, and grep for a leftover `{{` or `LIST` before dispatch. A `<...>` is a format description and stays.
 
 ---
 

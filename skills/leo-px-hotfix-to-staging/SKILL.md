@@ -1,6 +1,6 @@
 ---
 name: leo-px-hotfix-to-staging
-description: Use when a prod-bound hotfix is needed: branches the fix from origin/staging and opens a draft PR targeting staging
+description: Use when a prod-bound hotfix is needed: checks staging against dev first, branches the fix from origin/staging and opens a draft PR targeting staging, then back-ports to dev.
 disable-model-invocation: true
 ---
 

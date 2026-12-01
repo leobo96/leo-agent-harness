@@ -30,7 +30,7 @@ Cite these when a finding needs authority:
 | Permission / eligibility | User not allowed, wrong plan, wrong role, ineligible, expired, already used. Explains why and what to do | Everyone may act |
 | Success | The action worked: in-place confirmation, the item appears, the next step is visible | No action |
 | Busy action | While the action runs: button shows progress, can't be sent twice | Instant local action |
-| Edge content | Long and short names, long emails, missing optional fields, zero, one, many, huge numbers (`worst-case-data.md`) | Never: always check |
+| Edge content | Long and short names, long emails, missing optional fields, zero, one, many, huge numbers (the worst-case data reference listed in `SKILL.md`) | Never: always check |
 | Lifecycle / status values | Every value of every status enum the screen can show (scheduled, sent, expired, cancelled, refunded…) | No status |
 | Time-bound | Before a window opens, during, last day, after it closes; deadlines passed | No dates |
 | Returning user | Second visit, after logout/login, after the flow was abandoned halfway, deep link opened later | One-shot screen |

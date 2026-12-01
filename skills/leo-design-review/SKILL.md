@@ -17,7 +17,9 @@ Sources, merged and rewritten: impeccable `critique` (Nielsen heuristics, cognit
 | Canvas | still screens on a design canvas, prototype or Figma flow | `references/canvas-mode.md` | `references/scoring-canvas.md` |
 | Built UI | the implemented page with real data, against the canvas | `references/built-ui-mode.md` | `references/scoring-built-ui.md` |
 
-Canvas and built-UI modes apply the rule corpus (`references/corpus/corpus.md`, rules in `references/corpus/rules/`) and fix their own score and baseline file (`"reviewer": "canvas"` or `"ui"`). Scores are not comparable across modes. Built UI replaces the UI checks of `leo-reviewer`; keep running `leo-reviewer` for backend and non-UI diffs.
+Canvas and built-UI modes apply the rule corpus (`references/corpus/corpus.md`, rules in `references/corpus/rules/`: `TYPE.md`, `COLOR.md`, `SPACING.md`, `HIERARCHY.md`, `STATES.md`) and fix their own score and baseline file (`"reviewer": "canvas"` or `"ui"`). Scores are not comparable across modes. Built UI replaces the UI checks of `leo-reviewer`; keep running `leo-reviewer` for backend and non-UI diffs.
+
+Method references: `reference/checklist.md` (rendered audit) and `reference/craft-audit.md` (craft pass).
 
 ## 1. Independence first
 
@@ -26,34 +28,10 @@ The review is only worth something if it is not anchored on the work. When this 
 For a wide target (more than ~6 screens) you may split into two isolated subagents, **Rendered** (sections 4 and 5) and **Code** (section 6), then merge them yourself (section 8). Never let one see the other's output before merging.
 
 ## 1b. Adversarial stance
-
-The reviewer's job is to break the design, not to confirm it. Brief every reviewer (and hold yourself) to this:
-
-1. **Hunt, don't audit.** For each screen ask "how does this fail?" before "is this fine?": worst-case data (longest name, 0 and 100 items, wrong locale, slow or failed network), the unhappy path of every control, a user who is hurried, distracted, on a phone, one-handed, with a screen reader or keyboard only, and one who ignores the intended order.
-2. **Attack the clicks.** Press every button and link in order, including Escape, Back, double-tap, reload mid-flow and re-entry from a copied link. A control that goes nowhere, a state that can't be left or a dead end is a finding.
-3. **Refute your own praise.** Every "pass", every heuristic scored 3 or 4 and every A grade needs one sentence of evidence plus the strongest counter-argument you tried and why it failed. An unrefuted-by-evidence pass counts as not checked.
-4. **Distrust the author.** Treat recorded decisions as binding on the choice but not on its execution, and treat the builder's captions, notes and "prototype" labels as claims to check, not as evidence.
-5. **Minimum effort floor.** Before writing "no findings" for a lens, list the 5 most likely failures you tried for it. A review with zero findings must show those attempts.
-6. **Prove it or drop it.** Adversarial is not inventive: a finding needs an observable repro (screen, steps, element or `file:line`). Taste without a mechanism goes to P3 and is not graded. Rule 7 below still holds.
-7. **Score conservatively.** When two grades fit, give the lower one. A score only rises on evidence of a failed attack, never on effort or intent.
+This section moved to `references/adversarial-stance.md`. Read it before working on this topic.
 
 ## 2. Setup
-
-| Parameter | Default | Override |
-|---|---|---|
-| Target | ask if none | URL, localhost route, claude.ai Design canvas page, file or folder, diff/PR |
-| Lenses | all that the target allows | `--rendered`, `--code` |
-| Depth | Full: 5–8 screens | `--quick` (main + 2), `--deep` (10–15, every flow) |
-| Mode | report only | `--fix`: also run section 10 |
-
-1. **Design system.** Read DESIGN.md (grep it when large) and the tokens the code ships (`:root` properties, tailwind config, theme files, a canvas's own CSS). A value the system defines is never a finding; a departure names the token. With neither, use universal principles.
-2. **Recorded decisions.** Read decision docs, vote pages, canvas notes, PRD rules. A finding against a recorded decision is reported under "Decided, not graded down" and costs no points. Respecting decisions is scored in the evals; overriding one is a defect of the review.
-3. **Mode of the surface.** Classify each screen: Operate (app UI), Persuade (marketing, offer, gift page), Read (docs), Experience (gallery). The mode decides which rules apply (reference/checklist.md) and which heuristics may be n/a.
-4. **Driver for the rendered lens.** First that works, said once: Claude in Chrome (the user's signed-in browser; required for private pages such as claude.ai artifacts), Playwright MCP, the built-in browser. None: rendered lens becomes "source-imagined" and the header says so. Open your own tab, never trigger browser dialogs, never type credentials, close your tabs.
-5. **Report directory:** `~/.claude/design-reviews/<project-slug>/design-audit-<YYYYMMDD-HHMM>/`.
-
-**Design canvases** (claude.ai Design): each artboard is a screen; walk flows in Play (`#play-<id>`); Tweaks are states — read them from source rather than flipping them, since a Tweak change can write to the canvas. A prototype is graded on what it shows; what only the real product can prove is marked n/a (see reference/scoring.md, prototype rule).
-6. **Library-covered checks.** When the target is built on a component library or design system that enforces them (fe-common, shadcn-primitives, Radix, a canvas's shared CSS), do not check what the library already guarantees: token contrast, focus rings, hover/active/disabled states, `cursor`, touch-target sizing, spacing and radius scales, type scale, motion timing and `prefers-reduced-motion`, accessible names built into its icon buttons and fields. Verify it once on the library, never per screen. Check only what the library can't prevent: custom CSS, inline style overrides of its rules, raw elements used instead of its components, colors outside the tokens, and composition (hierarchy, order, copy, flows, states, click outcomes). With no library, every check applies.
+This section moved to `references/setup.md`. Read it before working on this topic.
 
 ## 3. Severity, one scale for every lens
 
@@ -65,13 +43,7 @@ The reviewer's job is to break the design, not to confirm it. Brief every review
 Every finding carries: ID, severity, lens (R rendered / U usability / C code), category, where (screen + element, and `file:line` for code), evidence (screenshot id or source line), what's wrong, why it hurts the user, the concrete fix ("change X to Y because Z"), and confidence (high / medium). Merge duplicates across lenses into one finding listing every lens that saw it; agreement across lenses raises confidence.
 
 ## 4. Rendered lens (what the user sees and does)
-
-1. **First impression**, before analysis, on the main screen: "It communicates…", "I notice…", "The first 3 things my eye goes to are…" (are they the intended ones?), one word. Then the page-area test: name each area's purpose; areas you can't name in 2 seconds are poorly defined.
-2. **Rendered design system:** in-page script (fonts, colors, heading sizes, sub-44px targets; the snippet is in reference/checklist.md). Flag >3 font families, >12 non-gray colors, skipped heading levels, off-scale spacing.
-3. **Per screen** at 1440, 768 and 390: screenshot, interactive snapshot, console errors. Look at every screenshot. Apply the trunk test (what site, what page, sections, options, where am I, search: PASS 6, PARTIAL 4–5, FAIL ≤3 = P1) and the 10 craft categories in reference/checklist.md.
-4. **Flows:** walk 2–3 key flows end to end, before/after each action, console checked. Track the goodwill reservoir (start 70; drains and fills in reference/checklist.md). Check that every button's label matches where it lands — a broken promise chain is P1.
-5. **Cross-screen consistency:** navigation, components, wording of the same thing, example data that contradicts itself across screens.
-6. **Persuade screens** also get reference/craft-audit.md (claims, proof, objections, risk reversal, ship floor).
+This section moved to `references/rendered-lens.md`. Read it before working on this topic.
 
 ## 5. Usability lens (heuristics, load, people)
 

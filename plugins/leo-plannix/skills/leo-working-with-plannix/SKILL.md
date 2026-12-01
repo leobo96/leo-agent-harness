@@ -1,6 +1,6 @@
 ---
 name: leo-working-with-plannix
-description: Use when working in the Plannix repo with the leo-orchestrator, or when the repo's plannix:orchestrator changed. Holds Leo's resolutions of conflicts with the repo orchestrator, his extras and his overrides; the orchestrator asks about new conflicts once and saves them here.
+description: Use when working in the Plannix repo with the leo-orchestrator, or when the repo's plannix:orchestrator changed. Holds Leo's resolutions of conflicts with the repo orchestrator, his extras and overrides; new conflicts are asked once and saved here.
 ---
 
 # Working with plannix

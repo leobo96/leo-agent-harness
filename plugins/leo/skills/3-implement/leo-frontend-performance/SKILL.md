@@ -1,6 +1,6 @@
 ---
 name: leo-frontend-performance
-description: Use when building or reviewing frontend screens for perceived speed (loading states, prefetching, optimistic updates, parallel reads, interaction latency) or code that fetches, caches, persists, saves or redirects on server data (persisted caches, save panels, failure cases).
+description: Use when building or reviewing frontend screens for perceived speed (loading states, prefetching, optimistic updates, parallel reads) or code that fetches, caches, persists, saves or redirects on server data (save panels, failure cases).
 ---
 
 # Frontend performance (perceived speed)

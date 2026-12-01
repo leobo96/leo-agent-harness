@@ -1,6 +1,6 @@
 ---
 name: leo-promote
-description: Use when opening or updating a promotion draft PR between long-lived branches (changelog grouped by tracker issue), verifying a release deploy, or back-porting the base branch into the integration branch with a no-squash merge commit. Needs a `Release branch` or `Integration branch`.
+description: Use when opening or updating a promotion draft PR between long-lived branches (changelog by tracker issue), verifying a release deploy, or back-porting the base branch into the integration branch. Needs a `Release branch` or `Integration branch`.
 argument-hint: [integration | merged]   (default: base to release)
 ---
 

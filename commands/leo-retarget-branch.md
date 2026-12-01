@@ -1,6 +1,7 @@
 ---
 description: Move a feature branch and its open PR from one base branch to another (rebase --onto, retarget the PR). Default: the Orchestrator section's Integration branch to its Base branch.
 argument-hint: [old-base] [new-base]   (default: Integration branch, Base branch)
+disable-model-invocation: true
 ---
 
 # Retarget a branch

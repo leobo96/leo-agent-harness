@@ -1,6 +1,6 @@
 ---
 name: leo-curate-wiki
-description: Use when asked to curate or refresh a repo's LLM wiki from its raw sources: proposes each article change for approval and never auto-writes. Takes an optional domain or page; without one it picks the most stale page. Layout, language and paths come from the repo's wiki keys.
+description: Use when asked to curate or refresh a repo's LLM wiki from its raw sources: proposes each article change for approval, never auto-writes. Optional domain or page argument, else the most stale page. Paths come from the repo's wiki keys.
 disable-model-invocation: true
 ---
 

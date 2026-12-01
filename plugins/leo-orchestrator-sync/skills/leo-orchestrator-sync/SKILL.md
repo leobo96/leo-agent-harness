@@ -1,6 +1,6 @@
 ---
 name: leo-orchestrator-sync
-description: Use when the leo-orchestrator is stale (SessionStart says so), when a repo's orchestrator changed, or when Leo asks to layer his personal orchestrator on a repo's orchestrator. Finds conflicts between the two, asks how to resolve each, saves the answers in the repo's `leo-working-with-<repo>` skill and, only when asked, compiles .claude/agents/personal-leo-orchestrator.md.
+description: Use when the leo-orchestrator is stale (SessionStart says so), a repo's orchestrator changed, or Leo asks to layer his personal orchestrator on a repo's. Finds conflicts, asks how to resolve each, saves answers in the repo's `leo-working-with-<repo>` skill.
 ---
 
 # Orchestrator sync

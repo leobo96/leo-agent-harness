@@ -1,6 +1,6 @@
 ---
 name: leo-component-library-extraction
-description: Use when extracting reusable components or design tokens from an existing app codebase, consolidating duplicated UI, auditing component duplication, or setting up, restructuring or optimizing a component library or design system (tokens, variants, a11y, Storybook, packaging, adoption).
+description: Use when extracting reusable components or design tokens from an app codebase, consolidating duplicated UI, or setting up or restructuring a component library or design system (tokens, variants, a11y, Storybook, packaging, adoption).
 ---
 
 # Component Library: Extract and Set Up

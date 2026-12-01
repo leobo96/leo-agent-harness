@@ -1,6 +1,6 @@
 ---
 name: leo-stored-shape-migration
-description: Use when changing a persisted row's stored shape or renaming persisted keys the web reads, or deciding whether two PRs must ship separately (backfills, projections, schema) or can share an umbrella. Multi-PR migration with deploy-safe gates; needs `Release branch`, `Data store`, `Identity stores`.
+description: Use when changing a persisted row's stored shape or renaming persisted keys the web reads, or deciding whether two PRs ship separately (backfills, projections, schema). Multi-PR migration with deploy-safe gates; needs `Release branch`, `Data store`, `Identity stores`.
 ---
 
 # Stored-shape migration

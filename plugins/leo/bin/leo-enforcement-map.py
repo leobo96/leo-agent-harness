@@ -10,7 +10,7 @@ The skill for each rule is chosen by hand below; the script only verifies the ke
 import glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "docs", "enforcement.md")
+OUT = os.path.join(os.path.dirname(os.path.dirname(ROOT)), "docs", "enforcement.md")
 
 # rule id -> (source skill or "core", key phrase that must appear in that skill's SKILL.md or references/)
 GRIT = {

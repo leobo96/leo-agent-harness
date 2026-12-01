@@ -2,7 +2,9 @@
 
 Leo's TypeScript coding preferences, grouped by technology, plus his working style.
 
-**Two plugins in one marketplace (`leo-local`):** `leo` (this folder, generic) and `leo-plannix` (`plannix/`, the Plannix-specific `leo-px-*` skills, `leo-working-with-plannix`, and the Sentry triage script). `leo-plannix` depends on `leo`, so installing it installs `leo` too. Its slash names are `/leo-plannix:<skill>`; `leo`'s are `/leo:<skill>`. A test fails if the generic plugin ever names a `leo-plannix` skill.
+**Layout:** `.claude-plugin/marketplace.json` (the `leo-local` marketplace), `plugins/leo/` and `plugins/leo-plannix/` (the two plugins), `tests/`, `docs/`. Every path in the tables below is relative to `plugins/leo/` unless it starts with `plugins/`, `tests/` or `docs/`.
+
+**Two plugins in one marketplace (`leo-local`):** `leo` (`plugins/leo/`, generic) and `leo-plannix` (`plugins/leo-plannix/`, the Plannix-specific `leo-px-*` skills, `leo-working-with-plannix`, and the Sentry triage script). `leo-plannix` depends on `leo`, so installing it installs `leo` too. Its slash names are `/leo-plannix:<skill>`; `leo`'s are `/leo:<skill>`. A test fails if the generic plugin ever names a `leo-plannix` skill.
 
 | Layer | What | Where |
 |---|---|---|
@@ -59,7 +61,7 @@ Agents merged: `leo-rules-reviewer`, `leo-be-guidelines-auditor`, `leo-copy-conf
 - **Test corpus and strategy:** `leo-test-corpus-evaluation-and-optimization`, `leo-test-strategy-audit`
 - **Setup:** `leo-bootstrap` (installs missing prerequisites)
 - **Superpowers fallback:** `leo-superpowers-fallback` (coverage map and stand-ins when `superpowers` is absent)
-- **Plannix workflows (moved from `~/.claude`; the `leo-px-*` ones now live in `plannix/skills/`):** `leo-conventions-review`, `leo-declutter`, `leo-px-tracking-quality`, `leo-px-prototype-feature-page`, `leo-px-refactor-wealth-pillar`, `leo-px-stored-shape-migration`, `leo-unattended-workflows`, `leo-px-intercom-fin-wiki`, `leo-optimize-test-import-time`, `leo-rebase-stacked-pr`
+- **Plannix workflows (moved from `~/.claude`; the `leo-px-*` ones now live in `plugins/leo-plannix/skills/`):** `leo-conventions-review`, `leo-declutter`, `leo-px-tracking-quality`, `leo-px-prototype-feature-page`, `leo-px-refactor-wealth-pillar`, `leo-px-stored-shape-migration`, `leo-unattended-workflows`, `leo-px-intercom-fin-wiki`, `leo-optimize-test-import-time`, `leo-rebase-stacked-pr`
 
 ## Authoring skills
 One skeleton per kind (rules, procedure, audit), size limits and frontmatter rules: `docs/contributing/skill-skeletons.md`.

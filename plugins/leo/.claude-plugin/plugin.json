@@ -6,5 +6,14 @@
   "author": {
     "name": "Leo"
   },
-  "skills": "./skills/"
+  "skills": [
+    "./skills/0-core/",
+    "./skills/1-specify/",
+    "./skills/2-plan/",
+    "./skills/3-implement/",
+    "./skills/4-verify/",
+    "./skills/5-ship/",
+    "./skills/6-operate/",
+    "./skills/7-maintain/"
+  ]
 }

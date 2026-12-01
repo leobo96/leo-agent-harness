@@ -9,11 +9,23 @@ under the same heading. Edits files only: never stages, commits or pushes. Re-ru
 Plannix-only rules go to the repo's `leo-working-with-<repo>` skill with --plannix-only.
 """
 import argparse
+import glob
 import os
 import re
 import subprocess
 import sys
 
+
+
+def skill_dir(skills_root, name):
+    """A skill folder sits directly under skills/ or one level down in a workflow-phase folder."""
+    flat = os.path.join(skills_root, name)
+    if os.path.isdir(flat):
+        return flat
+    for phase in sorted(glob.glob(os.path.join(skills_root, "*", name))):
+        if os.path.isdir(phase):
+            return phase
+    return flat
 
 
 def fail(message):
@@ -94,10 +106,10 @@ def main():
         plugin = plugin_root(args.plugin)
         if plugin is None:
             fail("plugin source not found: pass --plugin <dir> or set LEO_PLUGIN_DIR, or use --repo-only")
-        targets.append(("plugin", os.path.join(plugin, "skills", args.skill, args.file)))
+        targets.append(("plugin", os.path.join(skill_dir(os.path.join(plugin, "skills"), args.skill), args.file)))
     if not args.plugin_only:
         repo = repo_root(args.repo)
-        mirror = os.path.join(repo, ".agents", "plugins", "leo", "skills", args.skill)
+        mirror = skill_dir(os.path.join(repo, ".agents", "plugins", "leo", "skills"), args.skill)
         own = os.path.join(repo, ".agents", "skills", args.skill)
         targets.append(("repo", os.path.join(mirror if os.path.isdir(mirror) else own, args.file)))
 

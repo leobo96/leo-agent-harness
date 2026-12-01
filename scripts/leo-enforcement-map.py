@@ -105,7 +105,8 @@ def read_source(name):
     if name == "core":
         paths = [os.path.join(ROOT, "rules", "leo-core.md")]
     else:
-        base = os.path.join(ROOT, "skills", name)
+        hits = glob.glob(os.path.join(ROOT, "skills", "*", name))
+        base = hits[0] if hits else os.path.join(ROOT, "skills", name)
         paths = [os.path.join(base, "SKILL.md")] + sorted(glob.glob(os.path.join(base, "references", "*.md")))
     return [(p, open(p).read()) for p in paths if os.path.exists(p)]
 

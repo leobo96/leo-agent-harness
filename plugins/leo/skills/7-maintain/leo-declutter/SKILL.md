@@ -32,7 +32,7 @@ One message, ≤3 Sonnet scouts, strict output contracts, OPEN_QUESTIONS instead
 questions:
 - **Dead code:** the repo's Dead-code command (Orchestrator key; e.g. `pnpm knip` + `pnpm sherif`); grep each hit in
   every source root, handler/entry-point strings and workflows. Bucket SAFE / SUSPECT.
-- **Comments:** `node ${CLAUDE_PLUGIN_ROOT}/skills/leo-declutter/scripts/scan-comments.mjs <repo> <scratchpad>/comments.txt`
+- **Comments:** `node ${CLAUDE_PLUGIN_ROOT}/skills/7-maintain/leo-declutter/scripts/scan-comments.mjs <repo> <scratchpad>/comments.txt`
   then hand-sort hits against codestyle § Comments (history, plan pointers, dividers,
   commented-out code, orphan `.docs` paths).
 - **Setup + memory:** always-loaded token budget, broken symlinks, dead hooks, memory

@@ -59,8 +59,8 @@ Skipping step 2 is what strands the work.
 
 - Rebase in a **dedicated worktree**, never the primary tree and never the
   worktree holding a different branch.
-- A fresh worktree has no `node_modules` — the repo's frozen install (`Install command`)
-  before any verification, or every check fails for the wrong reason.
+- A fresh worktree needs the repo's install before any verification or hook-run push:
+  `leo-git-and-release-workflow` § Git safety.
 - Resolve conflicts by checking who **consumes** the disputed symbol on the new
   base, not by preferring a side:
   ```bash

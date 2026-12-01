@@ -1,7 +1,7 @@
 
 Scaffold a new event-sourced subdomain: $ARGUMENTS
 
-0. **Generator present?** Look for a `gen:es-module` script in the root `package.json` and `scripts/gen-es-module.ts`. If missing: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/leo-install.py" install es-module-generator` (it installs `module-generator` first and never overwrites), add `"gen:es-module": "pnpm exec tsx scripts/gen-es-module.ts"` to the root scripts, and adapt the import roots in the templates once. Read the repo's architecture doc for event-sourced modules before touching the output.
+0. **Generator present?** Look for a `gen:es-module` script in the root `package.json` and `scripts/gen-es-module.ts`. If missing: `python3 "${CLAUDE_PLUGIN_ROOT}/bin/leo-install.py" install es-module-generator` (it installs `module-generator` first and never overwrites), add `"gen:es-module": "pnpm exec tsx scripts/gen-es-module.ts"` to the root scripts, and adapt the import roots in the templates once. Read the repo's architecture doc for event-sourced modules before touching the output.
 1. Run the repo's `gen:es-module` script with `--help` (via its Package manager, e.g. `pnpm gen:es-module --help`) for the current flags. Do not restate them from memory.
 2. Ask for the name (kebab, plural, e.g. `checking-accounts`) if `$ARGUMENTS` is empty, and for the aggregate id prefix (`--prefix`, e.g. `chkacc`). Run with `--dry-run` first and confirm the derived subdomain, module, `agType` and prefix it prints.
 3. Run the generator. Do not pass `--yes` unless the user already approved the derived names. It writes the files, registers the `agType`, formats them and runs the generated tests.

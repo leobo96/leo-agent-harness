@@ -5,6 +5,7 @@ set -u
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ROOT="$SRC/plugins/leo"
 PX="$SRC/plugins/leo-plannix"
+CM="$SRC/plugins/leo-cinema-milano"
 BIOME="${1:-${BIOME:-}}"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
@@ -15,7 +16,7 @@ bad()  { FAIL=$((FAIL+1)); echo "FAIL: $1"; }
 check() { if [[ "$2" == "$3" ]]; then ok; else bad "$1 (expected '$3', got '$2')"; fi; }
 
 echo "== skills frontmatter (leo and leo-plannix)"
-for file in "$ROOT"/skills/*/SKILL.md "$PX"/skills/*/SKILL.md; do
+for file in "$ROOT"/skills/*/SKILL.md "$PX"/skills/*/SKILL.md "$CM"/skills/*/SKILL.md; do
   dir="$(basename "$(dirname "$file")")"
   [[ "$(sed -n 1p "$file")" == "---" ]] || bad "$dir: missing frontmatter"
   [[ "$(sed -n 2p "$file")" == "name: $dir" ]] || bad "$dir: name does not match folder"
@@ -421,7 +422,7 @@ check "pr-create guard allows the repo's integration branch" "$(cd "$ORCH" && cm
 check "pr-create guard blocks an unknown base" "$(cd "$ORCH" && cmdin 'gh pr create --draft --base feature-z --title x' | bash "$ROOT/hooks/guards/leo-guard-pr-create.sh" >/dev/null 2>&1; echo $?)" "2"
 
 echo "== docs list every skill"
-for skilldir in "$ROOT"/skills/*/ "$PX"/skills/*/; do
+for skilldir in "$ROOT"/skills/*/ "$PX"/skills/*/ "$CM"/skills/*/; do
   skillname="$(basename "$skilldir")"
   cat "$SRC/docs/skills.md" "$SRC/docs/layout.md" | grep -q "$skillname" && ok || bad "docs/skills.md does not mention skill $skillname"
 done
@@ -434,7 +435,7 @@ check "no skill says coders never run Playwright" "$(grep -rli 'coders never run
 
 echo "== size budgets"
 check "always-loaded core stays under 2.4 KB" "$([[ $(wc -c < "$ROOT/rules/leo-core.md") -le 2400 ]] && echo ok || echo big)" "ok"
-check "every skill description stays under 450 characters" "$(for f in "$ROOT"/skills/*/SKILL.md "$PX"/skills/*/SKILL.md; do sed -n 3p "$f" | awk -v n="$(basename "$(dirname "$f")")" 'length($0) > 460 {print n}'; done | tr '\n' ' ')" ""
+check "every skill description stays under 450 characters" "$(for f in "$ROOT"/skills/*/SKILL.md "$PX"/skills/*/SKILL.md "$CM"/skills/*/SKILL.md; do sed -n 3p "$f" | awk -v n="$(basename "$(dirname "$f")")" 'length($0) > 460 {print n}'; done | tr '\n' ' ')" ""
 check "every leo SKILL.md stays under 10 KB" "$(for f in "$ROOT"/skills/*/SKILL.md; do [[ $(wc -c < "$f") -gt 10240 ]] && basename "$(dirname "$f")"; done | tr '\n' ' ')" ""
 
 echo "== vocabulary"

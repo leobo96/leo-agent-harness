@@ -1,6 +1,7 @@
 ---
 name: leo-explore-grit-hook-opportunities
 description: Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce: measures existing hits and proposes the cheapest enforcement; report only, writes nothing.
+disable-model-invocation: true
 argument-hint: [skill name | "all"]
 disallowed-tools: Edit Write NotebookEdit
 ---

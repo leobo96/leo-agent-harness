@@ -1,6 +1,7 @@
 ---
 name: leo-triage-insights
 description: Use when asked to triage insights, act on the /insights report, or find which insights suggestions are net-new. Cross-references every suggestion against the live CLAUDE.md, memory, hooks and skills, keeping only what is genuinely new.
+disable-model-invocation: true
 ---
 
 # Triage Insights

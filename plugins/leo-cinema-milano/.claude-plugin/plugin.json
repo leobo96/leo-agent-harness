@@ -1,0 +1,11 @@
+{
+  "name": "leo-cinema-milano",
+  "description": "Leo's rules for the Cinema Milano repo (TanStack Start showtimes page, scraper adapters, DDD cinemas module): code style deltas, frontend, module structure and workflow. Needs the leo plugin.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": {
+    "name": "Leo"
+  },
+  "skills": "./skills/",
+  "dependencies": ["leo"]
+}

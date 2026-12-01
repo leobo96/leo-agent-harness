@@ -1,6 +1,7 @@
 ---
 name: leo-convert-interaction-test
 description: Use when converting one test file from interaction assertions (toHaveBeenCalledWith) to result assertions: classifies each call assertion, keeps wire payloads and absence guards, deletes observability, converts internal collaborators.
+disable-model-invocation: true
 argument-hint: <path to the test file>
 ---
 

@@ -1,5 +1,6 @@
 ---
 description: Audit changed frontend files against the Front-End Checklist rule corpus via its MCP server (zero deps, report-only)
+argument-hint: [path | glob | workflow-slug]   (default: changed frontend files)
 disallowed-tools: Edit Write NotebookEdit
 ---
 

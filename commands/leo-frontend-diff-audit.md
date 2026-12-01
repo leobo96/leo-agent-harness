@@ -1,6 +1,7 @@
 ---
 description: Audit the current branch's frontend diff for convention conformance, design-system reuse and component extraction. Optional arg = a path to scope to.
 argument-hint: [path]
+disallowed-tools: Edit Write NotebookEdit
 ---
 
 # Frontend diff audit

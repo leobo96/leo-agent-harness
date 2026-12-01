@@ -1,6 +1,7 @@
 ---
 description: Find skill rules that a Grit lint rule or a post-edit hook could enforce, measure existing hits, and propose the cheapest enforcement (report only, writes nothing)
 argument-hint: [skill name | "all"]
+disallowed-tools: Edit Write NotebookEdit
 ---
 
 Explore enforcement opportunities for: ${ARGUMENTS:-all skills}

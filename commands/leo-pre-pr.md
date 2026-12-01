@@ -1,6 +1,7 @@
 ---
 description: Pre-PR hygiene gate — the repo's typecheck, lint and dead-code commands; report-only
 disable-model-invocation: true
+disallowed-tools: Edit Write NotebookEdit
 ---
 
 Report-only: fix nothing. Work from the repo root of the current worktree (`pwd` first; use absolute paths).

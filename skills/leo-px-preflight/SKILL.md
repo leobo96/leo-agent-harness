@@ -1,6 +1,7 @@
 ---
 name: leo-px-preflight
 description: Use when starting to implement or ship a ticket, opening a branch for a Linear issue, or before a hotfix or Sentry-driven fix: checks for overlapping work on staging, a stale local staging, the active AWS account, branch and worktree ownership, and the Linear issue's status. Report-only.
+disallowed-tools: Edit Write NotebookEdit
 ---
 
 Report-only: change nothing. Input: a ticket key (`DEV-1234`), a keyword, or nothing (use the current branch name). Use absolute paths.

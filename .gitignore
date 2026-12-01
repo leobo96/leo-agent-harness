@@ -8,3 +8,4 @@ docs/*
 !docs/repo-values.md
 !docs/settings.md
 !docs/companions.md
+plugins/*/evals/results/

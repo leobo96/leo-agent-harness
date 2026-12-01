@@ -6,7 +6,7 @@ Back-port `origin/staging` into `dev` using a real merge commit (never squash) �
 the required convention for the long-lived dev↔staging branches.
 
 Run every step from the primary repo with absolute paths. Stop and report if any
-step fails; never force-push, never `git add -A`.
+step fails; never force-push. Staging rules: `leo-git-and-release-workflow` § Git safety.
 
 1. **Verify location + clean tree.** `git rev-parse --abbrev-ref HEAD` and `git status --porcelain`. If the working tree is dirty (or `dev` is checked out elsewhere), don't stop and don't stash — run steps 3–5 in a temporary worktree instead: `git worktree add --detach <repo>/.claude/worktrees/backport-staging origin/dev`, merge there, `pnpm -C <tmp> install --frozen-lockfile --prefer-offline` (the pre-push hook needs it), push with `git -C <tmp> push origin HEAD:dev`, then `git worktree remove` it. Name the dirty files in the report; never touch them.
 

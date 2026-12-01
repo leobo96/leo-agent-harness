@@ -75,8 +75,8 @@ gh pr edit <N> --base staging
 gh pr view <N> --json baseRefName,commits -q '"\(.baseRefName) commits=\(.commits|length)"'
 ```
 
-Re-verify after rebasing (step 3) and grep that your changes actually survived it. Only ever
-`--force-with-lease`, never bare `--force`.
+Re-verify after rebasing (step 3) and grep that your changes actually survived it. Force-push rule:
+`leo-git-and-release-workflow` § Git safety.
 
 ## 5. Push + open the draft PR
 
@@ -112,8 +112,8 @@ Back-port to `dev` per `leo-git-and-release-workflow`. Flag it in the PR so it i
 
 - **Pushing the branch and opening the draft PR need no confirmation** — invoking this command
   is that consent (step 5). Everything else outward-facing still stops and reports.
-- **Force-pushing** (step 4's rebase) is the exception: confirm first, and only ever
-  `--force-with-lease`.
+- **Force-pushing** (step 4's rebase) is the exception: confirm first (lease rule:
+  `leo-git-and-release-workflow` § Git safety).
 - **Never `gh pr merge`**, and never `gh pr ready`, without an explicit merge/ship/land
   instruction in this turn. A staging→prod merge especially is the developer's call —
   merge is a separate, explicit step the developer must request.

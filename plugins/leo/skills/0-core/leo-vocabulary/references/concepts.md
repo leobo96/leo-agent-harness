@@ -9,13 +9,13 @@ One row per concept: what it means, the key a repo defines, an example value and
 | Production ships from | `Release branch` | `master` | `leo-promote` |
 | Issue tracker and its key | `Tracker`, `Tracker key` | `Linear`, `DEV` | `leo-promote`, `leo-preflight` |
 | Statuses only a human sets: no skill changes or proposes them | `Human-only statuses` | `Released Prod / Completed` | `leo-promote`, `leo-feature-ops`, `leo-create-linear-issue`, `leo-preflight` |
-| Error-monitoring tool | `Error monitoring` | `Sentry` | `leo-promote` |
+| Error-monitoring tool | `Error monitoring` | `Sentry` | `leo-promote`, `leo-plan-fixes`, `leo-ship`, `leo-sst-ops` |
 | Paths whose change triggers a backend deploy | `Backend paths` | `apps/api/**, infra/**` | `leo-promote` |
 | Error-monitoring org, environments and excluded projects | `Error monitoring org`, `Prod environments`, `Non-prod environments`, `Excluded projects` | `acme`, `prod, vercel-production`, `staging, dev`, `legacy-app` | `leo-plan-fixes` |
 | A repo script that does the triage | `Triage script` | `node scripts/triage.mjs` | `leo-plan-fixes` |
 | Product analytics tool, its projects and the repo's event rules | `Analytics`, `Analytics projects`, `Tracking guidelines` | `Mixpanel`, `prod 123, non-prod 456`, `docs/TRACKING.md` | `leo-tracking-audit` |
 | Domain ownership rules a spec must respect | `Domains` | `billing owns payments; sales views live in internal web` | `leo-feature-strategy` |
-| Support inbox, its knowledge reference and ids | `Support inbox`, `Product knowledge`, `Support knowledge ids` | `Intercom`, `docs/product-model.md`, `wrapper skill` | `leo-support-deflection-wiki` |
+| Support inbox, its knowledge reference and ids | `Support inbox`, `Product knowledge`, `Support knowledge ids` | `Intercom`, `docs/product-model.md`, `wrapper skill` | `leo-support-deflection-wiki`, `leo-prototype-feature` |
 | Status an issue gets after the base merge, and the bug-backlog project | `Status after base merge`, `Bug backlog project` | `Released Staging`, `Zero Bug Backlog` | `leo-ship` |
 | Local quality gates | `Typecheck command`, `Related-test command` | `pnpm check`, `pnpm test` | `leo-ship` |
 | Where infra commands run, the infra build command and the cloud region | `Infra directory`, `Infra build command`, `Cloud region` | `infra`, `sst build --stage <stage>`, `eu-central-1` | `leo-sst-ops`, `leo-sst-ops` |

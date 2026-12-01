@@ -55,12 +55,6 @@ Run the repo's typecheck and lint (the `Typecheck command` per `Typecheck policy
 
 ## Step 6: Report
 
-Format:
-
-- Group by pass: conform, reuse, extract.
-- One line per finding on what is wrong, one on the fix, with `path/file.tsx:123`.
-- Mark each **fixed** or **report-only**.
-
-Group by pass: `path/file.tsx:123`, one line on what is wrong, one on the fix. Mark each finding report-only: this audit edits nothing. Code that merely moved in this diff predates the branch; do not refactor it without asking. Name considered-and-rejected extractions with the reason. Zero violations is a valid result.
+Group by pass (conform, reuse, extract): `path/file.tsx:123`, one line on what is wrong, one on the fix. Mark each finding report-only: this audit edits nothing. Code that merely moved in this diff predates the branch; do not refactor it without asking. Name considered-and-rejected extractions with the reason. Zero violations is a valid result.
 
 Common mistakes: auditing from memory; flagging a grep hit without opening the file; treating a `tsc`-clean move as verified; staging with a blanket `git add` (it sweeps in screenshot and test-attachment artifacts).

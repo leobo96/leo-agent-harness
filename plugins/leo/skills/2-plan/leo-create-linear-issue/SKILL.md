@@ -38,11 +38,11 @@ Drawn from Linear's own method pages and community practice (Linear "Write issue
 2. **Comments are the log.** Status moves, evidence, decisions and test results go in comments, one per change. Put the decision itself in the comment, not only in a chat thread.
 3. **Title: verb first, the outcome, no state, short enough to scan on a board.** It must still name who benefits (see the Defaults section).
 4. **One task and one outcome per issue.** If the body needs several unrelated sections, split it. A parent issue only groups its children.
-5. **For an issue written for someone else, describe the problem, not the solution.** The assignee picks the approach.
+5. **For an issue written for someone else, describe the problem, not the solution** in the visible part; the agent part may anchor scope in files (`references/structure-and-splitting.md`). The assignee picks the approach.
 6. **Acceptance criteria are yes/no and about the outcome**, not the implementation. Skip them for small obvious tasks. A bug lists environment, reproduction steps, expected and actual behaviour, one defect per issue.
 7. **A parent's description lists its children by key and says what the group is.** The children carry the status; never copy it into the parent. A parent closing completes its children, so list them before and after.
 8. **Keep statuses few.** Nuance goes in comments or project updates, not in new statuses.
-9. **Agent detail stays in the collapsible agent block**, never in the visible body.
+9. **Agent detail stays below the `# ⚙️ FOR AGENTS` separator**, never in the visible body and never in a collapsible block.
 
 ## Structure and related sections
 

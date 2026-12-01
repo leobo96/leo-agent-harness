@@ -25,7 +25,7 @@ This is the change with the largest blast radius, and the reason the PR is big. 
 - The serializer emits every nullable field explicitly, never a conditional spread.
 
 ## Money in read models
-The full rule set is the repo's `Conventions skill` ("a monetary read returns `Money`"); read it there. A refactor decides:
+The money rule (a monetary read returns `Money`) is in `references/cqrs-and-fcis.md` (Engines). A refactor decides:
 - A read-model method returning an amount returns `Money` and takes no display currency; the query handler calls `.display(rates, displayCurrency)` into the wire's sibling keys.
 - A domain total returns `Money`, summed with the shared total helper in the pivot currency: a `reduce` over `+` or `.add()` across rows silently mixes currencies.
 - A bucket total that already took the display currency stays a bare `number` (nothing left to hold a `Money`). A ratio takes `rates` but no currency and returns a bare `number`.

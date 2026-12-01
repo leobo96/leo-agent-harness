@@ -11,4 +11,4 @@
 6. **Keep physical-name moves in their own PR.**
 
 ## Recovery
-- Deadlock found (`UPDATE_ROLLBACK_COMPLETE` + `DEPENDENCY_FAILED`)? Follow the playbook's recovery section; do not use `--resources-to-skip`.
+- Deadlock found (`UPDATE_ROLLBACK_COMPLETE` + `DEPENDENCY_FAILED`)? Follow `leo-aws-lambda-hono-sst` → `references/sst-deploy-and-cfn.md` (CloudFormation failures); do not use `--resources-to-skip`.

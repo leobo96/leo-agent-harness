@@ -26,7 +26,7 @@ For each suggestion in the report, assign exactly one:
 
 - **Already covered** — a rule, memory, hook, or skill already does this. Cite where
   (file + section). No action.
-- **Conflicts** — contradicts a stated preference (e.g. no-local-type-check-gates,
+- **Conflicts** — contradicts a stated preference (e.g. never push without asking,
   YAGNI, conservative-memory-promotion, never-merge-without-consent). Reject it and
   name the conflicting rule. Do NOT apply.
 - **Net-new** — a real gap. Candidate for action.

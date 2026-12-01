@@ -37,7 +37,7 @@ The `superpowers` plugin is a recommended companion of `leo`, not a hard depende
 
 ## 2. Write the plan (after the design is approved)
 
-A task list a coder with no context can follow. Start with a **Global constraints** block (the spec's project-wide rules, exact values verbatim); every task obeys it. Each task is 2-5 minutes of work and contains:
+A task list a coder with no context can follow. Start with the Summary (`leo-engineering-principles` → `references/authoring-and-conduct.md`) and a **Global constraints** block (the spec's project-wide rules, exact values verbatim); every task obeys it. Each task is 2-5 minutes of work and contains:
 
 - exact file paths to create or edit;
 - the failing test first (name and what it asserts), the run command, the expected failure;

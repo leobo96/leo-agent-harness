@@ -7,7 +7,7 @@ description: Use when extracting reusable components or design tokens from an ex
 
 Merges impeccable `extract`, emil-component-design, shadcn, Vercel composition patterns, Figma library, Anthropic design-system skills and industry standards (Metz/AHA, Atomic Design, DTCG tokens, WAI-ARIA APG, WCAG 2.2, Changesets). Detail and sources: [references/standards.md](references/standards.md).
 
-**Core rule:** extract on the 3rd same-intent use; a wrong abstraction costs more than duplication. Extend the repo's existing library and conventions; never impose a new system.
+**Core rule:** extract on the 3rd same-intent use (promoting a component to the shared library is a separate step, once a second unrelated domain needs it: `leo-react-components`); a wrong abstraction costs more than duplication. Extend the repo's existing library and conventions; never impose a new system.
 
 ## Mode
 

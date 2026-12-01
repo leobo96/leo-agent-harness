@@ -22,7 +22,7 @@ Scan the session for, in this order:
    summary). Verify now, or mark it unverified in the note.
 
 6. **Extractable duplicates** in the code written this session: the same markup and classes
-   already copied in 2+ places with the same intent (a new shared abstraction still needs 3+ consumers, `leo-engineering-principles`): unify onto one home and replace every copy now, in the same PR;
+   already copied in 2+ places with the same intent (unifying existing copies is cleanup; a new shared abstraction still needs 3+ consumers, `leo-engineering-principles`): unify onto one home and replace every copy now, in the same PR;
    leave it alone when the copies differ in intent (two links with different analytics events).
 
 **Keep only what is repeatable and transferable.** Repeatable: it will come up again, not
@@ -38,7 +38,7 @@ derivable from the code, ask what was non-obvious about it and keep that.
 | Item | Home |
 | --- | --- |
 | Repeatable fact about the project: build quirk, source behaviour, wire constraint | `CLAUDE.md` "Gotchas" section |
-| The developer's preference or habit (workflow, taste, how they communicate) | `.claude/rules/working-with-<name>.md` |
+| The developer's preference or habit (workflow, taste, how they communicate) | personal memory by default; `.claude/rules/working-with-<name>.md` only when the developer says it is a repo or team rule |
 | Product decision or constraint | `PRODUCT.md` (or the repo's product doc) |
 | Transferable beyond this repo (a habit or taste that holds across projects), or not yet a team convention | personal memory (`feedback` / `user` / `reference`) |
 | Process slip of mine | the matching row above, written as a rule that prevents it |

@@ -15,7 +15,7 @@ privacy, i18n) using its hosted MCP server.
 Empty = the current branch's frontend diff vs the repo's base branch (`origin/<Base branch>`, Orchestrator key).
 
 **Report-only.** Never edit, stage, or commit. Findings go in the response; fixes wait for
-the user's explicit go-ahead (the user's personal CLAUDE.md § Debugging discipline).
+the user's explicit go-ahead (`leo-debugging-and-verification`).
 
 ## Precondition: the MCP server
 
@@ -37,7 +37,7 @@ claude mcp add --transport http frontend-checklist https://mcp.frontendchecklist
 | `launch-checklist`, `seo-audit`, `performance-quick-wins`, `accessibility-essentials` | Run `get_checklist_rules` for that workflow and assess the branch diff against it |
 | a URL | `audit_url` against the live page instead of source |
 
-Use absolute paths and `git -C` (the user's personal CLAUDE.md § Git safety). If the diff is empty,
+Use absolute paths and `git -C` (`leo-git-and-release-workflow` § Git safety). If the diff is empty,
 say so and stop. Cap at ~15 files — if the diff is larger, audit the 15 with the most
 changed lines and name what you skipped.
 
@@ -60,7 +60,7 @@ Drop findings before reporting when:
 - **The repo's linter already enforces it.** Check the lint config: an a11y rule it enforces is
   already a lint error, so reporting it is noise; one it switches off is fair game.
 - **It's a Next.js metadata false positive.** Missing `<head>`/canonical/OG tags in a
-  component file is not a finding — check for `metadata` / `generateMetadata` exports first.
+  component file is not a finding — check for `metadata` / `generateMetadata` exports (App Router) or `<Head>` in the page's default export (Pages Router) first.
 - **It's a React fragment judged as a document.** No `<html>`/`<head>`/`<body>` in the
   snippet means document-level rules don't apply.
 - **It's a decorative image.** `alt="" aria-hidden="true"` is correct, not a defect.

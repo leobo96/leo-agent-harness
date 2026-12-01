@@ -6,7 +6,7 @@ Use a real merge commit, never a squash. Run every step from the primary repo wi
 
 ## Steps
 
-1. **Location and clean tree.** `git rev-parse --abbrev-ref HEAD` and `git status --porcelain`. When the tree is dirty, or `<integ>` is checked out elsewhere, run steps 3-5 in a temporary worktree: `git worktree add --detach <repo>/.claude/worktrees/backport origin/<integ>`, merge there, install dependencies with the repo's `Install command` if the pre-push hook needs it, push with `git -C <tmp> push origin HEAD:<integ>`, then remove the worktree. Name the dirty files in the report and never touch them.
+1. **Location and clean tree.** `git rev-parse --abbrev-ref HEAD` and `git status --porcelain`. When the tree is dirty, or `<integ>` is checked out elsewhere, run steps 3-5 in a temporary worktree: `git worktree add --detach <Worktrees folder>/backport origin/<integ>`, merge there, install dependencies with the repo's `Install command` if the pre-push hook needs it, push with `git -C <tmp> push origin HEAD:<integ>`, then remove the worktree. Name the dirty files in the report and never touch them.
 2. **Divergence.** `git fetch origin`; count `git rev-list --count origin/<integ>..origin/<base>` and the reverse; show `git log --oneline --no-decorate origin/<integ>..origin/<base>`. When `<base>` is 0 ahead, stop: nothing to back-port.
 3. **Sync `<integ>` in a temporary detached worktree**, never by checking it out in the primary checkout: `git worktree add --detach <Worktrees folder>/backport origin/<integ>`; on failure stop and report instead of reconciling.
 4. **Merge.** `git merge --no-ff --no-squash origin/<base> -m "Merge <base> into <integ> (back-port)"`. On conflict, stop, list the conflicted files and hand back.

@@ -12,7 +12,7 @@ lsof -iTCP -sTCP:LISTEN -P -n | grep -E ':60[0-9]{2} '
 For each listening port, `lsof -p <pid> | grep cwd` must be inside `$W/<Storybook directory>` to reuse it. Otherwise take the first free port from the default up (never assume it is free).
 
 ## 2. Start it (skip if reused)
-Run `Storybook start command` from `$W/<Storybook directory>` in the background and track the PID. Replace `<globs>` with the in-scope story folders (comma-separated, relative to the Storybook config directory): it cuts build time and RAM; no narrowing when the scope is wide. No `node_modules` in `$W`: say so and stop; never install without asking. Wait until `curl -sf http://localhost:<port>/index.json` answers (up to 60 s); still not up: show the last log lines and stop.
+Run `Storybook start command` from `$W/<Storybook directory>` in the background and track the PID. Replace `<globs>` with the in-scope story folders (comma-separated, relative to the Storybook config directory): it cuts build time and RAM; no narrowing when the scope is wide. No `node_modules` in `$W`: run the `Install command` once as the dev-server setup does (never add a new dependency without asking), then continue. Wait until `curl -sf http://localhost:<port>/index.json` answers (up to 60 s); still not up: show the last log lines and stop.
 
 ## 3. Link the stories
 Never guess ids. Read them from `curl -s http://localhost:<port>/index.json`, keep entries with `type == "story"` whose `importPath` is an in-scope story file, and link `http://localhost:<port>/?path=/story/<id>`. Group by component, one line per story.

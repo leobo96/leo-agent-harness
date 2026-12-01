@@ -4,7 +4,7 @@ One set of rules that designer mode and both review modes (canvas, built UI) of 
 
 ## Layout
 - `rules/<TOPIC>.md`: one file per topic (TYPE, STATES, ...), 4-6 KB each. One rule per ID.
-- `judgment/<topic>.md`: advice with no Check. Never scored.
+- `judgment/<topic>.md` (created when the first such advice exists): advice with no Check. Never scored.
 - The project's own design system (`DESIGN.md`, rules only, with history in a separate log) is read in full by every design task. Corpus rules cite its IDs in `Source`; they never replace the read.
 
 ## Rule format
@@ -13,7 +13,7 @@ ID: TYPE-003
 Rule: one imperative sentence.
 Why: one clause.
 Check: lens R|C|U, the evidence that proves or breaks it on a still screen.
-Severity: P0|P1|P2.
+Severity: P0|P1|P2|P3 (P3 is noted, never graded).
 Fix: change X to Y.
 Source: DESIGN.md ID or skill.
 ```
@@ -27,7 +27,7 @@ If a still image can prove or break the rule, it is a design rule. Motion, keybo
 2. The project's DESIGN.md rules.
 3. Other recorded decisions (vote pages, canvas notes, PRD rules).
 4. The user's words.
-5. design-patterns, then these rules.
+5. the optional design-patterns skill when installed, then these rules.
 
 The ideal order (codebase, static checks, rules and docs, human prompt) is documented but not in force until every layer has been evaluated.
 

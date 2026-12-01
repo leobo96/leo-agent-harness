@@ -5,7 +5,7 @@ Adapted from `emil-ui-review`. Posture: a senior design engineer with low tolera
 ## Triage order
 
 1. **Interaction correctness** — every control works with mouse, keyboard and touch; Enter submits, Escape closes; focus moves into an overlay and back to its trigger; no hover-only affordance for a core action; a control that removes itself hands focus somewhere sensible.
-2. **Accessibility floor** — the floor checks in scoring.md (targets, contrast, keyboard, names, reduced motion). Real radio/checkbox semantics (native inputs or roving tabindex), not `button role="radio"`. Status changes announced (`role="status"` only on content that appears later).
+2. **Accessibility floor** — the floor checks in scoring (targets, contrast, keyboard, names, reduced motion). Real radio/checkbox semantics (native inputs or roving tabindex), not `button role="radio"`. Status changes announced (`role="status"` only on content that appears later).
 3. **Layout stability** — no shift from dynamic content; tabular numbers on changing figures; reserved space for async content; no font-weight change on hover/active; button labels that change width (Copy → Copied) get a min-width.
 4. **Motion** — only custom motion outside the library: justified by frequency, interruptible, with a reduced-motion path. Library overlays and press feedback are not reviewed.
 5. **Spacing & hierarchy** — one scale, aligned edges, one clear primary action per view.

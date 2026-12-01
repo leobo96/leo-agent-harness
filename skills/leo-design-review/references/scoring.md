@@ -20,7 +20,7 @@ Prototype rule: a floor check that the prototype technology cannot express (a fo
 
 ## 2. Usability U (from impeccable critique)
 
-Nielsen's 10 heuristics, each 0–4 (guide in usability.md). U = total / applicable max × 100.
+Nielsen's 10 heuristics, each 0–4 (guide in usability). U = total / applicable max × 100.
 - n/a only when the heuristic genuinely cannot apply: 7 (flexibility) and 10 (help) on Persuade/Experience surfaces; any heuristic the prototype can't exercise. Renormalize: 8 scored heuristics → max 32.
 - A finding lowers the heuristic it violates: a P0 or P1 caps that heuristic at 2, a P2 at 3.
 - Anchors: 4 = genuinely excellent, nothing to add; 3 = good, minor gaps; 2 = partial, real gaps; 1 = mostly failing; 0 = absent. Most real interfaces land at 50–80%.

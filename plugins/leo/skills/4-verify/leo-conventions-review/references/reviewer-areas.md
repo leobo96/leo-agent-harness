@@ -7,7 +7,7 @@ Apply the rules of the loaded skills (`leo-ddd-fcis`, `leo-zod-schemas`, `leo-ty
 1. Modules, subdomain folders and repositories are plural; entities and per-entity files singular; repo methods match sibling naming.
 2. Queries never write (no seed-on-read; the one exception is a read-through cache fill of derived data, `leo-ddd-fcis` → `cqrs-and-fcis.md`).
 3. FCIS: handlers load, then a pure decision, then save. Flag I/O inside decision files.
-4. For any renamed or removed symbol, grep every source tree (`src/` and `functions/src/`).
+4. For any renamed or removed symbol, grep every source tree (every source tree: the app and any separately compiled server or functions folder).
 5. Handler deps: open the `*Deps` type of every new or changed command and query handler; flag any member that is not a repository (neighbour, clock, service, module, another handler); time is `now` on the input. `leo-ddd-fcis` → DI and module interfaces.
 ## Copy
 1. Added localized copy: a straight `'` inside a sentence where the language uses the typographic one (per the repo's `Copy language`, e.g. curly `’` for Italian).

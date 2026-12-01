@@ -70,6 +70,6 @@ For every button, link and menu item:
 
 ## 6. Copy completeness
 
-- No placeholder copy left where final copy is required ("Testo da scrivere", lorem ipsum, xxx) unless a decision assigns it to someone with a date.
+- No placeholder copy left where final copy is required ("text to write", lorem ipsum, xxx) unless a decision assigns it to someone with a date.
 - Error and refusal messages exist for every refusal reason, not one generic message for all.
 - Legal and consent text exists where data about third parties is entered or emailed.

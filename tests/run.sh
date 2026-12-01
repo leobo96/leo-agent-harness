@@ -454,7 +454,7 @@ echo "== generic skills name concepts, not products"
 check "no product name outside an example, a file named for it, or a tool-scoped skill" "$(python3 - "$ROOT" <<'PY'
 import os, re, sys
 root = sys.argv[1]
-products = ["Linear", "Sentry", "CloudWatch", "Slack", "Mixpanel", "Intercom", "Vercel", "Airtable", "Belfort", "Helix", "Bruno", "PostHog", "Better Auth", "Plannix", "Deciso", "fe-common", "px-ui-decision"]
+products = ["Linear", "Sentry", "CloudWatch", "Slack", "Mixpanel", "Intercom", "Vercel", "Airtable", "Belfort", "Helix", "Bruno", "PostHog", "Better Auth", "Plannix", "Deciso", "fe-common", "px-ui-decision", "Mobbin", "Refero", "saltedge", "Gestisci", "BACKENDV2", "Schermate", "Testo da scrivere", "px2"]
 pattern = re.compile(r"\b(" + "|".join(products) + r")\b")
 exempt = ("leo-create-linear-issue", "leo-vocabulary", "leo-component-library-extraction", "leo-sst-ops")
 hits = []

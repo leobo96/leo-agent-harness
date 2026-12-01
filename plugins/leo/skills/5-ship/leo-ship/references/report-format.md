@@ -45,10 +45,10 @@ Umbrella sub-PR (squashed into the umbrella, stacked siblings rebased):
 Step 2 ran (no PR existed):
 
 ```
-✅ opened #3226 "fix(cash): time out saltedge requests" → <integ> (draft)
+✅ opened #3226 "fix(cash): time out provider requests" → <integ> (draft)
 ✅ checks 12/12
 ✅ merged #3226 → <integ> (abc1234)
-✅ branch deleted work/saltedge-timeout (local + remote)
+✅ branch deleted work/provider-timeout (local + remote)
 ✅ no back-port owed
 ```
 

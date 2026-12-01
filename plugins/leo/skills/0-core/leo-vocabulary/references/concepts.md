@@ -37,7 +37,7 @@ One row per concept: what it means, the key a repo defines, an example value and
 | Catch-all tracker project for CI, tooling and housekeeping PRs | `Housekeeping project` | `Chores` | `leo-ship` |
 | Folder for specs and plans (gitignored, never committed) | `Plans folder` | `.docs/plans-local/` | `leo-plan-fixes`, `leo-superpowers-fallback`, `leo-engineering-principles`, `leo-declutter` |
 | Lint and dead-code commands, the package manager and its directory flag | `Lint command`, `Dead-code command`, `Package manager` | `pnpm lint`, `pnpm knip` and `pnpm sherif`, `pnpm -C <dir>` | `leo-pre-pr`, `leo-declutter`, `leo-hotfix`, `leo-new-module` |
-| Frontend source roots and the language of user-facing copy | `Frontend paths`, `Copy language` | `apps/web`, `Italian (curly ’)` | `leo-frontend-checklist`, `leo-conventions-review` |
+| Frontend source roots and the language of user-facing copy | `Frontend paths`, `Copy language` | `apps/web`, `Italian (curly ’)` | `leo-conventions-review` |
 | E2E scripts, spec folders and the isolated-units workflow | `E2E values` | `playwright.ui.config.ts, e2e/ui/` | `leo-testing`, `leo-coder-workflow` |
 | Whether CI skips draft PRs, and the host that builds and deploys | `CI skips drafts`, `Deploy host` | `yes`, `Vercel` | `leo-fix-ci`, `leo-git-and-release-workflow`, `leo-debugging-and-verification` |
 | Repositories searched for design references and the repo's own conventions skill | `Design repositories`, `Conventions skill` | `a list of repos`, `leo-working-with-<repo>` | `leo-design-review`, `leo-engineering-principles` |

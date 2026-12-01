@@ -89,3 +89,4 @@ skill	leo-fix-secret-issue	leo-sst-ops	word
 skill	leo-full-wipe-stage	leo-sst-ops	word
 skill	leo-prune-landed-branches	leo-declutter	word
 skill	leo-release-sequencing	leo-stored-shape-migration	word
+skill	leo-frontend-checklist	leo-conventions-review	word

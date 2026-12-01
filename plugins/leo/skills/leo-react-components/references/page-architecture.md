@@ -3,7 +3,7 @@
 ## Routing split
 - **Navigation via callback props.** A module exposes `onBack?: () => void`; the routing layer wires it. No hardcoded URLs in modules, so they render in Storybook and stay framework-portable. (Routing-layer ownership: see core rules in `SKILL.md`.)
 - **Multi-step flows are one route** with an orchestrator + step components. Exception: long wizards (10+ steps) where each step has its own submit and independent backend call get one route per step plus a shared orchestrator hook.
-- **Index/redirect pages and gates wait for their dependencies.** Gates and redirect pages (no markup of their own) return null while `isLoading`; a page that renders content follows `loading-states.md`, and the router owns page loading (`design-tokens-and-layout.md`). Gate on `!isLoading && !allowed`, and compare flags with `flags?.foo === false`, because `?? false` redirects forever while flags load.
+- **Index/redirect pages and gates wait for their dependencies.** Gates and redirect pages (no markup of their own) return null while `isLoading`; a page that renders content follows the `loading-states` reference, and the router owns page loading (the `design-tokens-and-layout` reference). Gate on `!isLoading && !allowed`, and compare flags with `flags?.foo === false`, because `?? false` redirects forever while flags load.
 - **`router.back()` only when history is guaranteed**; provide a fallback URL.
 
 ## Containers and presentationals

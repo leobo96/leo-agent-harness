@@ -1,6 +1,6 @@
 # Triage error-monitoring issues
 
-Keys come from the repo's `## Orchestrator` section (`leo-vocabulary`): `Error monitoring` (the tool; no value means say so and stop), `Error monitoring org`, `Prod environments`, `Non-prod environments`, `Excluded projects`, and `Triage script` when the repo ships one. Tool calls and gotchas are in the tool's file under `references/` (`references/sentry.md`). Default window 7 days; accept an override. Read-only: never resolve, ignore or assign unless the user asks this turn.
+Keys come from the repo's `## Orchestrator` section (`leo-vocabulary`): `Error monitoring` (the tool; no value means say so and stop), `Error monitoring org`, `Prod environments`, `Non-prod environments`, `Excluded projects`, and `Triage script` when the repo ships one. Tool calls and gotchas are in the tool's file under `references/` (the `sentry` reference). Default window 7 days; accept an override. Read-only: never resolve, ignore or assign unless the user asks this turn.
 
 ## Run it
 1. When `Triage script` is set, run it and relay its table; do not re-derive it.

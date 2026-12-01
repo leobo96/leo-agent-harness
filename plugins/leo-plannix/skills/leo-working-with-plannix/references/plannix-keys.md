@@ -34,7 +34,7 @@ Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.m
 - **Storybook start command:** STORYBOOK_STORIES_GLOB='<globs>' pnpm exec storybook dev -p <port> --no-open
 - **Dev servers:** `pnpm web` (ready `✓ Ready in`, failure `Error|EADDRINUSE|ELIFECYCLE`); `echo y | pnpm backend:leo` (ready `✔  Deployed:`, failure `✖|Error:|ROLLBACK|ELIFECYCLE`)
 - **Local env files:** apps/web/.env.local, apps/web/better-auth.db, bruno/.env, infra/.env.leonardo
-- **Dev server preflight:** `leo-working-with-plannix` → `references/dev-servers-plannix.md` (gateway URL, Better Auth migration, personal stage rules)
+- **Dev server preflight:** `leo-working-with-plannix` → the `dev-servers-plannix` reference (gateway URL, Better Auth migration, personal stage rules)
 - **Install command:** pnpm install --frozen-lockfile --prefer-offline
 - **Secret store:** AWS SSM Parameter Store
 - **Secret set command:** gh workflow run set-secret.yml (runbook: `leo-working-with-plannix` → `references/secret-plannix`)
@@ -52,7 +52,7 @@ Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.m
 - **UI decisions folder:** .docs/decisions/ui/
 - **UI decision skill:** px-ui-decision
 - **E2E audit artifact:** the artifact URL in personal memory (a share link carries a key; never commit it)
-- **Refactor reference modules:** `leo-working-with-plannix` → `references/refactor-pillars-plannix.md`
+- **Refactor reference modules:** `leo-working-with-plannix` → the `refactor-pillars-plannix` reference
 - **Wire contract check:** balanced add and remove of `*_in_display_currency` keys in the diff
 - **Secret read modes:** `getSecret` (eager, needs a bind) and `getSecretLazy` (runtime, no bind)
 - **Data store:** DynamoDB (read-only profile in personal memory)

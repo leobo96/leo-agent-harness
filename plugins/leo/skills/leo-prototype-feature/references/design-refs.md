@@ -17,4 +17,4 @@ Show every reference tool's `ai_usage_notice` (for example Mobbin's) word for wo
 - **Short fragments mid-conversation ("minimal", "just the link") are design preferences first.** Save them to the repo's `Product knowledge` doc; ask only when the scope is truly unclear.
 
 ## References
-- `references/research-method.md`: the reference-first method (layers, rules, flow) for new screens, redesigns and landing pages.
+- the `research-method` reference: the reference-first method (layers, rules, flow) for new screens, redesigns and landing pages.

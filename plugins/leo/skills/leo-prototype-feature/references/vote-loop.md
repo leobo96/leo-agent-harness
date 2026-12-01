@@ -13,7 +13,7 @@ Product work, done by the main session (no coders). Copy and issue text in `Issu
 - `Design system doc` and `UI decisions folder`: what is already decided never becomes a variant.
 
 ## 1. Set up the canvas once
-Read `references/canvas-setup.md` before working on this topic.
+Read the `canvas-setup` reference before working on this topic.
 
 ## 2. Build a batch of variants
 
@@ -23,7 +23,7 @@ Read `references/canvas-setup.md` before working on this topic.
 - Link the boards so Play walks the flow (`<a href="Other.dc.html">`); a button that leaves the flow may stay `#`.
 
 ## 3. Capture and publish the vote
-Read `references/capture-vote.md` before working on this topic.
+Read the `capture-vote` reference before working on this topic.
 
 ## 4. Apply the votes
 

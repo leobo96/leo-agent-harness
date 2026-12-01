@@ -32,3 +32,4 @@ TL;DR table, the plan path, then the AskUserQuestion. No per-issue essays in cha
 
 ## Also covers
 - **Triage error-monitoring issues:** When listing and categorizing unresolved error-monitoring issues: read `references/triage-errors.md`.
+- **Error-monitoring tool specifics:** When the triage needs the tool's query and field details: read `references/sentry.md`.

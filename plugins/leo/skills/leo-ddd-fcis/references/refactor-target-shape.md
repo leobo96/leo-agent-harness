@@ -1,6 +1,6 @@
 # Target shape of a refactored module
 
-Read with `refactor-module.md` (the order and gates). Folder layout is `module-layout.md`; entity, serializer and repository rules are in `aggregates-entities-serializers.md` and `repositories.md`. This file holds what a refactor decides on top of them.
+Read with the `refactor-module` reference (the order and gates). Folder layout is the `module-layout` reference; entity, serializer and repository rules are in the `aggregates-entities-serializers` reference and the `repositories` reference. This file holds what a refactor decides on top of them.
 
 ## The module surface returns entities (in-process)
 This is the change with the largest blast radius, and the reason the PR is big. Across a serialisation boundary the surface returns snapshots instead (`leo-routing` → `start-server-functions.md`).
@@ -25,7 +25,7 @@ This is the change with the largest blast radius, and the reason the PR is big. 
 - The serializer emits every nullable field explicitly, never a conditional spread.
 
 ## Money in read models
-The money rule (a monetary read returns `Money`) is in `references/cqrs-and-fcis.md` (Engines). A refactor decides:
+The money rule (a monetary read returns `Money`) is in the `cqrs-and-fcis` reference (Engines). A refactor decides:
 - A read-model method returning an amount returns `Money` and takes no display currency; the query handler calls `.display(rates, displayCurrency)` into the wire's sibling keys.
 - A domain total returns `Money`, summed with the shared total helper in the pivot currency: a `reduce` over `+` or `.add()` across rows silently mixes currencies.
 - A bucket total that already took the display currency stays a bare `number` (nothing left to hold a `Money`). A ratio takes `rates` but no currency and returns a bare `number`.
@@ -33,7 +33,7 @@ The money rule (a monetary read returns `Money`) is in `references/cqrs-and-fcis
 
 ## Handlers
 - Commands and queries take the repos, never `Pick<TheModule, …>`: the module constructs the handlers, so a handler depending on the module closes a cycle.
-- A handler never composes another handler (`di-and-module-interfaces.md`); a capability two handlers need is a method of the entity, engine or module surface.
+- A handler never composes another handler (the `di-and-module-interfaces` reference); a capability two handlers need is a method of the entity, engine or module surface.
 - A command that mutates one entity is always: `find`, throw not-found on absent, mutate, `save`.
 - One command class per command, entry method `execute`. Two creation shapes mean two commands, not one class with `checking()`/`savings()` methods.
 - Add a query handler only where there is real derivation; a one-line forward (`list: (id) => repo.get_all(id)`) stays a forward in the module implementation.

@@ -119,3 +119,4 @@ When the team must pick between variants, run the vote loop in `references/vote-
 
 ## Also covers
 - **Design references:** When asked for reference designs for a UI element or screen: read `references/design-refs.md`.
+- **Reference-first research method:** When designing new screens, redesigns or landing pages from references: read `references/research-method.md`.

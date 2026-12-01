@@ -15,6 +15,6 @@
 - Wrap the router's `Link` in one app-level link component with variants (the repo's values: names and styles), and never pass `className` at call sites (`leo-react-components` → `references/components.md`).
 
 ## Related
-- `references/start-server-functions.md`: TanStack Start server functions, the module boundary and the client-bundle rule.
-- `references/nextjs.md`: the same layering for the Next.js Pages Router.
+- the `start-server-functions` reference: TanStack Start server functions, the module boundary and the client-bundle rule.
+- the `nextjs` reference: the same layering for the Next.js Pages Router.
 - `leo-frontend-performance`: redirects, loaders and effects.

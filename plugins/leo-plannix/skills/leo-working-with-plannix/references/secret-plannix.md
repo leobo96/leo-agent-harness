@@ -1,6 +1,6 @@
 # Secrets (Plannix values for `leo-fix-secret-issue`)
 
-Error shapes, the eager-or-lazy check and where each fact lives in this repo. The bind and value commands are in `secret-bind-and-value-checks.md`, the fixes in `secret-fix-a-and-b.md`.
+Error shapes, the eager-or-lazy check and where each fact lives in this repo. The bind and value commands are in `secret-bind-and-value-checks`, the fixes in `secret-fix-a-and-b`.
 
 ## 1. Identify the secret, the function, and the stage
 

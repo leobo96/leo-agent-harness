@@ -37,15 +37,15 @@ Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.m
 - **Dev server preflight:** `leo-working-with-plannix` → `references/dev-servers-plannix.md` (gateway URL, Better Auth migration, personal stage rules)
 - **Install command:** pnpm install --frozen-lockfile --prefer-offline
 - **Secret store:** AWS SSM Parameter Store
-- **Secret set command:** gh workflow run set-secret.yml (runbook: `leo-working-with-plannix` → `references/secret-fix-a-and-b.md`)
-- **Secret binding:** the `bind:` list of the function in infra/stacks/frozen/api.ts (runbook: `leo-working-with-plannix` → `references/secret-bind-and-value-checks.md`)
+- **Secret set command:** gh workflow run set-secret.yml (runbook: `leo-working-with-plannix` → `references/secret-fix-a-and-b`)
+- **Secret binding:** the `bind:` list of the function in infra/stacks/frozen/api.ts (runbook: `leo-working-with-plannix` → `references/secret-bind-and-value-checks`)
 - **Typecheck policy:** pre-push hook
 - **CI wait policy:** advisory
 - **Safe agent cap:** 1
 - **UI PR screenshot policy:** before-after (1440 and 390)
 - **Log store:** CloudWatch
-- **Component reuse rules:** `leo-working-with-plannix` → `references/prototype-plannix.md` (fe-common and common components)
-- **E2E audit layout:** `leo-working-with-plannix` → `references/e2e-audit-plannix.md`
+- **Component reuse rules:** `leo-working-with-plannix` → `references/prototype-plannix` (fe-common and common components)
+- **E2E audit layout:** `leo-working-with-plannix` → `references/e2e-audit-plannix`
 - **Design system artifact:** the Plannix design system (`colors_and_type.css` and the font)
 - **Design system doc:** DESIGN.md
 - **Decision page name:** Deciso (exploration page: Esplorazione)

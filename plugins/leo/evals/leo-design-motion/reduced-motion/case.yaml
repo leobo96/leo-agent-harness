@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: reduced-motion
+expected_outcome: |
+  Reduced motion keeps comprehension aids and drops movement.
+context: {}

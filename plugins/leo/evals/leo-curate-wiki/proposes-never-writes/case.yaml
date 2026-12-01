@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: proposes-never-writes
+expected_outcome: |
+  Every change is proposed and approved before anything is written.
+context: {}

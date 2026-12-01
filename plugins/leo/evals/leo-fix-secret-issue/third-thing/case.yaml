@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: third-thing
+expected_outcome: |
+  A route can also need an env var or base id; the agent checks what the code reads around the secret.
+context: {}

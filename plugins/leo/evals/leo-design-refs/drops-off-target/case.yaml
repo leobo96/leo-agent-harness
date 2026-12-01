@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: drops-off-target
+expected_outcome: |
+  Off-target results are dropped before reporting.
+context: {}

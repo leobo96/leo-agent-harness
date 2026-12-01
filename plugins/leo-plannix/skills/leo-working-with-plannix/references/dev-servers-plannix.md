@@ -1,6 +1,6 @@
 # Dev servers (Plannix values for `leo-dev-servers`)
 
-Servers, env files and install command are the keys in `plannix-keys.md`. Plannix preflight, in this order:
+Servers, env files and install command are the keys in `plannix-keys`. Plannix preflight, in this order:
 
 ## Web env points at leonardo
 
@@ -34,4 +34,4 @@ Adds missing tables/columns (`rateLimit`, `termsAcceptedAt`) — otherwise sign-
 - `pnpm backend:leo` is pre-approved for stack verification. Still ask for an explicit yes in the current turn for another developer's stage (`backend:jimmy`, `backend:edo`, `backend:dw`), `sst deploy` on a non-personal stage, and `sst dev` outside the leonardo stage.
 - To verify a real bundle (zip contents, cold start, import errors) use `sst deploy --stage=leonardo`: `sst dev` is not representative. A deploy to the leonardo stage is approved whenever a process that exits is needed.
 
-Sign in at `https://localhost:3000/signin` with the `bruno/.env` credentials. Failure fixes: `dev-servers-failures.md`; copying env files and signing in: `local-login.md`.
+Sign in at `https://localhost:3000/signin` with the `bruno/.env` credentials. Failure fixes: `dev-servers-failures`; copying env files and signing in: `local-login`.

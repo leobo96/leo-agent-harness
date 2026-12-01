@@ -2,7 +2,7 @@
 
 Keys: `Refactor reference modules` (the worked examples, their PRs and what each shows), `Typecheck command`, `Related-test command`, `Wire contract check`. One undefined: `leo-vocabulary`.
 
-Move a module onto entity + serializer + thin repo + handlers, using the `Refactor reference modules` as the truth: start from the smallest, cleanest one and reach for the others when the module has partial updates or an aggregate. This file is the summary; those trees are the truth. The steady-state rules are in this skill's other references (`repositories.md`, `aggregates-entities-serializers.md`); the repo overlay (see `Refactor reference modules`) holds the repo's migration notes: the target shape per layer and the traps that cost review rounds.
+Move a module onto entity + serializer + thin repo + handlers, using the `Refactor reference modules` as the truth: start from the smallest, cleanest one and reach for the others when the module has partial updates or an aggregate. This file is the summary; those trees are the truth. The steady-state rules are in this skill's other references (`repositories`, `aggregates-entities-serializers`); the repo overlay (see `Refactor reference modules`) holds the repo's migration notes: the target shape per layer and the traps that cost review rounds.
 
 ## Order
 1. Entity + serializer + `static create`, with a unit test on the hydration defaults.

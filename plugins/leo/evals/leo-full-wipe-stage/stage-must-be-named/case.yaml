@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: stage-must-be-named
+expected_outcome: |
+  The stage has no default: the agent refuses to guess.
+context: {}

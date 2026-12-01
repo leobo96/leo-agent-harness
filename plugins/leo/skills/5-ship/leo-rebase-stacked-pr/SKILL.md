@@ -1,6 +1,6 @@
 ---
 name: leo-rebase-stacked-pr
-description: Use when a PR is CONFLICTING against its base and must be rebased, especially when another PR is stacked on it: rebasing the lower branch silently closes the upper PR as merged. Covers the safe order, recovery and verification.
+description: Use when a PR is CONFLICTING against its base and must be rebased, especially when another PR is stacked on it or its base is a feature branch: rebasing the lower branch silently closes the upper PR as merged. Covers the safe order, recovery and verification.
 ---
 
 # Rebasing a PR that has another PR stacked on it

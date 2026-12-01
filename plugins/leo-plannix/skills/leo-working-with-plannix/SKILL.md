@@ -38,3 +38,4 @@ New conflict: run `leo-orchestrator-sync` (the format is in `leo-orchestrator-pl
 - `references/secret-bind-and-value-checks.md`, `references/secret-fix-a-and-b.md`: the secret runbook for `leo-fix-secret-issue`.
 - `references/prototype-plannix.md`, `references/refactor-pillars-plannix.md`: values for `leo-prototype-feature` and the module refactor in `leo-ddd-fcis`.
 - `references/wiki-plannix.md`: wiki keys, Italian layout and domain article template for `leo-curate-wiki`.
+- `references/e2e-audit-plannix.md`: the E2E audit layout (UI project, spec folders, critical journeys, arguments) for `leo-test-audit`.

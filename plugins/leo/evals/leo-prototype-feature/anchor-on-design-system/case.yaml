@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: anchor-on-design-system
+expected_outcome: |
+  Before writing markup the agent anchors on the real design system.
+context: {}

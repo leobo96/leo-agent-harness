@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: should-it-animate
+expected_outcome: |
+  Frequency decides: no animation for actions repeated hundreds of times a day, especially keyboard-initiated.
+context: {}

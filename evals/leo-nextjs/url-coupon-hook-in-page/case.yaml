@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: url-coupon-hook-in-page
+expected_outcome: |
+  A URL-derived value is read in the page with the router and handed to the framework-agnostic module as a prop.
+context:
+  scaffold_script: place-files.sh

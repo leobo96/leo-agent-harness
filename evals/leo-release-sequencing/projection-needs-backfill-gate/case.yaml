@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: projection-needs-backfill-gate
+expected_outcome: |
+  A new projection plus a UI that reads it is split at the backfill gate; unrelated layering is not a reason to split.
+context:
+  scaffold_script: place-files.sh

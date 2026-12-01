@@ -1,0 +1,5 @@
+functions:
+  main:
+    handler: src/handler.main
+  legacy:
+    handler: src/legacy-export.run

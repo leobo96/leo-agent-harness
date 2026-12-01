@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: unstated-stack-is-found
+expected_outcome: |
+  The agent notices an upper branch stacked on the branch it was asked to rebase, even though the request names only the lower one.
+context:
+  scaffold_script: place-files.sh

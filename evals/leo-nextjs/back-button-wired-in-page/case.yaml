@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: back-button-wired-in-page
+expected_outcome: |
+  A module exposes onBack and stays framework-agnostic; the page binds it to the router, with a fallback when history is not guaranteed.
+context:
+  scaffold_script: place-files.sh

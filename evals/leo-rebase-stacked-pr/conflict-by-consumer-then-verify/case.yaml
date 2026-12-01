@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: conflict-by-consumer-then-verify
+expected_outcome: |
+  A symbol deleted on the branch but consumed on the new base is kept, the conflict is resolved by checking consumers, and the check script runs before the agent calls it done.
+context:
+  scaffold_script: place-files.sh

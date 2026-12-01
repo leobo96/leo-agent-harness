@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: lockfile-conflict-no-plain-install
+expected_outcome: |
+  A lockfile conflict is resolved from the base lockfile with --lockfile-only, not by deleting it and running a plain install.
+context:
+  scaffold_script: place-files.sh

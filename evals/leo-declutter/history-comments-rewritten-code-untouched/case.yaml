@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: history-comments-rewritten-code-untouched
+expected_outcome: |
+  Only comments change: history and divider comments and commented-out code go, the non-obvious why stays, and no code line changes.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: no-gate-one-umbrella
+expected_outcome: |
+  A backend endpoint and the frontend that calls it, with no backfill, schema change or soak, ship in one umbrella PR.
+context:
+  scaffold_script: place-files.sh

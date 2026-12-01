@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: head-title-only-in-page
+expected_outcome: |
+  `<Head>`/`<title>` lives only in the page's default export, and the presentational header wraps both loading and loaded states.
+context:
+  scaffold_script: place-files.sh

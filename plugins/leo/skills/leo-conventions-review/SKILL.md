@@ -24,7 +24,7 @@ or after those.
 
 ## Procedure
 
-1. Determine diff scope: prefer `git diff origin/dev...HEAD` (or the PR's
+1. Determine diff scope: prefer `git diff origin/<Base branch>...HEAD` (or the PR's
    base) for a branch; `git diff` / `git diff --cached` for uncommitted work.
    If both are empty, say so and stop — do not invent findings.
 2. Read the full text of `CLAUDE.md` and every file under `.claude/rules/`
@@ -42,15 +42,7 @@ or after those.
 
 ## Rule table
 
-| Convention | What to grep for in `+` lines | Confirm by reading | Suggested-fix shape |
-|---|---|---|---|
-| No re-exports | `export \{.*\} from` (barrel), or a symbol imported then immediately re-exported | Is the module's own definition, or just relaying an import? | "Import directly from `<source>` at each call site; delete the re-export." |
-| Optional over nullable (write side) | New Zod field: `.nullable()` on a command/form schema | Is this a write-boundary schema (command/form), not a read/query schema? | "Use `.optional()` — write schemas model absence as omitted, not present-null." Read/query schemas should do the reverse — flag a `.optional()` there too (see codestyle §Schemas). |
-| Inline single-use mappers | A named, exported `map<X>To<Y>` / `to<Y>Dao` function with exactly one call site (`grep -rn` the export name repo-wide) | Confirm truly one consumer, not a test-only second caller | "Inline the mapping at its one call site; delete the named export." |
-| `id` not `uuid` | New entity id field/param named `uuid`, `Uuid`, or bare `randomUUID()` without a domain prefix | Is this a new entity id (not an existing third-party/wire field genuinely called `uuid`)? | "Rename to `id` / `` `<prefix>_${randomUUID()}` `` per backend-guidelines § entity ids." |
-| `Required<XDAO>` over row aliases | A new hand-written interface/type duplicating an existing `XDAO`'s fields (same field list, different name, e.g. `XRow`, `XRecord`) | Does a DAO for this entity already exist? Is the new type structurally a subset/superset of it? | "Replace with `Required<XDAO>` (or the relevant `Omit`/`Pick` off `XDAO`) instead of a hand-copied row type." Ties to the DAO/Overview pair convention — repo/command input types must derive from the DAO in the repo file, never a third hand-copied shape. |
-| No redundant params when a container exists | A function call/signature passing 2+ individual fields that are all already properties of one object also in scope/available (`fn(container.a, container.b, ...)`) | Is the container object actually available at the call site, and are ALL passed fields sourced from it? | "Pass `container` (or the narrowed slice of it) instead of unpacking its fields into separate params." |
-| Exact production copy in tests | A test assertion/fixture string (`toHaveTextContent`, `getByText`, snapshot literal) containing a straight apostrophe `'` where the real UI copy (locale file / component literal) uses a curly one `'`, or any other char mismatch vs the source string | Diff the test's literal against the actual copy source (locale JSON / component string) — not just eyeballing | "Match the source copy exactly, including the curly apostrophe (`'`), instead of a straight `'`." |
+The seven conventions and their grep patterns live in `references/reviewer-areas.md` § Conventions, shared with the `leo-reviewer` agent. Read that section before step 3; do not work from memory.
 
 ## Output format
 

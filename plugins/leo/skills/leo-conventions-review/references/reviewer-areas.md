@@ -1,6 +1,6 @@
 # Reviewer area checklists
 
-Used by the `leo-reviewer` agent. Apply only the sections whose area the diff touches.
+Used by the `leo-reviewer` agent. Apply only the sections whose area the diff touches (Conventions always).
 
 ## Backend
 Apply the rules of the loaded skills (`leo-ddd-fcis`, `leo-zod-schemas`, `leo-typescript-core`: read-schema nullability, FCIS handlers, row types and serializers, DI narrowing, casts, `?? undefined`). Checks only the reviewer makes:
@@ -35,3 +35,17 @@ End with a table `test | class | score | lost points | fix`, then the per-class 
 3. Grep `apps/web/e2e/ui/` for the changed routes, components, testids and copy. List the specs that cover the change and the specs it likely breaks (a newly required form field, a renamed label or testid, moved copy). Flag a missing spec as a gap for the coder to write; you never write one.
 4. Map each affected spec to its context (`e2e/ui/<journey>/…` → `e2e:ctx:<name>`, from the scripts in `apps/web/package.json`). A shared helper or page object counts as a change to every context that imports it.
 5. End with `Run proposal:` the affected spec paths and contexts, and whether a few-specs dev-server run or a context run fits. The orchestrator asks the user; you run nothing.
+
+## Conventions (any diff with backend, schema, mapper or test changes)
+
+Grep the diff's `+` lines for each pattern, then open the file at that line to confirm: a grep hit is a candidate, not a verdict; context and removed lines are never violations. Read the live `CLAUDE.md` and `.claude/rules/*.md` first, since rules evolve.
+
+| Convention | What to grep for in `+` lines | Confirm by reading | Suggested-fix shape |
+|---|---|---|---|
+| No re-exports | `export \{.*\} from` (barrel), or a symbol imported then immediately re-exported | Is the module's own definition, or just relaying an import? | "Import directly from `<source>` at each call site; delete the re-export." |
+| Optional over nullable (write side) | New Zod field: `.nullable()` on a command/form schema | Is this a write-boundary schema (command/form), not a read/query schema? | "Use `.optional()` — write schemas model absence as omitted, not present-null." Read/query schemas should do the reverse — flag a `.optional()` there too (see codestyle §Schemas). |
+| Inline single-use mappers | A named, exported `map<X>To<Y>` / `to<Y>Dao` function with exactly one call site (`grep -rn` the export name repo-wide) | Confirm truly one consumer, not a test-only second caller | "Inline the mapping at its one call site; delete the named export." |
+| `id` not `uuid` | New entity id field/param named `uuid`, `Uuid`, or bare `randomUUID()` without a domain prefix | Is this a new entity id (not an existing third-party/wire field genuinely called `uuid`)? | "Rename to `id` / `` `<prefix>_${randomUUID()}` `` per backend-guidelines § entity ids." |
+| `Required<XDAO>` over row aliases | A new hand-written interface/type duplicating an existing `XDAO`'s fields (same field list, different name, e.g. `XRow`, `XRecord`) | Does a DAO for this entity already exist? Is the new type structurally a subset/superset of it? | "Replace with `Required<XDAO>` (or the relevant `Omit`/`Pick` off `XDAO`) instead of a hand-copied row type." Ties to the DAO/Overview pair convention — repo/command input types must derive from the DAO in the repo file, never a third hand-copied shape. |
+| No redundant params when a container exists | A function call/signature passing 2+ individual fields that are all already properties of one object also in scope/available (`fn(container.a, container.b, ...)`) | Is the container object actually available at the call site, and are ALL passed fields sourced from it? | "Pass `container` (or the narrowed slice of it) instead of unpacking its fields into separate params." |
+| Exact production copy in tests | A test assertion/fixture string (`toHaveTextContent`, `getByText`, snapshot literal) containing a straight apostrophe `'` where the real UI copy (locale file / component literal) uses a curly one `'`, or any other char mismatch vs the source string | Diff the test's literal against the actual copy source (locale JSON / component string) — not just eyeballing | "Match the source copy exactly, including the curly apostrophe (`'`), instead of a straight `'`." |

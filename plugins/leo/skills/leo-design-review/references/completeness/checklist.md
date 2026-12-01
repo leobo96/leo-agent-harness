@@ -1,6 +1,6 @@
 # Completeness checklist
 
-Industry baseline for screen completeness, merged from the state lists in common design-handoff and design-QA practice (see NOTICE.md). Use §1 as the columns of ledger C and §2-§6 as questions per screen and per action.
+Industry baseline for screen completeness, merged from the state lists in common design-handoff and design-QA practice (see NOTICE). Use §1 as the columns of ledger C and §2-§6 as questions per screen and per action.
 
 ## 0. Standards behind the checklist
 

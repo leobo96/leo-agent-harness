@@ -1,6 +1,6 @@
 # Plannix keys for the generic skills
 
-Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.md (merge with the keys already there). The generic skills (`leo-ship`, `leo-promote`, `leo-hotfix`, `leo-promote`, `leo-preflight`, `leo-plan-fixes`, `leo-tracking-audit`, `leo-feature-strategy`, `leo-feature-ops`, `leo-support-deflection-wiki`, `leo-test-audit`, `leo-stored-shape-migration`, `leo-sst-ops`, `leo-sst-ops`) read these; the concepts are defined in `leo-vocabulary`.
+Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.md (merge with the keys already there; the keys `Routing`, `Conventions skill`, `Plans folder`, `Lint command`, `Dead-code command`, `Package manager`, `Frontend paths`, `Copy language`, `E2E values`, `CI skips drafts`, `Deploy host` and `Worktrees folder` are expected to be defined there already, unverified against that repo). The generic skills (`leo-ship`, `leo-promote`, `leo-hotfix`, `leo-preflight`, `leo-plan-fixes`, `leo-tracking-audit`, `leo-feature-strategy`, `leo-feature-ops`, `leo-support-deflection-wiki`, `leo-test-audit`, `leo-stored-shape-migration`, `leo-sst-ops`, `leo-sst-ops`) read these; the concepts are defined in `leo-vocabulary`.
 
 ```
 - **Base branch:** staging
@@ -19,7 +19,7 @@ Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.m
 - **Prod environments:** prod, common-prod, vercel-production
 - **Non-prod environments:** staging, dev, common-dev, personal stages (leonardo, edo, jimmy, dw)
 - **Excluded projects:** aws-backend
-- **Triage script:** node "${CLAUDE_PLUGIN_ROOT}/scripts/leo-sentry-triage.mjs" (leo-plannix plugin)
+- **Triage script:** `node <leo-plannix plugin path>/scripts/leo-sentry-triage.mjs` (the script ships in the `leo-plannix` plugin; `${CLAUDE_PLUGIN_ROOT}` points at the `leo` plugin when `leo-plan-fixes` runs it)
 - **Backend paths:** apps/plannix-services/**, apps/be-common/**, infra/**, backend packages/*
 - **Release deploy checks:** workflow deploy-prod.yml (run carries the PR head SHA); frontend: GitHub deployment "Production – plannix-app" reaches success
 - **Cloud account check:** aws sts get-caller-identity --query Account --output text
@@ -37,8 +37,8 @@ Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.m
 - **Dev server preflight:** `leo-working-with-plannix` → `references/dev-servers-plannix.md` (gateway URL, Better Auth migration, personal stage rules)
 - **Install command:** pnpm install --frozen-lockfile --prefer-offline
 - **Secret store:** AWS SSM Parameter Store
-- **Secret set command:** gh workflow run set-secret.yml (runbook: `leo-working-with-plannix` → `references/secret-fix-a-and-b`)
-- **Secret binding:** the `bind:` list of the function in infra/stacks/frozen/api.ts (runbook: `leo-working-with-plannix` → `references/secret-bind-and-value-checks`)
+- **Secret set command:** gh workflow run set-secret.yml (runbook: `leo-working-with-plannix` → `references/secret-plannix`)
+- **Secret binding:** the `bind:` list of the function in infra/stacks/frozen/api.ts (runbook: `leo-working-with-plannix` → `references/secret-plannix`)
 - **Typecheck policy:** pre-push hook
 - **CI wait policy:** advisory
 - **Safe agent cap:** 1

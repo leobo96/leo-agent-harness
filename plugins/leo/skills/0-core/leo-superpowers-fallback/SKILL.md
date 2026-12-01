@@ -64,11 +64,7 @@ Read `references/implement.md` before working on this topic.
 4. Fix one item at a time and re-run the affected tests. No performative agreement ("great catch") and no drive-by changes beyond what was raised.
 
 ## 6. Finish the branch (work done, checks green)
-
-1. Confirm the filtered type checks and the affected tests passed in this session.
-2. On a feature branch, "done" means pushed. Open the PR as a draft against the right base (verify with `gh pr view --json baseRefName`), then mark it ready only when CI should run.
-3. Merging into a shared branch (the Orchestrator section's `Base branch`, and `Integration branch` or `Release branch` when set) needs consent in the current turn; wait for green CI, then squash. A promotion PR is the user's to merge.
-4. After merge: delete the remote and local branch, remove the worktree, stop any servers started from it, and, when the Orchestrator section sets an Integration branch, back-port the base branch to it in the same session. Details in `leo-git-and-release-workflow`.
+One owner: `leo-git-and-release-workflow` (consent for shared branches only, one consent per merge, draft PRs, squash, cleanup and back-port after a merge). Confirm the filtered checks and affected tests passed in this session first, then follow that skill.
 
 ## 7. Write or change a skill
 

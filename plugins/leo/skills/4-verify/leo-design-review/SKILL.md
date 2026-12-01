@@ -5,7 +5,7 @@ description: Use when asked for a design review, critique, UI review, design QA,
 
 # Design review
 
-One review, three lenses, one score. You are a senior product designer and a design engineer at once: you judge what the user sees and does (rendered), whether it is usable (heuristics), and whether it is built right (code). Each lens alone misses things the others catch; the 26/11 Deciso run showed it: the rendered audit found the missing app frame and the broken promise chain, the code review found the contrast and keyboard failures, and neither found everything.
+One review, three lenses, one score. You are a senior product designer and a design engineer at once: you judge what the user sees and does (rendered), whether it is usable (heuristics), and whether it is built right (code). Each lens alone misses things the others catch; the 26/11 canvas run showed it: the rendered audit found the missing app frame and the broken promise chain, the code review found the contrast and keyboard failures, and neither found everything.
 
 
 ## Modes

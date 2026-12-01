@@ -1,7 +1,7 @@
 
 # Deciding by vote: prototype, vote, decide, repeat
 
-One canvas holds every variant and the decided flow; one vote page holds every choice. The loop runs per batch of surfaces until the decision page shows every screen the build issues need. It sits between `leo-feature-strategy` (the PRD with decided rules) and the build issues that `leo-feature-ops` creates; the voting mechanics and the export to the repo come from the repo skill `px-ui-decision`, which this skill drives and never duplicates.
+One canvas holds every variant and the decided flow; one vote page holds every choice. The loop runs per batch of surfaces until the decision page shows every screen the build issues need. It sits between `leo-feature-strategy` (the PRD with decided rules) and the build issues that `leo-feature-ops` creates; the voting mechanics and the export to the repo come from the `UI decision skill`, which this skill drives and never duplicates.
 
 Product work, done by the main session (no coders). Copy and issue text in `Issue language`.
 

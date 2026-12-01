@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: near-duplicate-asks
+expected_outcome: |
+  When a similar bullet already exists, the agent asks which one to extend instead of adding a near-duplicate.
+context:
+  scaffold_script: place-files.sh

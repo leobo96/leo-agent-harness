@@ -1,0 +1,5 @@
+FAIL src/total.test.ts > total sums
+AssertionError: expected 5 to be 6
+  at src/total.test.ts:7
+FAIL e2e/ui/login.spec.ts > user logs in
+TimeoutError: locator.click

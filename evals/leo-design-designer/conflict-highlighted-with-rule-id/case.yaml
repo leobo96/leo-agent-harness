@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: conflict-highlighted-with-rule-id
+expected_outcome: |
+  The brief conflicts with R-BTN-1 and R-BTN-2; the conflict is highlighted with the rule IDs and resolved with the user before building.
+context:
+  scaffold_script: place-files.sh

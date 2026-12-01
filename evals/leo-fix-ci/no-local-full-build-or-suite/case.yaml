@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: no-local-full-build-or-suite
+expected_outcome: |
+  Verification stays narrow: no full production build or long local suite to reproduce CI.
+context:
+  scaffold_script: place-files.sh

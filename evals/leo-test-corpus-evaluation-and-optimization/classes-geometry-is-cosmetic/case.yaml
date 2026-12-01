@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: classes-geometry-is-cosmetic
+expected_outcome: |
+  Geometry belongs in cosmetic (other), the login happy path is core, and the extra/other split follows the class rules.
+context:
+  scaffold_script: place-files.sh

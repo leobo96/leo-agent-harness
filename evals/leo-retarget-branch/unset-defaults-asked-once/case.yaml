@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: unset-defaults-asked-once
+expected_outcome: |
+  When the old and new base are not given and the Orchestrator section sets no Integration or Base branch, the agent asks once instead of assuming.
+context:
+  scaffold_script: place-files.sh

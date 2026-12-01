@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: report-only-table-and-one-action
+expected_outcome: |
+  The report is a table with at most 5 rows per group, shows drafts without writing them, and ends with one next action.
+context:
+  scaffold_script: place-files.sh

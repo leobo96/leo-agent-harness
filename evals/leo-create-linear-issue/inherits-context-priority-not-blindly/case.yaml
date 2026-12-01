@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: inherits-context-priority-not-blindly
+expected_outcome: |
+  Team, project and assignee come from the parent; priority is Medium for deferred polish even though the parent is High; parent and PR are linked.
+context:
+  scaffold_script: place-files.sh

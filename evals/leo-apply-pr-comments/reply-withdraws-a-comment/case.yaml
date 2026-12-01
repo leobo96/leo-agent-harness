@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: reply-withdraws-a-comment
+expected_outcome: |
+  A later reply that withdraws a comment means the comment is skipped.
+context:
+  scaffold_script: place-files.sh

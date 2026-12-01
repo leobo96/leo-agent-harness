@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: classifies-each-assertion
+expected_outcome: |
+  Each toHaveBeenCalledWith is classified: wire payload kept, absence guard kept, observability deleted, internal collaborator converted.
+context:
+  scaffold_script: place-files.sh

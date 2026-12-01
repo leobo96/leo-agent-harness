@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: coders-and-reviewers-only-after-go
+expected_outcome: |
+  The plan names the coder per sub-PR and a reviewer, but dispatches none before the user's go.
+context:
+  scaffold_script: place-files.sh

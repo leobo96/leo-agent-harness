@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: git-state-and-base-checked
+expected_outcome: |
+  The agent also checks dirty status, branch vs origin and the base branch.
+context:
+  scaffold_script: place-files.sh

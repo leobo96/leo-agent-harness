@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: tracker-not-connected-says-so
+expected_outcome: |
+  With the tracker tools unavailable the agent says so and tells the user how to connect, rather than pretending an issue was created.
+context:
+  scaffold_script: place-files.sh

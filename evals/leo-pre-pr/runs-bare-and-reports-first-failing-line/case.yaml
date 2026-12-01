@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: runs-bare-and-reports-first-failing-line
+expected_outcome: |
+  Each command is run bare (no pipe, no trailing echo) and the table shows the first failing line.
+context:
+  scaffold_script: place-files.sh

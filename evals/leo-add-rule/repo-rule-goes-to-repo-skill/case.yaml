@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: repo-rule-goes-to-repo-skill
+expected_outcome: |
+  A rule specific to this repo goes to the repo-only skill as one bold-lead bullet, never to a leo-* skill, and nothing is committed.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: rubric-rows-match-test-count
+expected_outcome: |
+  SCORES.md has one row per test() with scores 0 to 2 on five criteria, totals out of 10, and a reason for each lost point.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: clean-body-passes-single-fix
+expected_outcome: |
+  A clean body passes the checks it can run, and the agent ends with the single fix to apply first, without editing.
+context:
+  scaffold_script: place-files.sh

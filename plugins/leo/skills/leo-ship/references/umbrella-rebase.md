@@ -26,14 +26,14 @@ For each, with that `onto`/`cut`:
 2. **Where:** the branch's own worktree if one has it checked out — must be clean and at
    `headRefOid`, else `❌ #<n> not rebased (<dirty|local diverges>)` and move on. Otherwise
    a temp detached worktree: `git worktree add --detach <scratchpad>/rebase-<n> <headRefOid>`
-   (no install needed, nothing is built).
+   (no install: nothing is built, and the push below skips the hook that would need it).
 3. **Rebase:** `git -C <wt> rebase --onto <onto> <cut>`. Conflict →
    `git -C <wt> rebase --abort`, `❌ #<n> rebase conflict (<files>) → resolve manually`, stop the chain.
 4. **Patches unchanged:** `git -C <wt> range-diff <cut>..<headRefOid> <onto>..HEAD`
    — every row `=` expected. Rows with `!` (context shifted by other umbrella work) are fine
    after a clean rebase; count them in the report line.
-5. **Push:** `git -C <wt> push --force-with-lease=<headRefName>:<headRefOid> origin HEAD:<headRefName>`.
-   The explicit SHA fails the lease if anyone pushed since `gh pr list` read it — report, never retry with a bare force.
+5. **Push:** `git -C <wt> push --no-verify --force-with-lease=<headRefName>:<headRefOid> origin HEAD:<headRefName>`.
+   `--no-verify` because the pre-push typecheck hook needs dependencies this worktree does not have; step 4's `range-diff` is the check, and the umbrella runs the full checks on landing. This covers only these detached worktrees. The explicit SHA fails the lease if anyone pushed since `gh pr list` read it — report, never retry with a bare force.
 6. **Tidy:** remove a temp worktree (`git worktree remove <path>`). A local branch without a
    worktree that still points at `headRefOid` → `git branch -f <headRefName> origin/<headRefName>`;
    pointing elsewhere → leave it, `⚠️ local <branch> has its own commits — not moved`.

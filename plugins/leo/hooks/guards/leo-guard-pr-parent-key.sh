@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Asks before gh pr create/edit when title/body/branch name 2+ distinct <TEAM>-NNNN Linear keys or "part of/parent" + a key (a parent key links the PR and cascades Linear status).
-. "$(dirname "$0")/leo-lib.sh"
+. "$(dirname "$0")/../leo-lib.sh"
 lk=$(leo_linear_key); [ -n "$lk" ] || exit 0
 cmd=$(jq -r '.tool_input.command // empty')
 printf '%s' "$cmd" | grep -Eq '(^|[;&|] *)gh +pr +(create|edit)( |$)' || exit 0

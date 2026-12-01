@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # PreToolUse on tracker issue writes: blocks moving an issue to a human-only status (Orchestrator keys `Tracker`, `Human-only statuses`); asks when the state is a bare ID, which can't be checked by name.
 # Inert when the repo names no tracker, no human-only statuses, or the tool belongs to another tracker.
-. "$(dirname "$0")/leo-lib.sh"
+. "$(dirname "$0")/../leo-lib.sh"
 tool=$(leo_tracker_tool); [ -n "$tool" ] || exit 0
 statuses=$(leo_repo_list "Human-only statuses")
 [ -n "$statuses" ] || statuses=$(leo_repo_value "Human-only statuses" | tr ',' '\n')

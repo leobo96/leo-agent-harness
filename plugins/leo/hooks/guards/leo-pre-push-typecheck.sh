@@ -15,7 +15,7 @@ PROJECT_DIR="$(git rev-parse --show-toplevel 2>/dev/null || echo "${CLAUDE_PROJE
 [ -z "$PROJECT_DIR" ] && exit 0
 
 # Only repos with a typecheck command opt in: Orchestrator `Typecheck command`, else a root `check` script in package.json.
-. "$(dirname "$0")/leo-lib.sh"
+. "$(dirname "$0")/../leo-lib.sh"
 TYPECHECK_CMD=$(leo_typecheck_cmd "$PROJECT_DIR")
 [ -n "$TYPECHECK_CMD" ] || exit 0
 

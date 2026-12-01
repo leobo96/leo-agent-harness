@@ -19,7 +19,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-check-worktree-clean.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/checks/leo-check-worktree-clean.sh\"",
             "timeout": 10
           }
         ]
@@ -28,12 +28,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-check-worktree-deps.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/checks/leo-check-worktree-deps.sh\"",
             "timeout": 5
           },
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-check-base-behind.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/checks/leo-check-base-behind.sh\"",
             "timeout": 5
           }
         ]
@@ -45,17 +45,17 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-guard-git-footguns.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-guard-git-footguns.sh\"",
             "timeout": 5
           },
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-guard-worktree-rm.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-guard-worktree-rm.sh\"",
             "timeout": 5
           },
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-pre-push-typecheck.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-pre-push-typecheck.sh\"",
             "timeout": 600
           }
         ]
@@ -65,7 +65,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-guard-lockfiles.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-guard-lockfiles.sh\"",
             "timeout": 5
           }
         ]
@@ -75,42 +75,42 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-guard-pr-create.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-guard-pr-create.sh\"",
             "timeout": 5
           },
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-guard-pr-parent-key.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-guard-pr-parent-key.sh\"",
             "timeout": 5
           },
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-guard-prod-curl-pkill.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-guard-prod-curl-pkill.sh\"",
             "timeout": 5
           },
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-guard-test-invocation.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-guard-test-invocation.sh\"",
             "timeout": 5
           },
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-guard-force-push.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-guard-force-push.sh\"",
             "timeout": 5
           },
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-guard-aws-stripe-destructive.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-guard-aws-stripe-destructive.sh\"",
             "timeout": 5
           },
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-check-merge-preconditions.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/checks/leo-check-merge-preconditions.sh\"",
             "timeout": 20
           },
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-merge-ci-gate.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-merge-ci-gate.sh\"",
             "timeout": 20,
             "statusMessage": "Checking PR CI status before merge..."
           }
@@ -121,7 +121,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-guard-tracker-status.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-guard-tracker-status.sh\"",
             "timeout": 5
           }
         ]
@@ -133,7 +133,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-check-ts-core.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/checks/leo-check-ts-core.sh\"",
             "timeout": 10
           },
           {
@@ -148,7 +148,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-report-push-sha.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/reports/leo-report-push-sha.sh\"",
             "timeout": 5
           }
         ]
@@ -158,7 +158,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-check-italian-apostrophe.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/checks/leo-check-italian-apostrophe.sh\"",
             "timeout": 5
           }
         ]
@@ -179,7 +179,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-report-dev-servers.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/reports/leo-report-dev-servers.sh\"",
             "timeout": 10
           }
         ]
@@ -188,7 +188,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/leo-require-ask-user-question.sh\"",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guards/leo-require-ask-user-question.sh\"",
             "timeout": 10
           }
         ]

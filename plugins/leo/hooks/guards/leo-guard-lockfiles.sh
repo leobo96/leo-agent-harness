@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-. "$(dirname "$0")/leo-lib.sh"; leo_skip_vendored_dup "$0"
+. "$(dirname "$0")/../leo-lib.sh"; leo_skip_vendored_dup "$0"
 # Asks before Write/Edit touches a lockfile (regenerate via the package manager) or a tracked migration file.
 file=$(jq -r '.tool_input.file_path // empty')
 case "$(basename "$file")" in

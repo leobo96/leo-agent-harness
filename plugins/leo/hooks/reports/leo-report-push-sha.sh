@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-. "$(dirname "$0")/leo-lib.sh"; leo_skip_vendored_dup "$0"
+. "$(dirname "$0")/../leo-lib.sh"; leo_skip_vendored_dup "$0"
 # After a git push, surface the pushed commit's SHA and the CI lookup that avoids stale runs.
 # The pushed SHA comes from git's own "old..new  src -> dst" output line, because the session cwd
 # is often a different checkout than the one pushed (git -C <worktree> push, with the path in a shell variable).

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-. "$(dirname "$0")/leo-lib.sh"; leo_skip_vendored_dup "$0"
+. "$(dirname "$0")/../leo-lib.sh"; leo_skip_vendored_dup "$0"
 # Stop hook: when the turn ends on a question/choice for Leo and AskUserQuestion was not used, block once and make Claude re-ask through AskUserQuestion.
 input=$(cat)
 

@@ -19,4 +19,5 @@ Add this rule: $ARGUMENTS
 2. If it fits no section, or a similar bullet already exists, ask which one to extend or replace instead of adding a near-duplicate.
 3. Dry-run and show the result: `python3 SCRIPT <skill> "<section>" "<bullet>" --dry-run`.
 4. If the dry-run result looks right, run it again without `--dry-run` straight away. It edits files only and never stages or commits.
-5. Report the files changed. Remind that the repo copy still needs the user's own commit, and that a matching Grit rule or hook is a separate step (`leo-explore-grit-hook-opportunities`).
+5. When the rule was added during another task, ask via AskUserQuestion whether to fold it into that task's PR (the repo copy lands uncommitted and otherwise ships separately or gets forgotten).
+6. Report the files changed. Remind that the repo copy still needs the user's own commit, and that a matching Grit rule or hook is a separate step (`leo-explore-grit-hook-opportunities`).

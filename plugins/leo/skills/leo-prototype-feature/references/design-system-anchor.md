@@ -24,4 +24,4 @@ actual font stack plus any font-feature settings.
 - **Three tints of one hue that all clear 3:1 on white usually don't exist.** A
   categorical scale varies hue, not just lightness — and never red against green.
 
-The repo's own component and token reuse rules come from `Design system doc`.
+The repo's own component and token reuse rules come from `Design system doc` and `Component reuse rules`.

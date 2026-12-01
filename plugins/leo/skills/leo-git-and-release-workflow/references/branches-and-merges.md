@@ -3,7 +3,7 @@
 ## Merge shape follows branch shape
 - **Long-lived into long-lived** (promotion, back-port, either direction; only when the Orchestrator section sets an Integration or Release branch): merge commit (`gh pr merge --merge`). Squashing collapses shared history and causes spurious divergence on the next promotion.
 - **Feature or hotfix branch into its base**: `git rebase --onto origin/<base> origin/<other-long-lived>` so only your commits replay, then squash. Squashing a branch carrying the other long-lived branch's commits is the real danger.
-- **Hotfix**: verify `git log origin/<base>..HEAD` shows only your commits; re-verify on the base with the root check (`Typecheck command`; it may run more tasks than the other branch, so green elsewhere does not carry); `--force-with-lease`, `gh pr edit --base`, squash.
+- **Hotfix**: verify `git log origin/<base>..HEAD` shows only your commits; re-verify on the base with the root check (`Typecheck command`, per `Typecheck policy`; it may run more tasks than the other branch, so green elsewhere does not carry); `--force-with-lease`, `gh pr edit --base`, squash.
 - **Back-port = merge** (`git merge --no-ff origin/<base>` into the integration branch), never cherry-pick (a divergent duplicate). A base-only commit is absent downstream, so the bug looks unfixed there: always flag the need and offer to do it.
 - **Never force-push a shared long-lived branch to unwind a mistake**; recover with a fast-forward or a new commit.
 
@@ -34,7 +34,7 @@
 
 ## Direct pushes of test and CI fixes
 - A verified fix to a test, test-runner or CI config, or a red CI run on a shared branch may be fast-forward pushed to the red branch without a PR, then back-ported if the branch is the base branch and an Integration branch is set. Scope covers every test/story/CI fix; a fix whose only purpose is turning a run green counts even when it touches source. Product-behavior changes still use a draft PR.
-- Verify first (root check (`Typecheck command`), branch CI via `workflow_dispatch` on a scratch branch is fine). Detached worktree at `origin/<red branch>`, confirm ancestor, `git push origin HEAD:<red branch>`, never force, eyeball the `To` line. An already-open PR for the fix is rebased, pushed, then closed with a one-line comment. This overrides a skill's "stop and ask before pushing" gate for this case only.
+- Verify first (root check (`Typecheck command`, per `Typecheck policy`), branch CI via `workflow_dispatch` on a scratch branch is fine). Detached worktree at `origin/<red branch>`, confirm ancestor, `git push origin HEAD:<red branch>`, never force, eyeball the `To` line. An already-open PR for the fix is rebased, pushed, then closed with a one-line comment. This overrides a skill's "stop and ask before pushing" gate for this case only.
 - **Deferring UI tests until after push is feature-branch-only.** A direct push to a shared branch must be green locally first; no gate exists after it.
 
 ## Branch and release flow (moved from SKILL.md)

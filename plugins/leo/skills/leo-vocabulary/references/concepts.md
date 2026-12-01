@@ -33,7 +33,6 @@ One row per concept: what it means, the key a repo defines, an example value and
 | Wiki folder, index file, raw sources, language, layout, external sources and protected paths | `Wiki directory`, `Wiki index file`, `Wiki raw sources`, `Wiki language`, `Wiki layout`, `Wiki external sources`, `Wiki protected paths` | `.docs/wiki/`, `WIKI.md`, `.docs/raw-sources/**`, `Italian` | `leo-curate-wiki` |
 | Formatter and lint style the repo enforces | `Formatter settings` | `Biome: 2-space indent, single quotes, trailing commas; lint-staged on commit` | `leo-coder-workflow` |
 
-Add a concept here when a second skill needs it; a skill that needs a key not listed adds a row in the same change.
 | Team chat tool and the format of a thread title | `Team chat`, `Thread title format` | `Slack`, `🧵 <topic> e <request> @person` | `leo-team-comms` |
 | Where Storybook runs and the command that starts it narrowed to stories | `Storybook directory`, `Storybook start command` | `apps/web`, `STORYBOOK_STORIES_GLOB='<globs>' pnpm exec storybook dev -p <port> --no-open` | `leo-storybook-run` |
 | The dev servers, their log patterns, the env files a worktree needs and extra preflight | `Dev servers`, `Local env files`, `Dev server preflight`, `Install command for fresh worktrees` | `pnpm web (ready: Ready in)`, `apps/web/.env.local`, `docs/dev-server-preflight.md`, `pnpm install --frozen-lockfile --prefer-offline` | `leo-dev-servers` |
@@ -42,14 +41,18 @@ Add a concept here when a second skill needs it; a skill that needs a key not li
 | Published audit artifact of the e2e corpus | `E2E audit artifact` | `an artifact URL` | `leo-test-audit` |
 | Worked-example modules for a refactor and the check that the wire contract did not change | `Refactor reference modules`, `Wire contract check` | `cash and alternatives modules (paths and PRs)`, `balanced add and remove of wire keys in the diff` | `leo-ddd-fcis` |
 | Where application logs are read | `Log store` | `CloudWatch` | `leo-debugging-and-verification` |
+| Component and token reuse rules a prototype must follow | `Component reuse rules` | `a repo reference` | `leo-prototype-feature` |
+| Folder map, UI project and class-to-folder rules of the e2e corpus | `E2E audit layout` | `a repo reference` | `leo-test-audit` |
+
+Add a concept here when a second skill needs it; a skill that needs a key not listed adds a row in the same change.
 
 ## Policy keys
 How the repo wants a behavior to run. Each has a default, so an undefined policy key never stops a skill; a repo sets one only to change it.
 
 | Concept | Key | Values (default first) | Used by |
 |---|---|---|---|
-| When the root typecheck runs | `Typecheck policy` | `gates` (filtered while iterating, root `Typecheck command` at ship, pre-PR and rebase), `pre-push hook` (the agent never runs the root check), `every change` | `leo-coder-workflow`, `leo-ship`, `leo-pre-pr`, `leo-git-and-release-workflow` |
-| Whether the agent waits on CI | `CI wait policy` | `advisory` (push, arm one watch, start the next task), `wait` (stop until CI is green) | `leo-orchestrator`, `leo-fix-ci`, `leo-ship` |
+| When the root typecheck runs | `Typecheck policy` | `gates` (filtered while iterating, root `Typecheck command` at ship, pre-PR and rebase), `pre-push hook` (the agent never runs the root check), `every change` | every skill that runs a root typecheck (`leo-coder-workflow`, `leo-ship`, `leo-pre-pr`, `leo-hotfix`, `leo-declutter`, `leo-git-and-release-workflow` and others) |
+| Whether the agent waits on CI | `CI wait policy` | `advisory` (push, arm one watch, start the next task), `wait` (stop until CI is green) | `leo-orchestrator`, `leo-fix-ci`, `leo-git-and-release-workflow` |
 | How many subagents the Safe budget allows | `Safe agent cap` | `1`, any number | `leo-orchestrator` |
-| UI PR screenshots | `UI PR screenshot policy` | `never` (end the report with an offer), `before-after` (capture before and after at stated widths) | `leo-orchestrator`, `leo-ship` |
+| UI PR screenshots | `UI PR screenshot policy` | `never` (end the report with an offer), `before-after` (capture before and after at stated widths) | `leo-orchestrator` |
 

@@ -14,7 +14,7 @@ Skills in this plugin name concepts (`Base branch`, `Tracker`, `Typecheck comman
 
 ## A key is undefined
 Never guess a tool, a branch or a command from habit.
-- **The invoked skill's purpose needs it** (the triage skill needs `Error monitoring`, a git-flow skill needs `Base branch`): stop. Look for evidence in the repo (lockfile, workflows, remote branches, config), then ask once with AskUserQuestion: 2-4 candidate values with the best-evidenced first, plus Other. Write the answer as a `- **Key:** value` line under `## Orchestrator` in the repo's CLAUDE.md (create the section if missing) and carry on.
+- **The invoked skill's purpose needs it** (the triage skill needs `Error monitoring`, a git-flow skill needs `Base branch`): stop. Look for evidence in the repo (lockfile, workflows, remote branches, config), then ask once with AskUserQuestion: 2-4 candidate values with the best-evidenced first, plus Other. Include where to save in the same ask: the repo's CLAUDE.md `## Orchestrator` section (default, and the section is created if missing) or personal memory (not committed; the default for personal values such as a cloud profile or a personal base-branch preference). Save it as a `- **Key:** value` line and carry on.
 - **The key only gates an optional step** (`Integration branch` for the back-port, `Release branch` for promotion): the capability is off. Skip the step and say so in one line.
 - **Policy keys** (`references/concepts.md` → Policy keys) always have a default; never ask.
 - **Headless run** (no one to ask): list the key under OPEN_QUESTIONS in the final report and skip only the step that needs it.
@@ -24,4 +24,4 @@ Never guess a tool, a branch or a command from habit.
 - Open the skill with the keys it needs in one line, so the protocol above can run before any work.
 - A repo-specific skill or reference only holds values and rules the vocabulary cannot express. Values go in the repo's `## Orchestrator` section or in its `leo-working-with-<repo>` overlay; a rule that two repos would share goes in the generic skill.
 - A skill that needs a concept not in the table adds its row in the same change. Add a concept when a second skill needs it.
-- Generic skills name no product. The regression suite already checks the orchestrator and git skills; the check widens as more skills are generalized.
+- Generic skills name no product. The regression suite scans every generic skill for product names.

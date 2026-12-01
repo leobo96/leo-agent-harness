@@ -8,6 +8,6 @@ Reference modules:
 
 Migration notes: `refactor-target-shape-plannix.md` and `refactor-traps-plannix.md`. Alternatives is the smaller, cleaner read: start there. Per-pillar DAO inventory and blast radius: `.claude/plans/leo-pillar-entities-spec.md` (predates the traps file; where they disagree, the traps file wins).
 
-Gates: `TURBO_FORCE=true pnpm check` (21 packages), then `pnpm exec vitest run --config vitest.config.ts` in `apps/plannix-services`, both from the worktree.
+Gates: `pnpm exec vitest run --config vitest.config.ts` in `apps/plannix-services`, from the worktree. The root `TURBO_FORCE=true pnpm check` (21 packages) belongs to the pre-push hook (`Typecheck policy: pre-push hook`), not to the agent.
 
 Wire contract check: balanced add and remove of `*_in_display_currency` keys in the diff. Cash took four commits and was at the edge of readable.

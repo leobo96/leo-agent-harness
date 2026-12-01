@@ -11,7 +11,7 @@ Diagnose and fix red CI in this repo without supervision. Root-cause every failu
 **Argument `watch`:** do not diagnose or fix; follow `references/watch.md` and stop.
 
 ## Rules
-- **Tests are advisory.** Nothing blocks a merge, and a push never waits for UI tests. Fixes for what CI finds land as a second pass after the push.
+- **Tests are advisory** unless `CI wait policy` is `wait`. By default nothing blocks a merge, and a push never waits for UI tests. Fixes for what CI finds land as a second pass after the push.
 - **Fix only new failures.** A failure that is already red on the base branch is known: report its count, do not fix it here.
 - **Verification is CI-only.** Never run anything on the forbidden-runs list in `leo-coder-workflow` -> Checks, and never a local production build or a long local suite to reproduce a CI failure (a full local build once orphaned turbopack workers and ballooned to 25 GB RAM). Push and read CI back instead.
 - **Locally allowed, one after another, in the foreground, under a strict `timeout`:**
@@ -75,7 +75,7 @@ git commit -m "fix(ci): <what was actually wrong, per shard>"
 git push
 ```
 
-- Push to the branch the failure is on. Do not stop and ask because UI specs have not run locally: they are advisory and run after the push.
+- Push to the branch the failure is on. Do not stop and ask because UI specs have not run locally (with the default `CI wait policy`, they are advisory and run after the push).
 - Then run § 0 for the new SHA.
 
 ## Output

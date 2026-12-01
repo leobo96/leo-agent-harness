@@ -60,3 +60,11 @@ skill	leo-px-prototype-feature-page	leo-prototype-feature	word
 skill	leo-px-prototype-with-votes	leo-prototype-feature	word
 skill	leo-px-e2e-refresh-audit	leo-test-audit	word
 skill	leo-px-refactor-wealth-pillar	leo-ddd-fcis	word
+skill	leo-plannix:leo-px-comms	leo:leo-team-comms	word
+skill	leo-plannix:leo-px-storybook	leo:leo-storybook-run	word
+skill	leo-plannix:leo-px-dev-servers	leo:leo-dev-servers	word
+skill	leo-plannix:leo-px-fix-secret-issue	leo:leo-fix-secret-issue	word
+skill	leo-plannix:leo-px-prototype-feature-page	leo:leo-prototype-feature	word
+skill	leo-plannix:leo-px-prototype-with-votes	leo:leo-prototype-feature	word
+skill	leo-plannix:leo-px-e2e-refresh-audit	leo:leo-test-audit	word
+skill	leo-plannix:leo-px-refactor-wealth-pillar	leo:leo-ddd-fcis	word

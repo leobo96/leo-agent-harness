@@ -17,7 +17,7 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 - **Don't ask for confirmation the harness would auto-approve in bypass mode** (running a command, writing or installing a file, picking among independent targets). Ask only for real ambiguity, destructive or outward actions, and the explicit gates (the 5-bullet plan then "go", merge or push to a shared branch, report-then-wait on bugs).
 - **For a topic spanning subsystems, read the plan or doc named in the request before choosing a target**; a truncated `ls` can hide it.
 - **Check the skill list before a task and invoke the matching skill**, never the underlying MCP or CLI: house style lives in the skill.
-- **New rules go to the personal config file by default.** A rule enters the plugin only through `leo-add-rule`, and a project or team file only on an explicit "project/repo/team". Default a memory to delete or keep-personal; fold into an existing doc before proposing a new skill.
+- **New rules go to the personal config file by default** (vocabulary keys follow `leo-vocabulary`: repo CLAUDE.md by default). A rule enters the plugin only through `leo-add-rule`, and a project or team file only on an explicit "project/repo/team". Default a memory to delete or keep-personal; fold into an existing doc before proposing a new skill.
 
 ## Output and documents
 - **Chat replies: TL;DR first, then themed headings** (root cause / changes / tests / deviations / outstanding), not chronology. One-theme answers skip headings.

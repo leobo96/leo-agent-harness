@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased: corpus cleanup
+## 0.4.0: corpus cleanup
 `leo-vocabulary` is the one home of the concept map (moved from `leo-git-and-release-workflow/references/repo-concepts.md`) and adds the stop-ask-save protocol and four policy keys (`Typecheck policy`, `CI wait policy`, `Safe agent cap`, `UI PR screenshot policy`).
 The `leo-px-*` skills are generic: `leo-team-comms`, `leo-storybook-run`, `leo-dev-servers`, `leo-fix-secret-issue`, `leo-prototype-feature` (merges the two prototype skills), the corpus refresh in `leo-test-audit`, and the module refactor in `leo-ddd-fcis` (`references/refactor-module.md`). Plannix values live in `leo-working-with-plannix`; the slash names `/leo-plannix:leo-px-*` are gone. `leo-shell-safety` is new (split from `leo-agent-working-style`); the "moved to" stubs are one-line pointers.
 Tests now enforce: no product name in generic skills outside an example or a file named for it, descriptions under 300 characters, SKILL.md under 9.5 KB, references resolve. Added concept `Log store`.

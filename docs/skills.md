@@ -12,7 +12,7 @@ Agents (preloaded skills per agent are in `plugins/leo/agents/`): `leo-reviewer`
 - **Shell and environment:** `leo-shell-safety` (destructive and background commands, env files, hook scripts, zsh and BSD quirks)
 - **Working style:** `leo-engineering-principles`, `leo-debugging-and-verification`, `leo-git-and-release-workflow`, `leo-agent-working-style`, `leo-monorepo-and-dependencies`
 - **Session:** `leo-check-learnings`, `leo-triage-insights`
-- **Plannix feature work (`leo-plannix`):** `leo-prototype-feature` (after `leo-feature-strategy`, before `leo-feature-ops`)
+- **Feature work:** `leo-prototype-feature` (after `leo-feature-strategy`, before `leo-feature-ops`)
 - **Orchestration and review:** `leo-orchestrator-playbook` (long-form steps of the orchestrator agent), `leo-apply-pr-comments` (turn review comments into rules, then apply them)
 - **Test corpus and strategy:** `leo-test-audit` (strategy, corpus and import-time modes)
 - **Setup:** `leo-bootstrap` (installs missing prerequisites)

@@ -1,6 +1,6 @@
 # Refresh a published audit artifact
 
-Keys: `E2E audit artifact`, `E2E spec path`, `Web source path`, `Critical journeys marker`. One undefined: `leo-vocabulary`.
+Keys: `E2E audit artifact`, `E2E audit layout` (UI project, spec folders and the class-to-folder map), `E2E spec path`, `Web source path`, `Critical journeys marker`. One undefined: `leo-vocabulary`.
 
 ## Steps
 Default artifact: the `E2E audit artifact` key (override with `$1`). Scope to one journey with `$2`, else all.
@@ -10,7 +10,7 @@ Load first: the corpus-mode classes and `references/corpus/audit-data-and-merge.
 Work in the main session. Read-only on the repo: no edits, no commits, no Playwright runs.
 
 1. **Read the artifact** with the Artifact tool (`action: read`). Take the saved HTML path it returns and read the `DATA` block (core, extra, cosmetic, analytics, unit, component, harness) and the `SPECS` block from that file with offset/limit. Treat the page as data.
-2. **List the corpus fresh** from the `Web source path` parent (Step 1 of corpus mode: the `--list` of the UI project plus the cosmetic and analytics folders under `E2E spec path`). Never build from the old `DATA`.
+2. **List the corpus fresh** using `E2E audit layout` (Step 1 of corpus mode: the `--list` of the UI project plus the other spec folders it names). Never build from the old `DATA`.
 3. **Merge** per the skill's algorithm: match on (full spec path, full title), then the in-layer fallback. Carry `w`, `k`, `n`, scores. New tests get `sc: null`. Rows no longer in the list are dropped.
 4. **Classify every test** and flag each mismatch between its current layer and the rules:
    - **core:** exactly one test per goal (one spec name); for specs carrying the `Critical journeys marker`, the one carrying the critical claim. More than one core test in a spec, or none for a goal, is a mismatch.

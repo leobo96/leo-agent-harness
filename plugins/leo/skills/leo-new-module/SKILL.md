@@ -18,6 +18,6 @@ Scaffold a new module: $ARGUMENTS
 2. Ask for the module name (kebab, plural) if `$ARGUMENTS` is empty. Confirm the derived entity name and id prefix the script prints.
 3. Run the generator. Do not pass `--yes` unless the user already approved the derived names.
 4. Walk the printed wiring checklist one numbered step at a time. The DI steps make the module reachable; the infra step needs a real table before anything works at runtime.
-5. Run the repo's Typecheck command (Orchestrator key; e.g. `pnpm check` from the root) when the wiring is done.
+5. Run the repo's `Typecheck command` (root run per `Typecheck policy`; with `pre-push hook`, filtered to the touched packages) when the wiring is done.
 
 Never hand-write a module folder when the script exists. If it cannot express what is needed, fix the templates rather than generating and then editing the files.

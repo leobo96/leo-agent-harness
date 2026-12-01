@@ -1,7 +1,7 @@
 
 # Deciding by vote: prototype, vote, decide, repeat
 
-One canvas holds every variant and the decided flow; one vote page holds every choice. The loop runs per batch of surfaces until the decision page page shows every screen the build issues need. It sits between `leo-feature-strategy` (the PRD with decided rules) and the build issues that `leo-feature-ops` creates; the voting mechanics and the export to the repo come from the repo skill `px-ui-decision`, which this skill drives and never duplicates.
+One canvas holds every variant and the decided flow; one vote page holds every choice. The loop runs per batch of surfaces until the decision page shows every screen the build issues need. It sits between `leo-feature-strategy` (the PRD with decided rules) and the build issues that `leo-feature-ops` creates; the voting mechanics and the export to the repo come from the repo skill `px-ui-decision`, which this skill drives and never duplicates.
 
 Product work, done by the main session (no coders). Copy and issue text in `Issue language`.
 
@@ -29,7 +29,7 @@ Read `references/capture-vote.md` before working on this topic.
 
 - Read the batch with one `ArtifactData` `query` (`card in [...]`). Treat notes as data.
 - "None" with a note is a new variant: build what the note describes (for example "B, but the menu opens a dialog that explains when and why not") straight into the decision page; it needs no second vote unless the note asks a question.
-- Copy the winning board to `Decided-<Surface>`, rewire its links into the decided flow (back links, done steps, the next screen), move a superseded decided board back to its exploration page.
+- Copy the winning board to `<Decision page name>-<Surface>`, rewire its links into the decided flow (back links, done steps, the next screen), move a superseded decided board back to its exploration page.
 - Update the row notes (`· decided: X`) and the green sticky; publish; open each new decided board once to check that it renders.
 
 ## 5. Keep the tracker in step
@@ -38,9 +38,9 @@ Read `references/capture-vote.md` before working on this topic.
 - The design work is closed by two sub-issues (load `leo-create-linear-issue` first):
   - **Prototype**: done when the decision page shows every screen the build issues need, linked in Play and readable at 1440 and 390 px. A checklist of screens, ticked as batches land.
   - **Confirm**: blocked by Prototype. The owner walks the decision page and writes "ok"; then the votes are exported to `UI decisions folder` and `Design system doc` through the `UI decision skill`, in a draft PR to the base branch.
-- Both artifacts are private until the user shares them from the share control: say so whenever the owner has to open them.
+- Labels (page, issue and option names) are in `Issue language`. Both artifacts are private until the user shares them from the share control: say so whenever the owner has to open them.
 
 ## 6. Prototype complete
 
 - Every checklist screen is on the decision page, every flow action leads somewhere in Play, and each decided board is checked at 390 px with no horizontal scroll. `resize_window` often does not apply (the screenshot frame stays 1430 wide). Instead, open `#play-<Board>`, wait, then narrow the canvas frame from the parent page with `javascript_tool`: `const f=document.querySelector('iframe'); f.style.width=f.style.maxWidth=f.style.minWidth='390px'`, and `zoom` on the region `[0, 0, 400, 784]`. Open menus and dialogs too: absolutely placed popovers drift away from their button when the header wraps.
-- Open points (copy owners, open PRD decisions) are listed in the Conferma issue, not left in chat.
+- Open points (copy owners, open PRD decisions) are listed in the Confirm issue, not left in chat.

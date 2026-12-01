@@ -38,7 +38,7 @@ questions:
 - **Setup + memory:** always-loaded token budget, broken symlinks, dead hooks, memory
   duplicates / redundant-with-rules / shipped / contradicted (verify each with one command).
 
-## 3. Edit in batches — one commit each, the repo's Typecheck command (forced past the cache) green before each
+## 3. Edit in batches — one commit each, the repo's Typecheck command (forced past the cache (root run per `Typecheck policy`; with `pre-push hook`, filtered to the touched packages) green before each
 
 Work in a fresh worktree off `origin/<Integration branch>` (the Base branch when unset, or when the
 developer wants the prod path), install dependencies first. Run the dead-code tool there, never in the primary checkout.

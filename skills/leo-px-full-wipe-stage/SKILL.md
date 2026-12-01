@@ -1,6 +1,6 @@
 ---
 name: leo-px-full-wipe-stage
-description: Full account wipe of a personal SST stage — all CFN stacks AND every non-stack-tracked resource
+description: Use when fully wiping a personal SST stage: all CFN stacks AND every non-stack-tracked resource
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: leo-prune-landed-branches
-description: Audit local branches and worktrees by MERGE STATUS (not [gone]) — delete what has landed, report what is merely stale
+description: Use when auditing local branches and worktrees for cleanup: judges by MERGE STATUS (not [gone]), deletes what has landed and reports what is merely stale
 disable-model-invocation: true
 ---
 

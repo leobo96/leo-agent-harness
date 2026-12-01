@@ -1,6 +1,6 @@
 ---
 name: leo-px-fix-secret-issue
-description: (plannix) Diagnose and fix a Sentry issue caused by a missing/unbound SST secret — separates "value not set" from "not bound to the function", then ships both halves.
+description: Use when a Plannix Sentry issue is caused by a missing or unbound SST secret: separates "value not set" from "not bound to the function", then ships both halves.
 disable-model-invocation: true
 ---
 

@@ -12,7 +12,7 @@ Add this rule: $ARGUMENTS
 
 ## Steps
 
-1. Pick the target. List the skills (`ls ${CLAUDE_PLUGIN_ROOT}/skills`, or `.agents/plugins/leo/skills` and `.agents/skills`) and the `##` headings of the best match.
+1. Pick the target. List the skills (`ls ${CLAUDE_PLUGIN_ROOT}/skills/*`, or `.agents/plugins/leo/skills` and `.agents/skills`) and the `##` headings of the best match.
    - A rule of the user's general preference goes to a `leo-*` skill. The script edits the plugin source (set `LEO_PLUGIN_DIR` to the plugin checkout when running from the vendored copy) and the repo's vendored copy, so they stay identical.
    - A rule specific to this repo goes to a repo-only skill under `.agents/skills/` (for example `<repo>-conventions`), never to a `leo-*` skill.
    The rule is one imperative bullet in the skill's voice: bold lead phrase, then the why in one clause, no history, at most 2 lines.

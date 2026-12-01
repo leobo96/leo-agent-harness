@@ -1,0 +1,11 @@
+## api-client-request
+- **required-by**: aws-lambda-hono-sst/hono-routes, "A new endpoint ships with its API-client request in the same change".
+- **why**: the collection stays in step with real mounts.
+- **detection**: `find . \( -name '*.bru' -o -name '*.http' -o -name '*.hurl' \) -not -path '*/node_modules/*' | head -1`
+- **kind** config · **mode** ASK · **questions**: client (Bruno, Hurl, `.http`, Postman); collection folder; base-URL and token variables.
+- **template**: `templates/api-client-request/example-endpoint.http`
+- **Adapt**: format and variables.
+- **Where to place**: the collection folder mirroring the serving app.
+- **How to implement**: pick format; copy a sibling request when one exists, else this template; include a dry-run variant for destructive endpoints.
+- **Usage**: `POST {{baseUrl}}/orders/commands` with `{ "command": "create-order", "data": {…} }`.
+- **Verify**: `find <collection> -newer <route file>` shows a request added with the route.

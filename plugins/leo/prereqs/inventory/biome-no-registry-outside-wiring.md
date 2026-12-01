@@ -1,0 +1,11 @@
+## biome-no-registry-outside-wiring
+- **required-by**: aws-lambda-hono-sst, "Composition-root construction stays spelled out at each Lambda entry" (nothing else builds the container).
+- **why**: constructing the DI container makes a file wiring, not application code.
+- **detection**: `grep -lE 'no-registry-outside-wiring' biome.json biome.jsonc 2>/dev/null`
+- **kind** lint-config · **mode** ASK · **questions**: container class name; which files are composition roots (entries, middleware).
+- **template**: `templates/biome-no-registry-outside-wiring/no-registry-outside-wiring.grit`
+- **Adapt**: class name regex.
+- **Where to place**: `biome-plugins/`, registered for `src/**` minus the composition roots.
+- **How to implement**: answer, copy, register with `!` exclusions for the roots.
+- **Usage**: `new DependencyRegistry()` inside a handler fails lint.
+- **Verify**: lint a probe file; expect one plugin diagnostic.

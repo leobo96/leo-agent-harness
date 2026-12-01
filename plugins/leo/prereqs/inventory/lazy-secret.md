@@ -1,0 +1,12 @@
+## lazy-secret
+- **required-by**: aws-lambda-hono-sst, "Bind a secret only if every invocation reaches it; otherwise lazy-load".
+- **why**: a bound-but-unset secret takes the whole Lambda down.
+- **detection**: `$G 'getSecretLazy|createLazySecret' --include='*.ts' .`
+- **kind** code-helper · **mode** ASK · **questions**: secret store (SSM, Secrets Manager, env); parameter path convention.
+- **template**: `templates/lazy-secret/get-secret-lazy.ts` (+ `get-secret-lazy.test.ts`)
+- **Adapt**: supply the fetcher.
+- **Where to place**: default `src/shared/secrets/`.
+- **How to implement**: copy; build one loader per rarely-used secret next to the client that needs it.
+- **Usage**: `const getWebhookSecret = createLazySecret(() => ssm.get("/app/webhook")); await getWebhookSecret();`
+- **Verify**: `tsc --noEmit && vitest run get-secret-lazy`
+- **Verification status**: tested (vitest 5.0.5: single fetch for repeated and concurrent calls, lazy start, retry after a failed fetch) and type-checked (strict).

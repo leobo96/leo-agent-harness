@@ -1,0 +1,12 @@
+## guard-module-boundary
+- **required-by**: ddd-fcis, "`index.ts` is the only door; a guard test can assert no outside file imports a deeper path".
+- **why**: Biome cannot match a path alias reliably; a test proves nothing reaches past a module's index.
+- **detection**: `$G 'deepImportsFromOutside|reached through its index' --include='*.test.ts' .`
+- **kind** guard-test · **mode** ASK
+- **questions**: (1) modules directory; (2) the import specifier that names a module root (`@app/modules`, `src/modules`, a tsconfig alias); (3) source roots to scan (include sibling trees such as `functions/src`); (4) who may deep-import (composition root, fixtures); (5) a migrated-modules ledger or all modules; (6) the minimum module count.
+- **template**: `templates/guard-module-boundary/` (`guard-config.ts`, `guard-fs.ts`, `module-boundary.test.ts`; config and fs are shared by the three sibling guards).
+- **Adapt**: set the `TODO(ask)` constants in `guard-config.ts`; change the sibling-guard imports `../guard-module-boundary/` to `./`.
+- **Where to place**: default `<modulesDir>/__tests__/`; any folder the runner picks up.
+- **How to implement**: 1. Answer questions. 2. Copy the three files together. 3. Fix `guard-config.ts`. 4. Run once; fix real violations or list the deliberate ones in `ALLOWED_DEEP_PATHS`.
+- **Usage**: failing output lists offenders, e.g. `["src/jobs/run.ts"]`, for `import { Repo } from "@app/modules/orders/internal/repo"`.
+- **Verify**: `vitest run module-boundary`, then plant a deep import in a scratch file and confirm red.

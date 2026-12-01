@@ -1,0 +1,12 @@
+## guard-cross-module-queries
+- **required-by**: ddd-fcis, "A query joining another module's data belongs in composed views".
+- **why**: cross-module reads inside a module make two modules mutually definable.
+- **detection**: `$G 'crossModuleQueries|AWAITING_MOVE' --include='*.test.ts' .`
+- **kind** guard-test · **mode** ASK
+- **questions**: (1) query-handler file suffix (`.qh.ts`); (2) is there a composed-views layer outside `modules/`; if not, skip this guard; (3) initial `AWAITING_MOVE` / `STAYS` lists.
+- **template**: `templates/guard-cross-module-queries/cross-module-queries.test.ts`
+- **Adapt**: suffix, lists, config imports.
+- **Where to place**: same `__tests__/`.
+- **How to implement**: install boundary config, copy, run once, seed `AWAITING_MOVE` with current offenders (the list only shrinks).
+- **Usage**: a handler importing `@app/modules/billing` from `orders` appears in red until moved or listed in `STAYS` with a reason.
+- **Verify**: `vitest run cross-module-queries`

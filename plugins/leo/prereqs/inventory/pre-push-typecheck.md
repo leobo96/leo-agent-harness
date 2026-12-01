@@ -1,0 +1,11 @@
+## pre-push-typecheck
+- **required-by**: aws-lambda-hono-sst + CLAUDE.md type-check rule ("run the repo-root check, never per-package filters").
+- **why**: a filtered or skipped check hides sibling-package breakage until CI.
+- **detection**: `grep -lE 'check|typecheck|tsc' .husky/pre-push lefthook.yml .git/hooks/pre-push 2>/dev/null`
+- **kind** config · **mode** ASK · **questions**: the repo's documented root check command; husky vs lefthook vs plain hook; accept a slow hook or use CI only.
+- **template**: `templates/pre-push-typecheck/pre-push`
+- **Adapt**: `CHECK_COMMAND`.
+- **Where to place**: default `.husky/pre-push`; `lefthook.yml` or `.git/hooks/pre-push` otherwise.
+- **How to implement**: copy, `chmod +x`, set the command; do not weaken an existing hook, append instead.
+- **Usage**: `git push` runs the check first and aborts on failure.
+- **Verify**: run `sh .husky/pre-push` bare and read the tool's own exit report (never through a pipe or a trailing echo).

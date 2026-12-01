@@ -1,0 +1,11 @@
+## env-name-list
+- **required-by**: aws-lambda-hono-sst, "A new env var is declared once in a central name list; validate at the composition root".
+- **why**: one list feeds stack wiring, typings and cold-start validation.
+- **detection**: `$G 'envVarNames' --include='*.ts' .`
+- **kind** config · **mode** ASK · **questions**: IaC tool (SST, CDK, serverless); where stack code lives; how typings are generated.
+- **template**: `templates/env-name-list/env-names.ts`
+- **Adapt**: variable list.
+- **Where to place**: default `infra/config/`; next to the stack definitions.
+- **How to implement**: copy; import `envVarNames` in stacks; call `requireEnv` where the container is built.
+- **Usage**: `const env = requireEnv(["TABLE_NAME"]); env("TABLE_NAME");`
+- **Verify**: `tsc --noEmit`; remove one variable locally and confirm cold start throws the named error.

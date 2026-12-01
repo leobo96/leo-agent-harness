@@ -5,7 +5,7 @@ Keys: `E2E audit artifact`, `E2E audit layout` (UI project, spec folders and the
 ## Steps
 Default artifact: the `E2E audit artifact` key (override with `$1`). Scope to one journey with `$2`, else all.
 
-Load first: the corpus-mode classes and `references/corpus/audit-data-and-merge.md`, and `leo-testing` → `references/test-value.md`. Class definitions come from the skill; never re-decide them.
+Load first: the corpus-mode classes and `references/corpus/audit-data-and-merge`, and `leo-testing` → `references/test-value.md`. Class definitions come from the skill; never re-decide them.
 
 Work in the main session. Read-only on the repo: no edits, no commits, no Playwright runs.
 

@@ -34,25 +34,25 @@ Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.m
 - **Storybook start command:** STORYBOOK_STORIES_GLOB='<globs>' pnpm exec storybook dev -p <port> --no-open
 - **Dev servers:** `pnpm web` (ready `✓ Ready in`, failure `Error|EADDRINUSE|ELIFECYCLE`); `echo y | pnpm backend:leo` (ready `✔  Deployed:`, failure `✖|Error:|ROLLBACK|ELIFECYCLE`)
 - **Local env files:** apps/web/.env.local, apps/web/better-auth.db, bruno/.env, infra/.env.leonardo
-- **Dev server preflight:** `leo-working-with-plannix` → `references/dev-servers-plannix.md` (gateway URL, Better Auth migration, personal stage rules)
+- **Dev server preflight:** `leo-working-with-plannix` → `references/dev-servers-plannix` (gateway URL, Better Auth migration, personal stage rules)
 - **Install command for fresh worktrees:** pnpm install --frozen-lockfile --prefer-offline
 - **Secret store:** AWS SSM Parameter Store
-- **Secret set command:** gh workflow run set-secret.yml (runbook: `leo-working-with-plannix` → `references/secret-fix-a-and-b.md`)
-- **Secret binding:** the `bind:` list of the function in infra/stacks/frozen/api.ts (runbook: `leo-working-with-plannix` → `references/secret-bind-and-value-checks.md`)
+- **Secret set command:** gh workflow run set-secret.yml (runbook: `leo-working-with-plannix` → `references/secret-fix-a-and-b`)
+- **Secret binding:** the `bind:` list of the function in infra/stacks/frozen/api.ts (runbook: `leo-working-with-plannix` → `references/secret-bind-and-value-checks`)
 - **Typecheck policy:** pre-push hook
 - **CI wait policy:** advisory
 - **Safe agent cap:** 1
 - **UI PR screenshot policy:** before-after (1440 and 390)
 - **Log store:** CloudWatch
-- **Component reuse rules:** `leo-working-with-plannix` → `references/prototype-plannix.md` (fe-common and common components)
-- **E2E audit layout:** `leo-working-with-plannix` → `references/e2e-audit-plannix.md`
+- **Component reuse rules:** `leo-working-with-plannix` → `references/prototype-plannix` (fe-common and common components)
+- **E2E audit layout:** `leo-working-with-plannix` → `references/e2e-audit-plannix`
 - **Design system artifact:** the Plannix design system (`colors_and_type.css` and the font)
 - **Design system doc:** DESIGN.md
 - **Decision page name:** Deciso (exploration page: Esplorazione)
 - **UI decisions folder:** .docs/decisions/ui/
 - **UI decision skill:** px-ui-decision
 - **E2E audit artifact:** https://claude.ai/artifact/542CRSGJAhqJfLkEW33pXm?sk=dIdS2aWCYN-wVg8IbWz2tg
-- **Refactor reference modules:** `leo-working-with-plannix` → `references/refactor-pillars-plannix.md`
+- **Refactor reference modules:** `leo-working-with-plannix` → `references/refactor-pillars-plannix`
 - **Wire contract check:** balanced add and remove of `*_in_display_currency` keys in the diff
 - **Secret read modes:** `getSecret` (eager, needs a bind) and `getSecretLazy` (runtime, no bind)
 - **Data store:** DynamoDB (read-only profile in personal memory)

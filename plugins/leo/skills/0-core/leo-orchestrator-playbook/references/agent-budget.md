@@ -1,0 +1,8 @@
+# Agent budget
+
+Ask once with AskUserQuestion before the first subagent dispatch of a tier M or L plan (never at tier S), and apply the answer to the whole plan and to later work in the session unless the scope changes or the user changes it. A saved preference (memory or personal CLAUDE.md) answers it without asking. Read-only analysts (for example the CI shard analysts of `leo-fix-ci`) follow the same choice. Put concrete numbers in each option's text.
+
+- **Best config (Recommended):** you choose from the plan. Parallel only for tasks whose planned file sets are disjoint, as many at once as there are independent groups (at most 4), the rest sequential, models by task complexity (for example "3 coders in parallel, then 1 reviewer").
+- **Safe:** at most `Safe agent cap` subagents at once (default 1), strictly sequential.
+- **Full:** no cap; parallel wherever file sets are disjoint.
+- **Implement myself (no subagents):** do all the work yourself in this session, task by task, with no coder or reviewer dispatch, under the same rules the agents follow: load `leo-coder-workflow` and the stack skills the matching coder preloads, red first, the narrow checks, the coder's report format. Review your own diff by reading the `leo-reviewer` agent file and applying the checklists the diff needs, and report what you checked. At tier L use `superpowers:executing-plans` (inline) instead of `subagent-driven-development`. When the work is small (one module or a few short tasks, a handful of files, no parallel work), make this the recommended option, first in the list, with a one-line reason. For auth, secrets or schema changes recommend Best config so a separate reviewer runs.

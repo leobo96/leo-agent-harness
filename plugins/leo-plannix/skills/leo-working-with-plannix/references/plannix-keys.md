@@ -1,6 +1,6 @@
 # Plannix keys for the generic skills
 
-Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.md (merge with the keys already there). The generic skills (`leo-ship`, `leo-promote`, `leo-hotfix`, `leo-backport`, `leo-preflight`, `leo-triage-errors`, `leo-tracking-audit`, `leo-feature-strategy`, `leo-feature-ops`, `leo-support-deflection-wiki`, `leo-e2e-spec-drift`, `leo-stored-shape-migration`, `leo-cfn-export-removal`, `leo-full-wipe-stage`) read these; the concept map is `leo-git-and-release-workflow` → `references/repo-concepts.md`.
+Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.md (merge with the keys already there). The generic skills (`leo-ship`, `leo-promote`, `leo-hotfix`, `leo-backport`, `leo-preflight`, `leo-triage-errors`, `leo-tracking-audit`, `leo-feature-strategy`, `leo-feature-ops`, `leo-support-deflection-wiki`, `leo-e2e-spec-drift`, `leo-stored-shape-migration`, `leo-cfn-export-removal`, `leo-full-wipe-stage`) read these; the concepts are defined in `leo-vocabulary`.
 
 ```
 - **Base branch:** staging
@@ -28,6 +28,33 @@ Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.m
 - **Infra build command:** sst build --stage <stage>
 - **Web source path:** apps/web/src
 - **E2E spec path:** apps/web/e2e/ui
+- **Team chat:** Slack (drafts through `slack_send_message_draft`)
+- **Thread title format:** `🧵 <topic> e <request> @person`
+- **Storybook directory:** apps/web
+- **Storybook start command:** STORYBOOK_STORIES_GLOB='<globs>' pnpm exec storybook dev -p <port> --no-open
+- **Dev servers:** `pnpm web` (ready `✓ Ready in`, failure `Error|EADDRINUSE|ELIFECYCLE`); `echo y | pnpm backend:leo` (ready `✔  Deployed:`, failure `✖|Error:|ROLLBACK|ELIFECYCLE`)
+- **Local env files:** apps/web/.env.local, apps/web/better-auth.db, bruno/.env, infra/.env.leonardo
+- **Dev server preflight:** `leo-working-with-plannix` → `references/dev-servers-plannix.md` (gateway URL, Better Auth migration, personal stage rules)
+- **Install command:** pnpm install --frozen-lockfile --prefer-offline
+- **Secret store:** AWS SSM Parameter Store
+- **Secret set command:** gh workflow run set-secret.yml (runbook: `leo-working-with-plannix` → `references/secret-fix-a-and-b.md`)
+- **Secret binding:** the `bind:` list of the function in infra/stacks/frozen/api.ts (runbook: `leo-working-with-plannix` → `references/secret-bind-and-value-checks.md`)
+- **Typecheck policy:** pre-push hook
+- **CI wait policy:** advisory
+- **Safe agent cap:** 1
+- **UI PR screenshot policy:** before-after (1440 and 390)
+- **Log store:** CloudWatch
+- **Component reuse rules:** `leo-working-with-plannix` → `references/prototype-plannix.md` (fe-common and common components)
+- **E2E audit layout:** `leo-working-with-plannix` → `references/e2e-audit-plannix.md`
+- **Design system artifact:** the Plannix design system (`colors_and_type.css` and the font)
+- **Design system doc:** DESIGN.md
+- **Decision page name:** Deciso (exploration page: Esplorazione)
+- **UI decisions folder:** .docs/decisions/ui/
+- **UI decision skill:** px-ui-decision
+- **E2E audit artifact:** the artifact URL in personal memory (a share link carries a key; never commit it)
+- **Refactor reference modules:** `leo-working-with-plannix` → `references/refactor-pillars-plannix.md`
+- **Wire contract check:** balanced add and remove of `*_in_display_currency` keys in the diff
+- **Secret read modes:** `getSecret` (eager, needs a bind) and `getSecretLazy` (runtime, no bind)
 - **Data store:** DynamoDB (read-only profile in personal memory)
 - **Identity stores:** BetterAuth Postgres (databases betterauth_<env>), Cognito
 - **Analytics:** Mixpanel
@@ -37,7 +64,7 @@ Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.m
 - **Product knowledge:** support-data-model reference of leo-working-with-plannix
 - **Support knowledge ids:** support-wiki-ids reference of leo-working-with-plannix
 - **Domains:** Helix manages subscriptions only; product data and internal views live in the module and plannix-internal-web
-```
+- **Housekeeping project:** Chores
 - **Flaky quarantine window:** 24 hours (`test.fixme` plus a Linear ticket).
 - **Test catch log:** `.docs/raw-sources/web/test-catch-log.md`.
 - **Critical journeys marker:** `@critical` tag (`pnpm -C apps/web e2e:ui:critical`, `*.t0.spec.ts`).
@@ -45,4 +72,5 @@ Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.m
 - **Network fault helpers:** `apps/web/e2e/_fixtures/network-faults.ts` (`failRoute`, `slowRoute`).
 - **Loading story check:** `pnpm skeleton-stories` (allowlist `scripts/check-skeleton-stories.allowlist.json`).
 - **Tracking hook:** `useTracking()`.
-- **Wiki directory:** `.docs/wiki/`; **Wiki index file:** `WIKI.md`; **Wiki raw sources:** `.docs/raw-sources/**`; **Wiki language:** Italian; **Wiki layout:** `wiki-plannix` reference of leo-working-with-plannix; **Wiki external sources:** `.understand-anything/*.json` and `.claude/rules/*.md` (list in `.docs/raw-sources/external-sources.md`); **Wiki protected paths:** `.claude/rules/`, `.understand-anything/`, `.docs/plans/`, `.docs/superpowers/`.
+- **Wiki directory:** `.docs/wiki/`; **Wiki index file:** `WIKI.md`; **Wiki raw sources:** `.docs/raw-sources/**`; **Wiki language:** Italian; **Wiki layout:** `wiki-plannix` reference of leo-working-with-plannix, section Layout; **Wiki external sources:** `.understand-anything/*.json` and `.claude/rules/*.md` (list in `.docs/raw-sources/external-sources.md`); **Wiki protected paths:** `.claude/rules/`, `.understand-anything/`, `.docs/plans/`, `.docs/superpowers/`.
+```

@@ -22,7 +22,7 @@ Run `leo-hotfix` with the Plannix roles: `<base>` = `staging`, `<integ>` = `dev`
 Plannix values:
 - Env file in a new worktree: `cp apps/web/.env.local .claude/worktrees/<slug>/apps/web/.env.local`.
 - Install: `pnpm -C <abs worktree> install --frozen-lockfile --prefer-offline`.
-- Verify: `TURBO_FORCE=true pnpm check` from the worktree root (the shared contracts cache goes stale-green), then `pnpm test <changed paths>`. hono-apps vitest runs from that package root.
+- Verify: `pnpm test <changed paths>`; the root check is the pre-push hook's (`TURBO_FORCE=true pnpm check`, because the shared contracts cache goes stale-green). hono-apps vitest runs from that package root.
 - E2E: `pnpm exec playwright test --config playwright.ui.config.ts --workers=<confirmed N> --project=ui-chromium ui/<area>/<spec>.spec.ts`. Confirm the worker count with the user first (default 1 on a dev server; `leo-testing`, E2E runs).
 - Back-port: `leo-backport`.
 

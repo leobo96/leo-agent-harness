@@ -1,6 +1,7 @@
 ---
 name: tech-resume-optimizer
 description: Optimize resumes for software engineering, PM, and technical roles
+disable-model-invocation: true
 ---
 
 # Tech Resume Optimizer

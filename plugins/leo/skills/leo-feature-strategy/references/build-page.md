@@ -1,9 +1,0 @@
-# 4. Build or update the page
-
-- **New page:** copy [prd-page.template.html](prd-page.template.html) to the scratchpad, replace every `{{…}}`. Load `artifact-capabilities`; publish with `capabilities: {db: {}, user: {scopes: ["profile"]}}` from the team organisation (not a personal account) (a personal account cannot share the decisions database).
-- **Existing page:** Artifact `read` saves the full page to a local file and names it: edit that file and republish it to the same URL with the next version, from the same Team organisation.
-- Document rules: canonical PRD sections; every requirement and row tagged C (confirmed), D (derived) or A (open, points to a card); requirement IDs stable (new ones appended, never renumbered); a diagram only where it replaces text; a row in **C · Versioni** per version saying what changed and from which input.
-- Decision cards live in the `DECISIONS` array: `id`, `owner` (a key of `OWNER_LABEL`), `title` (the question), `ctx` (why, where it came from, what it blocks), `now` (code today), `fields` (radio with the recommended option first, plus a note). Group IDs by source (A from the spec, Q technical, M copy, L links…). A **round** is one run that brings new input: its new cards continue the numbering of the round's group (G23 after G22), or open a new letter when the topic is new. IDs are never reused.
-- **Change of owner** (someone says a card is theirs): change `owner` on the card, the owners table in the page, and a line in `ctx` with the date.
-- **State lives in the database, cards in the array.** The `DECISIONS` array defines the question and options; the `decisions` collection holds the answer. The page's «Salva» overwrites the doc (which clears `reopened`); «Riapri» deletes it.
-- After editing the script, check it parses (`node --check` on the extracted `<script>`).

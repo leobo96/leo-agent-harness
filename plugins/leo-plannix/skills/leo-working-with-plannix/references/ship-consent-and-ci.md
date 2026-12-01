@@ -1,8 +1,8 @@
 # Consent, base and CI timing
 
 - **PR base is `staging`** (the repo default is `dev`); open PRs against `staging`, and `master` only through promotion PRs.
-- **A merge into `staging` needs an explicit "ship" or "merge" for that PR in the current task.** Plan or split approval, a command's own steps and an earlier `/goal` consent are scoped to the work they were given for. After sub-PRs land in an umbrella, stop with the umbrella ready and ask; sub-PRs into an umbrella are fine once the plan is approved, the umbrella into `staging` is not.
-- **CI-related PRs** (workflows, test speed, flaky tests, unit or e2e config): skip the step 8c project question and attach the Linear issue to the project "Test, CI and Dev-ex" (P-DEV-137, team DEV), never Chores. Find it by searching "meno" or "rilascia"; do not filter by started.
+- **A merge into `staging` needs an explicit "ship" or "merge" for that PR in the current task (invoking `leo-ship` for that PR is one).** Plan or split approval, a command's own steps and an earlier `/goal` consent are scoped to the work they were given for. After sub-PRs land in an umbrella, stop with the umbrella ready and ask; sub-PRs into an umbrella are fine once the plan is approved, the umbrella into `staging` is not.
+- **CI-related PRs** (workflows, test speed, flaky tests, unit or e2e config): skip the step 8c project question and attach the Linear issue to the project "Test, CI and Dev-ex" (P-DEV-137, team DEV), not the `Housekeeping project`. Find it by searching "meno" or "rilascia"; do not filter by started.
 - **Before saying "still pending", compare the job's start time with its usual duration** (`gh run view <id> --json jobs`, `startedAt` against now):
 
 | Job | Usual | Stuck after |

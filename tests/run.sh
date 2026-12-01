@@ -9,13 +9,16 @@ BIOME="${1:-${BIOME:-}}"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 PASS=0; FAIL=0
+sk() { find "$ROOT/skills" -mindepth 2 -maxdepth 3 -type d -name "$1" | head -1; }
+LEO_SKILL_FILES=(); while IFS= read -r f; do LEO_SKILL_FILES+=("$f"); done < <(find "$ROOT/skills" -name SKILL.md | sort)
+LEO_SKILL_DIRS=(); for f in "${LEO_SKILL_FILES[@]}"; do LEO_SKILL_DIRS+=("$(dirname "$f")/"); done
 hp() { find "$ROOT/hooks" -name "$1" -type f | head -1; }
 ok()   { PASS=$((PASS+1)); }
 bad()  { FAIL=$((FAIL+1)); echo "FAIL: $1"; }
 check() { if [[ "$2" == "$3" ]]; then ok; else bad "$1 (expected '$3', got '$2')"; fi; }
 
 echo "== skills frontmatter (leo and leo-plannix)"
-for file in "$ROOT"/skills/*/SKILL.md "$PX"/skills/*/SKILL.md; do
+for file in "${LEO_SKILL_FILES[@]}" "$PX"/skills/*/SKILL.md; do
   dir="$(basename "$(dirname "$file")")"
   [[ "$(sed -n 1p "$file")" == "---" ]] || bad "$dir: missing frontmatter"
   [[ "$(sed -n 2p "$file")" == "name: $dir" ]] || bad "$dir: name does not match folder"
@@ -28,7 +31,7 @@ for file in "$ROOT"/agents/*.md; do
   [[ "$(sed -n 2p "$file")" == "name: $name" ]] || bad "$name: name does not match file"
   sed -n 3p "$file" | grep -q '^description: .' || bad "$name: line 3 must be the description"
   while read -r skill; do
-    [[ -d "$ROOT/skills/$skill" ]] || bad "$name: preloads missing skill $skill"
+    [[ -n "$(sk "$skill")" ]] || bad "$name: preloads missing skill $skill"
   done < <(sed -n '/^skills:/,/^---/p' "$file" | grep '^  - ' | sed 's/^  - //')
 done; ok
 
@@ -42,7 +45,7 @@ for file in "$ROOT"/agents/*.md; do
 done; ok
 
 echo "== repo-neutral orchestrator and git skills"
-for file in "$ROOT/agents/leo-orchestrator.md" "$ROOT/skills/leo-git-and-release-workflow/SKILL.md" "$ROOT/skills/leo-release-sequencing/SKILL.md"; do
+for file in "$ROOT/agents/leo-orchestrator.md" "$(sk leo-git-and-release-workflow)/SKILL.md" "$(sk leo-release-sequencing)/SKILL.md"; do
   grep -n -iE 'plannix|apps/web|apps/plannix|staging|origin/dev' "$file" >/dev/null && bad "$(basename "$(dirname "$file")")/$(basename "$file"): repo-specific literal (plannix, apps/web, apps/plannix, staging, origin/dev)"
 done; ok
 
@@ -59,6 +62,7 @@ jq -e . "$MKT" >/dev/null && ok || bad "marketplace.json invalid"
 check "marketplace plugin name matches plugin.json" "$(jq -r '.plugins[0].name' "$MKT")" "$(jq -r '.name' "$PJ")"
 check "marketplace plugin version matches plugin.json" "$(jq -r '.plugins[0].version' "$MKT")" "$(jq -r '.version' "$PJ")"
 check "marketplace source resolves to the leo plugin" "$(cd "$SRC/$(jq -r '.plugins[0].source' "$MKT")" && pwd)" "$ROOT"
+check "marketplace plannix version matches its plugin.json" "$(jq -r '.plugins[] | select(.name=="leo-plannix") | .version' "$MKT")" "$(jq -r '.version' "$PX/.claude-plugin/plugin.json")"
 check "marketplace plannix source resolves to the plannix plugin" "$(cd "$SRC/$(jq -r '.plugins[1].source' "$MKT")" && pwd)" "$PX"
 
 echo "== style hook"
@@ -332,22 +336,22 @@ git -C "$ARREPO" status --porcelain | grep -q '^A ' && bad "add-rule must not st
 
 echo "== skills, agent and rules moved from ~/.claude"
 # bare /name references that are not a plugin skill or a known path/CLI token
-for file in "$ROOT"/skills/leo-*/SKILL.md "$PX"/skills/leo-*/SKILL.md; do
+for file in "${LEO_SKILL_FILES[@]}" "$PX"/skills/leo-*/SKILL.md; do
   base="$(basename "$(dirname "$file")")"; before=$FAIL
   while read -r ref; do
-    [[ -d "$ROOT/skills/$ref" ]] || bad "$base: /leo:$ref has no skill"
+    [[ -n "$(sk "$ref")" ]] || bad "$base: /leo:$ref has no skill"
   done < <(grep -oE '/leo:leo-[a-z0-9-]+' "$file" | sed 's|^/leo:||' | sort -u)
   while read -r ref; do
     [[ -d "$PX/skills/$ref" ]] || bad "$base: /leo-plannix:$ref has no skill"
   done < <(grep -oE '/leo-plannix:leo-[a-z0-9-]+' "$file" | sed 's|^/leo-plannix:||' | sort -u)
   while read -r ref; do
-    [[ -d "$ROOT/skills/$ref" || -d "$PX/skills/$ref" ]] || bad "$base: bare /$ref has no skill"
+    [[ -n "$(sk "$ref")" || -d "$PX/skills/$ref" ]] || bad "$base: bare /$ref has no skill"
   done < <(grep -oE '(^|[ `(])/(leo-)?(backport-staging-dev|dev-servers|promote|prune-landed-branches|triage-dependabot|ship|[a-z]+-[a-z-]+)([ `).,:]|$)' "$file" | grep -vE '/(tmp|sst|mcp|canonical|abs|leo-plannix)' | sed -E 's|^[ `(]?/||; s|[ `).,:]$||' | grep -E '^(leo-|squash-|backport-|dev-servers|promote|prune-|triage-|ship$)' | sort -u)
   grep -nE 'memory `[a-z_]+\.md`' "$file" >/dev/null && bad "$base: references a private memory file"
   [[ $FAIL -eq $before ]] && ok
 done
 [[ -f "$PX/scripts/leo-sentry-triage.mjs" ]] && grep -q 'CLAUDE_PLUGIN_ROOT}/scripts/leo-sentry-triage.mjs' "$PX/skills/leo-working-with-plannix/references/sentry-plannix.md" && ok || bad "the Plannix Sentry values should point at the plugin triage script"
-grep -qE '/Users/|~/\.claude/scripts' "$ROOT"/skills/leo-*/SKILL.md "$PX"/skills/leo-*/SKILL.md && bad "skill bodies must not carry personal paths" || ok
+grep -qE '/Users/|~/\.claude/scripts' "${LEO_SKILL_FILES[@]}" "$PX"/skills/leo-*/SKILL.md && bad "skill bodies must not carry personal paths" || ok
 grep -rqiE 'plannix|leo-px-' "$ROOT/skills" "$ROOT/agents" "$ROOT/hooks" "$ROOT/rules" && bad "the generic leo plugin must not mention Plannix or its px skills" || ok
 jq -e 'has("extraKnownMarketplaces")' "$ROOT/settings/leo-settings.template.json" >/dev/null && bad "settings template must not carry extraKnownMarketplaces" || ok
 jq -e 'has("env") or has("hooks") or has("pluginConfigs") or (.permissions | has("allow") or has("deny"))' "$ROOT/settings/leo-settings.template.json" >/dev/null && bad "settings template must hold only portable keys" || ok
@@ -421,7 +425,7 @@ check "pr-create guard allows the repo's integration branch" "$(cd "$ORCH" && cm
 check "pr-create guard blocks an unknown base" "$(cd "$ORCH" && cmdin 'gh pr create --draft --base feature-z --title x' | bash "$ROOT/hooks/guards/leo-guard-pr-create.sh" >/dev/null 2>&1; echo $?)" "2"
 
 echo "== docs list every skill"
-for skilldir in "$ROOT"/skills/*/ "$PX"/skills/*/; do
+for skilldir in "${LEO_SKILL_DIRS[@]}" "$PX"/skills/*/; do
   skillname="$(basename "$skilldir")"
   cat "$SRC/docs/skills.md" "$SRC/docs/layout.md" | grep -q "$skillname" && ok || bad "docs/skills.md does not mention skill $skillname"
 done
@@ -431,6 +435,73 @@ check "plan-before-code small-change text lives only in the core, not in skills"
 check "core does not tell every session to load three skills" "$(grep -c 'Load skills `leo-engineering-principles`' "$ROOT/rules/leo-core.md" | tr -d ' ')" "0"
 check "coder agents do not restate the spec-run rule (it lives in leo-coder-workflow)" "$(grep -l 'at most 2 workers' "$ROOT"/agents/leo-*-coder.md | wc -l | tr -d ' ')" "0"
 check "no skill says coders never run Playwright" "$(grep -rli 'coders never run' "$ROOT"/skills "$SRC/docs/skills.md" | wc -l | tr -d ' ')" "0"
+
+echo "== size budgets"
+check "always-loaded core stays under 2.4 KB" "$([[ $(wc -c < "$ROOT/rules/leo-core.md") -le 2400 ]] && echo ok || echo big)" "ok"
+check "every skill description stays under 300 characters" "$(for f in "${LEO_SKILL_FILES[@]}" "$PX"/skills/*/SKILL.md; do sed -n 3p "$f" | awk -v n="$(basename "$(dirname "$f")")" 'length($0) > 313 {print n}'; done | tr '\n' ' ')" ""
+check "every leo SKILL.md stays under 9.5 KB" "$(for f in "${LEO_SKILL_FILES[@]}"; do [[ $(wc -c < "$f") -gt 9728 ]] && basename "$(dirname "$f")"; done | tr '\n' ' ')" ""
+
+echo "== references resolve"
+for file in "${LEO_SKILL_FILES[@]}" "$PX"/skills/*/SKILL.md; do
+  dir="$(dirname "$file")"
+  while read -r ref; do
+    [[ -f "$dir/$ref" ]] || bad "$(basename "$dir"): points at $ref, which does not exist in the skill"
+  done < <(grep -vE 'in `leo-|→' "$file" | grep -o 'references/[A-Za-z0-9_./-]*\.md' | sort -u)
+done
+ok
+
+echo "== generic skills name concepts, not products"
+check "no product name outside an example, a file named for it, or a tool-scoped skill" "$(python3 - "$ROOT" <<'PY'
+import os, re, sys
+root = sys.argv[1]
+products = ["Linear", "Sentry", "CloudWatch", "Slack", "Mixpanel", "Intercom", "Vercel", "Airtable", "Belfort", "Helix", "Bruno", "PostHog", "Better Auth", "Plannix", "Deciso", "fe-common", "px-ui-decision"]
+pattern = re.compile(r"\b(" + "|".join(products) + r")\b")
+exempt = ("leo-create-linear-issue", "leo-vocabulary", "leo-component-library-extraction", "leo-full-wipe-stage")
+hits = []
+for base in ("skills", "agents", "rules"):
+    for dirpath, _, files in os.walk(os.path.join(root, base)):
+        for name in files:
+            path = os.path.join(dirpath, name)
+            if not name.endswith(".md") or any("/" + e + "/" in path for e in exempt):
+                continue
+            for number, line in enumerate(open(path), 1):
+                marker = re.search(r"e\.g\.|for example|such as", line, re.I)
+                for match in pattern.finditer(line):
+                    if marker and marker.start() < match.start():
+                        continue
+                    if match.group(1).lower().replace(" ", "-") not in path.lower():
+                        hits.append("%s:%d:%s" % (os.path.relpath(path, root), number, match.group(1)))
+print("\n".join(hits[:20]))
+PY
+)" ""
+
+echo "== skill folders"
+for file in "${LEO_SKILL_FILES[@]}"; do
+  group="$(dirname "$(dirname "$file")")"
+  rel="./${group#"$ROOT"/}/"
+  jq -e --arg p "$rel" '.skills | index($p)' "$ROOT/.claude-plugin/plugin.json" >/dev/null || bad "plugin.json does not list $rel (holds $(basename "$(dirname "$file")"))"
+done
+while read -r listed; do
+  [[ -d "$ROOT/${listed#./}" ]] || bad "plugin.json lists $listed, which does not exist"
+done < <(jq -r '.skills[]' "$ROOT/.claude-plugin/plugin.json")
+check "no skill sits directly under skills/" "$(ls "$ROOT"/skills/SKILL.md "$ROOT"/skills/*/SKILL.md 2>/dev/null | wc -l | tr -d ' ')" "0"
+ok
+
+echo "== vocabulary"
+check "no reference to the old concept-map path" "$(grep -rl 'repo-concepts' "$SRC/plugins" "$SRC/docs" "$SRC/README.md" | wc -l | tr -d ' ')" "0"
+check "vocabulary skill states the undefined-key protocol" "$(grep -c 'A key is undefined' "$(sk leo-vocabulary)/SKILL.md" | tr -d ' ')" "1"
+CONCEPT_KEYS="$(awk -F'|' 'NF>=5 && $3 ~ /`/ {print $3}' "$(sk leo-vocabulary)/references/concepts.md" | grep -o '`[A-Z][A-Za-z0-9 -]*`' | tr -d '`' | sort -u)"
+while read -r key; do
+  grep -qxF "$key" <<<"$CONCEPT_KEYS" || bad "plannix-keys.md defines '$key', which is not in the concept table"
+done < <(grep -o '^- \*\*[^:]*:' "$PX/skills/leo-working-with-plannix/references/plannix-keys.md" | sed 's/^- \*\*//; s/:$//')
+ok
+while read -r file; do
+  skill="$(basename "$(dirname "$file")")"
+  while read -r key; do
+    grep -qxF "$key" <<<"$CONCEPT_KEYS" || bad "$skill: cites key '$key' that is not in the concept table"
+  done < <(grep '^Keys: ' "$file" | sed 's/ One undefined.*//; s/([^)]*)//g' | grep -o '`[A-Z][A-Za-z0-9 -]*`' | tr -d '`')
+done < <(printf '%s\n' "${LEO_SKILL_FILES[@]}" $(find "$ROOT/skills" -path '*/references/*.md' | sort))
+ok
 
 echo; echo "passed: $PASS  failed: $FAIL"
 [[ $FAIL -eq 0 ]]

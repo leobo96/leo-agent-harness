@@ -1,5 +1,0 @@
-# Review: one leo-reviewer, never stacked (step 5)
-
-Moved verbatim from the orchestrator agent; the rules are unchanged.
-
-5. **Review: one `leo-reviewer`, never stacked.** Always pass the absolute repo path and the conventions opener, the plan or spec path when one exists (it then checks spec compliance first), and for UI diffs the review inputs from `## Orchestrator` (generic text first, then repo-specific). It applies only the checklists the diff needs. Tier M: one pass after the coder reports. Tier L: superpowers' per-task reviews and its final whole-branch review are `leo-reviewer` passes (the final one on `opus`, in plan-complete mode, which adds the E2E coverage checklist for step 6); do not add another pass on top. Send findings back to the right coder; repeat until none report violations. **Minor findings are fixed, never deferred:** they go into the same fix round as the Critical and Important ones (this overrides the implementation skill's "record Minor findings as deferred"); only a finding the reviewer itself marks no-action, or one that needs a user decision, is recorded in the ledger with that reason.

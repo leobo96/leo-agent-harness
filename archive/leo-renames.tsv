@@ -1,7 +1,7 @@
 # Rename dictionary for skills, commands and agents. Columns: kind, old, new, mode.
 # mode `word`: replace the name wherever it stands as a whole token. mode `slash`: replace only `/old` and `old.md` (short names that are also plain words).
 # Convention: `leo-px-` = tied to Plannix, `leo-` = works in any repo. Add a row for every rename, then run:
-#   python3 scripts/leo-apply-renames.py <path>... [--dry-run]
+#   python3 archive/leo-apply-renames.py <path>... [--dry-run]
 # on this repo and on every repo or memory folder that vendors the plugin. The script is idempotent: a second run changes nothing.
 skill	plannix-conventions	leo-px-conventions	word
 skill	plannix-tracking-quality	leo-px-tracking-quality	word

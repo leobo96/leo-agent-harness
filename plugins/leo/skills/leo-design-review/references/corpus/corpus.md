@@ -1,6 +1,6 @@
 # Design corpus
 
-One set of rules that `leo-design-designer` and both review modes of `leo-design-review` (canvas, built UI) read, so all agree on what a rule says and which one wins.
+One set of rules that designer mode and both review modes (canvas, built UI) of `leo-design-review` read, so all agree on what a rule says and which one wins.
 
 ## Layout
 - `rules/<TOPIC>.md`: one file per topic (TYPE, STATES, ...), 4-6 KB each. One rule per ID.

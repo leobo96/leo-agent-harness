@@ -38,3 +38,8 @@ script	leo-check-staging-behind	leo-check-base-behind	word
 script	leo-guard-linear-released-prod	leo-guard-tracker-status	word
 skill	leo-umbrella-fixes	leo-plan-fixes	word
 skill	leo-pr-body-check	leo-pre-pr	word
+skill	leo-ui-design-completeness-evaluation	leo-design-review	word
+skill	leo-design-designer	leo-design-review	word
+skill	leo-test-corpus-evaluation-and-optimization	leo-test-audit	word
+skill	leo-test-strategy-audit	leo-test-audit	word
+skill	leo-optimize-test-import-time	leo-test-audit	word

@@ -1,6 +1,6 @@
 ---
 name: leo-triage-errors
-description: Use when listing and categorizing unresolved error-monitoring issues across the repo's production or non-production environments, ranked by impact, or when asked whether a fix already shipped and whether to resolve an issue. Read-only unless the user asks to change an issue; needs the repo's `Error monitoring` key.
+description: Use when listing and categorizing unresolved error-monitoring issues across environments, ranked by impact, or when asked whether a fix shipped and whether to resolve an issue. Read-only unless asked; needs the `Error monitoring` key.
 ---
 
 # Error triage

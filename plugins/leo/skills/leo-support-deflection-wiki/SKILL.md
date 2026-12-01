@@ -1,6 +1,6 @@
 ---
 name: leo-support-deflection-wiki
-description: Use when writing or revising support-center articles so the support inbox's AI agent can auto-answer recurring, self-resolvable tickets and deflect them from human teams, or when mining resolved conversations for that content. Covers evidence-based authoring, ticket-versus-bug triage and the article shape; needs the repo's `Support inbox` key.
+description: Use when writing or revising support-center articles so the inbox's AI agent can auto-answer recurring tickets, or when mining resolved conversations for that content. Evidence-based authoring and ticket-versus-bug triage; needs the `Support inbox` key.
 allowed-tools:
   - mcp__intercom__search_conversations
   - mcp__intercom__get_conversation
@@ -38,7 +38,7 @@ See `references/authoring-approach.md` for the full authoring rules.
 6. **Publish, measure, scale:** publish and enable for the AI agent on the pilot queue, measure deflection, then roll to the next team and older conversations.
 
 ## Knowledge wiki
-Read `references/knowledge-wiki.md` before building or refining the wiki.
+Read `references/intercom-knowledge-wiki.md` before building or refining the wiki.
 
 ## Permissions
 The read-only calls (`search_conversations`, `get_conversation`, `list_articles`, `search_articles`, `get_article`) are allowlisted in this skill's `allowed-tools`. The mutating calls (`create_article`, `update_article`) are intentionally not allowlisted: they change support content and always prompt. Tool names use a generic `mcp__intercom__` prefix; a workspace's actual names carry its server id, so adjust the allowlist if auto-approval does not take effect.

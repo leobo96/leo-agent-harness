@@ -41,4 +41,4 @@ Elenca a parte tutte le domande APERTE, ciascuna con chi deve decidere.
 
 ---
 
-Quando il PRD è pronto: passarlo al referente tecnico, che lancia `/leo-feature-strategy` (pagina e decisioni) e poi `/leo-feature-ops` (Linear).
+Quando il PRD è pronto: passarlo al referente tecnico, che lancia `/leo-feature-strategy` (pagina e decisioni) e poi `/leo-feature-ops` (tracker).

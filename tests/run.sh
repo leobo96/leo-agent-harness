@@ -437,8 +437,8 @@ check "no skill says coders never run Playwright" "$(grep -rli 'coders never run
 
 echo "== size budgets"
 check "always-loaded core stays under 2.4 KB" "$([[ $(wc -c < "$ROOT/rules/leo-core.md") -le 2400 ]] && echo ok || echo big)" "ok"
-check "every skill description stays under 450 characters" "$(for f in "$ROOT"/skills/*/SKILL.md "$PX"/skills/*/SKILL.md "$CM"/skills/*/SKILL.md; do sed -n 3p "$f" | awk -v n="$(basename "$(dirname "$f")")" 'length($0) > 460 {print n}'; done | tr '\n' ' ')" ""
-check "every leo SKILL.md stays under 10 KB" "$(for f in "$ROOT"/skills/*/SKILL.md; do [[ $(wc -c < "$f") -gt 10240 ]] && basename "$(dirname "$f")"; done | tr '\n' ' ')" ""
+check "every skill description stays under 300 characters" "$(for f in "$ROOT"/skills/*/SKILL.md "$PX"/skills/*/SKILL.md "$CM"/skills/*/SKILL.md; do sed -n 3p "$f" | awk -v n="$(basename "$(dirname "$f")")" 'length($0) > 313 {print n}'; done | tr '\n' ' ')" ""
+check "every leo SKILL.md stays under 9.5 KB" "$(for f in "$ROOT"/skills/*/SKILL.md; do [[ $(wc -c < "$f") -gt 9728 ]] && basename "$(dirname "$f")"; done | tr '\n' ' ')" ""
 
 echo "== references resolve"
 for file in "$ROOT"/skills/*/SKILL.md "$PX"/skills/*/SKILL.md "$CM"/skills/*/SKILL.md; do
@@ -448,6 +448,30 @@ for file in "$ROOT"/skills/*/SKILL.md "$PX"/skills/*/SKILL.md "$CM"/skills/*/SKI
   done < <(grep -vE 'in `leo-|→' "$file" | grep -o 'references/[A-Za-z0-9_./-]*\.md' | sort -u)
 done
 ok
+
+echo "== generic skills name concepts, not products"
+check "no product name outside an example, a file named for it, or a tool-scoped skill" "$(python3 - "$ROOT" <<'PY'
+import os, re, sys
+root = sys.argv[1]
+products = ["Linear", "Sentry", "CloudWatch", "Slack", "Mixpanel", "Intercom", "Vercel", "Airtable", "Belfort", "Helix", "Bruno", "PostHog", "Better Auth"]
+pattern = re.compile(r"\b(" + "|".join(products) + r")\b")
+exempt = ("leo-create-linear-issue", "leo-vocabulary", "leo-component-library-extraction", "leo-full-wipe-stage")
+hits = []
+for base in ("skills", "agents", "rules"):
+    for dirpath, _, files in os.walk(os.path.join(root, base)):
+        for name in files:
+            path = os.path.join(dirpath, name)
+            if not name.endswith(".md") or any("/" + e + "/" in path for e in exempt):
+                continue
+            for number, line in enumerate(open(path), 1):
+                if re.search(r"e\.g\.|for example|such as", line, re.I):
+                    continue
+                for match in pattern.finditer(line):
+                    if match.group(1).lower().replace(" ", "-") not in path.lower():
+                        hits.append("%s:%d:%s" % (os.path.relpath(path, root), number, match.group(1)))
+print("\n".join(hits[:20]))
+PY
+)" ""
 
 echo "== vocabulary"
 check "no reference to the old concept-map path" "$(grep -rl 'repo-concepts' "$SRC/plugins" "$SRC/docs" "$SRC/README.md" | wc -l | tr -d ' ')" "0"

@@ -2,7 +2,7 @@
 
 Moved out of `SKILL.md` to keep the always-read body short; step numbers and cross-references are unchanged.
 
-Every shipped PR ends up as a tracker issue inside a project. Runs only after a successful merge (a step-5 stop skips it). Use the repo's `Tracker` (the Linear MCP when it is Linear; the Linear mechanics in `leo-create-linear-issue`, `references/updating-issues.md`); resolve every team, status and project ID with the list tools, never guess one. Project naming, status and labels come from the repo's tracker conventions. A tracker failure never undoes the merge: `❌ tracker ... (<reason>)`.
+Every shipped PR ends up as a tracker issue inside a project. Runs only after a successful merge (a step-5 stop skips it). Use the repo's `Tracker` (its MCP tools; tracker-specific mechanics are in the matching skill, for example `leo-create-linear-issue`); resolve every team, status and project ID with the list tools, never guess one. Project naming, status and labels come from the repo's tracker conventions. A tracker failure never undoes the merge: `❌ tracker ... (<reason>)`.
 
 ### 8a. Is the PR part of multi-PR work?
 

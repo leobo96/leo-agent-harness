@@ -15,7 +15,7 @@ Run the steps in this order. A step is done only when its done-condition holds. 
   - The agent budget.
   - The validation policy: one consented run at the end.
   - Whether rescoring is part of the plan.
-- **Output:** a decisions block in the plan. A Linear comment or a handoff file holds it, and every brief quotes it.
+- **Output:** a decisions block in the plan. A tracker comment or a handoff file holds it, and every brief quotes it.
 - **Done when:** no open decision remains that a later step would need to ask about.
 
 ### Step 1. List the corpus

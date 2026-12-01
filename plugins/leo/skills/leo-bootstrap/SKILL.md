@@ -1,6 +1,6 @@
 ---
 name: leo-bootstrap
-description: Use when the session reports missing prerequisites from the leo plugin, when a hook says an edit relies on a missing util (unwrapNullable, guard tests, logger port, Biome plugins, test providers...), or when asked to set up this repo for the user's rules. Installs the shipped utils from templates after confirmation.
+description: Use when the session reports missing prerequisites from the leo plugin, a hook says an edit relies on a missing util, or when asked to set this repo up for the user's rules. Installs the shipped utils from templates after confirmation.
 ---
 
 # Bootstrap prerequisites

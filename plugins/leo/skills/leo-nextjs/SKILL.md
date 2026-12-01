@@ -15,4 +15,4 @@ description: Use when writing or reviewing Next.js Pages Router code that touche
 - **Next `<Head>`/`<title>` lives in the page's default export only**, never in the presentational (document concern, not portable UI). Page-header chrome (title/subtitle wrapper) is plain UI: it lives in the presentational and wraps ALL its states (loading and loaded) so the header doesn't flash in.
 
 ## References
-- `references/hosting-and-scheduling-gotchas.md`: GitHub cron drops runs, Vercel previews behind auth (`vercel curl`), curl-blocking sites, Upstash limits.
+- `references/vercel-and-scheduling-gotchas.md`: GitHub cron drops runs, preview deployments behind auth, curl-blocking sites, Upstash limits.

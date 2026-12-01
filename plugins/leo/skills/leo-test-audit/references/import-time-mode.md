@@ -79,7 +79,7 @@ symbols had **4 consumers** (three app entry points and one test), and taxed
    entry point. A `main`/`handler` file's pure functions belong in a
    `.ch.ts`/`.qh.ts` taking deps as parameters.
 3. **Delete tests of the composition layer.** See below.
-4. **Stub inert heavy leaf deps** in the test config (Sentry, otel). Works
+4. **Stub inert heavy leaf deps** in the test config (error-monitoring SDK, telemetry). Works
    once; check there is still a tail before trying it again.
 
 ## Step 5: the tests that should not exist

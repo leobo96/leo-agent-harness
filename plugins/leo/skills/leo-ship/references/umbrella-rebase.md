@@ -28,7 +28,7 @@ For each, with that `onto`/`cut`:
 2. **Where:** the branch's own worktree if one has it checked out — must be clean and at
    `headRefOid`, else `❌ #<n> not rebased (<dirty|local diverges>)` and move on. Otherwise
    a temp detached worktree: `git worktree add --detach <scratchpad>/rebase-<n> <headRefOid>`
-   (no `pnpm install` needed, nothing is built).
+   (no install needed, nothing is built).
 3. **Rebase:** `git -C <wt> rebase --onto <onto> <cut>`. Conflict →
    `git -C <wt> rebase --abort`, `❌ #<n> rebase conflict (<files>) → resolve manually`, stop the chain.
 4. **Patches unchanged:** `git -C <wt> range-diff <cut>..<headRefOid> <onto>..HEAD`

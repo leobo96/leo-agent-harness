@@ -10,7 +10,7 @@ This skill is the only home of the test layer rules and of the e2e run policy; o
 ## Layers
 - **Static first.** If a type or a lint rule (tsc, Biome, a Grit plugin) can express the constraint, encode it there and write no test for it.
 - **One layer per behavior.** Assert each behavior at exactly one layer, the cheapest that can fail for that reason: static, then unit (vitest), then UI (Playwright). Never repeat an assertion at two layers.
-- **Backend follows the pyramid.** Most tests are unit tests on handlers, engines, serializers and pure logic with fakes; fewer tests reach a real store; the API regression suite (Bruno) stays thin.
+- **Backend follows the pyramid.** Most tests are unit tests on handlers, engines, serializers and pure logic with fakes; fewer tests reach a real store; the API regression suite (for example Bruno) stays thin.
 - **Frontend follows the testing diamond.** The wide middle is the mocked Playwright UI suite (the UI spec folder from the repo's `E2E values` key, e.g. `e2e/ui/`). New UI behavior defaults to a Playwright spec.
 - **Frontend unit tests only for extracted pure logic** (formatters, mappers, state machines, schema refinements). Extract the logic out of the component, then test it in Node.
 - **No new jsdom render tests.** No new component tests (CT: vitest browser mode over Storybook stories, being retired from CI); the one exception is a design-system primitive in the shared UI package with no page to test through. Existing render tests and CT stay until retired and are not extended.

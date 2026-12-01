@@ -8,7 +8,7 @@ argument-hint: "Who is taking over, and what will they do next?"
 
 Write a handoff note for a human teammate who will pick up the work from this conversation. They have not seen the session, so the note must stand on its own.
 
-Open the message with one line naming the audience as you understood it ("Written for: <who>"), outside the note itself. Then deliver the note in chat, ready to paste into Slack or a PR comment. Do not write it to a file.
+Open the message with one line naming the audience as you understood it ("Written for: <who>"), outside the note itself. Then deliver the note in chat, ready to paste into the team chat or a PR comment. Do not write it to a file.
 
 ## Structure
 

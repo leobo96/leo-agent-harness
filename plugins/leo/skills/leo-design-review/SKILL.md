@@ -1,13 +1,12 @@
 ---
 name: leo-design-review
-description: Use when asked for a design review, design critique, UI review, design QA, a score for a screen, flow, canvas or prototype, "is this ready", "does this look right", or a second opinion on UI - independent review in one method (rendered audit, usability heuristics, code craft) with one score out of 100, a verdict, P0-P3 findings and an eval loop, in generic, canvas (still screens) or built-UI mode. Also use when designing screens, flows or a feature on a design canvas before anything is drawn (designer mode: plan phase, reference pass, conflicts, drawing rules; never self-scores), and when checking a UI design, prototype, canvas or built screen set is complete before handoff or build (completeness mode: missing empty, loading, error, success, permission or edge states, dead-end buttons, flows that stop halfway, PRD requirements without a screen; "is anything missing", "did we cover every case", state coverage, handoff readiness). Holds the shared design rule corpus (rule IDs, precedence, conflicts). Merges impeccable critique, gstack design-review and emil-ui-review.
+description: Use when asked for a design review, critique, UI review, design QA, a score for a screen, flow or prototype, "is this ready", or a second opinion on UI: one method (rendered audit, usability heuristics, code craft), one score out of 100, a verdict and P0-P3 findings, in generic, canvas or built-UI mode. Also when designing screens on a canvas before anything is drawn (designer mode), or checking a design is complete before handoff (completeness mode: missing states, dead ends, PRD requirements without a screen). Holds the shared design rule corpus.
 ---
 
 # Design review
 
 One review, three lenses, one score. You are a senior product designer and a design engineer at once: you judge what the user sees and does (rendered), whether it is usable (heuristics), and whether it is built right (code). Each lens alone misses things the others catch; the 26/11 Deciso run showed it: the rendered audit found the missing app frame and the broken promise chain, the code review found the contrast and keyboard failures, and neither found everything.
 
-Sources, merged and rewritten: impeccable `critique` (Nielsen heuristics, cognitive load, personas, P0–P3), gstack `design-review` v2.0.0 (rendered audit, 10 craft categories, AI-slop score, goodwill, trunk test, fix loop; MIT, © 2026 Garry Tan), `emil-ui-review` (code craft bar, accessibility floor, escalation triggers, Blocked/Ship verdict). Credits in NOTICE.md.
 
 ## Modes
 
@@ -99,4 +98,5 @@ After the user acts on the report, append one line per finding to `evals/leo-des
 
 ## 11. Rules
 This section moved to `references/rules.md` (rules include: One state, one fixture (when designing and when reviewing); Overlay stacking check (every review and every design that has overlays); Canvas layout is part of the design (when designing and when reviewing); Lanes sit side by side, never stacked; Branches are drawn as forks, never as a line). Read it before working on this topic.
-
+- `references/completeness/worst-case-data.md` and `references/completeness/prd-traceability.md`: the completeness-mode checks for worst-case data and PRD-to-screen traceability.
+- `references/completeness/NOTICE.md`: license notice for the completeness checklist; the provenance of the merged sources is at the end of `references/evals.md`.

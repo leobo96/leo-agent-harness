@@ -45,10 +45,10 @@ Related rules, not restated here:
 An attribute that is the user-visible outcome (a link's destination) is not demoted to cosmetic, unit or component.
 
 ## Optimal process
-Moved to `references/corpus/optimal-process.md` unchanged. Read it before this section; do not work from memory.
+Moved to `references/corpus/optimal-process` unchanged. Read it before this section; do not work from memory.
 
 ## Decision rules agreed with the user
-This section moved to `references/corpus/decision-rules.md` (rules include: Every listed test is in scope; Critical tests may be changed, split or moved under the product owner's delegation; No new component tests; Unit moves need a seam; Classify before splitting, and split once; Score by reading, always). Read it before working on this topic.
+This section moved to `references/corpus/decision-rules` (rules include: Every listed test is in scope; Critical tests may be changed, split or moved under the product owner's delegation; No new component tests; Unit moves need a seam; Classify before splitting, and split once; Score by reading, always). Read it before working on this topic.
 
 ## Audit data and merge
 - **Artifact data:** one `DATA` object keyed by layer (`core`, `extra`, `cosmetic`, `analytics`, `unit`, `component`, `harness`). Each row is `{t, n, s, j, sc, w, c, x, k}`:
@@ -72,13 +72,13 @@ This section moved to `references/corpus/decision-rules.md` (rules include: Ever
 - **Publish:**
   - Patch the `DATA` block and the per-layer notes in one script that asserts each replacement.
   - Before publishing, grep the saved file for the new numbers, then publish.
-  - The full algorithm and the check list are in `references/corpus/audit-data-and-merge.md`.
+  - The full algorithm and the check list are in `references/corpus/audit-data-and-merge`.
 
 ## Reusable artifacts (`references/corpus/`)
-- **`read-pass-brief.md`:** the scorer and classifier with C2 verdicts. Mode A is step 2; Mode B is the step 4 rescore of changed specs.
-- **`apply-pass-brief.md`:** one coder per journey. It covers the re-bucketing moves, the C2 splits with classified parts, trims, quality fixes and unit moves. The step 4 residual split pass reuses it with only the remaining rows.
-- **`classifier-brief.md`:** reclassification only, for example after a rebase or outside changes.
-- **`audit-data-and-merge.md`:** the row schema, the merge algorithm, and the publish checks.
+- **`read-pass-brief`:** the scorer and classifier with C2 verdicts. Mode A is step 2; Mode B is the step 4 rescore of changed specs.
+- **`apply-pass-brief`:** one coder per journey. It covers the re-bucketing moves, the C2 splits with classified parts, trims, quality fixes and unit moves. The step 4 residual split pass reuses it with only the remaining rows.
+- **`classifier-brief`:** reclassification only, for example after a rebase or outside changes.
+- **`audit-data-and-merge`:** the row schema, the merge algorithm, and the publish checks.
 - **Not a template:** an end-check script that calls Playwright directly. That was a workaround for contexts that had not been regenerated. Validate through the context task (step 7).
 
 ## Dispatch hygiene (every agent)
@@ -89,7 +89,7 @@ This section moved to `references/corpus/decision-rules.md` (rules include: Ever
 - On a spend-limit stop, resume the same agents with SendMessage: their work is saved in the worktree. Then size the next waves smaller.
 
 ## Costs and sizing (approximate, from the first run on about 3,100 Playwright tests)
-This section moved to `references/corpus/costs-and-sizing.md` (rules include: Final layout; A read wave; C2 analysis; Re-bucketing 20 journeys; An apply or split wave; Context regrouping). Read it before working on this topic.
+This section moved to `references/corpus/costs-and-sizing` (rules include: Final layout; A read wave; C2 analysis; Re-bucketing 20 journeys; An apply or split wave; Context regrouping). Read it before working on this topic.
 
 ## What went wrong in the first run (evidence; each points to the step that now prevents it)
-This section moved to `references/corpus/first-run-evidence.md` (rules include: Reading the corpus three times; A brief with a literal placeholder; Scores by script; Helpers not opened, long specs partly read; Duplicate core; Stem-only matching). Read it before working on this topic.
+This section moved to `references/corpus/first-run-evidence` (rules include: Reading the corpus three times; A brief with a literal placeholder; Scores by script; Helpers not opened, long specs partly read; Duplicate core; Stem-only matching). Read it before working on this topic.

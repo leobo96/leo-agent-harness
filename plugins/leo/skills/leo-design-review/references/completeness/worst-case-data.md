@@ -1,6 +1,6 @@
 # Worst-case data for the edge-content rows
 
-Demo data is chosen to make a design look good. A state is only "drawn" for edge content if the demo or a toggle shows the realistic worst case. Values must be plausible or the real schema limit, never random strings. Adapted from Emil Kowalski's `break-ui` catalog (MIT, see NOTICE.md); for a full stress test with a demo/worst-case toggle, install and run `break-ui`.
+Demo data is chosen to make a design look good. A state is only "drawn" for edge content if the demo or a toggle shows the realistic worst case. Values must be plausible or the real schema limit, never random strings. Adapted from Emil Kowalski's `break-ui` catalog (MIT, see NOTICE); for a full stress test with a demo/worst-case toggle, install and run `break-ui`.
 
 | Field | Check with | Breaks |
 |---|---|---|

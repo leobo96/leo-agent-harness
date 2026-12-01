@@ -9,7 +9,7 @@ One **PRD page** (a claude.ai artifact: document tab + decisions tab with a shar
 
 **This skill never touches Linear**: no reads, no writes, no project or issue links. Turning the page into milestones and issues is [`leo-feature-ops`](../leo-feature-ops/SKILL.md), run after this skill whenever the page version changes.
 
-Product work, done by the main session (not coders). Page text in the repo's `Issue language` (else English); this skill in English. Keys come from the repo's `## Orchestrator` section (`references/repo-concepts.md` in `leo-git-and-release-workflow`): `Tracker`, `Domains` (domain rules to respect), `Issue language`.
+Product work, done by the main session (not coders). Page text in the repo's `Issue language` (else English); this skill in English. Keys come from the repo's `## Orchestrator` section (`leo-vocabulary`): `Tracker`, `Domains` (domain rules to respect), `Issue language`.
 
 ## 0. Every run starts here: find the state
 

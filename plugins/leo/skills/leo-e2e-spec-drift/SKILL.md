@@ -6,7 +6,7 @@ disallowed-tools: Edit Write NotebookEdit
 
 # E2E spec drift
 
-Report-only: change nothing, even when asked to fix; list the candidates and propose the fix or the run for consent. Keys come from the repo's `## Orchestrator` section (`references/repo-concepts.md` in `leo-git-and-release-workflow`): `<base>` is `Base branch`, `<src>` is `Web source path`, `<e2e>` is `E2E spec path`. A missing key means say so and stop. Input: a git range (default `origin/<base>@{7.days.ago}..origin/<base>`) or a PR number. Use absolute paths.
+Report-only: change nothing, even when asked to fix; list the candidates and propose the fix or the run for consent. Keys come from the repo's `## Orchestrator` section (`leo-vocabulary`): `<base>` is `Base branch`, `<src>` is `Web source path`, `<e2e>` is `E2E spec path`. A missing key means say so and stop. Input: a git range (default `origin/<base>@{7.days.ago}..origin/<base>`) or a PR number. Use absolute paths.
 
 ## Steps
 1. `git fetch origin <base>`, then list the changed files under `<src>` in the range (`git diff --name-only <range> -- <src>`).

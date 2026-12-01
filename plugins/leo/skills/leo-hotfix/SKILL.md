@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Hotfix straight to the base branch
 
-Roles come from the repo's `## Orchestrator` section (`references/repo-concepts.md` in `leo-git-and-release-workflow`): `<base>` is `Base branch`, `<integ>` is `Integration branch`, `<release>` is `Release branch` when set. `$ARGUMENTS` is the issue keys or a short description. Use only when the developer says hotfix, base or prod; otherwise PRs go the normal route.
+Roles come from the repo's `## Orchestrator` section (`leo-vocabulary`): `<base>` is `Base branch`, `<integ>` is `Integration branch`, `<release>` is `Release branch` when set. `$ARGUMENTS` is the issue keys or a short description. Use only when the developer says hotfix, base or prod; otherwise PRs go the normal route.
 
 ## 1. Scope the divergence first
 - `git fetch origin <base> <integ> -q`, then `git merge-base --is-ancestor origin/<base> origin/<integ>` and `git rev-list --count origin/<base>..origin/<integ>`.

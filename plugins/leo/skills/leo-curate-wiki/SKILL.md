@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Curate wiki
 
-Maintain the curated knowledge wiki. On demand only: every change is proposed and human-approved, never auto-written. Announce: "Curating the wiki from raw sources." Keys come from the repo's `## Orchestrator` section (`references/repo-concepts.md` in `leo-git-and-release-workflow`): `Wiki directory`, `Wiki index file`, `Wiki raw sources`, `Wiki language`, `Wiki layout`, `Wiki external sources`, `Wiki protected paths`. An unset `Wiki directory` or `Wiki raw sources`: say so and stop.
+Maintain the curated knowledge wiki. On demand only: every change is proposed and human-approved, never auto-written. Announce: "Curating the wiki from raw sources." Keys come from the repo's `## Orchestrator` section (`leo-vocabulary`): `Wiki directory`, `Wiki index file`, `Wiki raw sources`, `Wiki language`, `Wiki layout`, `Wiki external sources`, `Wiki protected paths`. An unset `Wiki directory` or `Wiki raw sources`: say so and stop.
 
 ## Audience
 Humans are the primary readers, agents secondary. Write for a new engineer or PM orienting themselves: lead with narrative and the why, use a Mermaid diagram where a flow or structure is clearer shown than listed, keep paragraphs readable. Code pointers help a person find their way; cite the handful that matter, not every file.

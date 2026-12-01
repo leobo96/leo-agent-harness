@@ -1,6 +1,6 @@
 # Plannix keys for the generic skills
 
-Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.md (merge with the keys already there). The generic skills (`leo-ship`, `leo-promote`, `leo-hotfix`, `leo-backport`, `leo-preflight`, `leo-triage-errors`, `leo-tracking-audit`, `leo-feature-strategy`, `leo-feature-ops`, `leo-support-deflection-wiki`, `leo-e2e-spec-drift`, `leo-stored-shape-migration`, `leo-cfn-export-removal`, `leo-full-wipe-stage`) read these; the concept map is `leo-git-and-release-workflow` → `references/repo-concepts.md`.
+Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.md (merge with the keys already there). The generic skills (`leo-ship`, `leo-promote`, `leo-hotfix`, `leo-backport`, `leo-preflight`, `leo-triage-errors`, `leo-tracking-audit`, `leo-feature-strategy`, `leo-feature-ops`, `leo-support-deflection-wiki`, `leo-e2e-spec-drift`, `leo-stored-shape-migration`, `leo-cfn-export-removal`, `leo-full-wipe-stage`) read these; the concepts are defined in `leo-vocabulary`.
 
 ```
 - **Base branch:** staging

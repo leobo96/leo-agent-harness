@@ -432,5 +432,14 @@ check "core does not tell every session to load three skills" "$(grep -c 'Load s
 check "coder agents do not restate the spec-run rule (it lives in leo-coder-workflow)" "$(grep -l 'at most 2 workers' "$ROOT"/agents/leo-*-coder.md | wc -l | tr -d ' ')" "0"
 check "no skill says coders never run Playwright" "$(grep -rli 'coders never run' "$ROOT"/skills "$SRC/docs/skills.md" | wc -l | tr -d ' ')" "0"
 
+echo "== vocabulary"
+check "no reference to the old concept-map path" "$(grep -rl 'repo-concepts' "$SRC/plugins" "$SRC/docs" "$SRC/README.md" | wc -l | tr -d ' ')" "0"
+check "vocabulary skill states the undefined-key protocol" "$(grep -c 'A key is undefined' "$ROOT/skills/leo-vocabulary/SKILL.md" | tr -d ' ')" "1"
+CONCEPT_KEYS="$(grep -o '`[A-Z][A-Za-z0-9 -]*`' "$ROOT/skills/leo-vocabulary/references/concepts.md" | tr -d '`' | sort -u)"
+while read -r key; do
+  grep -qxF "$key" <<<"$CONCEPT_KEYS" || bad "plannix-keys.md defines '$key', which is not in the concept table"
+done < <(grep -o '^- \*\*[^:]*:' "$PX/skills/leo-working-with-plannix/references/plannix-keys.md" | sed 's/^- \*\*//; s/:$//')
+ok
+
 echo; echo "passed: $PASS  failed: $FAIL"
 [[ $FAIL -eq 0 ]]

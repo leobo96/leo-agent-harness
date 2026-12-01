@@ -5,7 +5,7 @@ argument-hint: <stage> [branch]
 disable-model-invocation: true
 ---
 
-Stage = `$ARGUMENTS`. Keys come from the repo's `## Orchestrator` section (`references/repo-concepts.md` in `leo-git-and-release-workflow`): `Infra build command` (for example `sst build --stage <stage>`), `Cloud region`, `Cloud account check`; a missing key means ask once.
+Stage = `$ARGUMENTS`. Keys come from the repo's `## Orchestrator` section (`leo-vocabulary`): `Infra build command` (for example `sst build --stage <stage>`), `Cloud region`, `Cloud account check`; a missing key means ask once.
 
 Report each gate PASS/FAIL with the command and output; stop at the first FAIL.
 

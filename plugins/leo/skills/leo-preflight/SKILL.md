@@ -6,7 +6,7 @@ disallowed-tools: Edit Write NotebookEdit
 
 # Preflight
 
-Report-only: change nothing. Input: a ticket key, a keyword, or nothing (use the current branch name). Use absolute paths. `<base>` is the repo's `Base branch` (`references/repo-concepts.md` in `leo-git-and-release-workflow`).
+Report-only: change nothing. Input: a ticket key, a keyword, or nothing (use the current branch name). Use absolute paths. `<base>` is the repo's `Base branch` (`leo-vocabulary`).
 
 ## Checks
 1. **Overlap.** `gh pr list --base <base> --state all --limit 30 --search "<key or keyword>"`, and `gh pr list --state open --json number,title,headRefName,files` filtered to the files the work will touch. Also `git log origin/<base> --since=30.days -S"<keyword>" --oneline`. List every hit with its state; a merged or open hit means the work may already exist.

@@ -6,7 +6,7 @@ disallowed-tools: Edit Write NotebookEdit
 
 # What is next
 
-Report-only. Build the answer from the live state, never from memory alone. `<base>` is the repo's `Base branch` (`references/repo-concepts.md` in `leo-git-and-release-workflow`).
+Report-only. Build the answer from the live state, never from memory alone. `<base>` is the repo's `Base branch` (`leo-vocabulary`).
 
 ## Read in this order
 - **Open PRs:** `gh pr list --author @me --state open --json number,title,isDraft,statusCheckRollup`, plus any PR this session opened. Show draft or ready and the check state.

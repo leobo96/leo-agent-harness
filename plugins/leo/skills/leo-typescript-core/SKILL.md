@@ -7,6 +7,7 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
 
 ## Comments
 - **Zero by default.** A comment earns its slot only when a competent reader is confused without it: a non-obvious why that a clearer name, smaller function or extracted constant can't carry. Author reasoning belongs in the PR or commit.
+- **Zero in every file type** (YAML, shell, git hooks), not only TypeScript: before reporting, grep the diff for added comment lines and remove them; documentation goes in a skill or reference.
 - **Hard limit: 2 lines**, for `//`, `/* */` and JSDoc alike. A longer explanation goes to a doc, with a one-line pointer at the call site.
 - **Justified `<=2`-line cases:** a why that can't be named; an invariant, workaround or bug ref that must travel with the code (`// keep before X: Z depends on the side effect`); an intentional anti-pattern a reviewer would "fix".
 - **Comment every non-obvious side effect, with the why.**

@@ -17,6 +17,7 @@ description: Use when spawning subagents, fanning out parallel work, scoping a l
 - **Run builds in the foreground.** Backgrounded builds orphan compiler workers; after any kill check no worker children survive (`ps aux`). Backgrounding is for CI watches, additive deploys, tests and log tailing.
 - **Redirect to a log file instead of piping a command that may prompt** (`> run.log 2>&1`, then tail the file). `tail` hides the prompt, EOF takes the default, and exit 0 can mean "declined". Diagnose hangs by CPU delta, not elapsed time, and cross-check the provider side.
 - **Back up non-git trees before a bulk rewrite** (`cp -R` to scratch): keep each regex to the exact target, no tidy-up passes, diff 3 files, then delete the backup.
+- **Never overwrite an existing env or secret value.** Gitignored env files have no history: grep the key first, add a suffixed twin (`_TEST`, `_STAGING`) instead of replacing, back the file up to scratch before any in-place edit, and ask when the target is ambiguous.
 
 ## Working with requests
 - **Never change a stated requirement unilaterally**, including an answer just picked in a question. If blocked, stop and put the concrete obstacle to the user with real options; "a function can't call a hook" means convert it.
@@ -46,6 +47,7 @@ description: Use when spawning subagents, fanning out parallel work, scoping a l
 - **Absolute paths**: cwd resets between Bash calls.
 - **Several worktree sessions run at once.** Confirm which Storybook/dev-server port belongs to THIS worktree before measuring anything.
 - **The Playwright MCP browser may be locked by another session**; if so, start an isolated browser instance.
+- **Browser sweeps over many pages use little RAM:** one browser, sequential pages in chunks of 20-30, close after each chunk (about 8 GB at most); prefer grep on source over rendering.
 - **Error-monitoring API auth (e.g. Sentry)** uses a personal user token stored outside the repo (read-only scopes: org, project, event). Never use build-plugin or org-level tokens.
 - **Install skills and plugins at user level** unless told project level. For skill discovery run `npx skills find <query>` instead of listing already-loaded skills.
 

@@ -28,3 +28,16 @@ Agents (preloaded skills per agent are in `plugins/leo/agents/`): `leo-reviewer`
 - **Generalized from repo rules (concepts in `leo-vocabulary`):** `leo-frontend-performance` (perceived speed; server data flow in `references/data-flow.md`: persisted cache allowlist, no navigation in effects, save-then-close, fault and slow-response e2e), `leo-react-components` → `references/loading-states.md` (one loading state, the `Loading` story) and `leo-testing` → `references/test-value.md` (classify a red, weakening a test, catch log, critical journeys). Plannix values are in `leo-working-with-plannix` → `references/plannix-keys.md`.
 - **Stack skills from repo style guides:** `leo-routing` (code-based routes, layout guards, typed navigation, the link wrapper); the link-wrapper and dynamic-string rules are also in `leo-react-components` and `leo-storybook-and-i18n`, and the `Formatter settings` key is in `leo-vocabulary`.
 - **Third-party skills (vendored with licences):** the `third-party/` folder (not an installable plugin of this marketplace) holds `find-skills` (vercel-labs/skills, MIT) and the `tech-resume-optimizer`, `resume-ats-optimizer` and `cover-letter-generator` skills (paramchoudhary/resumeskills, MIT); sources and licences are listed in `third-party/THIRD-PARTY.md`.
+
+## Skills by phase
+The skill folders are flat (`skills/<name>/`); the spec-driven development phase of each is listed here.
+
+- **0-core:** `leo-handoff`, `leo-orchestrator-playbook`, `leo-shell-safety`, `leo-superpowers-fallback`, `leo-team-comms`, `leo-vocabulary`, `leo-whats-next`
+- **1-specify:** `leo-feature-strategy`, `leo-prototype-feature`, `leo-support-deflection-wiki`, `leo-ux-principles`
+- **2-plan:** `leo-create-linear-issue`, `leo-engineering-principles`, `leo-feature-ops`, `leo-plan-fixes`, `leo-preflight`, `leo-stored-shape-migration`
+- **3-implement:** `leo-aws-lambda-hono-sst`, `leo-coder-workflow`, `leo-ddd-fcis`, `leo-design-motion`, `leo-frontend-performance`, `leo-new-module`, `leo-react-components`, `leo-react-query-and-forms`, `leo-routing`, `leo-storybook-and-i18n`, `leo-typescript-core`, `leo-zod-schemas`
+- **4-verify:** `leo-conventions-review`, `leo-debugging-and-verification`, `leo-design-review`, `leo-pre-pr`, `leo-testing`
+- **5-ship:** `leo-git-and-release-workflow`, `leo-promote`, `leo-rebase-stacked-pr`, `leo-ship`
+- **6-maintain:** `leo-bootstrap`, `leo-curate-wiki`, `leo-fix-ci`, `leo-hotfix`, `leo-sst-ops`
+- **7-analysis:** `leo-component-library-extraction`, `leo-declutter`, `leo-dev-servers`, `leo-monorepo-and-dependencies`, `leo-test-audit`, `leo-tracking-audit`
+- **8-agent-improvement:** `leo-add-rule`, `leo-agent-working-style`, `leo-check-learnings`, `leo-explore-grit-hook-opportunities`

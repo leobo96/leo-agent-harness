@@ -7,7 +7,7 @@ BIOME="${1:-${BIOME:-}}"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 PASS=0; FAIL=0
-sk() { find "$ROOT/skills" -mindepth 2 -maxdepth 3 -type d -name "$1" | head -1; }
+sk() { find "$ROOT/skills" -mindepth 1 -maxdepth 1 -type d -name "$1" | head -1; }
 LEO_SKILL_FILES=(); while IFS= read -r f; do LEO_SKILL_FILES+=("$f"); done < <(find "$ROOT/skills" -name SKILL.md | sort)
 LEO_SKILL_DIRS=(); for f in "${LEO_SKILL_FILES[@]}"; do LEO_SKILL_DIRS+=("$(dirname "$f")/"); done
 hp() { find "$ROOT/hooks" -name "$1" -type f | head -1; }

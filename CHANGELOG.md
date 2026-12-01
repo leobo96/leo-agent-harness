@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.0: flat skills, split tests and inventory
+Skill folders are flat (`skills/<name>/`, one `./skills/` entry in the manifest); the phase of each skill is listed in `docs/skills.md`. `tests/run.sh` is a runner over `tests/lib.sh` and one file per section in `tests/cases/`. `prereqs/INVENTORY.md` keeps the conventions and summary; each prerequisite's details moved to `prereqs/inventory/<id>.md`. `leo-third-party` left the marketplace and lives in `third-party/` (not an installable plugin here). Evals stay in `plugins/<name>/evals` because `claude plugin eval` reads them from below the plugin.
+
 ## 0.5.1: corpus review fixes
 Fixed the contradictions, duplicated rules, broken pointers and unenforced rules a whole-corpus review found: DDD and forms rules (`find()` returns `null`, explicit nulls in serializers, Row types live in `implementations/`, handlers never compose handlers, module dependencies are legal and asynchronous events are preferred, the submit mapper omits absent fields on an edit), git and testing rules aligned to one owner each, product and repo names removed from generic skills (the test scan now covers more of them), and the Plannix secret and dev-server runbooks merged into one file each that keeps only Plannix values. Consent conflicts settled: umbrella sub-PR coders commit and push with hooks off from their detached worktrees, the back-port after a base merge is automatic while merges to shared branches still ask, a feature branch is pushed without asking (the test-audit rule is scoped to shared branches), and the agent never merges a promotion PR.
 

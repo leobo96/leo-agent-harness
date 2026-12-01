@@ -1,6 +1,6 @@
 # Repo values (`## Orchestrator` keys)
 
-The plugin carries no repo names. A repo states its values as `- **Key:** value` lines under `## Orchestrator` in its CLAUDE.md. The concepts, their keys, examples and policy keys are in the `leo-vocabulary` skill (`plugins/leo/skills/0-core/leo-vocabulary/references/concepts.md`); a skill whose purpose needs an undefined key stops, asks once and saves the answer there. `hooks/leo-lib.sh` reads the keys (`leo_repo_value`, `leo_repo_token`, `leo_repo_list`); an unset optional key leaves hooks inert.
+The plugin carries no repo names. A repo states its values as `- **Key:** value` lines under `## Orchestrator` in its CLAUDE.md. The concepts, their keys, examples and policy keys are in the `leo-vocabulary` skill (`plugins/leo/skills/leo-vocabulary/references/concepts.md`); a skill whose purpose needs an undefined key stops, asks once and saves the answer there. `hooks/leo-lib.sh` reads the keys (`leo_repo_value`, `leo_repo_token`, `leo_repo_list`); an unset optional key leaves hooks inert.
 
 Every key the agents, hooks and skills read is a row in the concept table; a skill that needs a new one adds its row in the same change (`tests/run.sh` fails on a cited key that has no row).
 

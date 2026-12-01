@@ -6,7 +6,7 @@ set -uo pipefail
 root="${CLAUDE_PROJECT_DIR:-$PWD}"
 git -C "$root" rev-parse --git-dir >/dev/null 2>&1 || exit 0
 
-. "$(dirname "$0")/leo-lib.sh"
+. "$(dirname "$0")/../leo-lib.sh"
 base=$(leo_base_branch "$root")
 [ -n "$base" ] || exit 0
 

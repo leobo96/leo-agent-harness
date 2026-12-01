@@ -9,6 +9,7 @@ BIOME="${1:-${BIOME:-}}"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 PASS=0; FAIL=0
+hp() { find "$ROOT/hooks" -name "$1" -type f | head -1; }
 ok()   { PASS=$((PASS+1)); }
 bad()  { FAIL=$((FAIL+1)); echo "FAIL: $1"; }
 check() { if [[ "$2" == "$3" ]]; then ok; else bad "$1 (expected '$3', got '$2')"; fi; }
@@ -61,7 +62,7 @@ check "marketplace source resolves to the leo plugin" "$(cd "$SRC/$(jq -r '.plug
 check "marketplace plannix source resolves to the plannix plugin" "$(cd "$SRC/$(jq -r '.plugins[1].source' "$MKT")" && pwd)" "$PX"
 
 echo "== style hook"
-hook() { echo "{\"tool_input\":{\"file_path\":\"$1\"}}" | bash "$ROOT/hooks/leo-check-ts-core.sh" | jq -r '.hookSpecificOutput.additionalContext // ""'; }
+hook() { echo "{\"tool_input\":{\"file_path\":\"$1\"}}" | bash "$ROOT/hooks/checks/leo-check-ts-core.sh" | jq -r '.hookSpecificOutput.additionalContext // ""'; }
 mkdir -p "$WORK/hook/modules/plan/ui" "$WORK/hook/modules/plan/api" "$WORK/hook/components/ui"
 printf '// previously this mapped values\n// second\n// third\nconst total = rows.map(r => r.n);\nconst o = { value: input ?? undefined };\nconst v = data as unknown as Foo;\nconst d = date.toLocaleDateString();\nconst s = x.scan();\nconsole.warn("x");\n' > "$WORK/hook/bad.ts"
 for needle in "History in a comment" "longer than 2 lines" "'as' cast" "Assigning undefined" "Single-letter" "toLocale" "console.warn"; do
@@ -118,7 +119,7 @@ python3 "$ROOT/hooks/leo-prereqs.py" session | jq -r '.hookSpecificOutput.additi
 python3 "$ROOT/bin/leo-install.py" install glossary-module 2>&1 | grep -q "placeholder" && ok || bad "placeholder paths must be refused"
 
 echo "== git and workflow guards"
-guard() { jq -nc --arg c "$2" '{tool_input:{command:$c}}' | bash "$ROOT/hooks/$1" >/dev/null 2>&1; echo $?; }
+guard() { jq -nc --arg c "$2" '{tool_input:{command:$c}}' | bash "$(hp "$1")" >/dev/null 2>&1; echo $?; }
 check "blocks blanket add -A" "$(guard leo-guard-git-footguns.sh 'git add -A')" "2"
 check "blocks blanket add ." "$(guard leo-guard-git-footguns.sh 'git -C /x add .')" "2"
 check "blocks stash" "$(guard leo-guard-git-footguns.sh 'git stash')" "2"
@@ -127,16 +128,16 @@ check "allows stash list" "$(guard leo-guard-git-footguns.sh 'git stash list')" 
 check "blocks foreground rm -rf on a worktree" "$(guard leo-guard-worktree-rm.sh 'rm -rf /r/.claude/worktrees/x')" "2"
 check "allows background rm -rf on a worktree" "$(guard leo-guard-worktree-rm.sh 'rm -rf /r/.claude/worktrees/x >/dev/null 2>&1 &')" "0"
 check "allows rm -rf elsewhere" "$(guard leo-guard-worktree-rm.sh 'rm -rf /tmp/x')" "0"
-echo '{"tool_input":{"file_path":"/r/pnpm-lock.yaml"}}' | bash "$ROOT/hooks/leo-guard-lockfiles.sh" | grep -q '"ask"' && ok || bad "lockfile edit should ask"
-check "lockfile guard ignores other files" "$(echo '{"tool_input":{"file_path":"/r/a.ts"}}' | bash "$ROOT/hooks/leo-guard-lockfiles.sh")" ""
+echo '{"tool_input":{"file_path":"/r/pnpm-lock.yaml"}}' | bash "$ROOT/hooks/guards/leo-guard-lockfiles.sh" | grep -q '"ask"' && ok || bad "lockfile edit should ask"
+check "lockfile guard ignores other files" "$(echo '{"tool_input":{"file_path":"/r/a.ts"}}' | bash "$ROOT/hooks/guards/leo-guard-lockfiles.sh")" ""
 GREPO="$WORK/grepo"; mkdir -p "$GREPO"; git -C "$GREPO" init -q -b main; git -C "$GREPO" -c user.email=t@t -c user.name=t commit -q --allow-empty -m i
 GSHA="$(git -C "$GREPO" rev-parse --short HEAD)"
-pushed() { jq -nc --arg c "$1" --arg d "$GREPO" --arg o "   ${GSHA}..${GSHA}  x -> x" '{tool_input:{command:$c},cwd:$d,tool_response:{stdout:$o}}' | bash "$ROOT/hooks/leo-report-push-sha.sh"; }
+pushed() { jq -nc --arg c "$1" --arg d "$GREPO" --arg o "   ${GSHA}..${GSHA}  x -> x" '{tool_input:{command:$c},cwd:$d,tool_response:{stdout:$o}}' | bash "$ROOT/hooks/reports/leo-report-push-sha.sh"; }
 pushed "git push origin x" | grep -q "gh run list --commit" && ok || bad "a push should report the CI lookup"
 check "push report ignores other commands" "$(pushed 'git status')" ""
 echo '{"scripts":{}}' > "$GREPO/package.json"
-check "typecheck hook skips repos without a check script" "$(jq -nc --arg c 'git push origin x' '{tool_input:{command:$c}}' | (cd "$GREPO" && bash "$ROOT/hooks/leo-pre-push-typecheck.sh" 2>&1))" ""
-check "typecheck hook ignores non-push commands" "$(echo '{"tool_input":{"command":"ls"}}' | bash "$ROOT/hooks/leo-pre-push-typecheck.sh" 2>&1)" ""
+check "typecheck hook skips repos without a check script" "$(jq -nc --arg c 'git push origin x' '{tool_input:{command:$c}}' | (cd "$GREPO" && bash "$ROOT/hooks/guards/leo-pre-push-typecheck.sh" 2>&1))" ""
+check "typecheck hook ignores non-push commands" "$(echo '{"tool_input":{"command":"ls"}}' | bash "$ROOT/hooks/guards/leo-pre-push-typecheck.sh" 2>&1)" ""
 TCBIN="$WORK/tcbin"; mkdir -p "$TCBIN"
 cat > "$TCBIN/pnpm" <<'EOF'
 #!/usr/bin/env bash
@@ -148,7 +149,7 @@ esac
 EOF
 chmod +x "$TCBIN/pnpm"
 tcrepo() { local r="$WORK/tc-$1"; mkdir -p "$r"; git -C "$r" init -q -b main; git -C "$r" -c user.email=t@t -c user.name=t commit -q --allow-empty -m i; echo '{"scripts":{"check":"x"}}' > "$r/package.json"; echo "$r"; }
-tcpush() { jq -nc --arg c 'git push origin x' '{tool_input:{command:$c}}' | (cd "$2" && PATH="$TCBIN:$PATH" FAKE_PNPM_MODE="$1" bash "$ROOT/hooks/leo-pre-push-typecheck.sh" 2>/dev/null); }
+tcpush() { jq -nc --arg c 'git push origin x' '{tool_input:{command:$c}}' | (cd "$2" && PATH="$TCBIN:$PATH" FAKE_PNPM_MODE="$1" bash "$ROOT/hooks/guards/leo-pre-push-typecheck.sh" 2>/dev/null); }
 check "typecheck hook blocks on a TS error" "$(tcpush ts "$(tcrepo ts)" | jq -r '.decision + "|" + (.reason | contains("error TS2322") | tostring)')" "block|true"
 check "typecheck hook blocks on a non-TS failure and shows the output tail" "$(tcpush crash "$(tcrepo crash)" | jq -r '.decision + "|" + (.reason | contains("ELIFECYCLE") | tostring)')" "block|true"
 check "typecheck hook allows a passing check" "$(tcpush ok "$(tcrepo ok)")" ""
@@ -158,15 +159,15 @@ jq -e '.hooks.PreToolUse and .hooks.Stop' "$ROOT/hooks/hooks.json" >/dev/null &&
 
 echo "== shared hook scripts"
 cmdin() { jq -nc --arg c "$1" '{tool_input:{command:$c}}'; }
-runs() { cmdin "$2" | bash "$ROOT/hooks/$1" 2>/dev/null; }
-rc() { cmdin "$2" | bash "$ROOT/hooks/$1" >/dev/null 2>&1; echo $?; }
-decision() { cmdin "$2" | bash "$ROOT/hooks/$1" 2>/dev/null | jq -r '.hookSpecificOutput.permissionDecision // ""'; }
+runs() { cmdin "$2" | bash "$(hp "$1")" 2>/dev/null; }
+rc() { cmdin "$2" | bash "$(hp "$1")" >/dev/null 2>&1; echo $?; }
+decision() { cmdin "$2" | bash "$(hp "$1")" 2>/dev/null | jq -r '.hookSpecificOutput.permissionDecision // ""'; }
 check "force-push guard blocks a force-push to staging" "$(rc leo-guard-force-push.sh 'git push --force origin staging')" "2"
 check "force-push guard blocks --no-verify" "$(rc leo-guard-force-push.sh 'git push --no-verify origin x')" "2"
 check "force-push guard allows a plain push" "$(rc leo-guard-force-push.sh 'git push origin feat/x')" "0"
 check "force-push guard allows a force-push to a feature branch" "$(rc leo-guard-force-push.sh 'git push --force-with-lease origin feat/x')" "0"
 FPREPO="$(mktemp -d)"; git -C "$FPREPO" init -q -b staging; git -C "$FPREPO" -c user.email=t@t -c user.name=t commit -q --allow-empty -m i
-rcd() { jq -nc --arg c "$2" --arg d "$3" '{tool_input:{command:$c},cwd:$d}' | bash "$ROOT/hooks/$1" >/dev/null 2>&1; echo $?; }
+rcd() { jq -nc --arg c "$2" --arg d "$3" '{tool_input:{command:$c},cwd:$d}' | bash "$(hp "$1")" >/dev/null 2>&1; echo $?; }
 check "force-push guard blocks a refspec-less force-push on staging" "$(rcd leo-guard-force-push.sh 'git push --force' "$FPREPO")" "2"
 check "force-push guard blocks a remote-only force-push on staging" "$(rcd leo-guard-force-push.sh 'git push -f origin' "$FPREPO")" "2"
 check "force-push guard blocks pushing HEAD with a lease from staging" "$(rcd leo-guard-force-push.sh 'git push --force-with-lease origin HEAD' "$FPREPO")" "2"
@@ -182,7 +183,7 @@ check "pr-create guard blocks a non-draft PR" "$(rc leo-guard-pr-create.sh 'gh p
 check "pr-create guard blocks a missing base" "$(rc leo-guard-pr-create.sh 'gh pr create --draft --title x')" "2"
 check "pr-create guard allows a draft PR on staging" "$(rc leo-guard-pr-create.sh 'gh pr create --draft --base staging --title x')" "0"
 PKREPO="$(mktemp -d)"; git -C "$PKREPO" init -q -b main; printf 'Linear: team `DEV`.\n' > "$PKREPO/CLAUDE.md"
-inpk() { (cd "$PKREPO" && cmdin "$1" | bash "$ROOT/hooks/leo-guard-pr-parent-key.sh" 2>/dev/null); }
+inpk() { (cd "$PKREPO" && cmdin "$1" | bash "$ROOT/hooks/guards/leo-guard-pr-parent-key.sh" 2>/dev/null); }
 check "pr-parent-key guard asks on two DEV keys" "$(inpk 'gh pr edit 1 --body "closes DEV-100, DEV-101"' | jq -r '.hookSpecificOutput.permissionDecision // ""')" "ask"
 check "pr-parent-key guard asks on part-of a key" "$(inpk 'gh pr edit 1 --body "part of DEV-100"' | jq -r '.hookSpecificOutput.permissionDecision // ""')" "ask"
 check "pr-parent-key guard allows one key" "$(inpk 'gh pr edit 1 --body "closes DEV-100"')" ""
@@ -217,26 +218,26 @@ cat > "$ORCH/CLAUDE.md" <<'MD'
 - **Copy language:** Italian
 - **Typecheck command:** `make types`
 MD
-linear() { jq -nc --arg s "$2" '{tool_name:"mcp__claude_ai_Linear__save_issue",tool_input:{id:"ABC-1",state:$s}}' | (cd "$ORCH" && bash "$ROOT/hooks/$1" 2>/dev/null); }
+linear() { jq -nc --arg s "$2" '{tool_name:"mcp__claude_ai_Linear__save_issue",tool_input:{id:"ABC-1",state:$s}}' | (cd "$ORCH" && bash "$(hp "$1")" 2>/dev/null); }
 check "tracker guard blocks a human-only status" "$(linear leo-guard-tracker-status.sh 'Shipped'; echo $?)" "2"
 check "tracker guard asks on a state given as an ID" "$(linear leo-guard-tracker-status.sh 0b1b2c3d-0000-4000-8000-000000000000 | jq -r '.hookSpecificOutput.permissionDecision')" "ask"
 check "tracker guard allows In Progress" "$(linear leo-guard-tracker-status.sh 'In Progress')" ""
-check "tracker guard is inert without a Tracker key" "$(jq -nc '{tool_input:{id:"X-1",state:"Done"}}' | (cd "$GREPO" && bash "$ROOT/hooks/leo-guard-tracker-status.sh" 2>&1; echo $?))" "0"
-check "tracker guard ignores another tracker's tool" "$(jq -nc '{tool_name:"mcp__jira__update_issue",tool_input:{id:"X-1",state:"Done"}}' | (cd "$ORCH" && bash "$ROOT/hooks/leo-guard-tracker-status.sh" 2>&1; echo $?))" "0"
+check "tracker guard is inert without a Tracker key" "$(jq -nc '{tool_input:{id:"X-1",state:"Done"}}' | (cd "$GREPO" && bash "$ROOT/hooks/guards/leo-guard-tracker-status.sh" 2>&1; echo $?))" "0"
+check "tracker guard ignores another tracker's tool" "$(jq -nc '{tool_name:"mcp__jira__update_issue",tool_input:{id:"X-1",state:"Done"}}' | (cd "$ORCH" && bash "$ROOT/hooks/guards/leo-guard-tracker-status.sh" 2>&1; echo $?))" "0"
 HREPO="$WORK/hrepo"; mkdir -p "$HREPO/db/migrations"; git -C "$HREPO" init -q -b main
 echo a > "$HREPO/db/migrations/001.sql"; echo a > "$HREPO/tracked.txt"
 git -C "$HREPO" add db/migrations/001.sql tracked.txt; git -C "$HREPO" -c user.email=t@t -c user.name=t commit -qm i
 echo b >> "$HREPO/tracked.txt"
-lockg() { jq -nc --arg f "$1" '{tool_input:{file_path:$f}}' | bash "$ROOT/hooks/leo-guard-lockfiles.sh" | jq -r '.hookSpecificOutput.permissionDecision // ""'; }
+lockg() { jq -nc --arg f "$1" '{tool_input:{file_path:$f}}' | bash "$ROOT/hooks/guards/leo-guard-lockfiles.sh" | jq -r '.hookSpecificOutput.permissionDecision // ""'; }
 check "lockfile guard asks on a tracked migration file" "$(lockg "$HREPO/db/migrations/001.sql")" "ask"
 echo b > "$HREPO/db/migrations/002.sql"
 check "lockfile guard allows a new untracked migration file" "$(lockg "$HREPO/db/migrations/002.sql")" ""
-mp() { cmdin "$1" | (cd "$HREPO" && bash "$ROOT/hooks/leo-check-merge-preconditions.sh") | jq -r '.hookSpecificOutput.additionalContext // ""'; }
+mp() { cmdin "$1" | (cd "$HREPO" && bash "$ROOT/hooks/checks/leo-check-merge-preconditions.sh") | jq -r '.hookSpecificOutput.additionalContext // ""'; }
 mp 'gh pr merge 1 --squash' | grep -q "dirty working tree" && ok || bad "merge preconditions should warn on a dirty tree"
 check "merge preconditions ignore other commands" "$(mp 'ls')" ""
 FAKEBIN="$WORK/fakebin"; mkdir -p "$FAKEBIN"
 printf '#!/usr/bin/env bash\necho "build fail 1m"\nexit 1\n' > "$FAKEBIN/gh"; chmod +x "$FAKEBIN/gh"
-gate_pr() { cmdin "$1" | PATH="$FAKEBIN:$PATH" bash "$ROOT/hooks/leo-merge-ci-gate.sh" | jq -r '.hookSpecificOutput.permissionDecision // ""'; }
+gate_pr() { cmdin "$1" | PATH="$FAKEBIN:$PATH" bash "$ROOT/hooks/guards/leo-merge-ci-gate.sh" | jq -r '.hookSpecificOutput.permissionDecision // ""'; }
 check "merge gate denies a merge with failing checks" "$(gate_pr 'gh pr merge 1 --squash')" "deny"
 check "merge gate honours skip-ci-gate" "$(gate_pr 'gh pr merge 1 --squash # skip-ci-gate')" ""
 check "merge gate ignores other commands" "$(gate_pr 'gh pr view 1')" ""
@@ -251,7 +252,7 @@ check "merge gate stops the selector at a chained command" "$(gate_args 'gh pr m
 printf '#!/usr/bin/env bash\nexit 0\n' > "$FAKEBIN/gh"
 check "merge gate allows a merge with green checks" "$(gate_pr 'gh pr merge 1 --squash')" ""
 printf '#!/usr/bin/env bash\nprintf "bug\\nHOLD\\n"\n' > "$FAKEBIN/gh"
-mp_hold() { cmdin "$1" | (cd "$CREPO0" && PATH="$FAKEBIN:$PATH" bash "$ROOT/hooks/leo-check-merge-preconditions.sh") | jq -r '.hookSpecificOutput.additionalContext // ""'; }
+mp_hold() { cmdin "$1" | (cd "$CREPO0" && PATH="$FAKEBIN:$PATH" bash "$ROOT/hooks/checks/leo-check-merge-preconditions.sh") | jq -r '.hookSpecificOutput.additionalContext // ""'; }
 CREPO0="$WORK/crepo0"; mkdir -p "$CREPO0"; git -C "$CREPO0" init -q -b main; printf 'Linear: team `DEV`.\n' > "$CREPO0/CLAUDE.md"; git -C "$CREPO0" -c user.email=t@t -c user.name=t commit -q --allow-empty -m i
 mp_hold 'gh pr merge --squash 123' | grep -q "PR 123 is labelled HOLD" && ok || bad "merge preconditions should warn on a HOLD-labelled PR"
 mp_hold 'gh pr merge --squash --body "fix 12" 123' | grep -q "PR 123 is labelled HOLD" && ok || bad "HOLD warning should find the PR after a quoted value flag"
@@ -260,11 +261,11 @@ check "merge preconditions stay silent on a PR without HOLD" "$(mp_hold 'gh pr m
 printf '#!/usr/bin/env bash\nif [ "$2" = list ]; then printf "[{\\"number\\":9,\\"files\\":[{\\"path\\":\\"a.ts\\"}]}]"; else printf "{\\"number\\":1,\\"baseRefName\\":\\"staging\\",\\"title\\":\\"x\\",\\"headRefName\\":\\"b\\",\\"files\\":[{\\"path\\":\\"a.ts\\"}]}"; fi\n' > "$FAKEBIN/gh"
 mp_hold 'gh pr merge 1' | grep -q "no DEV key" && ok || bad "merge preconditions should warn when the PR has no DEV key"
 mp_hold 'gh pr merge 1' | grep -q "same files: #9" && ok || bad "merge preconditions should warn on an open PR touching the same files"
-wtc() { echo '{}' | CLAUDE_PROJECT_DIR="$1" bash "$ROOT/hooks/leo-check-worktree-clean.sh" | jq -r '.hookSpecificOutput.additionalContext // ""'; }
+wtc() { echo '{}' | CLAUDE_PROJECT_DIR="$1" bash "$ROOT/hooks/checks/leo-check-worktree-clean.sh" | jq -r '.hookSpecificOutput.additionalContext // ""'; }
 wtc "$HREPO" | grep -q "uncommitted changes" && ok || bad "worktree-clean should report a dirty tree"
 CREPO="$WORK/crepo"; mkdir -p "$CREPO"; git -C "$CREPO" init -q -b main; git -C "$CREPO" -c user.email=t@t -c user.name=t commit -q --allow-empty -m i
 check "worktree-clean is silent on a clean tree" "$(wtc "$CREPO")" ""
-apos() { jq -nc --arg f "$1" --arg s "$2" '{tool_input:{file_path:$f,new_string:$s}}' | (cd "${APOS_DIR:-$ORCH}" && bash "$ROOT/hooks/leo-check-italian-apostrophe.sh") | jq -r '.hookSpecificOutput.additionalContext // ""'; }
+apos() { jq -nc --arg f "$1" --arg s "$2" '{tool_input:{file_path:$f,new_string:$s}}' | (cd "${APOS_DIR:-$ORCH}" && bash "$ROOT/hooks/checks/leo-check-italian-apostrophe.sh") | jq -r '.hookSpecificOutput.additionalContext // ""'; }
 apos "/r/src/x.glossary.ts" "l'anno" | grep -q "Straight apostrophe" && ok || bad "apostrophe check should flag a straight apostrophe in glossary copy"
 check "apostrophe check allows the curly apostrophe" "$(apos "/r/src/x.glossary.ts" "l’anno")" ""
 APOS_DIR="$GREPO" check "apostrophe check is inert without Copy language Italian" "$(APOS_DIR="$GREPO" apos "/r/src/x.glossary.ts" "l'anno")" ""
@@ -273,7 +274,7 @@ for hook in leo-guard-force-push leo-guard-aws-stripe-destructive leo-guard-trac
   grep -q "$hook\." "$ROOT/hooks/hooks.json" && ok || bad "hooks.json should register $hook"
 done
 for hook in leo-guard-pr-create leo-guard-pr-parent-key leo-guard-prod-curl-pkill leo-guard-test-invocation; do
-  [[ -f "$ROOT/hooks/$hook.sh" ]] && ok || bad "hooks/$hook.sh should ship in the plugin"
+  [[ -f "$(hp "$hook.sh")" ]] && ok || bad "$hook.sh should ship in the plugin"
   grep -q "$hook" "$ROOT/hooks/hooks.json" && ok || bad "hooks.json should register $hook"
 done
 jq -e '.hooks.SessionStart' "$ROOT/hooks/hooks.json" >/dev/null && ok || bad "hooks.json should register session hooks"
@@ -410,9 +411,9 @@ check "tracker key from team token" "$(LV leo_tracker_key)" "ABC"
 check "protected branches follow the roles" "$(LV leo_protected_branches)" "main|master|trunk|next|stable"
 check "typecheck command key" "$(LV leo_typecheck_cmd)" "make types"
 check "unset key is empty" "$(LV leo_repo_value 'Error monitoring' || true)" ""
-check "force-push guard blocks the repo's own release branch" "$(cd "$ORCH" && cmdin 'git push --force origin stable' | bash "$ROOT/hooks/leo-guard-force-push.sh" >/dev/null 2>&1; echo $?)" "2"
-check "pr-create guard allows the repo's integration branch" "$(cd "$ORCH" && cmdin 'gh pr create --draft --base next --title x' | bash "$ROOT/hooks/leo-guard-pr-create.sh" >/dev/null 2>&1; echo $?)" "0"
-check "pr-create guard blocks an unknown base" "$(cd "$ORCH" && cmdin 'gh pr create --draft --base feature-z --title x' | bash "$ROOT/hooks/leo-guard-pr-create.sh" >/dev/null 2>&1; echo $?)" "2"
+check "force-push guard blocks the repo's own release branch" "$(cd "$ORCH" && cmdin 'git push --force origin stable' | bash "$ROOT/hooks/guards/leo-guard-force-push.sh" >/dev/null 2>&1; echo $?)" "2"
+check "pr-create guard allows the repo's integration branch" "$(cd "$ORCH" && cmdin 'gh pr create --draft --base next --title x' | bash "$ROOT/hooks/guards/leo-guard-pr-create.sh" >/dev/null 2>&1; echo $?)" "0"
+check "pr-create guard blocks an unknown base" "$(cd "$ORCH" && cmdin 'gh pr create --draft --base feature-z --title x' | bash "$ROOT/hooks/guards/leo-guard-pr-create.sh" >/dev/null 2>&1; echo $?)" "2"
 
 echo "== docs list every skill"
 for skilldir in "$ROOT"/skills/*/ "$PX"/skills/*/; do

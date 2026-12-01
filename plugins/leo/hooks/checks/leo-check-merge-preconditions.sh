@@ -45,7 +45,7 @@ case "$cmd" in
     fi
     info=$(gh pr view $selector --json number,baseRefName,title,headRefName,files 2>/dev/null)
     if printf '%s' "$info" | jq -e .number >/dev/null 2>&1; then
-      lk=$(. "$(dirname "$0")/leo-lib.sh"; leo_linear_key)
+      lk=$(. "$(dirname "$0")/../leo-lib.sh"; leo_linear_key)
       key=$(printf '%s' "$info" | jq -r '[.title,.headRefName]|join(" ")' | grep -Eio "${lk:-NOKEY}-[0-9]+" | head -1)
       [ -n "$lk" ] && [ -z "$key" ] && warnings="${warnings}no ${lk} key in the PR title or branch (ask the user which tracker issue or project it belongs to); "
       num=$(printf '%s' "$info" | jq -r .number)

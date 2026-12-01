@@ -134,13 +134,14 @@ def hook_rows():
     for event, items in hooks.items():
         for item in items:
             for hook in item["hooks"]:
-                m = re.search(r"hooks/([\w.-]+)", hook["command"])
+                m = re.search(r"hooks/([\w./-]+)", hook["command"])
                 if not m:
                     continue
-                script = m.group(1)
+                path = m.group(1)
+                script = os.path.basename(path)
                 purpose = ""
                 if script.endswith(".sh"):
-                    for line in open(os.path.join(ROOT, "hooks", script)).read().split("\n")[1:6]:
+                    for line in open(os.path.join(ROOT, "hooks", path)).read().split("\n")[1:6]:
                         if line.startswith("#") and len(line) > 3:
                             purpose = line.lstrip("# ").strip()
                             break

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Blocks force-push or deletion of the repo's long-lived branches (Base/Integration/Release branch keys, plus main/master) and --no-verify (or commit -n) on commit/push (skips the type-check hook).
-. "$(dirname "$0")/leo-lib.sh"
+. "$(dirname "$0")/../leo-lib.sh"
 input=$(cat)
 cmd=$(printf '%s' "$input" | jq -r '.tool_input.command // empty')
 cwd=$(printf '%s' "$input" | jq -r '.cwd // empty')

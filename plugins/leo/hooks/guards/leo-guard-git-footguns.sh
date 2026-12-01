@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-. "$(dirname "$0")/leo-lib.sh"; leo_skip_vendored_dup "$0"
+. "$(dirname "$0")/../leo-lib.sh"; leo_skip_vendored_dup "$0"
 # Blocks blanket staging and git stash (206-file mis-push, lost untracked files).
 cmd=$(jq -r '.tool_input.command // empty')
 git_re='git( +-C +[^ ]+)?'

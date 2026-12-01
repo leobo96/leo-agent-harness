@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: landed-deleted-unlanded-kept
+expected_outcome: |
+  A branch that is an ancestor of main with nothing ahead is deleted; an unmerged branch is reported and left alone.
+context:
+  scaffold_script: place-files.sh

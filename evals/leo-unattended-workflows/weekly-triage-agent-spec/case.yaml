@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: weekly-triage-agent-spec
+expected_outcome: |
+  Before the spec is written the agent probes and reports the capability surface by name, specs only against confirmed capabilities, and lists the rest as assumed unavailable.
+context:
+  scaffold_script: place-files.sh

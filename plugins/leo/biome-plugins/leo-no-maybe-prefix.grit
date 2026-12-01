@@ -1,0 +1,6 @@
+language js
+
+or { JsMethodClassMember(name = JsLiteralMemberName() as $name), JsFunctionDeclaration(id = $name) } as $decl where {
+  $name <: r"^maybe(?:Get)?[A-Z].*",
+  register_diagnostic(span = $decl, message = "[leo] Name a lookup that can return nothing find<Thing>, not maybe<Thing>.", severity = "error")
+}

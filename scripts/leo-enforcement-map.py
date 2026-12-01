@@ -18,6 +18,8 @@ GRIT = {
     'leo-handler-deps-repositories-only': ('leo-ddd-fcis', 'repositories only'),
     'leo-no-arbitrary-tailwind-size': ('leo-react-components', 'arbitrary'),
     'leo-no-as-cast': ('core', '`as` cast'),
+    'leo-no-maybe-prefix': ('leo-typescript-core', '`find<Thing>`'),
+    'leo-no-destructure-input': ('leo-typescript-core', 'Never destructure'),
     'leo-no-bare-use-require-permission': ('leo-aws-lambda-hono-sst', 'requirePermission'),
     'leo-no-bare-uuid-entity-id': ('leo-ddd-fcis', 'randomUUID'),
     'leo-no-called-with-assertion': ('leo-testing', 'toHaveBeenCalledWith'),

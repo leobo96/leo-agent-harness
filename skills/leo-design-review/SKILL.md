@@ -111,7 +111,7 @@ Write `design-audit-<slug>.md` and `design-baseline.json` (schema in reference/s
 
 ## 9. Feedback capture (feeds the evals)
 
-After the user acts on the report, append one line per finding to `evals/feedback.jsonl` in this skill: `{"date","target","finding_id","rule","lens","severity","outcome"}` with outcome `accepted` (fixed or agreed), `rejected` (with `reason`), or `deferred`. When another review or the user later finds something this review missed, append `{"outcome":"missed", "lens", "rule", "summary"}`. This is how the skill learns; reference/evals.md says how the data is used.
+After the user acts on the report, append one line per finding to `evals/leo-design-review/feedback.jsonl` at the plugin root: `{"date","target","finding_id","rule","lens","severity","outcome"}` with outcome `accepted` (fixed or agreed), `rejected` (with `reason`), or `deferred`. When another review or the user later finds something this review missed, append `{"outcome":"missed", "lens", "rule", "summary"}`. This is how the skill learns; reference/evals.md says how the data is used.
 
 ## 10. Fix loop (only with `--fix` or when the user asks after the report)
 

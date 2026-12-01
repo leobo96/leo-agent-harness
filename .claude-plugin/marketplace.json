@@ -8,7 +8,7 @@
       "name": "leo",
       "source": "./plugins/leo",
       "description": "Leo's TypeScript coding preferences, one skill per technology or topic: always-loaded core, post-edit style checks, and on-demand skills.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "leo-plannix",

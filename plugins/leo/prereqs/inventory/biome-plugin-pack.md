@@ -1,0 +1,11 @@
+## biome-plugin-pack
+- **required-by**: leo-typescript-core, leo-testing: the mechanical TS rules (no casts, no undefined assignment, no single-letter names...).
+- **why**: lint-time enforcement of rules the post-edit hook only greps.
+- **detection**: `grep -lE 'leo-no-as-cast|leo-no-undefined-assignment' biome.json biome.jsonc 2>/dev/null`
+- **kind** lint-config · **mode** AUTO
+- **template**: `$PLUGIN/biome-plugins/` (every `.grit` rule, with fixtures and `test.sh`); installed by `bin/leo-install.py biome-pack`, not by copying a template folder.
+- **Adapt**: `--threshold N` (default 500): rules with more existing hits than N are left unregistered for new-code-only adoption.
+- **Where to place**: `<repo>/biome-plugins/`; registered in a top-level `plugins` array of `biome.json`.
+- **How to implement**: `python3 "$PLUGIN/bin/leo-install.py" biome-pack [--biome <binary>] [--threshold 500]`. Apply any `MANUAL:` line it prints by hand (config with comments, or an existing top-level `plugins`). Scope path-sensitive rules with `overrides[].includes`.
+- **Usage**: `const value = raw as Foo;` fails lint; `["a"] as const` passes. Tier 2 rules are copied but never registered.
+- **Verify**: `echo 'export const x = 1 as number;' > probe.ts && biome lint probe.ts` (inside the repo) reports a plugin diagnostic.

@@ -8,7 +8,7 @@ Product work, done by the main session (no coders). Copy and issue text in `Issu
 ## 0. Inputs, read in parallel
 
 - The PRD page (Artifact `read`): rules (R…), decisions (G…, A…), email texts (T…), edge cases. Only these are fixed facts.
-- The design issue in Linear and its table of surfaces (`get_issue`, `list_comments`).
+- The design issue in the `Tracker` and its table of surfaces (`get_issue`, `list_comments`).
 - The code states the screens must show: the domain deciders of the feature module (for example `decideBuyerEligibility`, `decideRedeemState`) and the existing pages a new screen continues from (for example the `/welcome` buyer home). A variant that ignores an existing page breaks the "no new UX patterns" rule.
 - `Design system doc` and `UI decisions folder`: what is already decided never becomes a variant.
 
@@ -32,7 +32,7 @@ Read `references/capture-vote.md` before working on this topic.
 - Copy the winning board to `Decided-<Surface>`, rewire its links into the decided flow (back links, done steps, the next screen), move a superseded decided board back to its exploration page.
 - Update the row notes (`· decided: X`) and the green sticky; publish; open each new decided board once to check that it renders.
 
-## 5. Keep Linear in step
+## 5. Keep the tracker in step
 
 - After each batch, patch the design issue: a "Voted decisions" table (surface, choice, one-line note) and "Still to vote" / "Still open". Keep the table contiguous: a blank line between rows splits it in two.
 - The design work is closed by two sub-issues (load `leo-create-linear-issue` first):

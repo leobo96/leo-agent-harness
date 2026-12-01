@@ -62,7 +62,7 @@ was. They may not remember the meeting said the opposite.
 
 ## 3. Grilling
 
-Use the `grilling` skill. Ask the whole frontier in one round, numbered, each with a
+Ask the whole frontier in one round, numbered, each with a
 recommendation. Respect dependency order — a question whose answer depends on another
 open question belongs in a later round.
 

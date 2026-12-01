@@ -64,4 +64,4 @@ Read `references/aggregates-entities-serializers.md` before working on this topi
 - **Zod only where something is parsed** (command union, query output). Internal shapes (entity, row, snapshot) are hand-declared types; a `z.infer` type stays in its edge file.
 
 ## Refactoring an existing module
-Read `references/refactor-module.md` before moving a module onto this shape (order, gates, scope per PR; traps in `references/refactor-traps.md`).
+Read `references/refactor-module.md` before moving a module onto this shape (order, gates, scope per PR).

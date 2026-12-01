@@ -77,5 +77,5 @@ Both servers stay up until Leo says stop; kill them (and their child processes) 
 the worktree is removed or the session ends.
 
 ## References
-- `references/failure-signatures.md`: preflight table and every web or SST failure seen, with its fix.
-- `references/local-login.md`: copying env files into a worktree, HTTPS, signing in, and the stale-data traps.
+- `dev-servers-failures.md`: preflight table and every web or SST failure seen, with its fix.
+- `local-login.md`: copying env files into a worktree, HTTPS, signing in, and the stale-data traps.

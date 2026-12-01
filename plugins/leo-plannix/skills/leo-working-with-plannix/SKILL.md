@@ -16,10 +16,8 @@ In a Plannix session the repo's `plannix:orchestrator` leads and these lines adj
 ## Extras (no repo counterpart)
 Read `references/extras.md` before dispatching or merging.
 
-## Overrides of the repo orchestrator (from the resolutions above)
-- CI is advisory and not mine to wait on. Never stop and ask before a push because UI tests have not run. Arm one background watch on the pushed SHA and start the next independent task without asking (never on the branch under CI), without waiting for the yes `ci-wait` asks for.
-- Never run the root Typecheck command myself; coders and I run filtered checks only, the pre-push hook runs the root check on every push.
-- "Safe" agent budget means at most 1 subagent at a time, strictly sequential.
+## Overrides of the repo orchestrator
+CI waiting, the root typecheck, the Safe agent cap and UI PR screenshots are the policy keys in `references/plannix-keys.md` (`CI wait policy`, `Typecheck policy`, `Safe agent cap`, `UI PR screenshot policy`); the resolutions above record why.
 
 - If the pre-push hook fails with hundreds of unrelated Zod type errors, suspect duplicate zod versions in the local pnpm store: run `pnpm store prune && pnpm install` before investigating code.
 
@@ -34,6 +32,8 @@ New conflict: ask once via AskUserQuestion (Repo wins (Recommended), Personal wi
 - `references/feature-work-plannix.md`: values for `leo-feature-strategy` and `leo-feature-ops`.
 - `references/support-data-model.md`, `references/support-deflection-strategy.md`, `references/support-wiki-ids.md`: values for `leo-support-deflection-wiki`.
 - `references/stored-shape-plannix.md`, `references/infra-plannix.md`: values for `leo-stored-shape-migration`, `leo-cfn-export-removal`, `leo-full-wipe-stage`.
+- `references/secret-plannix.md`: error shapes and eager-or-lazy facts for `leo-fix-secret-issue`.
+- `references/refactor-target-shape-plannix.md`, `references/refactor-traps-plannix.md`: the migration notes for the module refactor.
 - `references/comms-plannix.md`, `references/storybook-plannix.md`, `references/dev-servers-plannix.md`, `references/dev-servers-failures.md`, `references/local-login.md`: values for `leo-team-comms`, `leo-storybook-run` and `leo-dev-servers`.
 - `references/secret-bind-and-value-checks.md`, `references/secret-fix-a-and-b.md`: the secret runbook for `leo-fix-secret-issue`.
 - `references/prototype-plannix.md`, `references/refactor-pillars-plannix.md`: values for `leo-prototype-feature` and the module refactor in `leo-ddd-fcis`.

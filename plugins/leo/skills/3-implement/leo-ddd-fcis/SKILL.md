@@ -19,14 +19,14 @@ Read `references/aggregates-entities-serializers.md` before working on this topi
 - **Reads never write; writes never sanitize.** Legacy reshaping is a pure `normalizeOnRead`; write-back is a separate heal task, never an `IRepo` method.
 - **A repo composes its db handle; it never inherits persistence, and never calls an engine.**
 - Detail: `references/repositories.md`.
-- **A module's `implementations/` holds only its own persistence, never an adapter wrapping another module or an external service.** Other modules' and services' facts are read in a composed view (or the wiring layer) and passed in as input, so the module keeps no dependency on them.
+- **A module's `implementations/` holds only its own persistence, never an adapter wrapping another module or an external service.** Other modules' and services' facts are read in a composed view (or the wiring layer) and passed in as input, or read through the other module's public interface (`references/di-and-module-interfaces.md`); prefer an event for anything that needs no answer now.
 
 ## DI and module interfaces
 - **Handlers are classes**: `constructor(private readonly deps: XDeps)`, `execute` (command) or `handle` (query). Never `run(deps, arg)` free functions, never one handler depending on another.
 - **One public interface per module** (`XModule`); consumers narrow with `Pick<XModule, ...>`, one dep key per module. No `*Port` subset types.
 - **A module method is a read of state or a `void` mutation, never both.** Projections joining modules, and any DTO built over one module's state, live in composed views.
 - **No static config, env or user identity in a factory's args**; identity rides on the method (except a partition-key repo's constructor state).
-- **Command and query handlers (application layer) are injected with repositories only** (the data access layer): another module's facts are read-only repositories in `core/repos`, never a service or any other collaborator dep. The current time is not a dep either: it arrives as `now` on the command or query input, set by the route or endpoint. So the application layer depends on one kind of port.
+- **Command and query handlers (application layer) are injected with repositories only** (the data access layer): another module's facts arrive through a read-only repository in `core/repos` or the other module's public interface, never a service or any other collaborator dep. The current time is not a dep either: it arrives as `now` on the command or query input, set by the route or endpoint. So the application layer depends on one kind of port.
 - Detail: `references/di-and-module-interfaces.md`.
 - **Removing an aggregate other modules reference emits a domain event; a listener in the referencing module clears the reference.** The remove handler never calls across modules, and the idempotent listener survives redelivery.
 - **A side effect on another module (email, analytics, a credit grant) is an event effect or a cron step, not a module dependency.** The command publishes a fact (ids only); keep a read port only when its answer decides the synchronous outcome.
@@ -50,7 +50,7 @@ Read `references/aggregates-entities-serializers.md` before working on this topi
 - **Every command handler is load a bundle, then a pure decision, then save and publish.** `execute` reads as those three visible steps: all facts are read up front into one bundle, entity/engine/VO methods decide without I/O, then one save and the publish; no read after a decision, no write before validation.
 - **Every query handler is load a bundle, then a pure projection, then return.** All facts are read up front into one bundle and the shaping, filtering and derivation is a pure function over it (no read after a decision, no I/O or logging in the projection); the same shape as a command minus save and publish.
 - **Lay a handler's `execute` out as paragraphs split by one blank line:** load, guard (early throw), decision, save and publish; the steps then read at a glance. Never extract a destructured local used once; read it from the input where used.
-- **A handler file holds the handler class and its types, never spare functions or constants around it.** Logic the steps need is a method of the entity, engine or value object (a read's projection is an engine, `GiftProgressEngine`-style); only a type may sit beside the class.
+- **A handler file holds the handler class and its types, never spare functions or constants around it.** Logic the steps need is a method of the entity, engine or value object (derivation math is an engine, `GiftProgressEngine`-style; shaping a read is inline, never a `project<X>` method); only a type may sit beside the class.
 - **Never log in the application layer (handlers, flows), above all not once per loop item.** A sweep collects its failures as data and throws one error carrying the ids and error names (no person data); the wiring layer (router, listener, cron entry) logs once.
 
 ## Before wiring or designing (`references/design-evidence.md`)
@@ -61,7 +61,7 @@ Read `references/aggregates-entities-serializers.md` before working on this topi
 - Zod conventions (Base/Read pair, nullable vs optional, command derivation): see the `leo-zod-schemas` skill. Enum and constant naming: `leo-typescript-core`.
 - **A schema chunk shared by 2+ queries lives in `core/queries/_shared/<entity>.schema.ts`**, named for the entity, never imported sideways from a sibling query's file.
 - **POST body schema is `*.body.schema.ts`; response is `*.schema.ts`**; `.command.` is reserved for mutations.
-- **Zod only where something is parsed** (command union, query output). Internal shapes (entity, row, snapshot) are hand-declared types; a `z.infer` type stays in its edge file.
+- **Zod only where something is parsed** (command union, query output). In prototype backends the internal shapes (entity, row, snapshot) are hand-declared types and a `z.infer` type stays in its edge file; entity schemas otherwise follow `leo-zod-schemas`.
 
 ## Refactoring an existing module
 Read `references/refactor-module.md` (order, gates, scope per PR) and `references/refactor-target-shape.md` (surface, repo primitives, entity, `Money`, handlers) before moving a module onto this shape.

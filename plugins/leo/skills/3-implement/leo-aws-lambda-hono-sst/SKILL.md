@@ -13,7 +13,7 @@ Details in `references/`; read the one matching the file you touch.
 - **No try/catch around repo calls.** Optional reads use `find()` (returns `null` on a miss); the wrapper reports errors.
 - **Static error messages, data in the context object**: `throw new InternalError("Order not found", { orderId })`.
 - **Log through an injected `Logger` port**, never `console.warn` or the vendor SDK in domain/route code. Only two files import the error-reporting SDK: the logger adapter and the runtime init/wrapper. Scripts, CLIs and seed tools (`scripts/` and similar) are exempt: console output is their interface, so scope them out of the console rule in the lint config instead of suppressing line by line. Debug and trace chatter is deleted, not logged: an error-monitoring-backed (e.g. Sentry) `Logger` turns every call into an event, so inject a logger only for anomalies (warnings and errors) worth an alert.
-- **`level` = should a human look?** `warning` is a genuine anomaly; a legitimate outcome is `info`.
+- **`level` = should a human look?** `warning` is a genuine anomaly; a legitimate outcome logs nothing.
 - **No per-iteration logs. One aggregate log per loop**, after it, with `extra: { failures }`. Only exemption: a loop over a fixed source-declared array.
 
 ## SST, config, env (`references/sst-stacks-and-env.md`)

@@ -35,4 +35,4 @@ Three tiers. Pick the closest match; never split one domain's copy across tiers.
 
 ## shadcn primitives
 - **Never modify the vendored primitive.** Neutralize conflicting classes in your own wrapper.
-- **tw-merge overrides need the same breakpoint**: override `sm:max-w-lg` with `sm:max-w-none`, not an unprefixed or different-breakpoint class.
+- **tw-merge overrides need the same breakpoint** (`leo-react-components` → `references/design-tokens-and-layout.md`).

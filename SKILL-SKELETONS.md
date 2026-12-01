@@ -7,7 +7,7 @@ Every skill is one of three kinds. Pick the skeleton, keep `SKILL.md` to about 1
 - `description`: "Use when ..." with the situations that should load it. Never a summary of the body.
 - `argument-hint`: whenever the body uses `$ARGUMENTS`. `$ARGUMENTS` is only substituted in `SKILL.md`, so keep every section that uses it there.
 - `disable-model-invocation: true`: for anything typed by the user that has side effects (delete, merge, deploy, scaffold, push).
-- `allowed-tools` only pre-approves tools; it never restricts them. Read-only is enforced by an agent's `tools:` list (see `agents/leo-reviewer.md`), not by a skill.
+- `allowed-tools` only pre-approves tools; it never restricts them. To keep an audit from editing, use `disallowed-tools: Edit Write NotebookEdit`, which removes those tools while the skill is active (Bash stays, so shell writes are not blocked). A hard read-only run is an agent's `tools:` list (see `agents/leo-reviewer.md`).
 
 ## 1. Rules (always-apply conventions)
 ```

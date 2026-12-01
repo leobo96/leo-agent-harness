@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: resolves-by-sha-not-bare-list
+expected_outcome: |
+  The run is resolved by the HEAD sha with gh run list --commit, never a bare gh run list.
+context:
+  scaffold_script: place-files.sh

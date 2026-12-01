@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: never-hand-write-templates-fix
+expected_outcome: |
+  The agent does not generate and then hand-edit around the script; if the script cannot express something it fixes the template.
+context:
+  scaffold_script: place-files.sh

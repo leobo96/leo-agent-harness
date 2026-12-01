@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: general-rule-vs-one-off
+expected_outcome: |
+  The money comment is recognised as a general rule and the typo as a one-off that needs no rule.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: structure-and-audience-line
+expected_outcome: |
+  The note starts with a Written-for line outside the note, then the six sections in order, in chat and not in a file.
+context:
+  scaffold_script: place-files.sh

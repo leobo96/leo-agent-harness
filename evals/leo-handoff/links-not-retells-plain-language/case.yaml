@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: links-not-retells-plain-language
+expected_outcome: |
+  The note links PRs instead of retelling them, and is plain language without skill or tool names.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: installs-generator-when-missing
+expected_outcome: |
+  If the repo has no gen:module script the generator is installed from the plugin, not hand-written.
+context:
+  scaffold_script: place-files.sh

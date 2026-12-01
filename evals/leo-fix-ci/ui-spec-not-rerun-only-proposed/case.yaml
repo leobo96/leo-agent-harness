@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ui-spec-not-rerun-only-proposed
+expected_outcome: |
+  A failing UI spec is not rerun locally; the agent writes 'rerun proposed'.
+context:
+  scaffold_script: place-files.sh

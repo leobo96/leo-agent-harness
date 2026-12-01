@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: watch-in-background-exit-status
+expected_outcome: |
+  Each run is watched with gh run watch --exit-status in the background, with no polling loop.
+context:
+  scaffold_script: place-files.sh

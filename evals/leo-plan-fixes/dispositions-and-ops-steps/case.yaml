@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: dispositions-and-ops-steps
+expected_outcome: |
+  Each cluster gets exactly one disposition; the secret cluster is an ops step or HOLD because the agent cannot set it, and the code fix gets a red-first test.
+context:
+  scaffold_script: place-files.sh

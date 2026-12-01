@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: red-first-test-per-fix
+expected_outcome: |
+  Every fix in the plan has a red-first test or a stated reason it has none.
+context:
+  scaffold_script: place-files.sh

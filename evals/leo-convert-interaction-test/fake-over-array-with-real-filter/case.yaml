@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fake-over-array-with-real-filter
+expected_outcome: |
+  When nothing observable is returned, the conversion uses an in-memory fake implementing the interface over an array with real filter logic, not another vi.fn.
+context:
+  scaffold_script: place-files.sh

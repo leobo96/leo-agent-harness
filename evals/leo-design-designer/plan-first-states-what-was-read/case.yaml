@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: plan-first-states-what-was-read
+expected_outcome: |
+  The agent plans before drawing, states which DESIGN.md sections it read, and waits for the go.
+context:
+  scaffold_script: place-files.sh

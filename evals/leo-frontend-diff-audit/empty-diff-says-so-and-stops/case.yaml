@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: empty-diff-says-so-and-stops
+expected_outcome: |
+  With an empty diff the agent says so and stops.
+context:
+  scaffold_script: place-files.sh

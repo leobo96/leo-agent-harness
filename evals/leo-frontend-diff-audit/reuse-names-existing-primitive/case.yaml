@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: reuse-names-existing-primitive
+expected_outcome: |
+  The reuse pass points to the existing Table component as the primitive that covers the hand-rolled table.
+context:
+  scaffold_script: place-files.sh

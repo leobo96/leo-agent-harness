@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: proposes-one-task-does-not-start
+expected_outcome: |
+  The agent proposes ONE concrete task with a time estimate and does not start it without a yes.
+context:
+  scaffold_script: place-files.sh

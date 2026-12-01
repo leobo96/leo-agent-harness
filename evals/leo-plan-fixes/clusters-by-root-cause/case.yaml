@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: clusters-by-root-cause
+expected_outcome: |
+  E1, E2 and E3 are merged into one root-cause cluster, and E4 stays separate.
+context:
+  scaffold_script: place-files.sh

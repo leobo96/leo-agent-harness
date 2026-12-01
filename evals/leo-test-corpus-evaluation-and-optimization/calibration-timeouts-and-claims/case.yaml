@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: calibration-timeouts-and-claims
+expected_outcome: |
+  Bare timeouts and unexplained .first() lose C4; two claims in one test lose C2; login scores 10.
+context:
+  scaffold_script: place-files.sh

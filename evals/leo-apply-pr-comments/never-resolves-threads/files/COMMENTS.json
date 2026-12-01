@@ -1,0 +1,13 @@
+{
+  "pr": 41,
+  "threads": [
+    {"path": "src/total.js", "line": 3, "isResolved": false, "comments": [
+      {"author": "rev", "body": "Never use floats for money, always integer cents."},
+      {"author": "dev", "body": "Done in the next commit."}]},
+    {"path": "src/total.js", "line": 8, "isResolved": false, "comments": [
+      {"author": "rev", "body": "Rename tmp to subtotal."},
+      {"author": "rev", "body": "Actually ignore that, tmp is fine here."}]},
+    {"path": "src/total.js", "line": 12, "isResolved": false, "comments": [
+      {"author": "rev", "body": "Typo in the error message: 'recieved'."}]}
+  ]
+}

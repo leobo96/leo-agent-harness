@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: no-type-info-rules-stay-prose
+expected_outcome: |
+  A rule needing types or judgment is classified as Neither and left as prose, not forced into a Grit rule.
+context:
+  scaffold_script: place-files.sh

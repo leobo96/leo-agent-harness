@@ -13,13 +13,13 @@ Sources, merged and rewritten: impeccable `critique` (Nielsen heuristics, cognit
 
 | Mode | Use for | Read | Score |
 |---|---|---|---|
-| Generic (default) | any page, URL or diff | this file | `reference/scoring.md` |
+| Generic (default) | any page, URL or diff | this file | `references/scoring.md` |
 | Canvas | still screens on a design canvas, prototype or Figma flow | `references/canvas-mode.md` | `references/scoring-canvas.md` |
 | Built UI | the implemented page with real data, against the canvas | `references/built-ui-mode.md` | `references/scoring-built-ui.md` |
 
 Canvas and built-UI modes apply the rule corpus (`references/corpus/corpus.md`, rules in `references/corpus/rules/`: `TYPE.md`, `COLOR.md`, `SPACING.md`, `HIERARCHY.md`, `STATES.md`) and fix their own score and baseline file (`"reviewer": "canvas"` or `"ui"`). Scores are not comparable across modes. Built UI replaces the UI checks of `leo-reviewer`; keep running `leo-reviewer` for backend and non-UI diffs.
 
-Method references: `reference/checklist.md` (rendered audit) and `reference/craft-audit.md` (craft pass).
+Method references: `references/checklist.md` (rendered audit) and `references/craft-audit.md` (craft pass).
 
 ## 1. Independence first
 
@@ -35,7 +35,7 @@ This section moved to `references/setup.md`. Read it before working on this topi
 
 ## 3. Severity, one scale for every lens
 
-- **P0 Blocking** — prevents a task or fails the floor (reference/scoring.md lists the floor checks). Any P0 makes the verdict Blocked.
+- **P0 Blocking** — prevents a task or fails the floor (references/scoring.md lists the floor checks). Any P0 makes the verdict Blocked.
 - **P1 Major** — significant difficulty, confusion or broken trust; a user would contact support.
 - **P2 Minor** — real friction, a workaround exists.
 - **P3 Polish** — no real user impact; noted, never graded.
@@ -47,19 +47,19 @@ This section moved to `references/rendered-lens.md`. Read it before working on t
 
 ## 5. Usability lens (heuristics, load, people)
 
-Score Nielsen's 10 heuristics 0–4 using the guide in reference/usability.md. A 4 is genuinely excellent; most real interfaces total 20–32/40. Mark a heuristic n/a only when it cannot apply (prototype or surface rule), and renormalize.
+Score Nielsen's 10 heuristics 0–4 using the guide in references/usability.md. A 4 is genuinely excellent; most real interfaces total 20–32/40. Mark a heuristic n/a only when it cannot apply (prototype or surface rule), and renormalize.
 
-Then: the cognitive-load checklist (8 items; 0–1 fails low, 2–3 moderate, 4+ high), any decision point with more than 4 visible options, the emotional journey (peak, end, valleys, reassurance at high-stakes moments such as paying, refunding, trusting a stranger's email), and 2–3 personas walked through the primary task with specific red flags (selection table in reference/usability.md).
+Then: the cognitive-load checklist (8 items; 0–1 fails low, 2–3 moderate, 4+ high), any decision point with more than 4 visible options, the emotional journey (peak, end, valleys, reassurance at high-stakes moments such as paying, refunding, trusting a stranger's email), and 2–3 personas walked through the primary task with specific red flags (selection table in references/usability.md).
 
 ## 6. Code lens (is it built right)
 
-Read every file of the target. Judge in this order — it is the triage order: interaction correctness (mouse, keyboard, touch; Enter/Escape; focus moves into overlays and back), accessibility floor, layout stability, motion, spacing and hierarchy, type, surfaces, component API (only for shared components), performance, final polish. Flag the escalation triggers in reference/code-review.md on sight. When a fix needs a precise value, cite the emil skill that owns it (`emil-touch-and-accessibility`, `emil-color`, `emil-animations`, `emil-forms-and-inputs`, …) instead of inventing one.
+Read every file of the target. Judge in this order — it is the triage order: interaction correctness (mouse, keyboard, touch; Enter/Escape; focus moves into overlays and back), accessibility floor, layout stability, motion, spacing and hierarchy, type, surfaces, component API (only for shared components), performance, final polish. Flag the escalation triggers in references/code-review.md on sight. When a fix needs a precise value, cite the emil skill that owns it (`emil-touch-and-accessibility`, `emil-color`, `emil-animations`, `emil-forms-and-inputs`, …) instead of inventing one.
 
 State findings in implementation terms (selector, property, value, line). For a prototype, note prototype mechanics (placeholder payment steps, `href="#"` on out-of-scope links, runtime files) without flagging them, and turn behaviour the prototype can't express (focus traps, Escape on a sheet the canvas can't script) into acceptance criteria for the build, graded P2.
 
 ## 7. Scoring
 
-Compute exactly as reference/scoring.md says. In short:
+Compute exactly as references/scoring.md says. In short:
 - **Usability U** = Nielsen total / applicable max, as %.
 - **Craft C** = weighted 10 categories, each graded A–F (P0/P1 drop a letter, P2 half), as %.
 - **Design score** = round(0.5·U + 0.5·C), **capped at 59 when any P0 exists**.
@@ -70,7 +70,7 @@ Show the arithmetic in the report so a reader can audit it. Never round a score 
 
 ## 8. Report
 
-Write `design-audit-<slug>.md` and `design-baseline.json` (schema in reference/scoring.md) in the report directory, then give the user, in chat, in this order:
+Write `design-audit-<slug>.md` and `design-baseline.json` (schema in references/scoring.md) in the report directory, then give the user, in chat, in this order:
 1. **Header:** lenses run, driver, independent or not, what was not rendered or not reachable.
 2. **Verdict and score:** verdict, design score /100 with U and C, AI slop grade, one-line reason.
 3. **Floor:** each floor check pass/fail.
@@ -83,7 +83,7 @@ Write `design-audit-<slug>.md` and `design-baseline.json` (schema in reference/s
 
 ## 9. Feedback capture (feeds the evals)
 
-After the user acts on the report, append one line per finding to `evals/leo-design-review/feedback.jsonl` at the plugin root: `{"date","target","finding_id","rule","lens","severity","outcome"}` with outcome `accepted` (fixed or agreed), `rejected` (with `reason`), or `deferred`. When another review or the user later finds something this review missed, append `{"outcome":"missed", "lens", "rule", "summary"}`. This is how the skill learns; reference/evals.md says how the data is used.
+After the user acts on the report, append one line per finding to `evals/leo-design-review/feedback.jsonl` at the plugin root: `{"date","target","finding_id","rule","lens","severity","outcome"}` with outcome `accepted` (fixed or agreed), `rejected` (with `reason`), or `deferred`. When another review or the user later finds something this review missed, append `{"outcome":"missed", "lens", "rule", "summary"}`. This is how the skill learns; references/evals.md says how the data is used.
 
 ## 10. Fix loop (only with `--fix` or when the user asks after the report)
 

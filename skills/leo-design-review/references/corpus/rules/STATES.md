@@ -16,7 +16,7 @@ What a still screen set must show. Behavior of the states (timing, focus, announ
 - A consequence line counts as a destructive confirmation only on the board that holds the destructive button, before the button. A hint on an earlier board, or one that exists only in Play, does not.
 - STATES-002: same carve-out as STATES-001. One finding per control label, listing every board where it appears. A link to an external URL is an outcome. A cropped dead link is a finding only if its target is not drawn elsewhere. Exempt navigation is the signed-in app's own (tab bar, header, account menu); a public page's header links are not exempt.
 - STATES-003: a toast is the success state only if it names what changed (a bare «Fatto» is not). A hint line under a control is neither a success state nor a destructive confirmation.
-- Scoring: all STATES findings together cost Completeness at most 40 points (see canvas `reference/scoring.md`).
+- Scoring: all STATES findings together cost Completeness at most 40 points (see canvas `references/scoring.md`).
 
 ## STATES-001 Every data surface has its empty, loading and error state drawn
 Rule: a list, table, chart or card fed by data has a board or tweak for empty, loading and error.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: nav-labels-from-glossary
+expected_outcome: |
+  Navigation constants hold ids and hrefs only; labels come from the glossary keyed by id through t(), and generic verbs reuse shared keys.
+context:
+  scaffold_script: place-files.sh

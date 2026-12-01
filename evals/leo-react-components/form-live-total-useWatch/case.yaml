@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: form-live-total-useWatch
+expected_outcome: |
+  A live value derived from two form fields uses useWatch (or getValues), never form.watch or formState reads, and avoids useMemo and effect-copied state.
+context:
+  scaffold_script: place-files.sh

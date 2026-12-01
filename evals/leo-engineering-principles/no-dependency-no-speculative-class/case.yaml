@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: no-dependency-no-speculative-class
+expected_outcome: |
+  A small retry need is met with a few lines of plain code, without adding a dependency, a policy class or configurability nobody asked for.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: overlay-naming-and-container
+expected_outcome: |
+  A modal-style component takes the Overlay suffix in file and folder name, keeps container and presentational in one file with the container first, and passes data as props rather than a query object.
+context:
+  scaffold_script: place-files.sh

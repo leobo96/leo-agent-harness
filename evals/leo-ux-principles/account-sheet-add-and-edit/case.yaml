@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: account-sheet-add-and-edit
+expected_outcome: |
+  One symmetric add/edit sheet discriminated by data?, immutable fields shown read-only in edit, destructive Remove with a confirm, and a submit button that is not gated on validity.
+context:
+  scaffold_script: place-files.sh

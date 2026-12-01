@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: new-required-field-ships-optional
+expected_outcome: |
+  A new semantically required field on a live command ships .optional() for one deploy and is defaulted when the entity is built; the read schema stays required.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: hydrate-mapper-omits-absent
+expected_outcome: |
+  The hydrate mapper leaves absent fields absent with a conditional spread, never key: x ?? undefined, and the submit mapper passes snake_case fields through.
+context:
+  scaffold_script: place-files.sh

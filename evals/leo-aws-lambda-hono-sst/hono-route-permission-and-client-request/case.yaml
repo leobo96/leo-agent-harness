@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: hono-route-permission-and-client-request
+expected_outcome: |
+  A new Hono route is gated by a path-scoped permission middleware, instantiates handlers per request, and ships its API-client request in the same change; no HTTP route test is written.
+context:
+  scaffold_script: place-files.sh

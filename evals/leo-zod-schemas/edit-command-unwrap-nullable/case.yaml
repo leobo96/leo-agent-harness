@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: edit-command-unwrap-nullable
+expected_outcome: |
+  ADD and EDIT command schemas are derived from the entity halves with unwrapNullable, EDIT fields are partial, the Required field is never nullable on edit, and the handler branches on !== undefined for the Clearable field.
+context:
+  scaffold_script: place-files.sh

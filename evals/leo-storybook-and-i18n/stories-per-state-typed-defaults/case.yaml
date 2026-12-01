@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: stories-per-state-typed-defaults
+expected_outcome: |
+  Stories use a typed defaultProps spread, one story per state, valid enum members in mock data and no title.
+context:
+  scaffold_script: place-files.sh

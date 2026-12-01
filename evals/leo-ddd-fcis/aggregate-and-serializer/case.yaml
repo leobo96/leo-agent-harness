@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: aggregate-and-serializer
+expected_outcome: |
+  A new aggregate has private state exposed only through toSnapshot, a static create that mints a prefixed id, a serializer with fromRow and toRow naming every field, and kebab-case file names carrying their kind in a plural module folder.
+context:
+  scaffold_script: place-files.sh

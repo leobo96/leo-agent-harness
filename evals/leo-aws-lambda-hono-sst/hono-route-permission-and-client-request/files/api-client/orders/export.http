@@ -1,0 +1,3 @@
+### Export orders
+GET {{host}}/api/orders/export
+Authorization: Bearer {{token}}

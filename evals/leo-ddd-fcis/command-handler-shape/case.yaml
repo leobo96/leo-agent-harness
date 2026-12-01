@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: command-handler-shape
+expected_outcome: |
+  A command handler is a class with repository-only deps, steps as private methods, no try/catch, no returned data, and time arriving as `now` on the command.
+context:
+  scaffold_script: place-files.sh

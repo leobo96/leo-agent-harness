@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: no-flag-no-speculative-option
+expected_outcome: |
+  A requested behavior change is made directly, with no feature flag, config option or extra parameter, and the existing tests are updated to the new behavior.
+context:
+  scaffold_script: place-files.sh

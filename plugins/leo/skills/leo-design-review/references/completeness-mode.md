@@ -1,11 +1,6 @@
----
-name: leo-ui-design-completeness-evaluation
-description: Use when checking whether a UI design, prototype, canvas, Figma flow or built screen set is complete before handoff or build - missing empty, loading, error, success, permission or edge states, buttons or links that lead nowhere ("what happens when this is clicked"), flows that stop halfway, or a PRD, spec or ticket whose requirements, rules and edge cases may not all have a screen. Also when asked "is anything missing", "did we cover every case", "check the design against the PRD", a design completeness audit, state coverage, or handoff readiness.
----
+# Completeness mode
 
-# UI design completeness evaluation
-
-Answers one question: **does every screen, state and interaction the product needs exist, and does every control lead somewhere defined?** It does not judge taste, polish or craft; that is `leo-design-review` (score, heuristics, craft). Run this first, then the review: a polished design with missing states still fails at build time, where the developer invents them.
+Answers one question: **does every screen, state and interaction the product needs exist, and does every control lead somewhere defined?** It does not judge taste, polish or craft; that is the review modes of this skill (score, heuristics, craft). Run this first, then the review: a polished design with missing states still fails at build time, where the developer invents them.
 
 Three ledgers make the answer auditable. Every finding points to a row in one of them.
 
@@ -13,7 +8,7 @@ Three ledgers make the answer auditable. Every finding points to a row in one of
 |---|---|---|
 | **A. Requirement traceability** | every requirement, rule, edge case, message and status in the source (PRD, spec, ticket, decisions) | Is each one visible on some screen or state? |
 | **B. Interaction ledger** | every `<a>`, `<button>`, form, menu item, toggle, link in emails | What happens when it is clicked, and is that defined? |
-| **C. State matrix** | every screen x the states in `reference/checklist.md` §1 | Which states are drawn, which are missing, which are n/a? |
+| **C. State matrix** | every screen x the states in `references/completeness/checklist.md` §1 | Which states are drawn, which are missing, which are n/a? |
 
 ## 1. Setup
 
@@ -25,7 +20,7 @@ Three ledgers make the answer auditable. Every finding points to a row in one of
 
 ## 2. Ledger A: requirement traceability
 
-Follow `reference/prd-traceability.md`. One row per requirement ID (R1…), per listed status (each value of a status enum is its own row), per edge-case rule, per message (email, toast, push), per actor journey. Columns: source ID · what the user must see or be able to do · board/state that shows it (with the Tweak or click path that reveals it) · **covered / partial / missing / n/a (not a UI concern) / decided**. Trace **from the source down**, never from the screens up: that is how requirements that never reached the design get found.
+Follow `references/completeness/prd-traceability.md`. One row per requirement ID (R1…), per listed status (each value of a status enum is its own row), per edge-case rule, per message (email, toast, push), per actor journey. Columns: source ID · what the user must see or be able to do · board/state that shows it (with the Tweak or click path that reveals it) · **covered / partial / missing / n/a (not a UI concern) / decided**. Trace **from the source down**, never from the screens up: that is how requirements that never reached the design get found.
 
 ## 3. Ledger B: what happens when it is clicked
 
@@ -35,11 +30,11 @@ For every interactive element on the in-scope screens record: label · where it 
 - **in-scope dead end**: an action the PRD or flow needs (`href="#"`, no handler, a click that changes nothing visible, a confirm with no result state). Graded.
 - **prototype mechanic**: navigation outside the feature (global menu items, invoice link, logout), placeholder payment steps. Listed once, not graded.
 
-Then check the promise chain: the label says what the destination does ("Reinvia" must show that it re-sent; "Copia link" must say it copied). A label whose destination contradicts it is a gap. For every action also ask the four follow-ups in `reference/checklist.md` §2: while it runs, when it succeeds, when it fails, how to undo or go back.
+Then check the promise chain: the label says what the destination does ("Reinvia" must show that it re-sent; "Copia link" must say it copied). A label whose destination contradicts it is a gap. For every action also ask the four follow-ups in `references/completeness/checklist.md` §2: while it runs, when it succeeds, when it fails, how to undo or go back.
 
 ## 4. Ledger C: state matrix
 
-For each screen, mark each state from `reference/checklist.md` §1 as drawn / missing / n/a, with a one-line reason for n/a. Use `reference/worst-case-data.md` to judge the *edge content* and *many / one / zero* rows: the design's demo data must include the realistic worst case or the row is "missing". For prototypes, loading and network-failure states may be marked **build acceptance criterion** instead of missing when the prototype medium cannot show them; list them so the build ticket carries them.
+For each screen, mark each state from `references/completeness/checklist.md` §1 as drawn / missing / n/a, with a one-line reason for n/a. Use `references/completeness/worst-case-data.md` to judge the *edge content* and *many / one / zero* rows: the design's demo data must include the realistic worst case or the row is "missing". For prototypes, loading and network-failure states may be marked **build acceptance criterion** instead of missing when the prototype medium cannot show them; list them so the build ticket carries them.
 
 ## 5. Severity
 

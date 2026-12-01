@@ -1,6 +1,6 @@
 ---
 name: leo-design-review
-description: Use when asked for a design review, design critique, UI review, design QA, a score for a screen, flow, canvas or prototype, "is this ready", "does this look right", or a second opinion on UI - independent review in one method (rendered audit, usability heuristics, code craft) with one score out of 100, a verdict, P0-P3 findings and an eval loop, in generic, canvas (still screens) or built-UI mode. Also holds the shared design rule corpus (rule IDs, precedence, conflicts) that the designer reads. Merges impeccable critique, gstack design-review and emil-ui-review.
+description: Use when asked for a design review, design critique, UI review, design QA, a score for a screen, flow, canvas or prototype, "is this ready", "does this look right", or a second opinion on UI - independent review in one method (rendered audit, usability heuristics, code craft) with one score out of 100, a verdict, P0-P3 findings and an eval loop, in generic, canvas (still screens) or built-UI mode. Also use when designing screens, flows or a feature on a design canvas before anything is drawn (designer mode: plan phase, reference pass, conflicts, drawing rules; never self-scores), and when checking a UI design, prototype, canvas or built screen set is complete before handoff or build (completeness mode: missing empty, loading, error, success, permission or edge states, dead-end buttons, flows that stop halfway, PRD requirements without a screen; "is anything missing", "did we cover every case", state coverage, handoff readiness). Holds the shared design rule corpus (rule IDs, precedence, conflicts). Merges impeccable critique, gstack design-review and emil-ui-review.
 ---
 
 # Design review
@@ -16,12 +16,16 @@ Sources, merged and rewritten: impeccable `critique` (Nielsen heuristics, cognit
 | Generic (default) | any page, URL or diff | this file | `references/scoring.md` |
 | Canvas | still screens on a design canvas, prototype or Figma flow | `references/canvas-mode.md` | `references/scoring-canvas.md` |
 | Built UI | the implemented page with real data, against the canvas | `references/built-ui-mode.md` | `references/scoring-built-ui.md` |
+| Completeness | is every screen, state, click target and PRD requirement present (no taste, no score); run before the review | `references/completeness-mode.md` | three ledgers, no score |
+| Designer | designing canvas screens: plan, reference pass, conflicts, drawing | `references/designer-mode.md` | never scores; an independent review does |
 
 Canvas and built-UI modes apply the rule corpus (`references/corpus/corpus.md`, rules in `references/corpus/rules/`: `TYPE.md`, `COLOR.md`, `SPACING.md`, `HIERARCHY.md`, `STATES.md`) and fix their own score and baseline file (`"reviewer": "canvas"` or `"ui"`). Scores are not comparable across modes. Built UI replaces the UI checks of `leo-reviewer`; keep running `leo-reviewer` for backend and non-UI diffs.
 
 Method references: `references/checklist.md` (rendered audit) and `references/craft-audit.md` (craft pass).
 
 ## 1. Independence first
+
+Designer mode never scores its own work: hand the result to a fresh review (below) in canvas mode.
 
 The review is only worth something if it is not anchored on the work. When this session built, fixed or already scored the target, run the whole review in ONE fresh subagent (general-purpose, strongest model) that has seen none of it. Brief it with: the target, the adversarial stance (section 1b), this skill's path, the depth, recorded decisions, and where to write the report. Never pass your own findings or scores. Relay its report; add at most a short "where I disagree" note with evidence.
 

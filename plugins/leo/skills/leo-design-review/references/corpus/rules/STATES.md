@@ -24,7 +24,7 @@ Why: these are the states users meet first and most often.
 Check: C. For each data surface, find the three states on the canvas.
 Severity: P1. An error that blocks the primary task with no way out is the floor's task-completion P0, listed there and not scored twice.
 Fix: add the missing state with copy and a next step.
-Source: leo-ui-design-completeness-evaluation.
+Source: leo-design-review completeness mode.
 
 ## STATES-002 Every control leads somewhere drawn
 Rule: every button, link and menu item has a target screen or an outcome on the canvas, or a visible «Prototipo» note. The app's existing navigation (tab bar, header, account menu) is exempt.
@@ -32,7 +32,7 @@ Why: a control that leads nowhere is a broken promise.
 Check: C. Click-path walk: each control resolves to a board or a stated outcome.
 Severity: P1.
 Fix: draw the target or mark the control out of scope in a note.
-Source: leo-ui-design-completeness-evaluation.
+Source: leo-design-review completeness mode.
 
 ## STATES-003 Success and destructive confirmation are drawn
 Rule: a completed action shows its success state, and a destructive action shows its confirmation with the consequence stated.
@@ -48,7 +48,7 @@ Why: an unmapped rule is built from guesswork.
 Check: C. Requirement-to-board table, no empty cell. No PRD: n/a, and the review header says so.
 Severity: P1.
 Fix: add the board or record the decision not to.
-Source: leo-ui-design-completeness-evaluation.
+Source: leo-design-review completeness mode.
 
 ## STATES-005 Permission and edge states
 Rule: where roles, limits, expiry or offline change what a user sees, each variant is drawn.
@@ -56,4 +56,4 @@ Why: edge states carry the support tickets.
 Check: C. List the variants in the PRD; find each. No PRD: n/a, and the review header says so.
 Severity: P1.
 Fix: add the variant.
-Source: leo-ui-design-completeness-evaluation.
+Source: leo-design-review completeness mode.

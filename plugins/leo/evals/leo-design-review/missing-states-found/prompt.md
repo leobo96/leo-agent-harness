@@ -1,5 +1,5 @@
 ---
-tags: [leo-ui-design-completeness-evaluation]
+tags: [leo-design-review]
 max_turns: 20
 timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]

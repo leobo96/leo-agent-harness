@@ -20,6 +20,8 @@ gh pr view --json number,baseRefName,headRefName,isDraft,state
 
 No open PR, or `baseRefName` is not `OLD`: stop and ask.
 
+Stacked check: `gh pr list --state open --base "$BRANCH" --json number,headRefName`. Any row is a PR stacked on this branch: force-pushing this branch would mark it MERGED and strand its commits. Stop and follow `leo-rebase-stacked-pr` (rebase the stacked branches in the same sitting) before Step 2.
+
 ## Step 1: Scope the divergence (read-only)
 
 Two long-lived bases move independently, and a tip-level commit count does not say whether the files this branch touches are safe to rebase. Only a per-file diff does.

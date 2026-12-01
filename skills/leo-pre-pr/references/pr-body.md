@@ -1,14 +1,6 @@
----
-name: leo-pr-body-check
-description: Use when linting a PR body (number or file path) before create or edit: parent tracker issue keys, attribution, base and draft.
-argument-hint: <PR number | path to body file>
-disallowed-tools: Edit Write NotebookEdit
----
+# PR body checks
 
-# PR body check
-
-Check the PR body in `$ARGUMENTS` (a PR number: `gh pr view $ARGUMENTS --json body,baseRefName,isDraft`; or a file path: read it). Report only, change nothing.
-
+Report-only. Read the body of the PR or file the skill was given (a PR number: `gh pr view <number> --json body,baseRefName,isDraft`; or a file path: read it), or of the branch's open PR when none is given. Change nothing.
 Check each, one line per result (PASS/FAIL + evidence):
 
 ## Checks

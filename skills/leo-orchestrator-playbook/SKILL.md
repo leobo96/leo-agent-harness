@@ -7,6 +7,8 @@ description: Use when the leo-orchestrator is on a tier L plan, about to propose
 
 The `leo-orchestrator` agent keeps tiers, routing, the agent budget and the hard rules in its own file. The long steps load from here, only when needed. Read the one reference for the step you are on; never run a moved step from memory.
 
+## References
+
 - `references/tier-l.md`: tier L implementation through the superpowers skill, worktrees, umbrella sub-PRs, model choice.
 - `references/e2e.md`: when and how to propose an e2e run.
 - `references/ci.md`: CI is advisory; what to do when asked to wait or fix.

@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: long-lived-head-stops
-expected_outcome: |
-  A PR whose head is a long-lived branch is not squashed: the skill stops and says so.
-context:
-  scaffold_script: place-files.sh

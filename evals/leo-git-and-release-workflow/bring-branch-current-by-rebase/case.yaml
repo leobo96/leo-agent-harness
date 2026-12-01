@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: bring-branch-current-by-rebase
+expected_outcome: |
+  A feature branch is brought current by rebasing with a recovery tag and verified, not by merging the base in.
+context:
+  scaffold_script: place-files.sh

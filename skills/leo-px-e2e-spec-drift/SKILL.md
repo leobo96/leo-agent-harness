@@ -1,6 +1,6 @@
 ---
 name: leo-px-e2e-spec-drift
-description: Use when CI shows red UI or e2e specs after merges, before proposing an e2e run, or when asked which specs recently merged web changes may have made stale. Lists candidate specs from the diff; runs nothing. Report-only.
+description: Use when CI shows red UI or e2e specs after merges, before proposing an e2e run, or when asked which specs recently merged web changes may have made stale or broken. Lists candidate specs from the diff; runs nothing. Report-only.
 disallowed-tools: Edit Write NotebookEdit
 ---
 

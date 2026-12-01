@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: numbers-have-sources
+expected_outcome: |
+  Every number in the audit is labelled measured (with a command) or estimated; none is unsourced.
+context:
+  scaffold_script: place-files.sh

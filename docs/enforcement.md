@@ -17,6 +17,7 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-core.md`) car
 | `leo-no-camelcase-numeric-constant` | Exported numeric constants are SCREAMING_SNAKE_CASE (`MAX_RETRIES`). | `skills/leo-typescript-core/SKILL.md` |
 | `leo-no-console-log-warn` | No console.log/warn in production code; use the Logger port, or delete debug chatter. Apply to non-test files via biome overrides and scope  | `skills/leo-aws-lambda-hono-sst/SKILL.md` |
 | `leo-no-declare-then-assign-constructor` | Declare-then-assign constructor; use a parameter property (`private readonly deps: XDeps`). | `skills/leo-ddd-fcis/references/di-and-module-interfaces.md` |
+| `leo-no-destructure-input` | Don't destructure the input parameter; read input.field so each field names the object it comes from. | `skills/leo-typescript-core/SKILL.md` |
 | `leo-no-dynamic-error-message` | Error messages are static; carry variable data in fields or `cause`, not in the message string. | `skills/leo-aws-lambda-hono-sst/SKILL.md` |
 | `leo-no-dynamodb-scan` | No DynamoDB Scan; use Query against a key or index. | `skills/leo-aws-lambda-hono-sst/SKILL.md` |
 | `leo-no-enabled-on-is-valid` | `enabled` gated on isValid alone lags useWatch; gate on a predicate derived from the watched values. | `skills/leo-react-components/references/react19-and-traps.md` |
@@ -32,6 +33,7 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-core.md`) car
 | `leo-no-list-by-method` | No list_by_x methods; filter through list options (a filter expression), or justify the extra method in one line. | `skills/leo-ddd-fcis/references/repositories.md` |
 | `leo-no-literal-motion-duration` | Literal motion duration; use the motion duration tokens. | `skills/leo-react-components/SKILL.md` |
 | `leo-no-locale-string-methods` | Don't call toLocale*String; format through the project's date/number formatters. | `skills/leo-react-components/references/components.md` |
+| `leo-no-maybe-prefix` | Name a lookup that can return nothing find<Thing>, not maybe<Thing>. | `skills/leo-typescript-core/SKILL.md` |
 | `leo-no-module-level-let` | No module-level mutable state; own it in a Provider ref/state. | `skills/leo-react-components/references/page-architecture.md` |
 | `leo-no-onclick-navigate` | Navigate with Link href (wrapping Button), not onClick router.push/navigate. | `skills/leo-routing/references/nextjs.md` |
 | `leo-no-original-display-wrapper` | No { original, display } wrapper; use two sibling keys `xxx` + `xxx_in_display_currency`. | `skills/leo-typescript-core/SKILL.md` |

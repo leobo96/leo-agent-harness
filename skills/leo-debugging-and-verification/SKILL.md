@@ -1,6 +1,6 @@
 ---
 name: leo-debugging-and-verification
-description: Use when investigating a bug, failing test, a monitored issue marked fixed, prod or customer ticket, or before claiming work is done, fixed or passing (typecheck/lint/tests, UI checks, codemod batches, secret/SSM lookups).
+description: Use when asked to fix or investigate a bug (a report such as "totals are off", "users report X"), a failing test, a monitored issue marked fixed, prod or customer ticket, or before claiming work is done, fixed or passing (typecheck/lint/tests, UI checks, codemod batches, secret/SSM lookups).
 ---
 
 # Debugging and verification

@@ -21,6 +21,12 @@
       "source": "./plugins/leo-orchestrator-sync",
       "description": "Bring your own orchestrator: layer Leo's personal orchestrator on a repo's own one, resolve conflicts once, and get a session-start warning when the repo orchestrator changed. Optional; needs the leo plugin.",
       "version": "0.1.0"
+    },
+    {
+      "name": "leo-third-party",
+      "source": "./plugins/leo-third-party",
+      "description": "Third-party skills Leo likes, vendored with their licences (find-skills). Independent of the other plugins.",
+      "version": "0.1.0"
     }
   ]
 }

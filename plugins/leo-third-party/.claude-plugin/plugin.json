@@ -1,0 +1,8 @@
+{
+  "name": "leo-third-party",
+  "description": "Third-party skills Leo likes, vendored with their licences so the setup is portable. See THIRD-PARTY.md for sources.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": { "name": "Leo" },
+  "skills": "./skills/"
+}

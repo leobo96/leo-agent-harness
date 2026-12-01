@@ -3,3 +3,8 @@ docs/*
 !docs/contributing/
 !docs/enforcement.md
 .DS_Store
+!docs/layout.md
+!docs/skills.md
+!docs/repo-values.md
+!docs/settings.md
+!docs/companions.md

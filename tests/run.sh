@@ -32,12 +32,12 @@ for file in "$ROOT"/agents/*.md; do
 done; ok
 
 echo "== rename dictionary is fully applied"
-[[ "$(python3 "$ROOT/bin/leo-apply-renames.py" "$SRC/plugins" "$SRC/tests" "$SRC/README.md" "$SRC/docs/contributing" "$SRC/docs/enforcement.md" --dry-run | tail -1)" == "0 change(s) (dry run)" ]] || bad "bin/leo-renames.tsv has renames not yet applied in this repo"
+[[ "$(python3 "$ROOT/bin/leo-apply-renames.py" "$SRC/plugins" "$SRC/tests" "$SRC/README.md" "$SRC/CHANGELOG.md" "$SRC/docs/layout.md" "$SRC/docs/skills.md" "$SRC/docs/repo-values.md" "$SRC/docs/settings.md" "$SRC/docs/companions.md" "$SRC/docs/contributing" "$SRC/docs/enforcement.md" --dry-run | tail -1)" == "0 change(s) (dry run)" ]] || bad "bin/leo-renames.tsv has renames not yet applied in this repo"
 ok
 
-echo "== agents listed in README"
+echo "== agents listed in docs/skills.md"
 for file in "$ROOT"/agents/*.md; do
-  grep -q "$(basename "$file" .md)" "$SRC/README.md" || bad "$(basename "$file" .md): not listed in README"
+  grep -q "$(basename "$file" .md)" "$SRC/docs/skills.md" || bad "$(basename "$file" .md): not listed in docs/skills.md"
 done; ok
 
 echo "== repo-neutral orchestrator and git skills"
@@ -414,17 +414,17 @@ check "force-push guard blocks the repo's own release branch" "$(cd "$ORCH" && c
 check "pr-create guard allows the repo's integration branch" "$(cd "$ORCH" && cmdin 'gh pr create --draft --base next --title x' | bash "$ROOT/hooks/leo-guard-pr-create.sh" >/dev/null 2>&1; echo $?)" "0"
 check "pr-create guard blocks an unknown base" "$(cd "$ORCH" && cmdin 'gh pr create --draft --base feature-z --title x' | bash "$ROOT/hooks/leo-guard-pr-create.sh" >/dev/null 2>&1; echo $?)" "2"
 
-echo "== README lists every skill"
+echo "== docs list every skill"
 for skilldir in "$ROOT"/skills/*/ "$PX"/skills/*/; do
   skillname="$(basename "$skilldir")"
-  grep -q "$skillname" "$SRC/README.md" && ok || bad "README.md does not mention skill $skillname"
+  cat "$SRC/docs/skills.md" "$SRC/docs/layout.md" | grep -q "$skillname" && ok || bad "docs/skills.md does not mention skill $skillname"
 done
 
 echo "== one home per core rule"
 check "plan-before-code small-change text lives only in the core, not in skills" "$(grep -rl 'at most 3 files' "$ROOT"/skills | wc -l | tr -d ' ')" "0"
 check "core does not tell every session to load three skills" "$(grep -c 'Load skills `leo-engineering-principles`' "$ROOT/rules/leo-core.md" | tr -d ' ')" "0"
 check "coder agents do not restate the spec-run rule (it lives in leo-coder-workflow)" "$(grep -l 'at most 2 workers' "$ROOT"/agents/leo-*-coder.md | wc -l | tr -d ' ')" "0"
-check "no skill says coders never run Playwright" "$(grep -rli 'coders never run' "$ROOT"/skills "$SRC/README.md" | wc -l | tr -d ' ')" "0"
+check "no skill says coders never run Playwright" "$(grep -rli 'coders never run' "$ROOT"/skills "$SRC/docs/skills.md" | wc -l | tr -d ' ')" "0"
 
 echo; echo "passed: $PASS  failed: $FAIL"
 [[ $FAIL -eq 0 ]]

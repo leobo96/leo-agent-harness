@@ -28,7 +28,7 @@ Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.m
 - **Infra build command:** sst build --stage <stage>
 - **Web source path:** apps/web/src
 - **E2E spec path:** apps/web/e2e/ui
-- **Data store:** DynamoDB (read-only profile in personal CLAUDE.md)
+- **Data store:** DynamoDB (read-only profile in personal memory)
 - **Identity stores:** BetterAuth Postgres (databases betterauth_<env>), Cognito
 - **Analytics:** Mixpanel
 - **Analytics projects:** org 2307029; prod 4063900; non-prod server-side 4027017

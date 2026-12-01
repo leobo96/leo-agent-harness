@@ -15,6 +15,4 @@ The `leo-orchestrator` agent keeps tiers, routing, the agent budget and the hard
 - `references/git.md`: git preconditions before hotfix, PR or worktree work.
 - `references/agent-budget.md`: the "Implement myself" budget option in full.
 - `references/review.md`: dispatching the one reviewer, what to pass it, how findings are handled.
-- `references/repo-setup.md`: repo values from `## Orchestrator`, the repo orchestrator merge, the base branch.
-- `references/plan-first.md`: tier L umbrella rules, the tests bullet, the e2e plan.
-- `references/brief.md`: what every coder and reviewer brief contains.
+- `references/orchestrator-details.md`: the full long-form rules of the `leo-orchestrator` agent (repo values, base branch, tiers, plan-first, briefs, git, CI, heavy checks).

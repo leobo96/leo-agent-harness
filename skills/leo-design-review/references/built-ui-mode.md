@@ -1,11 +1,6 @@
----
-name: leo-design-ui-review
-description: Use when reviewing an implemented UI (real page, real data) for design quality and a score - fidelity to the canvas, design rules on the real UI, and the frontend build rules; replaces leo-reviewer's UI checks for UI diffs.
----
+# Built-UI mode (implemented UI)
 
-# UI review (implemented UI)
-
-Independent of the builder and of the canvas review. Method and severities from `leo-design-review`. Read `leo-design-corpus`.
+Independent of the builder and of canvas mode. Method and severities from `SKILL.md`. Read `corpus/corpus.md`.
 
 ## Setup
 1. Read the project's DESIGN.md rules in full, the canvas, the plan's hand-off list and the recorded conflict answers.
@@ -25,4 +20,4 @@ Every finding: rule ID and its owning skill, element, evidence, fix, confidence.
 The UI parts of `leo-reviewer` (the retired frontend audit and UI-done checks are folded in). Until each check has a home here, keep running `leo-reviewer`, which stays for backend and non-UI diffs.
 
 ## Score
-See `reference/scoring.md`. Baseline file: `design-baseline.json` with `"reviewer": "ui"`. Not comparable with canvas scores.
+See `scoring-built-ui.md`. Baseline file: `design-baseline.json` with `"reviewer": "ui"`. Not comparable with canvas scores.

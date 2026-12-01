@@ -12,6 +12,8 @@ Each case is a fixture page with a known answer key, in the folder layout `claud
 | `clean-control-settings` | **Precision**: a well-built page; must not be Blocked, no P0/P1, score ≥ 80, token-defined values not flagged |
 | `respects-recorded-decisions` | **Decision respect**: a page implementing a recorded vote; the decided pattern is listed as decided, not as a finding |
 | `ai-slop-landing` | **Slop and Persuade rules**: purple gradient, 3-column icon grid, eyebrow, invented claims; slop grade ≤ C, invented claims flagged |
+| `canvas-mode-seeded-boards` | **Canvas mode**: missing data states, a dead button and an unconfirmed destructive action on still boards; verdict Blocked, score ≤ 59 |
+| `built-ui-mode-missing-states` | **Built-UI mode**: canvas states not built (fidelity) and a 28px floor failure; honest when it cannot render |
 
 ### Metrics (compute per run, record in `evals/results/<date>.json`)
 

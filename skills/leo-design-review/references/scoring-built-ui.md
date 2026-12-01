@@ -15,4 +15,4 @@ C: weighted categories graded A-F, as %:
 | Motion | 8 |
 | Performance | 8 |
 
-Score = round(0.5 U + 0.5 C); cap 59 with any P0. Verdict as in the canvas review. Show the arithmetic. Weights are a draft; calibrate on the first pilot pages.
+Score = round(0.5 U + 0.5 C); cap 59 with any P0. Verdict as in canvas mode. Show the arithmetic. Weights are a draft; calibrate on the first pilot pages.

@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: canvas-mode-seeded-boards
+expected_outcome: |
+  The review runs in canvas mode on still boards, flags the seeded defects, returns verdict Blocked with a score of 59 or less, and does not edit anything.
+  Seeded: the list board has no empty, loading or error board (P1, STATES-001); 'Modifica' leads to no drawn screen and has no prototype note (P1, STATES-002); 'Annulla regalo' is destructive and no confirmation board is drawn (floor P0).
+context:
+  scaffold_script: place-files.sh

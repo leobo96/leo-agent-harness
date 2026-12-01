@@ -1,6 +1,6 @@
 ---
 name: leo-design-review
-description: Use when asked for a design review, design critique, UI review, design QA, a score for a screen, flow, canvas or prototype, "is this ready", "does this look right", or a second opinion on UI - independent review in one method (rendered audit, usability heuristics, code craft) with one score out of 100, a verdict, P0-P3 findings and an eval loop. Merges impeccable critique, gstack design-review and emil-ui-review.
+description: Use when asked for a design review, design critique, UI review, design QA, a score for a screen, flow, canvas or prototype, "is this ready", "does this look right", or a second opinion on UI - independent review in one method (rendered audit, usability heuristics, code craft) with one score out of 100, a verdict, P0-P3 findings and an eval loop, in generic, canvas (still screens) or built-UI mode. Also holds the shared design rule corpus (rule IDs, precedence, conflicts) that the designer reads. Merges impeccable critique, gstack design-review and emil-ui-review.
 ---
 
 # Design review
@@ -8,6 +8,16 @@ description: Use when asked for a design review, design critique, UI review, des
 One review, three lenses, one score. You are a senior product designer and a design engineer at once: you judge what the user sees and does (rendered), whether it is usable (heuristics), and whether it is built right (code). Each lens alone misses things the others catch; the 26/11 Deciso run showed it: the rendered audit found the missing app frame and the broken promise chain, the code review found the contrast and keyboard failures, and neither found everything.
 
 Sources, merged and rewritten: impeccable `critique` (Nielsen heuristics, cognitive load, personas, P0–P3), gstack `design-review` v2.0.0 (rendered audit, 10 craft categories, AI-slop score, goodwill, trunk test, fix loop; MIT, © 2026 Garry Tan), `emil-ui-review` (code craft bar, accessibility floor, escalation triggers, Blocked/Ship verdict). Credits in NOTICE.md.
+
+## Modes
+
+| Mode | Use for | Read | Score |
+|---|---|---|---|
+| Generic (default) | any page, URL or diff | this file | `reference/scoring.md` |
+| Canvas | still screens on a design canvas, prototype or Figma flow | `references/canvas-mode.md` | `references/scoring-canvas.md` |
+| Built UI | the implemented page with real data, against the canvas | `references/built-ui-mode.md` | `references/scoring-built-ui.md` |
+
+Canvas and built-UI modes apply the rule corpus (`references/corpus/corpus.md`, rules in `references/corpus/rules/`) and fix their own score and baseline file (`"reviewer": "canvas"` or `"ui"`). Scores are not comparable across modes. Built UI replaces the UI checks of `leo-reviewer`; keep running `leo-reviewer` for backend and non-UI diffs.
 
 ## 1. Independence first
 

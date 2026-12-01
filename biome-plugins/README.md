@@ -7,7 +7,7 @@ Every rule has `__fixtures__/<rule>/{bad,good}.ts[x]`; `test.sh <biome-binary>` 
 - **Tier 2 (copied, NOT registered):** the other 35 rules. They are heuristic (literal names such as `router`/`fields`), need `overrides[].includes` to exempt token/primitive/adapter files, or match code that is only wrong in some layers. Register one at a time after reading its `.grit` header.
 
 ## Adoption cost: existing hits in a mature repo
-Hits per rule measured on one mature monorepo (8,500 `.ts`/`.tsx` files, 2026-11-03). Sampled hits were genuine violations, not false positives; your counts will differ. `scripts/leo-install.py biome-pack` measures this on the target repo and registers only rules at or under `--threshold` (default 500).
+Hits per rule measured on one mature monorepo (8,500 `.ts`/`.tsx` files, 2026-11-03). Sampled hits were genuine violations, not false positives; your counts will differ. `bin/leo-install.py biome-pack` measures this on the target repo and registers only rules at or under `--threshold` (default 500).
 
 | Hits | Rules |
 |---|---|

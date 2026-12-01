@@ -456,12 +456,12 @@ export const main = wrapHandler({ envVarNames, logger, handler: async (event, { 
 - **kind** generator · **mode** ASK · **default path** `scripts/gen-module.ts` and `scripts/gen-module/` (templates, derive-names, file-plan, checklist, tests).
 - **Rule:** new backend modules come from `pnpm gen:module`, never hand-written (skill `leo-ddd-fcis`).
 - **Questions:** the import roots in `templates.ts` (`hono-apps/modules/...`, `px-const`, `be-utils`) and the target folder layout; adapt them once, then run the generator's own tests.
-- **Install:** `python3 "$PLUGIN/scripts/leo-install.py" install module-generator`, then add `"gen:module": "pnpm exec tsx scripts/gen-module.ts"` to the root `package.json`.
+- **Install:** `python3 "$PLUGIN/bin/leo-install.py" install module-generator`, then add `"gen:module": "pnpm exec tsx scripts/gen-module.ts"` to the root `package.json`.
 - **Verify:** `pnpm exec vitest run scripts/gen-module`; a dry run of `pnpm gen:module demo-items --help` prints the derived names.
 
 ## es-module-generator
 - **kind** generator · **mode** ASK · **requires** `module-generator` (it imports `gen-module/derive-names`; the installer installs it first).
 - **Rule:** new event-sourced subdomains come from `pnpm gen:es-module`, never hand-written (skill `leo-ddd-fcis`).
 - **Questions:** the import roots in the templates (`../../modules/...`, `_shared/apply-committed-event`, `wealth-db`) and the aggregate type registry the generator edits (`WealthSubdomain`).
-- **Install:** `python3 "$PLUGIN/scripts/leo-install.py" install es-module-generator`, then add `"gen:es-module": "pnpm exec tsx scripts/gen-es-module.ts"` to the root `package.json`.
+- **Install:** `python3 "$PLUGIN/bin/leo-install.py" install es-module-generator`, then add `"gen:es-module": "pnpm exec tsx scripts/gen-es-module.ts"` to the root `package.json`.
 - **Verify:** `pnpm exec vitest run scripts/gen-es-module`; `pnpm gen:es-module checking-accounts --prefix chkacc --dry-run` prints the derived names.

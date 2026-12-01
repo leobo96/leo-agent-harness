@@ -8,7 +8,7 @@ argument-hint: <the rule, in one sentence>
 
 Add this rule: $ARGUMENTS
 
-`SCRIPT` = `${CLAUDE_PLUGIN_ROOT}/scripts/leo-add-rule.py` when the plugin is installed, else `.agents/plugins/leo/scripts/leo-add-rule.py` (the vendored copy in this repo).
+`SCRIPT` = `${CLAUDE_PLUGIN_ROOT}/bin/leo-add-rule.py` when the plugin is installed, else `.agents/plugins/leo/bin/leo-add-rule.py` (the vendored copy in this repo).
 
 ## Steps
 

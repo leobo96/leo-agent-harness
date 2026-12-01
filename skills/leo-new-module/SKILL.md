@@ -13,7 +13,7 @@ Scaffold a new module: $ARGUMENTS
 
 ## Steps
 
-0. **Generator present?** Look for a `gen:module` script in the root `package.json` and `scripts/gen-module.ts`. If missing, install it from the plugin: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/leo-install.py" install module-generator`, then add `"gen:module": "pnpm exec tsx scripts/gen-module.ts"` to the root scripts. It never overwrites existing files. The templates target the Pattern B layout (`modules/<name>/internal/{core,implementations}`); adapt the import roots in `scripts/gen-module/templates.ts` once, before the first run.
+0. **Generator present?** Look for a `gen:module` script in the root `package.json` and `scripts/gen-module.ts`. If missing, install it from the plugin: `python3 "${CLAUDE_PLUGIN_ROOT}/bin/leo-install.py" install module-generator`, then add `"gen:module": "pnpm exec tsx scripts/gen-module.ts"` to the root scripts. It never overwrites existing files. The templates target the Pattern B layout (`modules/<name>/internal/{core,implementations}`); adapt the import roots in `scripts/gen-module/templates.ts` once, before the first run.
 1. Run the repo's `gen:module` script with `--help` (via its Package manager, e.g. `pnpm gen:module --help`) for the current flags. Do not restate them from memory: the script is the source of truth.
 2. Ask for the module name (kebab, plural) if `$ARGUMENTS` is empty. Confirm the derived entity name and id prefix the script prints.
 3. Run the generator. Do not pass `--yes` unless the user already approved the derived names.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply scripts/leo-renames.tsv to one or more paths: rename files, folders and symlinks, then rewrite references.
+"""Apply bin/leo-renames.tsv to one or more paths: rename files, folders and symlinks, then rewrite references.
 Usage: leo-apply-renames.py <path>... [--dry-run]   (paths: repo roots, folders or single files; .git and node_modules are skipped)"""
 import os, re, subprocess, sys
 

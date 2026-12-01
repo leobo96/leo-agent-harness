@@ -1,6 +1,7 @@
 ---
 description: Scaffold a new backend module with the repo's module generator (gen:module); installs the generator from the plugin if the repo lacks it
 argument-hint: <module name, kebab, plural>
+disable-model-invocation: true
 ---
 
 Scaffold a new module: $ARGUMENTS

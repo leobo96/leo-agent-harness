@@ -1,5 +1,6 @@
 ---
 description: Back-port origin/staging into dev with a no-squash merge commit and push
+disable-model-invocation: true
 ---
 
 Back-port `origin/staging` into `dev` using a real merge commit (never squash) —

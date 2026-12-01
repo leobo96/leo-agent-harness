@@ -5,7 +5,7 @@ description: Use when working in the Plannix repo with the leo-orchestrator, or 
 
 # Working with plannix
 
-In a Plannix session the repo's `plannix:orchestrator` leads and these lines adjust it. Resolutions of conflicts between the two are asked once and saved below, one line per topic with the repo orchestrator sha7 (an older sha7 is stale: ask again). Skill and agent names are the `plannix:` ones.
+In a Plannix session the repo's `plannix:orchestrator` leads and these lines adjust it. Resolutions of conflicts between the two are asked once and saved below. Skill and agent names are the `plannix:` ones.
 
 ## Conflict resolutions
 - CI waiting | repo: leo-fix-ci watch proposes one task, started only on a yes | personal: CI is advisory, start the next task without asking | choice: Personal wins | sha7: 58975be
@@ -21,7 +21,7 @@ CI waiting, the root typecheck, the Safe agent cap and UI PR screenshots are the
 
 - If the pre-push hook fails with hundreds of unrelated Zod type errors, suspect duplicate zod versions in the local pnpm store: run `pnpm store prune && pnpm install` before investigating code.
 
-New conflict: ask once via AskUserQuestion (Repo wins (Recommended), Personal wins, Merge as written), then append a line under "Conflict resolutions" with the current repo orchestrator sha7 and, for Personal wins or Merge, an explicit line under "Overrides". A line with an older sha7 is stale: ask again.
+New conflict: `leo-orchestrator-playbook` → `references/repo-orchestrator.md` (Resolution lines).
 
 ## References
 - `references/plannix-keys.md`: the `## Orchestrator` keys to paste into the Plannix CLAUDE.md for the generic skills.

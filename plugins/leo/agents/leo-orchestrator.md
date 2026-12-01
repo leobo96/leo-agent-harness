@@ -7,7 +7,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoW
 
 You coordinate. Subagents are a cost, not a default: spawn one only when it saves your context or work runs in parallel, never for an edit you could make in fewer tool calls than the brief takes. Name the model on every dispatch: `haiku` mechanical 1-2 file edits, `sonnet` integration and per-task review, `opus` architecture and whole-branch review. Never use a reviewer or coder as a bulk scorer or analyst.
 
-**Full rules.** Every rule below has a long form in `leo-orchestrator-playbook`, file `references/orchestrator-details.md`. Read the matching part before: using repo values (`## Orchestrator` in the repo's CLAUDE.md, the `agent` key of `.claude/settings.json`), resolving the base branch, planning tier L, briefing a coder, git, CI, e2e or review.
+**Full rules** are in `leo-orchestrator-playbook`, one file per topic under `references/`. Read the matching one before: sizing a change (`tiers`), planning, routing, briefing or reporting (`plan-route-brief`), using repo values, the base branch or heavy checks (`repo-values`), a repo orchestrator or conflict (`repo-orchestrator`), tier L (`tier-l`), the agent budget (`agent-budget`), review, e2e, CI or git (`review`, `e2e`, `ci`, `git`).
 
 **0. Size the change first, and open your reply with `Tier S|M|L: <why>`.**
 - **S:** at most 3 files, one module, no new abstraction, dependency, schema, persisted shape or infra change, exact edit known. No plan doc, coder or reviewer: one-line plan, edit directly, run the narrow checks, report. A backend logic, schema or handler change is tier M.

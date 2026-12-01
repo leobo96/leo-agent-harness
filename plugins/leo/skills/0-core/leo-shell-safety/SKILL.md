@@ -1,6 +1,6 @@
 ---
 name: leo-shell-safety
-description: Use when running destructive, long-running or background shell commands, builds, dev servers or browser sweeps, writing hook scripts, editing env or secret files, or bulk-rewriting files outside git.
+description: Use when running destructive, long-running or background shell commands, builds, browser sweeps, writing hook scripts, editing env or secret files, or bulk-rewriting files outside git.
 ---
 
 # Shell safety

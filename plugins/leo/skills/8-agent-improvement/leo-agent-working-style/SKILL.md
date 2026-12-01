@@ -1,6 +1,6 @@
 ---
 name: leo-agent-working-style
-description: Use when a request is ambiguous or large, when answering or reviewing in chat, writing a spec or plan, spawning subagents, before a costly operation, for anything scheduled, headless or cloud-run, or when weighing adding a skill, rule or always-loaded instruction.
+description: Use when a request is ambiguous or large, when answering or reviewing in chat, spawning subagents, before a costly operation, for anything scheduled, headless or cloud-run, or when weighing adding a skill, rule or always-loaded instruction.
 ---
 
 # Agent working style
@@ -22,7 +22,7 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 ## Output and documents
 - **Chat replies: TL;DR first, then themed headings** (root cause / changes / tests / deviations / outstanding), not chronology. One-theme answers skip headings.
 - **Specs and plans have two parts**: Part 1 for the engineer (new files, changed files with risk, what to watch, under a screen, never a feature pitch), Part 2 for agents (reasoning, evidence, rejected options). Write Part 2 first, distil Part 1; plans open as `leo-engineering-principles` → `references/authoring-and-conduct.md` says (Summary first).
-- **Never commit plan, spec or design markdown**; skip any skill step that says to, and don't ask.
+- **Never commit plan, spec or design markdown** (`leo-engineering-principles` → `references/authoring-and-conduct.md`).
 - **On a one-to-three-word design correction** ("keep label", "progress"), state in one line which side is the source of truth (canvas or component) and the literal reading, then make the minimal edit.
 
 ## Other skills

@@ -27,5 +27,5 @@
 - **PR split and umbrellas:** follow `leo-stored-shape-migration` (the adjacent-pair deploy-gate test, label gated PRs `HOLD` naming the gate, one umbrella per deployable unit, never one PR per step by default).
 - **Treat a decision as go.** When the user answers a plan question with a decision ("fold dead code", "keep texts"), start; no extra "say go" step. Ask once, at the plan, only for real decisions, and keep progress reports to results and the next action.
 - **Save specs and plans to the `Plans folder` (gitignored), never `docs/superpowers/` and never committed:** they are scratch; this overrides the superpowers default path.
-- **Before implementing a ticket, search for overlapping work:** `gh pr list --base <Base branch> --state all --search <keyword>` and open PRs; duplicate work has conflicted at ship time. Report hits before coding.
+- **Before implementing a ticket, search for overlapping work** (`leo-preflight`, check 1: overlap); report hits before coding.
 - **A triage or audit with 2+ code fixes** is one umbrella (`leo-stored-shape-migration`): plan the rest with `leo-plan-fixes`.

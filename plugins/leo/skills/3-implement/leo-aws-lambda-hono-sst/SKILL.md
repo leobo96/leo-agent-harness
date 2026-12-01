@@ -59,4 +59,4 @@ Details in `references/`; read the one matching the file you touch.
 
 ## Type check
 - **A filtered typecheck misses sibling packages** (for example the Lambda glue, which has its own tsconfig). The root run is the gate skills' job, scoped by `Typecheck policy` (`leo-coder-workflow`: a coder never runs it).
-- **After a cross-package contract change (schema, engine input, exported type), the gate run is forced fresh** (`TURBO_FORCE=true` plus the `Typecheck command`): a cached consumer package stays green against the new type.
+- **After a cross-package contract change (schema, engine input, exported type), force a fresh root check** (`leo-monorepo-and-dependencies`, Typechecking).

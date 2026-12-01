@@ -1,6 +1,6 @@
 ---
 name: leo-design-review
-description: Use when asked for a design review, critique, UI review, design QA, a score or "is this ready" for a screen, flow or prototype; when designing screens on a canvas before drawing; or when checking a design is complete before handoff.
+description: Use when asked for a design review, critique, UI review, design QA, a score or "is this ready" for a screen, flow or prototype, or when checking a design is complete before handoff (designing on a canvas starts in `leo-prototype-feature`).
 ---
 
 # Design review

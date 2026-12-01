@@ -1,6 +1,6 @@
 ---
 name: leo-conventions-review
-description: Use when about to open or update a PR, or asked to review the current diff or branch against CLAUDE.md conventions, including a frontend diff audit for design-system reuse and component extraction (optional path argument scopes it).
+description: Use when asked to review the current diff or branch against CLAUDE.md conventions, including a frontend diff audit for design-system reuse and component extraction (optional path argument scopes it).
 ---
 
 # Conventions Review

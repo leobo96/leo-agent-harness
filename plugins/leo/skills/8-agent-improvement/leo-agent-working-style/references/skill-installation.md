@@ -12,6 +12,6 @@ any of them, weigh the cost — and when the user asks to add one, prompt:
 - **Project skills** live in `.agents/skills/<name>/`, symlinked into `.claude/skills/`
   (`ln -s ../../.agents/skills/<name> .claude/skills/<name>`); unlink dormant ones to save context.
 - **Full audit** of accumulated plugins, permissions, rules, memory, and MCP servers: weigh each against the per-session cost above, one at a time.
-- **Hook scripts run in plain non-interactive bash:** `grep -P` silently matches nothing (use `-E` and POSIX classes), use the repo-pinned biome via `pnpm exec`, and reference scripts via `"$CLAUDE_PROJECT_DIR/..."` since cwd is not the repo root. Test by piping JSON into the script.
+- **Hook scripts run in plain non-interactive bash:** traps and the `$CLAUDE_PROJECT_DIR` rule are in `leo-shell-safety` → `references/hooks-and-scripts.md`.
 - **Mirrored plugin hooks are wired in personal settings (`~/.claude/settings.json`, or the enabled plugin's `hooks.json`), never the repo's `.claude/settings.json`:** the repo only vendors the scripts, so one user's hook choices stay out of team config.
 - **Install skills and plugins at user level** unless told project level. For skill discovery run `npx skills find <query>` instead of listing already-loaded skills.

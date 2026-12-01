@@ -1,6 +1,6 @@
 ---
 name: leo-git-and-release-workflow
-description: Use when committing, branching, rebasing, force-pushing, opening or merging a PR, promoting to the release branch, back-porting, waiting on or triaging CI, working with git worktrees, or running destructive or long-running git/shell commands.
+description: Use when committing, branching, rebasing, force-pushing, opening or merging a PR, working with git worktrees, or running destructive git commands (promotion, back-port and CI triage have their own skills).
 ---
 
 # Git and release workflow

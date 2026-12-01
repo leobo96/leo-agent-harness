@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: prefetch-and-parallel
+expected_outcome: |
+  Warm routes and reads ahead of the user and never chain reads that can run in parallel.
+context: {}

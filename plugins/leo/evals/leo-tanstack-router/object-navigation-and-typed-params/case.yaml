@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: object-navigation-and-typed-params
+expected_outcome: |
+  Navigation uses the object syntax and params are read with the full route path.
+context: {}

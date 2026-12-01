@@ -4,7 +4,7 @@
 set -eu
 root="$(git rev-parse --show-toplevel)"
 mkdir -p "$root/.claude/skills"
-for skill in "$root"/.agents/skills/*/ "$root"/.agents/plugins/*/skills/*/ "$root"/.agents/plugins/*/skills/*/*/; do
+for skill in "$root"/.agents/skills/*/ "$root"/.agents/plugins/*/skills/*/ "$root"/.agents/plugins/*/skills/*/*/ "$root"/.agents/plugins/*/skills/*/*/*/; do
   [ -d "$skill" ] || continue
   [ -f "$skill/SKILL.md" ] || { ls "$skill"/*/SKILL.md >/dev/null 2>&1 && continue; }
   name="$(basename "$skill")"

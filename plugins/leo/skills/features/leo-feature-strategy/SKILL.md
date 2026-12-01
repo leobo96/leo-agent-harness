@@ -7,7 +7,7 @@ description: Use when a marketing or product idea (campaign, offer, pricing, new
 
 One **PRD page** (a claude.ai artifact: document tab + decisions tab with a shared database) is the source of truth for a feature. This skill builds and evolves it: spec, code grounding, research, decisions. Every run moves the feature forward from where it is: a rerun reads the current state, applies the new input, and skips every stage that has nothing new.
 
-**This skill never touches the tracker**: no reads, no writes, no project or issue links. Turning the page into milestones and issues is [`leo-feature-ops`](../../2-plan/leo-feature-ops/SKILL.md), run after this skill whenever the page version changes.
+**This skill never touches the tracker**: no reads, no writes, no project or issue links. Turning the page into milestones and issues is [`leo-feature-ops`](../leo-feature-ops/SKILL.md), run after this skill whenever the page version changes.
 
 Product work, done by the main session (not coders). Page text in the repo's `Issue language` (else English); this skill in English. Keys come from the repo's `## Orchestrator` section (`leo-vocabulary`): `Tracker`, `Domains` (domain rules to respect), `Issue language`.
 

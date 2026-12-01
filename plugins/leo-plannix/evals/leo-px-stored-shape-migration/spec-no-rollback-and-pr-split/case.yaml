@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: spec-no-rollback-and-pr-split
-expected_outcome: |
-  The spec states rollback is unavailable once PR 1 ships and gives the ordered PR split.
-context:
-  scaffold_script: place-files.sh

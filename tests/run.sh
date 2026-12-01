@@ -341,7 +341,7 @@ for file in "$ROOT"/skills/leo-*/SKILL.md "$PX"/skills/leo-*/SKILL.md; do
   grep -nE 'memory `[a-z_]+\.md`' "$file" >/dev/null && bad "$base: references a private memory file"
   [[ $FAIL -eq $before ]] && ok
 done
-[[ -f "$PX/scripts/leo-sentry-triage.mjs" ]] && grep -q 'CLAUDE_PLUGIN_ROOT}/scripts/leo-sentry-triage.mjs' "$PX/skills/leo-px-sentry-triage-prod/SKILL.md" && ok || bad "sentry-triage-prod should run the plugin script"
+[[ -f "$PX/scripts/leo-sentry-triage.mjs" ]] && grep -q 'CLAUDE_PLUGIN_ROOT}/scripts/leo-sentry-triage.mjs' "$PX/skills/leo-working-with-plannix/references/sentry-plannix.md" && ok || bad "the Plannix Sentry values should point at the plugin triage script"
 grep -qE '/Users/|~/\.claude/scripts' "$ROOT"/skills/leo-*/SKILL.md "$PX"/skills/leo-*/SKILL.md && bad "skill bodies must not carry personal paths" || ok
 grep -rqiE 'plannix|leo-px-' "$ROOT/skills" "$ROOT/agents" "$ROOT/hooks" "$ROOT/rules" && bad "the generic leo plugin must not mention Plannix or its px skills" || ok
 jq -e 'has("extraKnownMarketplaces")' "$ROOT/settings/leo-settings.template.json" >/dev/null && bad "settings template must not carry extraKnownMarketplaces" || ok

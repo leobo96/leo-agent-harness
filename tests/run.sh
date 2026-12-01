@@ -445,6 +445,13 @@ while read -r key; do
   grep -qxF "$key" <<<"$CONCEPT_KEYS" || bad "plannix-keys.md defines '$key', which is not in the concept table"
 done < <(grep -o '^- \*\*[^:]*:' "$PX/skills/leo-working-with-plannix/references/plannix-keys.md" | sed 's/^- \*\*//; s/:$//')
 ok
+while read -r file; do
+  skill="$(basename "$(dirname "$file")")"
+  while read -r key; do
+    grep -qxF "$key" <<<"$CONCEPT_KEYS" || bad "$skill: cites key '$key' that is not in the concept table"
+  done < <(grep -m1 '^Keys: ' "$file" | sed 's/ One undefined.*//; s/([^)]*)//g' | grep -o '`[A-Z][A-Za-z0-9 -]*`' | tr -d '`')
+done < <(ls "$ROOT"/skills/*/SKILL.md)
+ok
 
 echo; echo "passed: $PASS  failed: $FAIL"
 [[ $FAIL -eq 0 ]]

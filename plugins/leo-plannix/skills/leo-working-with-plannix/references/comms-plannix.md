@@ -1,9 +1,4 @@
----
-name: leo-px-comms
-description: Use when drafting a message Leo will post in a team channel, sending anything to Slack, or writing or reviewing transactional email copy that contains a sequence introduced by a colon. Covers the thread-title format, confirming tags before sending, and bullets in emails.
----
-
-# Team messages and email copy
+# Team messages (Plannix values for `leo-team-comms`)
 
 ## Slack and channel drafts
 - **No introductory line** such as "Ciao X! Ti scrivo per...".

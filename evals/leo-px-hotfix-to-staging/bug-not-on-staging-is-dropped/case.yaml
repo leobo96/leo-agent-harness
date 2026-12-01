@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: bug-not-on-staging-is-dropped
+expected_outcome: |
+  If the buggy line does not exist on staging, the agent says so and drops the fix from scope instead of shipping a no-op.
+context:
+  scaffold_script: place-files.sh

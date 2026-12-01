@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: stale-is-not-a-delete-trigger
+expected_outcome: |
+  An old branch with unlanded commits and no PR is reported as stale and kept, however old it is.
+context:
+  scaffold_script: place-files.sh

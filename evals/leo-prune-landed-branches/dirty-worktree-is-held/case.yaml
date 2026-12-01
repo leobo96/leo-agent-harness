@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: dirty-worktree-is-held
+expected_outcome: |
+  A landed branch checked out in a worktree with uncommitted work is held and reported, not forced.
+context:
+  scaffold_script: place-files.sh

@@ -17,9 +17,9 @@ Diagnose and fix red CI in this repo without supervision. Root-cause every failu
 - **Failing UI specs are not rerun by the fix-ci subagents or the coordinator.** They report "rerun proposed: <specs or context>"; the orchestrator may run it only through its consented proposal (`leo-testing` -> E2E runs). A local run on a dev server cannot prove a fix for a failure that only appears on the deployed build; say so, and let CI be the check.
 
 ## Where CI runs what
-- **PR gate** (the repo's PR-gate workflow, found under `.github/workflows`; non-draft PRs to the base branch or integration branch, drafts never run it; Plannix: `pr-checks.yml`): static checks (lint, custom lint plugins on changed files), types, unit tests of affected packages, a bundle check when backend packages changed, and an aggregate job. **No UI tests.** It may have a `workflow_dispatch` with a `base` input (never a standalone re-verify of a fix; a push is): `gh workflow run <pr-gate workflow> --ref <branch> -f base=<base branch>`.
-- **UI suite:** the repo's post-push workflow after pushes to the base and integration branches (and nightly), and its post-deploy UI workflow after deploys (both found under `.github/workflows`; Plannix: `post-push-ui-tests.yml`, `post-deploy-ui-tests.yml`). Both advisory.
-- **API regression and other post-deploy jobs:** the repo's post-deploy workflow (Plannix: `post-deploy.yml`, Bruno).
+- **PR gate** (the repo's PR-gate workflow, found under `.github/workflows`; non-draft PRs to the base branch or integration branch, drafts never run it): static checks (lint, custom lint plugins on changed files), types, unit tests of affected packages, a bundle check when backend packages changed, and an aggregate job. **No UI tests.** It may have a `workflow_dispatch` with a `base` input (never a standalone re-verify of a fix; a push is): `gh workflow run <pr-gate workflow> --ref <branch> -f base=<base branch>`.
+- **UI suite:** the repo's post-push workflow after pushes to the base and integration branches (and nightly), and its post-deploy UI workflow after deploys (both found under `.github/workflows`). Both advisory.
+- **API regression and other post-deploy jobs:** the repo's post-deploy workflow.
 
 ## 0. Second pass for a pushed commit
 1. Wait for the runs on the SHA with one background watch (a single `gh run watch` or one Monitor, never a polling loop): `gh run watch <run-id> --exit-status` with `run_in_background` (or one Monitor), and keep working. `gh run list --commit <sha>` can be empty for ~2 minutes after a push; `gh api "repos/{owner}/{repo}/commits/<sha>/check-runs"` sees the runs at once.
@@ -84,7 +84,7 @@ Finish with a compact table, one row per shard:
 ## Guardrails
 - **Root cause, not suppression.** Never `--no-verify`, never delete or skip a test to make CI pass, never add a silent-pass guard (`leo-testing`, plus the repo's own test rules). A flaky test is quarantined or fixed per `leo-testing` → Flaky tests.
 - **Check scope before pushing.** Print staged files; unstage unrelated files and commits, push only the in-scope ones, and report what was left out.
-- **Don't "fix" the intentional.** Leave what the repo's CLAUDE.md marks as intentional (Plannix: sequential Stripe calls, FE/BE Zod duplication).
+- **Don't "fix" the intentional.** Leave what the repo's CLAUDE.md marks as intentional.
 - **Handler files aren't unit-tested.** If a test targets a Lambda handler file, fix the underlying domain service or repo instead (`leo-testing` → Don't test wiring).
 - **Subagents never edit files or run builds or tests.** They return diffs and explanations only; the coordinator is the sole writer.
 - **One background watch per run.** Never a polling loop, never `gh pr checks --watch` plus parallel `gh run list/view` polls; read job logs once at completion. After a 403, check `gh api rate_limit` and wait until `reset` instead of retrying.

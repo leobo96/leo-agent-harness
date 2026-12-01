@@ -48,7 +48,7 @@ The journey may have changed since: locate a test by spec path and title, then b
    - Then delete the Playwright claim.
    - With no seam, leave the test and list it.
 6. **MOVE to component or harness:** new component tests are not allowed. Leave the test in place (component claims wait in cosmetic) and list it.
-7. **Critical tests:** `.t0`/`@critical` tests may be split or moved under the product owner's delegation (Plannix commit text: "PO delegation (Leo)"). `@critical` stays on the test carrying the critical claim. Its split parts are classified on their merits.
+7. **Critical tests:** `.t0`/`@critical` tests may be split or moved under the product owner's delegation. `@critical` stays on the test carrying the critical claim. Its split parts are classified on their merits.
 
 **Never:**
 - Weaken or drop a claim that nothing else asserts.

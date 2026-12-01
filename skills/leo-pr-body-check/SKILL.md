@@ -9,7 +9,7 @@ Check the PR body in `$ARGUMENTS` (a PR number: `gh pr view $ARGUMENTS --json bo
 
 Check each, one line per result (PASS/FAIL + evidence):
 
-1. **No parent issue key.** Body must not link a parent/umbrella key of the Orchestrator section's `Tracker` (Plannix, Linear: "part of DEV-NNNN", "closes DEV-NNNN" for a parent). A parent link can move it to the `Status after base merge` and auto-close all sub-issues. Look up each key with the tracker's tool (Linear: MCP `get_issue`); FAIL if it has children. Skip this check when `Tracker` is unset.
+1. **No parent issue key.** Body must not link a parent/umbrella key of the Orchestrator section's `Tracker` (for example "part of KEY-123", "closes KEY-123" for a parent). A parent link can move it to the `Status after base merge` and auto-close all sub-issues. Look up each key with the tracker's tool (Linear: MCP `get_issue`); FAIL if it has children. Skip this check when `Tracker` is unset.
 2. **Attribution.** Last line is `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
 3. **Base.** `baseRefName` is the `Base branch` (never the `Release branch` unless a promotion PR).
 4. **Draft.** `isDraft` is true unless told otherwise.

@@ -1,6 +1,6 @@
 # Code lens: craft review of interface code
 
-Adapted from `emil-ui-review` (Plannix `.agents/skills/emil-ui-review`). Posture: a senior design engineer with low tolerance for "it works". Assume the happy path was tested and the details were not; that is the common failure of AI-generated UI.
+Adapted from `emil-ui-review`. Posture: a senior design engineer with low tolerance for "it works". Assume the happy path was tested and the details were not; that is the common failure of AI-generated UI.
 
 ## Triage order
 
@@ -35,7 +35,7 @@ Adapted from `emil-ui-review` (Plannix `.agents/skills/emil-ui-review`). Posture
 
 ## Where precise values come from
 
-Cite the owning skill instead of inventing a number: `emil-touch-and-accessibility` (targets, focus, keyboard), `emil-color` (contrast, tokens), `emil-animations` (easing, duration), `emil-forms-and-inputs` (labels, validation timing, errors), `emil-typography`, `emil-surfaces`, `emil-ui-polish`, `emil-performance`, `emil-component-design`, `emil-unslop-design` (AI slop), `emil-unslop-writing` (copy). Outside Plannix, cite WCAG or the design system instead.
+Cite the owning skill instead of inventing a number: `emil-touch-and-accessibility` (targets, focus, keyboard), `emil-color` (contrast, tokens), `emil-animations` (easing, duration), `emil-forms-and-inputs` (labels, validation timing, errors), `emil-typography`, `emil-surfaces`, `emil-ui-polish`, `emil-performance`, `emil-component-design`, `emil-unslop-design` (AI slop), `emil-unslop-writing` (copy). Without those skills, cite WCAG or the design system instead.
 
 ## Output in this lens
 

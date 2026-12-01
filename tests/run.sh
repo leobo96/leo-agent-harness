@@ -339,7 +339,7 @@ for file in "$ROOT"/skills/leo-*/SKILL.md "$ROOT"/plannix/skills/leo-*/SKILL.md;
 done
 [[ -f "$ROOT/plannix/scripts/leo-sentry-triage.mjs" ]] && grep -q 'CLAUDE_PLUGIN_ROOT}/scripts/leo-sentry-triage.mjs' "$ROOT/plannix/skills/leo-px-sentry-triage-prod/SKILL.md" && ok || bad "sentry-triage-prod should run the plugin script"
 grep -qE '/Users/|~/\.claude/scripts' "$ROOT"/skills/leo-*/SKILL.md "$ROOT"/plannix/skills/leo-*/SKILL.md && bad "skill bodies must not carry personal paths" || ok
-grep -rqE 'leo-px-|leo-working-with-plannix|leo-plannix' "$ROOT/skills" "$ROOT/agents" "$ROOT/hooks" "$ROOT/rules" && bad "the generic leo plugin must not name leo-plannix skills" || ok
+grep -rqiE 'plannix|leo-px-' "$ROOT/skills" "$ROOT/agents" "$ROOT/hooks" "$ROOT/rules" && bad "the generic leo plugin must not mention Plannix or its px skills" || ok
 jq -e 'has("extraKnownMarketplaces")' "$ROOT/settings/leo-settings.template.json" >/dev/null && bad "settings template must not carry extraKnownMarketplaces" || ok
 jq -e 'has("env") or has("hooks") or has("pluginConfigs") or (.permissions | has("allow") or has("deny"))' "$ROOT/settings/leo-settings.template.json" >/dev/null && bad "settings template must hold only portable keys" || ok
 

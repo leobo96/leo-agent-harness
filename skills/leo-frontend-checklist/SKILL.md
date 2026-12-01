@@ -58,22 +58,14 @@ non-exhaustive, so a clean result is "no provable static issue", not "clean":
 Drop findings before reporting when:
 
 - **The repo's linter already enforces it.** Check the lint config: an a11y rule it enforces is
-  already a lint error, so reporting it is noise; one it switches off is fair game. Plannix: Biome
-  `preset: "recommended"` is on, so the a11y group is live
-  except these, switched off per-package in `biome.json`: `noSvgWithoutTitle`,
-  `useKeyWithClickEvents`, `useButtonType`, `noStaticElementInteractions` (web + fe-common),
-  plus `useSemanticElements`, `useFocusableInteractive` (fe-common). Those six ARE fair game —
-  nothing catches them today.
+  already a lint error, so reporting it is noise; one it switches off is fair game.
 - **It's a Next.js metadata false positive.** Missing `<head>`/canonical/OG tags in a
   component file is not a finding — check for `metadata` / `generateMetadata` exports first.
 - **It's a React fragment judged as a document.** No `<html>`/`<head>`/`<body>` in the
   snippet means document-level rules don't apply.
 - **It's a decorative image.** `alt="" aria-hidden="true"` is correct, not a defect.
-- **It contradicts a repo convention.** Plannix: `next/image` is banned in favour of the
-  fe-common `<Image>` wrapper; a rule demanding raw `<img>` attributes may already be
-  handled inside that wrapper — check before reporting.
-- **It's sandbox code.** Plannix: `apps/web/src/@/modules/sandbox/**` is exempt from lint and
-  dead-code rules (generally: any path the repo exempts from lint); skip it unless `$ARGUMENTS` names it explicitly.
+- **It contradicts a repo convention.** For example, a rule demanding raw `<img>` attributes may already be handled by the repo's own image wrapper: check before reporting.
+- **It's sandbox code.** Any path the repo exempts from lint and dead-code rules; skip it unless `$ARGUMENTS` names it explicitly.
 
 Be conservative. The upstream skill's own stance: prefer fewer strong findings over
 speculative breadth, and prefer silence over weak nitpicks.

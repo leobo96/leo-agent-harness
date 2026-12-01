@@ -18,7 +18,7 @@
 - raw `tsc` or `tsc --noEmit`
 - the root Typecheck command (e.g. `pnpm check`), the root test command (`pnpm test`), `turbo run check`/`turbo run test`, or a package's `test` script (full-package `vitest run`)
 - `vitest` without `run` or `related --run` (watch mode never exits), `test-ct`, `test-storybook` (browser-mode component tests are retired)
-- any `build` or `build:*` script (Plannix: `build:app`), `next build`, or any other local production build
+- any `build` or `build:*` script, `next build`, or any other local production build
 - `playwright test` and the repo's e2e scripts (`E2E values` key), except ONE spec file you wrote or changed, run singly with at most 2 workers on the repo's dev server (`leo-testing` -> E2E runs). Context runs, several specs in one run, more workers, `--repeat-each` and the full UI suite need the orchestrator's consented proposal
 - a Storybook build, a whole-repo Lint command
 - any check in the background or in parallel with another check

@@ -13,7 +13,7 @@ The outcome of a full pass:
 - **Run contexts regrouped** for runtime and cache.
 - **An audit artifact** that shows every layer with its tests, scores and the reason for each lost point.
 
-Repo values (spec root, context manifest, context command, timeouts module, critical tag) come from the repo's `## Orchestrator` E2E values. Plannix examples below are labelled.
+Repo values (spec root, context manifest, context command, timeouts module, critical tag) come from the repo's `## Orchestrator` E2E values.
 
 Related rules, not restated here:
 - `leo-testing`: E2E runs, plus the two context-run rules above it.
@@ -28,7 +28,7 @@ Related rules, not restated here:
 - **C5 right level:** the claim is not better tested by unit or component tests; geometry and layout belong in `cosmetic`.
 
 **Calibration (write it into every scorer brief):**
-- A timeout that is a named constant from the shared timeouts module is explained and costs no C4 point. Plannix: `e2e/_shared/timeouts.ts`.
+- A timeout that is a named constant from the shared timeouts module is explained and costs no C4 point.
 - A positional pick with a source-checked comment costs nothing.
 - A loop that builds tests is one row per generated title when the items are literal. Otherwise it is one template row.
 - The scorer's row count must equal the spec's `test()` count.
@@ -42,7 +42,7 @@ Related rules, not restated here:
 - **extra (the default):** validation, error and empty states, navigation, keyboard, URL state, display preferences, secondary parts of a goal, one claim of a split.
 - **cosmetic:** layout, geometry, computed style, paint, skeleton timing and DOM position.
   - Component-level claims also wait here when no component test may be written.
-- **analytics:** events and vendor calls leaving the app. One folder; Plannix merged the UI analytics and tracking suites into it.
+- **analytics:** events and vendor calls leaving the app. One folder.
 - **unit:** the whole claim is pure logic, a payload or a count that a vitest test can assert once the logic is extracted.
 - **component:** the whole claim is one component's attribute, label, field state or DOM count.
 - **harness:** tests of the test harness itself (for example the unmocked-request reporter).

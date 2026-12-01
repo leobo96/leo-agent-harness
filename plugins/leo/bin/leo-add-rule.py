@@ -18,13 +18,13 @@ import sys
 
 
 def skill_dir(skills_root, name):
-    """A skill folder sits directly under skills/ or one level down in a workflow-phase folder."""
+    """A skill folder sits directly under skills/ or in a work-type or phase folder."""
     flat = os.path.join(skills_root, name)
     if os.path.isdir(flat):
         return flat
-    for phase in sorted(glob.glob(os.path.join(skills_root, "*", name))):
-        if os.path.isdir(phase):
-            return phase
+    for nested in sorted(glob.glob(os.path.join(skills_root, "*", name)) + glob.glob(os.path.join(skills_root, "*", "*", name))):
+        if os.path.isdir(nested):
+            return nested
     return flat
 
 

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: infers-steps
+expected_outcome: |
+  With no plan in the conversation the agent infers 3 to 7 steps from the work described.
+context: {}

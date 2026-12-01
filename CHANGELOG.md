@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.1: prereq record fixes
+`biome-plugin-pack` now has its inventory file and summary row; the orphan `biome-no-as-cast` template, inventory file and row (superseded by the pack) are removed. `leo-engineering-principles` points at `rules/leo-core.md` instead of a nonexistent `leo-core` skill.
+
 ## 0.6.0: flat skills, split tests and inventory
 Skill folders are flat (`skills/<name>/`, one `./skills/` entry in the manifest); the phase of each skill is listed in `docs/skills.md`. `tests/run.sh` is a runner over `tests/lib.sh` and one file per section in `tests/cases/`. `prereqs/INVENTORY.md` keeps the conventions and summary; each prerequisite's details moved to `prereqs/inventory/<id>.md`. `leo-third-party` left the marketplace and lives in `third-party/` (not an installable plugin here). Evals stay in `plugins/<name>/evals` because `claude plugin eval` reads them from below the plugin.
 

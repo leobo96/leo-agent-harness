@@ -22,7 +22,7 @@ Things Leo's skills presuppose exist in a target repo. Each is detected by conte
 | fake-document-client | test-double | AUTO | `src/shared/testing/fake-document-client.ts` |
 | dynamodb-update-expression | code-helper | AUTO | `src/shared/dynamodb/update-expression.ts` |
 | playwright-mock-api | test-double | AUTO | `e2e/_fixtures/mock-api.ts` |
-| biome-no-as-cast | lint-config | AUTO | `biome-plugins/leo-no-as-cast.grit` |
+| biome-plugin-pack | lint-config | AUTO | `biome-plugins/` |
 | biome-no-observability-assertions | lint-config | AUTO | `biome-plugins/no-observability-assertions.grit` |
 | module-generator | generator | ASK | `scripts/gen-module.ts` + `scripts/gen-module/` |
 | es-module-generator | generator | ASK | `scripts/gen-es-module.ts` + `scripts/gen-es-module/` |

@@ -19,7 +19,7 @@
 
 ## Plan before code
 
-- **Plan before code, and its small-change exception, are defined in `leo-core`.** This skill adds the rules below.
+- **Plan before code, and its small-change exception, are defined in `rules/leo-core.md`, the always-loaded core.** This skill adds the rules below.
 - **Checkpoint ticket work in `.claude/handoff/<ticket>.md`** in the primary repo (never a worktree that cleanup deletes): done so far, open PRs/branches/worktrees, open design questions, an exact next-step kickoff prompt. Update after each PR.
 - **No feature flags, rollout gates or config toggles unless explicitly asked.** Default to YAGNI; ship the change directly.
 - **Refactors don't change behavior**; tests pass before and after. A worthwhile behavior change is proposed separately, never committed inside the refactor.

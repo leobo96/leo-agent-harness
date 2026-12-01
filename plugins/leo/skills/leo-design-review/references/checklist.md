@@ -51,7 +51,7 @@ Name the mode before judging a pixel. The mode is what the visitor's win looks l
 - Body ≥16px (app UI at 14px passes when the design system sets it); captions/labels ≥12px
 
 ## 3. Color & contrast
-_Token contrast, focus rings, states, spacing/radius scales, motion timing and touch sizes come from the component library; see `references/setup.md` item 6. Judge only what composition adds._
+_Token contrast, focus rings, states, spacing/radius scales, motion timing and touch sizes come from the component library; see the `setup` reference item 6. Judge only what composition adds._
 - Palette coherent (≤12 distinct non-gray color values on the built page; non-neutral hues per canvas board are COLOR-002)
 - No color-only encoding; no red/green-only pairs
 - Neutrals consistently warm or cool

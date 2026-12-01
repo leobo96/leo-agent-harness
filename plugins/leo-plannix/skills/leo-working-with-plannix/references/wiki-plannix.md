@@ -3,7 +3,7 @@
 Values for the wiki keys that `/leo:leo-curate-wiki` reads. The wiki is in Italian.
 
 ## Keys
-The wiki keys are in `plannix-keys.md` (one copy). The layout they point to is the next section.
+The wiki keys are in the `plannix-keys` reference (one copy). The layout they point to is the next section.
 
 ## Layout
 - `WIKI.md`: the ordered path home ("Inizia qui", Panoramica, Concetti, Domini, Infrastruttura).

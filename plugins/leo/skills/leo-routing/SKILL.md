@@ -8,3 +8,4 @@ description: Use when writing or reviewing routing code: TanStack Router code-ba
 ## Modes
 - **TanStack Router:** For apps on TanStack Router (with or without Start): read `references/tanstack-router.md`.
 - **Next.js Pages Router:** For apps on the Next.js Pages Router: read `references/nextjs.md`.
+- **TanStack Start server functions:** When writing server functions, the module boundary or client-bundle rules: read `references/start-server-functions.md`.

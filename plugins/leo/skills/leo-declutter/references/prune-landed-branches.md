@@ -51,6 +51,6 @@ Record which branches are held by a worktree — they need the worktree removed 
 ## Steps in references
 Read the reference for the step you are on before you run it; never run a moved step from memory.
 
-- Step 2 and 2b: classify every branch (the proof ladder, and the oracles that do not work): `references/classify.md`
-- Steps 3 and 4: delete the LANDED set, back up anything unlanded that is deleted anyway: `references/delete-and-backup.md`
-- Report: the only output format allowed: `references/report.md`
+- Step 2 and 2b: classify every branch (the proof ladder, and the oracles that do not work): the `classify` reference
+- Steps 3 and 4: delete the LANDED set, back up anything unlanded that is deleted anyway: the `delete-and-backup` reference
+- Report: the only output format allowed: the `report` reference

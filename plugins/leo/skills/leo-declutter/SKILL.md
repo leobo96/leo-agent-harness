@@ -86,3 +86,6 @@ PRs), then: PR links, what was deliberately left, open questions, one `Next:`.
 
 ## Also covers
 - **Prune landed branches and worktrees:** When auditing local branches and worktrees for cleanup: read `references/prune-landed-branches.md`.
+- **Classify branches (the proof ladder):** When judging whether a branch landed: read `references/classify.md`.
+- **Delete and back up:** When deleting the landed set, or backing up unlanded work that goes anyway: read `references/delete-and-backup.md`.
+- **Report:** When writing the cleanup report, the only allowed format: read `references/report.md`.

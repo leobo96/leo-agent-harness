@@ -23,8 +23,8 @@ touching anything:
 ## Steps in references
 Read the reference for the step you are on before you run it; never run a moved step from memory.
 
-- Step 2: the non-stack resource sweep (what a stack-only sweep misses): `references/non-stack-sweep.md`
-- Steps 4 to 6: retain-policy check, NAME_CONFLICT / AlreadyExists failures, `sst remove` before every deploy retry: `references/failures-and-retries.md`
+- Step 2: the non-stack resource sweep (what a stack-only sweep misses): the `non-stack-sweep` reference
+- Steps 4 to 6: retain-policy check, NAME_CONFLICT / AlreadyExists failures, `sst remove` before every deploy retry: the `failures-and-retries` reference
 
 ## 3. Verify zero, not just "no errors"
 

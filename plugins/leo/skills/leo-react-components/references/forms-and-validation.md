@@ -11,7 +11,7 @@ Schema shapes (nullable vs optional, Base/Read, forms never `.nullable()`): see 
 - **Forms are RHF + zod**, a form provider wrapper plus a native `<form onSubmit={form.handleSubmit(onSubmit)}>`; schema at module level.
 - **Extract setup into `use-<section>-form.ts`** once it outgrows a schema + one flat `toDefaultValues`: when the schema needs `superRefine`, or the defaults mapper calls other support functions.
 - **Form schema sits at the top of the section file**, above the props types: `const xFormSchema = z.object(...)`, `type XFormValues = z.infer<...>`, `onSubmit: (values: XFormValues) => Promise<void>`.
-- **Form schemas declare a field required when the user must give it**, even when the backend accepts `.partial()` (optional only for fields the user may leave empty; never `.nullable()`). The form is the user contract; the form that owns `useForm` maps to a partial payload in its submit handler (`page-architecture.md`). Never propagate `.partial()` upward.
+- **Form schemas declare a field required when the user must give it**, even when the backend accepts `.partial()` (optional only for fields the user may leave empty; never `.nullable()`). The form is the user contract; the form that owns `useForm` maps to a partial payload in its submit handler (the `page-architecture` reference). Never propagate `.partial()` upward.
 - **A schema with translated messages is a `t`-taking factory** (`xFormSchema(t)`), values type via `z.infer<ReturnType<typeof xFormSchema>>`, resolver `zodResolver(xFormSchema(t))`. Option builders holding copy become factories the same way.
 
 ## Validation placement

@@ -1,0 +1,11 @@
+{
+  "name": "leo-plannix",
+  "description": "Leo's Plannix-specific skills: ship, promote, hotfix, stage wipe, Sentry triage, feature ops and the wealth-pillar refactor. Needs the leo plugin.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": {
+    "name": "Leo"
+  },
+  "skills": "./skills/",
+  "dependencies": ["leo"]
+}

@@ -8,7 +8,13 @@
       "name": "leo",
       "source": "./",
       "description": "Leo's TypeScript coding preferences grouped by technology: always-loaded core, post-edit style checks, and on-demand skills.",
-      "version": "0.2.3"
+      "version": "0.3.0"
+    },
+    {
+      "name": "leo-plannix",
+      "source": "./plannix",
+      "description": "Leo's Plannix-specific skills: ship, promote, hotfix, stage wipe, Sentry triage, feature ops and the wealth-pillar refactor. Needs the leo plugin.",
+      "version": "0.1.0"
     }
   ]
 }

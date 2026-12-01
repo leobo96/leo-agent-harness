@@ -9,13 +9,13 @@ List and categorize unresolved Sentry issues across **non-prod environments** �
 
 Org slug: `plannix-inc`. Default window: **7 days** (accept an override).
 
-**This command shares its mechanics with `/leo:leo-px-sentry-triage-prod`** — the same env-discovery, per-env-merge, deep-dive, fix-audit, and mutation-guardrail steps apply. Follow that command's Steps 1–4 and its "has a fix shipped?" / "Mutating" sections verbatim, with the non-prod differences below. Don't restate the shared workflow.
+**This command shares its mechanics with `/leo-plannix:leo-px-sentry-triage-prod`** — the same env-discovery, per-env-merge, deep-dive, fix-audit, and mutation-guardrail steps apply. Follow that command's Steps 1–4 and its "has a fix shipped?" / "Mutating" sections verbatim, with the non-prod differences below. Don't restate the shared workflow.
 
 ## What changes vs. prod
 
 **Step 1 — env selection is inverted.** Run the same `search_events(fields=['environment','count()'])` discovery, then keep every environment whose name **does NOT contain "prod"** (i.e. drop `prod`, `common-prod`, `vercel-production`, `production`). Typical non-prod set: `staging`, `dev`, `common-dev`, and per-developer stages.
 
-**Always exclude the decommissioned `aws-backend` project** (legacy SST `common` app): add `!project:aws-backend` to every query and drop its issues from the result, same as `/leo:leo-px-sentry-triage-prod`. Never rely on its env name alone.
+**Always exclude the decommissioned `aws-backend` project** (legacy SST `common` app): add `!project:aws-backend` to every query and drop its issues from the result, same as `/leo-plannix:leo-px-sentry-triage-prod`. Never rely on its env name alone.
 
 **Ask which stages the developer cares about** before fanning out — the non-prod set can be large and mostly personal-sandbox noise:
 - `staging` — promotion branch, closest to prod → **highest signal**, always include.

@@ -12,7 +12,7 @@ Merges impeccable `extract`, emil-component-design, shadcn, Vercel composition p
 ## Mode
 
 - Library exists (shared UI dir, tokens, Storybook) -> **Extract** (A).
-- No library -> **ask the user** for location and structure before creating anything, then **Setup** (B).
+- No library -> **ask via AskUserQuestion** for location and structure before creating anything, then **Setup** (B).
 - Library exists but is unhealthy -> **Audit** (C), then A for the top gaps.
 
 Stop and ask when: no library exists; extraction would touch a package the user has not scoped; a candidate belongs to another owner's area.

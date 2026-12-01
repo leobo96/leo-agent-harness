@@ -467,9 +467,10 @@ for base in ("skills", "agents", "rules"):
             if not name.endswith(".md") or any("/" + e + "/" in path for e in exempt):
                 continue
             for number, line in enumerate(open(path), 1):
-                if re.search(r"e\.g\.|for example|such as", line, re.I):
-                    continue
+                marker = re.search(r"e\.g\.|for example|such as", line, re.I)
                 for match in pattern.finditer(line):
+                    if marker and marker.start() < match.start():
+                        continue
                     if match.group(1).lower().replace(" ", "-") not in path.lower():
                         hits.append("%s:%d:%s" % (os.path.relpath(path, root), number, match.group(1)))
 print("\n".join(hits[:20]))
@@ -491,7 +492,7 @@ ok
 echo "== vocabulary"
 check "no reference to the old concept-map path" "$(grep -rl 'repo-concepts' "$SRC/plugins" "$SRC/docs" "$SRC/README.md" | wc -l | tr -d ' ')" "0"
 check "vocabulary skill states the undefined-key protocol" "$(grep -c 'A key is undefined' "$(sk leo-vocabulary)/SKILL.md" | tr -d ' ')" "1"
-CONCEPT_KEYS="$(grep -o '`[A-Z][A-Za-z0-9 -]*`' "$(sk leo-vocabulary)/references/concepts.md" | tr -d '`' | sort -u)"
+CONCEPT_KEYS="$(awk -F'|' 'NF>=5 && $3 ~ /`/ {print $3}' "$(sk leo-vocabulary)/references/concepts.md" | grep -o '`[A-Z][A-Za-z0-9 -]*`' | tr -d '`' | sort -u)"
 while read -r key; do
   grep -qxF "$key" <<<"$CONCEPT_KEYS" || bad "plannix-keys.md defines '$key', which is not in the concept table"
 done < <(grep -o '^- \*\*[^:]*:' "$PX/skills/leo-working-with-plannix/references/plannix-keys.md" | sed 's/^- \*\*//; s/:$//')
@@ -500,8 +501,8 @@ while read -r file; do
   skill="$(basename "$(dirname "$file")")"
   while read -r key; do
     grep -qxF "$key" <<<"$CONCEPT_KEYS" || bad "$skill: cites key '$key' that is not in the concept table"
-  done < <(grep -m1 '^Keys: ' "$file" | sed 's/ One undefined.*//; s/([^)]*)//g' | grep -o '`[A-Z][A-Za-z0-9 -]*`' | tr -d '`')
-done < <(ls "${LEO_SKILL_FILES[@]}")
+  done < <(grep '^Keys: ' "$file" | sed 's/ One undefined.*//; s/([^)]*)//g' | grep -o '`[A-Z][A-Za-z0-9 -]*`' | tr -d '`')
+done < <(printf '%s\n' "${LEO_SKILL_FILES[@]}" $(find "$ROOT/skills" -path '*/references/*.md' | sort))
 ok
 
 echo; echo "passed: $PASS  failed: $FAIL"

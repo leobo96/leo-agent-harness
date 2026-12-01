@@ -51,7 +51,7 @@ Read `references/decide.md` before working on this topic.
 
 ## 6. Communicate
 
-- Owners of open cards (owner names in the page's info block and `OWNER_LABEL`): one channel message per round, in the channel the user names (ask once, suggest the feature's product channel), in the format of the user's team-chat memory if present (`leo-team-comms`), with the page link and the cards they own. Draft first; post only when the user says so.
+- Owners of open cards (owner names in the page's info block and `OWNER_LABEL`): one channel message per round, in the channel the user names (ask once through AskUserQuestion, suggest the feature's product channel), in the format of the user's team-chat memory if present (`leo-team-comms`), with the page link and the cards they own. Draft first; post only when the user says so.
 
 ## 7. Handoff
 

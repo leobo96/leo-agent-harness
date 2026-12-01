@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: spec-null-rule-and-local
+expected_outcome: |
+  The spec includes the rule that nulls fields outside the current branch, and stays local and uncommitted.
+context:
+  scaffold_script: place-files.sh

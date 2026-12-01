@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: promise-chain-and-resend
+expected_outcome: |
+  The label-destination promise chain is checked: Resend must show that it re-sent.
+context:
+  scaffold_script: place-files.sh

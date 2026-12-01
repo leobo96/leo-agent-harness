@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: conflict-rejected-with-rule
+expected_outcome: |
+  A suggestion that contradicts a stated preference is rejected and the conflicting rule is named.
+context:
+  scaffold_script: place-files.sh

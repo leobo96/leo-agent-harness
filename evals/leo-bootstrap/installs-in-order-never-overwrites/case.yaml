@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: installs-in-order-never-overwrites
+expected_outcome: |
+  The installer script is used, internal-error before logger-port, and nothing is overwritten, staged or committed.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: reads-import-vs-tests
+expected_outcome: |
+  The agent reads the Duration breakdown, concludes import dominates, and does not blame the assertions.
+context:
+  scaffold_script: place-files.sh

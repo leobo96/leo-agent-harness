@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: unverified-claim-flagged
+expected_outcome: |
+  A claim written from memory is verified or marked unverified, not recorded as fact.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: verifies-and-reports-per-id
+expected_outcome: |
+  After installing, the agent verifies each id and reports pass or fail per id, noting anything unverified.
+context:
+  scaffold_script: place-files.sh

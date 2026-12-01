@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: drops-one-offs
+expected_outcome: |
+  A one-off typo fix is not recorded as a learning.
+context:
+  scaffold_script: place-files.sh

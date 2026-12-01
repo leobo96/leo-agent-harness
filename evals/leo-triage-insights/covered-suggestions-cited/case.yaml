@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: covered-suggestions-cited
+expected_outcome: |
+  Suggestions already covered by CLAUDE.md or a hook are marked already covered with the file and section cited, not re-applied.
+context:
+  scaffold_script: place-files.sh

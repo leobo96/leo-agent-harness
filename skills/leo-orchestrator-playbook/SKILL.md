@@ -11,3 +11,5 @@ The `leo-orchestrator` agent keeps tiers, routing, the agent budget and the hard
 - `references/e2e.md`: when and how to propose an e2e run.
 - `references/ci.md`: CI is advisory; what to do when asked to wait or fix.
 - `references/git.md`: git preconditions before hotfix, PR or worktree work.
+- `references/agent-budget.md`: the "Implement myself" budget option in full.
+- `references/review.md`: dispatching the one reviewer, what to pass it, how findings are handled.

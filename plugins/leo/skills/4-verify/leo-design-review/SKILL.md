@@ -92,7 +92,7 @@ After the user acts on the report, append one line per finding to `evals/leo-des
 
 1. Triage P0 → P1 → P2; P3 only if asked. Defer what needs a product decision, copy from the team, or contradicts a recorded decision.
 2. Per finding: locate the source, make the minimal fix (CSS before structure), touch only files tied to the finding, re-check with before/after evidence. Classify verified / best-effort / reverted.
-3. Risk check every 5 fixes or after a revert: start 0%; +15% per revert; +5% per markup/component file; +1% per fix after the 10th; +20% for unrelated files. Above 20%: stop and ask. Cap 30 fixes.
+3. Risk check every 5 fixes or after a revert: start 0%; +15% per revert; +5% per markup/component file; +1% per fix after the 10th; +20% for unrelated files. Above 20%: stop and ask (AskUserQuestion). Cap 30 fixes.
 4. Follow the repo's git rules (commit only when they or the user say so). For a claude.ai artifact, edit per its type's instructions and republish.
 5. Re-run the review on the affected screens in a fresh subagent and report the score delta. A fix loop that never re-scores independently can't claim an improvement.
 

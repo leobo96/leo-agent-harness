@@ -2,7 +2,7 @@
 
 | Parameter | Default | Override |
 |---|---|---|
-| Target | ask if none | URL, localhost route, claude.ai Design canvas page, file or folder, diff/PR |
+| Target | ask (AskUserQuestion) if none | URL, localhost route, claude.ai Design canvas page, file or folder, diff/PR |
 | Lenses | all that the target allows | `--rendered`, `--code` |
 | Depth | Full: 5–8 screens | `--quick` (main + 2), `--deep` (10–15, every flow) |
 | Mode | report only | `--fix`: also run section 10 |

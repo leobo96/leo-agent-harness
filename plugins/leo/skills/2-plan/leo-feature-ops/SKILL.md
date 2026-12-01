@@ -11,7 +11,7 @@ Product work, done by the main session (not coders). Issue text in the repo's `I
 
 ## 0. Find the state
 
-1. **Locate the feature**: the page link or the tracker project from the argument; otherwise ask once. The page link is in the project resources; the project is in the page's info block.
+1. **Locate the feature**: the page link or the tracker project from the argument; otherwise ask once (AskUserQuestion). The page link is in the project resources; the project is in the page's info block.
 2. **Read**, in parallel: the page (Artifact `read`) and its decisions (`ArtifactData` `list` on `decisions`), the project (`get_project` with resources), its milestones (`list_milestones`), its issues (`list_issues` with `project`, fields `parentId`, `projectMilestone`, `dueDate`, `status`).
 3. Say in one line which stages run: 1 runs when the project has no milestones or the page changed the plan; 2–5 run when the page version is newer than the one the project description cites.
 

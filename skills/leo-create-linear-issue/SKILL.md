@@ -28,6 +28,20 @@ Tool names below (`get_issue`, `create_issue`, …) are Linear's official remote
 - **Priority**: deferred polish/follow-up = Medium even when the parent was High. Don't inherit priority blindly.
 - **Title states the user goal, in plain language.** Someone who never worked on the feature must understand who benefits and what changes: "Customers who bought only the plan can change their email and find their invoices", not "Plan-only settings gating". Name the person (customer, advisor, buyer) and the outcome, not the mechanism. No internal jargon (KPI, engine, wrapper, anchor, read model, allowlist, gating), no file or function names, no audit codes. Keep any existing prefix (`[ROADMAP]`). When renaming old issues, change only the title.
 
+## Rules that keep issues from going stale
+
+Drawn from Linear's own method pages and community practice (Linear "Write issues not user stories", parent/sub-issue docs, bug-report templates). Apply them to every issue and comment.
+
+1. **The description says what the issue is and has no reason to change.** Goal, scope, acceptance criteria. Never the issue's status, progress, "state at <date>", open/closed tables or counts that move. Before writing a line ask: does it have a reason to change? If yes it goes in a comment.
+2. **Comments are the log.** Status moves, evidence, decisions and test results go in comments, one per change. Put the decision itself in the comment, not only in a chat thread.
+3. **Title: verb first, the outcome, short enough to scan on a board.** It must still name who benefits (see above).
+4. **One task and one outcome per issue.** If the body needs several unrelated sections, split it. A parent issue only groups its children.
+5. **For an issue written for someone else, describe the problem, not the solution.** The assignee picks the approach.
+6. **Acceptance criteria are yes/no and about the outcome**, not the implementation. Skip them for small obvious tasks. A bug lists environment, reproduction steps, expected and actual behaviour, one defect per issue.
+7. **A parent's description lists its children by key and says what the group is.** The children carry the status; never copy it into the parent. A parent closing completes its children, so list them before and after.
+8. **Keep statuses few.** Nuance goes in comments or project updates, not in new statuses.
+9. **Agent detail stays in the collapsible agent block**, never in the visible body.
+
 ## Structure
 
 ### Two audiences, two parts — always

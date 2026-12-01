@@ -5,7 +5,7 @@ description: Use when changing a persisted row's stored shape, flattening or nes
 
 # Stored-shape migration
 
-Drive the migration for `$ARGUMENTS` (the row or DAO being reshaped). Roles and tools come from the repo's `## Orchestrator` section (`references/repo-concepts.md` in `leo-git-and-release-workflow`): `<base>`, `<release>` (the branch production ships from), the `Data store` and the `Identity stores`. A missing key means ask once or skip the step that needs it.
+Drive the migration for `$ARGUMENTS` (the row or DAO being reshaped). Roles and tools come from the repo's `## Orchestrator` section (`leo-vocabulary`): `<base>`, `<release>` (the branch production ships from), the `Data store` and the `Identity stores`. A missing key means ask once or skip the step that needs it.
 
 ## 0. Spec (local, never committed)
 1. Brainstorm, then write a local spec with: the target row, the stored-shape table (detect by an explicit `shape_version` marker, never by key names), the rule that nulls fields outside the current branch, and the PR split.

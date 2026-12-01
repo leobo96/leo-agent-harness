@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Ship a PR
 
-Ship a **feature** PR end to end. `$ARGUMENTS` is the PR number (or nothing: infer it from the current branch, opening the PR first when the branch has none). Roles come from the repo's `## Orchestrator` section (`references/repo-concepts.md` in `leo-git-and-release-workflow`): `<base>` is `Base branch`, `<integ>` is `Integration branch` (optional), `<release>` is `Release branch` (optional), plus `Tracker`, `Status after base merge`, `Typecheck command`, `Related-test command`. A missing role means skip the step that needs it and say so.
+Ship a **feature** PR end to end. `$ARGUMENTS` is the PR number (or nothing: infer it from the current branch, opening the PR first when the branch has none). Roles come from the repo's `## Orchestrator` section (`leo-vocabulary`): `<base>` is `Base branch`, `<integ>` is `Integration branch` (optional), `<release>` is `Release branch` (optional), plus `Tracker`, `Status after base merge`, `Typecheck command`, `Related-test command`. A missing role means skip the step that needs it and say so.
 
 Invoking this skill **is** the merge consent. It is equally the consent to commit, push and open the PR when none exists (step 2), to take a draft PR out of draft, to run the `<base>` to `<integ>` back-port when the base owes one (step 7), to open the promotion PR as a draft when none is open (step 7b, never ready or merge it), to rebase and lease-push an umbrella's other stacked sub-PRs after a sub-PR squash (step 6b), and to create or update the PR's tracker issue and move it to `Status after base merge` (step 8). Creating a tracker project or attaching to an existing one is NOT covered: step 8 asks. Everything else stops and reports.
 

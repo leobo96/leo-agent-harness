@@ -1,6 +1,6 @@
-# Repo concept map
+# Concept table
 
-Skills name a concept ("the base branch", "the error-monitoring tool"), never a product. Each repo binds its concepts to its own tools in the `## Orchestrator` section of its CLAUDE.md as `- **Key:** value` lines. An unset key means the skill skips the step that needs it and says so; it never guesses a tool.
+One row per concept: what it means, the key a repo defines, an example value and the skills that read it. A skill cites the concept (the key in backticks), never a product. Protocol for an undefined key: `SKILL.md`.
 
 | Concept | Key | Example value | Used by |
 |---|---|---|---|
@@ -34,3 +34,14 @@ Skills name a concept ("the base branch", "the error-monitoring tool"), never a 
 | Formatter and lint style the repo enforces | `Formatter settings` | `Biome: 2-space indent, single quotes, trailing commas; lint-staged on commit` | `leo-coder-workflow` |
 
 Add a concept here when a second skill needs it; a skill that needs a key not listed adds a row in the same change.
+
+## Policy keys
+How the repo wants a behavior to run. Each has a default, so an undefined policy key never stops a skill; a repo sets one only to change it.
+
+| Concept | Key | Values (default first) | Used by |
+|---|---|---|---|
+| When the root typecheck runs | `Typecheck policy` | `gates` (filtered while iterating, root `Typecheck command` at ship, pre-PR and rebase), `pre-push hook` (the agent never runs the root check), `every change` | `leo-coder-workflow`, `leo-ship`, `leo-pre-pr`, `leo-git-and-release-workflow` |
+| Whether the agent waits on CI | `CI wait policy` | `advisory` (push, arm one watch, start the next task), `wait` (stop until CI is green) | `leo-orchestrator`, `leo-fix-ci`, `leo-ship` |
+| How many subagents the Safe budget allows | `Safe agent cap` | `1`, any number | `leo-orchestrator` |
+| UI PR screenshots | `UI PR screenshot policy` | `never` (end the report with an offer), `before-after` (capture before and after at stated widths) | `leo-orchestrator`, `leo-ship` |
+

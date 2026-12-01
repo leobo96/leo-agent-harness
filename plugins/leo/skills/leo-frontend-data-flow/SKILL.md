@@ -5,7 +5,7 @@ description: Use when writing or reviewing frontend code that fetches, caches, p
 
 # Frontend data flow (anti-race)
 
-Four rules that prevent blank pages, redirect loops, steps that advance by themselves and silently lost input. Repo values (the keys below) come from the repo's `## Orchestrator` section (`references/repo-concepts.md` in `leo-git-and-release-workflow`).
+Four rules that prevent blank pages, redirect loops, steps that advance by themselves and silently lost input. Repo values (the keys below) come from the repo's `## Orchestrator` section (`leo-vocabulary`).
 
 ## 1. A persisted cache is an allowlist
 - Persist to disk (IndexedDB, localStorage) only the query keys a page paints on a warm reload. Prefer the repo's `Persisted cache allowlist` file over a denylist.

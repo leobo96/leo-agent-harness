@@ -4,7 +4,7 @@ description: Use when fully wiping a personal or throwaway SST stage down to zer
 disable-model-invocation: true
 ---
 
-Wipe stage `$ARGUMENTS` down to zero resources (no default: always name the stage). Keys come from the repo's `## Orchestrator` section (`references/repo-concepts.md` in `leo-git-and-release-workflow`): `Infra directory` (where SST commands run), `Cloud region`, `Cloud account check`. Never wipe a shared or production stage. "Full sweep" means
+Wipe stage `$ARGUMENTS` down to zero resources (no default: always name the stage). Keys come from the repo's `## Orchestrator` section (`leo-vocabulary`): `Infra directory` (where SST commands run), `Cloud region`, `Cloud account check`. Never wipe a shared or production stage. "Full sweep" means
 every stack AND every resource left behind by a `retain` removal policy or orphaned from
 a stack — not just what `sst remove` tears down.
 

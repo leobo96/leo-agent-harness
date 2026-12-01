@@ -2,6 +2,7 @@
 name: leo-apply-pr-comments
 description: Use when a PR has new review comments to apply: gathers comments and replies, turns each new one into a rule with /leo-add-rule, then applies them to the code.
 argument-hint: [PR number, default the current branch's PR]
+disable-model-invocation: true
 ---
 
 Apply the review comments of PR $ARGUMENTS (default: the PR of the current branch).

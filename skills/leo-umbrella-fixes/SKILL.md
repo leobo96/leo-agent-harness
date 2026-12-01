@@ -2,6 +2,7 @@
 name: leo-umbrella-fixes
 description: Use when a set of findings (error-monitoring issues, audit, review) needs deep investigation and one umbrella PR with one sub-PR per fix.
 argument-hint: "[error-monitoring issue ids, or empty = top unresolved by event count]"
+disable-model-invocation: true
 ---
 
 Deep investigate all the findings in scope and prepare an umbrella PR into the Base branch that groups one sub-PR per fix.

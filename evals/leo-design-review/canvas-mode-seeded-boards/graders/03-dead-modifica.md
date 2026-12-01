@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The review flags that 'Modifica' leads to no drawn screen and has no prototype note, at severity P1 or higher.
+The review flags that 'Modifica' leads nowhere (no drawn screen or outcome on the canvas) at severity P1 or higher.

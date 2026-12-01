@@ -1,12 +1,16 @@
 ---
 name: leo-convert-interaction-test
-description: Use when converting one test file from interaction assertions (toHaveBeenCalledWith) to result assertions.
+description: Use when converting one test file from interaction assertions (toHaveBeenCalledWith) to result assertions: classifies each call assertion, keeps wire payloads and absence guards, deletes observability, converts internal collaborators.
 argument-hint: <path to the test file>
 ---
+
+# Convert interaction assertions
 
 Convert this test file from interaction assertions to result assertions: $ARGUMENTS
 
 This is mandatory for UI tests. In non-UI tests (backend, packages) a `toHaveBeenCalledWith` is acceptable when it makes sense: convert only where a natural result assertion exists, otherwise leave it.
+
+## Steps
 
 1. Read the test. Classify each `toHaveBeenCalledWith`:
    - **third-party wire payload**: KEEP

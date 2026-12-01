@@ -21,5 +21,5 @@ Read the reference for the step you are on before you run it.
 
 ## 3. Consent boundaries
 - Pushing the branch and opening the draft PR need no confirmation; invoking this skill is that consent. Everything else outward-facing stops and reports.
-- Force-pushing (the rebase in step 4) needs confirmation first, with the lease rule in `leo-git-and-release-workflow`.
+- Force-push (the rebase in step 4) follows the lease and stacked-branch rules in `leo-git-and-release-workflow` § Rebase and force-push; no confirmation on your own feature branch.
 - Never `gh pr merge` and never `gh pr ready` without an explicit merge, ship or land instruction in this turn. A merge into the production path is the developer's call.

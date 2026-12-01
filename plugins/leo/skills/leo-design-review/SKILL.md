@@ -1,6 +1,6 @@
 ---
 name: leo-design-review
-description: Use when asked for a design review, critique, UI review, design QA, a score for a screen, flow or prototype, "is this ready", or a second opinion on UI: one method (rendered audit, usability heuristics, code craft), one score out of 100, a verdict and P0-P3 findings, in generic, canvas or built-UI mode. Also when designing screens on a canvas before anything is drawn (designer mode), or checking a design is complete before handoff (completeness mode: missing states, dead ends, PRD requirements without a screen). Holds the shared design rule corpus.
+description: Use when asked for a design review, critique, UI review, design QA, a score or "is this ready" for a screen, flow or prototype; when designing screens on a canvas before drawing; or when checking a design is complete before handoff.
 ---
 
 # Design review

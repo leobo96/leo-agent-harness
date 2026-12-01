@@ -1,0 +1,10 @@
+# Rebase and force-push
+
+- **Bring a feature branch current by rebasing, never by merging the base in.** Merge-brought files pollute the PR file list. Tag a recovery point first; verify with `git log --merges origin/<base>..HEAD` empty and an empty diff against the tag.
+- **Rebase a PR onto its base once it is more than ~10 commits behind.**
+- **Rebase feature branches autonomously, including a PR that went CONFLICTING because its base moved.** Resolve toward the base, audit `git diff --name-only origin/<base> HEAD` for strays, run the root `Typecheck command` when `Typecheck policy` is `gates` or `every change` (with `pre-push hook`, the hook is the check), then `--force-with-lease`. Never on shared branches (base, integration, release) and never on a branch another PR is stacked on (`gh pr list --state open --base <branch>` non-empty: `leo-rebase-stacked-pr`). Stop on an unclear conflict or when the base implements the same behavior differently. In a rebase `ours` is the base.
+- **`git fetch` immediately before any force-push**: the lease compares against your last fetch, so a stale one approves overwriting newer commits. If `merge-base --is-ancestor origin/<branch> HEAD` holds, plain `git push` suffices. Re-fetch after any multi-minute history operation.
+- **After a rerere-assisted rebase**, diff the touched files and grep for duplicated blocks; rerere replays fingerprints, not correctness.
+- **Rebase a conflicting Dependabot PR yourself** instead of waiting on `@dependabot rebase`: detached worktree off its branch, `git rebase` onto the base, take the base's lockfile and regenerate it with the package manager's lockfile-only install (`Package manager` key, e.g. `pnpm install --lockfile-only`), install, then `--force-with-lease=refs/heads/<branch>:<old-sha>` push.
+- **When a pull or rebase brings in changed rules (skills, `CLAUDE.md`, `.claude/rules`, vendored plugin), run a full review of the branch diff against them** (one `leo-reviewer` pass): code written before the rules landed is checked against the new ones, not only the new commits.
+

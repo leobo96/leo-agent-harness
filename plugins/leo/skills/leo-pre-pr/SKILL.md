@@ -13,7 +13,7 @@ Run each command bare, in the foreground, with a long timeout, one at a time —
 
 ## Steps
 
-1. The repo's Typecheck command (Orchestrator key; e.g. `pnpm check`; all packages, from root; never filtered)
+1. The repo's `Typecheck command`, all packages, from the root, never filtered. With `Typecheck policy` `pre-push hook`, skip it and say so
 2. The repo's Lint command (Orchestrator key). If it autofixes (e.g. `pnpm lint`), run its check-only form instead (e.g. `pnpm exec biome check .`) so nothing is rewritten
 3. The repo's Dead-code command (Orchestrator key; e.g. `pnpm knip` and `pnpm sherif`, one step each)
 

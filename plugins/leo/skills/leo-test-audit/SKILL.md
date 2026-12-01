@@ -1,6 +1,6 @@
 ---
 name: leo-test-audit
-description: Use when auditing or speeding up a test suite, in one of three modes. Strategy: audit a repo's testing strategy, CI speed, flaky tests or load from many parallel agents, into a report and ranked improvements. Corpus: evaluate and re-layer a large UI/e2e test corpus (score every test, classify core/extra/other, re-bucket by journey, split multi-claim tests, regroup run contexts). Import time: a suite is slow because of module loading, not assertions (profile imports, find what drags the module graph in).
+description: Use when auditing or speeding up a test suite: testing strategy, CI speed or flaky tests; scoring and re-layering a large UI/e2e corpus; or a suite that is slow from module import time, not assertions.
 ---
 
 # Test audit

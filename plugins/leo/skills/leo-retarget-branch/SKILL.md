@@ -63,7 +63,7 @@ Every file must be in the branch's scope. An unexpected file, especially a delet
 
 ## Step 4: Push and retarget
 
-Confirm with the user before the force-push.
+The go from Step 1 covers the force-push. Stop instead when `gh pr list --state open --base "$BRANCH"` is non-empty (Step 0).
 
 ```bash
 git push --force-with-lease origin "$BRANCH"

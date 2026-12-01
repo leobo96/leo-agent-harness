@@ -26,13 +26,7 @@ Read `references/branches-and-merges.md` before working on this topic.
 - **A repo the user's personal CLAUDE.md marks as consent-free (the leo plugin repo, `leo-coding-preferences`) needs no consent**: when a session changes it, commit only your own edits (stage by explicit path or hunk, leave others' uncommitted changes) and push `main` straight away, never ask first.
 
 ## Rebase and force-push
-- **Bring a feature branch current by rebasing, never by merging the base in.** Merge-brought files pollute the PR file list. Tag a recovery point first; verify with `git log --merges origin/<base>..HEAD` empty and an empty diff against the tag.
-- **Rebase a PR onto its base once it is more than ~10 commits behind.**
-- **Rebase feature branches autonomously, including a PR that went CONFLICTING because its base moved.** Resolve toward the base, audit `git diff --name-only origin/<base> HEAD` for strays, run the full root check (`Typecheck command`), then `--force-with-lease`. Never on shared branches. Stop on an unclear conflict or when the base implements the same behavior differently. In a rebase `ours` is the base.
-- **`git fetch` immediately before any force-push**: the lease compares against your last fetch, so a stale one approves overwriting newer commits. If `merge-base --is-ancestor origin/<branch> HEAD` holds, plain `git push` suffices. Re-fetch after any multi-minute history operation.
-- **After a rerere-assisted rebase**, diff the touched files and grep for duplicated blocks; rerere replays fingerprints, not correctness.
-- **Rebase a conflicting Dependabot PR yourself** instead of waiting on `@dependabot rebase`: detached worktree off its branch, `git rebase` onto the base, take the base's lockfile and regenerate it with the package manager's lockfile-only install (`Package manager` key, e.g. `pnpm install --lockfile-only`), install, then `--force-with-lease=refs/heads/<branch>:<old-sha>` push.
-- **When a pull or rebase brings in changed rules (skills, `CLAUDE.md`, `.claude/rules`, vendored plugin), run a full review of the branch diff against them** (one `leo-reviewer` pass): code written before the rules landed is checked against the new ones, not only the new commits.
+Read `references/rebase-and-force-push.md` before rebasing, force-pushing or resolving a conflicting PR. The rule that matters most: force-push only with `--force-with-lease`, only on your own feature branch, never on a shared or stacked branch.
 
 ## Git safety
 Worktree/cwd drift and blanket `git add` have caused real accidents (a 206-file mis-push, deleted untracked files).
@@ -44,12 +38,10 @@ Worktree/cwd drift and blanket `git add` have caused real accidents (a 206-file 
 - **A fresh worktree needs the repo's offline frozen install (the Orchestrator section's install command, plus any untracked local config the repo's hooks need, copied from the primary repo) in the same command that creates it, before any commit or push:** the pre-commit and pre-push hooks run the lint and the root `Typecheck command`, and a bare worktree fails them with TS2307 "Cannot find module". This covers back-port, vendor-sync and hotfix temp worktrees too; never answer with `--no-verify`. The same-command rule covers every worktree you create, including a coder's feature worktree and a one-line rule edit: install before applying a patch or committing, and on a hook failure install and retry instead of bypassing.
 
 ## Polling and background jobs
-- **Never poll with repeated no-op Bash calls.** Block on a single command: `gh run watch <id> --exit-status` for CI, a foreground run with a long timeout for tests.
-- **Resolve CI runs by the pushed SHA**, never bare `gh run list` (stale runs): `gh run list --commit $(git rev-parse HEAD)`.
-- **Use the CI wait.** Run the watch in the background and start the next chunk meanwhile, without asking: when the next PR in the series is already specified, begin it in a separate worktree (never on the branch under CI). Otherwise pick ONE concrete task (an open review comment, a dirty worktree, a ticket) and start it. Idle watching wastes wall-clock.
-- **Check CI once at the end of multi-step work.** Per step run local gates and push; a step only CI can verify (workflow file, container tag) is the exception.
-- **A saved test-run or CI preference binds every later run, plan and compaction:** re-read it before any CI dispatch, and fix a plan step that contradicts it. A one-off option choice ("try-and-verify rounds") or a "go" never extends to later waves.
+Read `references/polling-and-ci-waits.md` before waiting on CI or a background job. The rule that matters most: block on one command (`gh run watch <id> --exit-status`), never poll.
 
 ## Deeper references
 - `references/branches-and-merges.md`: merge shape per branch type, hotfix flow, back-port by merge, landed-branch checks, divergent bases, umbrella PRs, direct pushes of test/CI fixes.
+- `references/rebase-and-force-push.md`: rebase autonomy, lease pushes, rerere, Dependabot, rule changes.
+- `references/polling-and-ci-waits.md`: one watch, runs by SHA, using the CI wait.
 - `references/worktrees-and-ci.md`: worktree setup and env files, `gh pr merge` and lint-staged quirks, CI triage (no runs, run rollups, workflow_dispatch), pre-flight, PR screenshots.

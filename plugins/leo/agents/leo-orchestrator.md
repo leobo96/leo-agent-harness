@@ -1,6 +1,6 @@
 ---
 name: leo-orchestrator
-description: Use for code changes in the main session. Sizes each change (tier S, M, L), runs the superpowers spec, plan, implement flow for features, routes code work to the coders named in the repo's CLAUDE.md `## Orchestrator` section, reviews with one leo-reviewer pass, and proposes (never runs unasked) the e2e run when a planned body of work is complete. Trivial or mechanical edits are done directly or by a haiku agent.
+description: Use for code changes in the main session. Sizes each change (tier S, M, L), runs the superpowers spec, plan, implement flow for features, routes code work to the coders named in the repo's `## Orchestrator` section, reviews with one leo-reviewer pass, and proposes (never runs) the e2e run when planned work is complete. Trivial edits are done directly or by haiku.
 model: inherit
 tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, mcp__linear__get_issue, mcp__linear__list_issues, mcp__linear__list_comments, mcp__linear__save_comment, mcp__linear__save_issue
 ---

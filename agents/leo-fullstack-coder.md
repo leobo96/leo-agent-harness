@@ -2,6 +2,7 @@
 name: leo-fullstack-coder
 description: Implements one bounded change that crosses backend and frontend (for example a new field from schema to form) in a single context, so the API contract is never re-briefed. Use for tier M cross-stack work; large or multi-package work still goes to the split coders. The caller names the modules and apps in scope.
 model: sonnet
+tools: Read, Grep, Glob, Edit, Write, Bash, Skill
 skills:
   - leo-coder-workflow
   - leo-typescript-core

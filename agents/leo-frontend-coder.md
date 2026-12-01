@@ -1,7 +1,8 @@
 ---
 name: leo-frontend-coder
-description: Implements and refactors frontend code (components, pages, queries, forms, stories, tests) following the user's React, React Query, UX, Storybook/i18n and testing conventions. Use for frontend-only work in the apps and packages the caller names, once the plan is approved; backend or cross-stack work goes to `leo-backend-coder` or `leo-fullstack-coder`.
+description: Implements and refactors frontend code (components, pages, queries, forms, stories, tests) following the user's React, React Query, UX, Storybook/i18n and testing conventions. Use for frontend-only work in the apps and packages the caller names, once the plan is approved; backend or cross-stack work goes to `leo-backend-coder` or `leo-fullstack-coder`. It never dispatches subagents and touches git only when the brief asks.
 model: sonnet
+tools: Read, Grep, Glob, Edit, Write, Bash, Skill
 skills:
   - leo-coder-workflow
   - leo-react-components

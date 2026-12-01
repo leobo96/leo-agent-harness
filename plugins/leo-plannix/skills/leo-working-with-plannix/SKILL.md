@@ -24,3 +24,7 @@ This section moved to `references/extras.md` (includes: model per dispatch, umbr
 - If the pre-push hook fails with hundreds of unrelated Zod type errors, suspect duplicate zod versions in the local pnpm store: run `pnpm store prune && pnpm install` before investigating code.
 
 New conflict: ask once via AskUserQuestion (Repo wins (Recommended), Personal wins, Merge as written), then append a line under "Conflict resolutions" with the current repo orchestrator sha7 and, for Personal wins or Merge, an explicit line under "Overrides". A line with an older sha7 is stale: ask again.
+
+## References
+- `references/extras.md`: the repo rules with no repo counterpart.
+- `references/bruno-and-stages.md`: Bruno env files, stage URLs, signing in, Better Auth and Mixpanel access.

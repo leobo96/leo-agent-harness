@@ -57,3 +57,4 @@ description: Use when spawning subagents, fanning out parallel work, scoping a l
 ## Deeper references
 - `references/subagents.md`: briefing and verifying subagents, async vs foreground, fan-out limits, final whole-branch review.
 - `references/hooks-and-scripts.md`: plain-bash traps for hook scripts.
+- `references/dev-servers-and-credentials.md`: verifying dev servers are really up, one server per stage, and the credential rules (read env files, never print, rate-limited sign-in, wrong-stage 500s).

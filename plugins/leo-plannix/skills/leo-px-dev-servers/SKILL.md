@@ -78,3 +78,7 @@ Then wait with ONE blocking loop per server on its output file (no repeated poll
 Then one line: sign in at `https://localhost:3000/signin` with the `bruno/.env` creds.
 Both servers stay up until Leo says stop; kill them (and their child processes) before
 the worktree is removed or the session ends.
+
+## References
+- `references/failure-signatures.md`: preflight table and every web or SST failure seen, with its fix.
+- `references/local-login.md`: copying env files into a worktree, HTTPS, signing in, and the stale-data traps.

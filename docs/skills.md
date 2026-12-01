@@ -17,3 +17,4 @@ Agents (preloaded skills per agent are in `plugins/leo/agents/`): `leo-reviewer`
 - **Superpowers fallback:** `leo-superpowers-fallback` (coverage map and stand-ins when `superpowers` is absent)
 - **Plannix workflows (moved from `~/.claude`; the `leo-px-*` ones now live in `plugins/leo-plannix/skills/`):** `leo-conventions-review`, `leo-declutter`, `leo-px-comms`, `leo-px-prototype-feature-page`, `leo-px-refactor-wealth-pillar`, `leo-unattended-workflows`, `leo-rebase-stacked-pr`
 - **Coders:** `leo-coder-workflow` (research, scope, test-first, verify and report rules shared by every coder agent)
+- **Ported from personal commands:** `leo-whats-next` (report-only: open PRs, runs, worktrees, ranked next actions) in `leo`; `leo-px-storybook` (free port, narrowed globs, story links) and `leo-px-e2e-refresh-audit` (re-list, classify and republish the E2E Spec Audit artifact) in `leo-plannix`.

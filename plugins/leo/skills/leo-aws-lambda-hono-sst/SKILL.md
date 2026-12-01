@@ -58,5 +58,5 @@ Details in `references/`; read the one matching the file you touch.
 - **Do not fix slow wiring tests by mocking the registry**; delete the test or extract the logic.
 
 ## Type check
-- **Run the repo-root check, never per-package filters**: a filtered run silently misses sibling packages (e.g. the Lambda glue, which has its own tsconfig).
+- **When the root typecheck runs (`Typecheck policy`), run the repo-root check, never per-package filters**: a filtered run silently misses sibling packages (for example the Lambda glue, which has its own tsconfig).
 - **After changing a cross-package contract (schema, engine input, exported type), force a fresh run** (`TURBO_FORCE=true` plus the `Typecheck command`): a cached consumer package stays green while failing against the new type.

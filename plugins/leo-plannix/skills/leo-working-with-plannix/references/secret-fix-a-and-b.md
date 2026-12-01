@@ -32,7 +32,7 @@ already-deployed functions; it does NOT create a missing bind.
 One line in the function's `bind:` array (plus the `use(SharedStack)` destructure).
 Bind only what that function resolves — don't bind a whole family "for symmetry".
 
-Verify with `pnpm check` from the repo root. If the worktree is fresh, `pnpm install`
+Do not run the root check yourself (`Typecheck policy: pre-push hook`). If the worktree is fresh, `pnpm install`
 first or the pre-push type-check hook cannot run. That hook runs full-repo `pnpm check`
 on every `git push` and has **no bypass** (`--no-verify` does not skip it); pre-existing
 errors on the base branch will block an unrelated push — report that, don't route around it.

@@ -37,7 +37,7 @@ Source: leo-design-review checklist.
 Rule: running text stays between about 45 and 80 characters per line, with leading of 1.4 or more.
 Why: shorter or longer lines slow reading.
 Check: R. Measure the widest running-text paragraph at the board's own width and at the phone board.
-Severity: P2. Open `corpus-conflict` with DESIGN.md's Column Measure Rule (85 to 95 characters accepted inside cards): lines of 81 to 95 characters inside a card are scored for neither until Jimmy decides (same decision as TYPE-004, DEV-4205).
+Severity: P2. Open `corpus-conflict` with DESIGN.md's Column Measure Rule (85 to 95 characters accepted inside cards): lines of 81 to 95 characters inside a card are scored for neither until the design owner decides (same decision as TYPE-004).
 Fix: cap the container width (ch units) and set leading.
 Source: leo-design-review checklist.
 

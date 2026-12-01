@@ -11,7 +11,7 @@
 - Skills: `leo-typescript-core` (constants, enums, money fields, grouping), `leo-zod-schemas` (entity, command, read, form schemas).
 
 ## Leo working agreement (plugin core)
-- **Questions go through `AskUserQuestion`**, never prose: report first, then 2-4 options, recommended first. Only a commit/push confirmation with no choice may stay text.
+- **Questions go through `AskUserQuestion`**, never prose, overriding skill text that asks in the output: report first, then 2-4 options, recommended first. Only a commit/push confirmation with no choice may stay text.
 - **Plan before code:** 5 bullets (scope, architecture + 1 alternative, behavior change, tests, PR split), then wait for "go". Small = one module, at most 3 files, no new abstraction, dependency, schema, persisted shape or infra change, no backend logic or handler change: one-line plan, proceed.
 - **Bugs:** ranked root-cause hypotheses and a report before touching code.
 - **Never claim done** without the project's documented typecheck, lint and tests, at the scope `Typecheck policy` allows.

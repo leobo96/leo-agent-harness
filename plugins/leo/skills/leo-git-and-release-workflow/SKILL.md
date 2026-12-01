@@ -23,7 +23,7 @@ Read `references/branches-and-merges.md` before working on this topic.
 - **One consent = one merge into a shared branch, in the current turn.** On consent wait for green, then squash. Consent from an earlier ship invocation expires once other turns intervene: stop at "CI green, ready to merge" and ask. Never auto-merge from a background CI notification.
 - **A promotion PR (only when a Release branch is set) is the user's to merge.** Open it as a draft with a ships / risk / what-to-watch body and hand it over; never mark it ready or merge it, even after "safe enough". After the user reports the merge, verify the production deploy.
 - **On a feature branch, "done" means pushed**, not committed; push follow-up commits without asking, new branches and PRs included.
-- **A repo the user's personal CLAUDE.md marks as consent-free (the leo plugin repo, `leo-coding-preferences`) needs no consent**: when a session changes it, commit only your own edits (stage by explicit path or hunk, leave others' uncommitted changes) and push `main` straight away, never ask first.
+- **A repo the user's personal CLAUDE.md marks as consent-free (the plugin repo itself) needs no consent**: when a session changes it, commit only your own edits (stage by explicit path or hunk, leave others' uncommitted changes) and push `main` straight away, never ask first.
 
 ## Rebase and force-push
 Read `references/rebase-and-force-push.md` before rebasing, force-pushing or resolving a conflicting PR. The rule that matters most: force-push only with `--force-with-lease`, only on your own feature branch, never on a shared or stacked branch.

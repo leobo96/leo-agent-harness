@@ -12,7 +12,7 @@ Repo values (spec root, context manifest, context command, timeouts module, crit
 
 Related rules, not restated here:
 - `leo-testing`: E2E runs, plus the two context-run rules above it.
-- `leo-testing` `references/corpus/layers-and-e2e.md`, "Writing a 10/10 UI test": the fixes a coder applies.
+- `leo-testing` `references/layers-and-e2e.md`, "Writing a 10/10 UI test": the fixes a coder applies.
 - `leo-engineering-principles`: "Finish the whole planned pass before validating it" and "Apply a decided organization end to end".
 
 ## The rubric (0-2 each)

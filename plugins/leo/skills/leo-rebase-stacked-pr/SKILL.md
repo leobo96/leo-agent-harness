@@ -69,7 +69,7 @@ Skipping step 2 is what strands the work.
   A symbol your branch deleted may have gained a consumer on the base while you
   worked. Keep it; delete only what your change genuinely replaced.
 - Verify before force-pushing — a hand-resolved conflict is unproven code:
-  the repo's `Typecheck command` run in the worktree (uncached), then the suite.
+  the repo's `Typecheck command` run in the worktree (uncached (root run per `Typecheck policy`; with `pre-push hook`, filtered to the touched packages), then the suite.
 - Force-push rule: `leo-git-and-release-workflow` § Git safety.
 
 ## After the merge

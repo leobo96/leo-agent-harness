@@ -32,8 +32,8 @@ End with a table `test | class | score | lost points | fix`, then the per-class 
 ## E2E coverage (plan-complete review only)
 1. Decide whether the change is user-visible. If not, say so and skip this section.
 2. For each changed UI file: does a sibling story exist and still compile against the changed props? Is each behavior covered at the one layer `leo-testing` requires (never ask for a component or jsdom render test)?
-3. Grep `apps/web/e2e/ui/` for the changed routes, components, testids and copy. List the specs that cover the change and the specs it likely breaks (a newly required form field, a renamed label or testid, moved copy). Flag a missing spec as a gap for the coder to write; you never write one.
-4. Map each affected spec to its context (`e2e/ui/<journey>/…` → `e2e:ctx:<name>`, from the scripts in `apps/web/package.json`). A shared helper or page object counts as a change to every context that imports it.
+3. Grep the `E2E spec path` for the changed routes, components, testids and copy. List the specs that cover the change and the specs it likely breaks (a newly required form field, a renamed label or testid, moved copy). Flag a missing spec as a gap for the coder to write; you never write one.
+4. Map each affected spec to its context (the spec folder per journey → its run context, from the package scripts). A shared helper or page object counts as a change to every context that imports it.
 5. End with `Run proposal:` the affected spec paths and contexts, and whether a few-specs dev-server run or a context run fits. The orchestrator asks the user; you run nothing.
 
 ## Conventions (every diff)

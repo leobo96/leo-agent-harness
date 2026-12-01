@@ -43,6 +43,9 @@ Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.m
 - **CI wait policy:** advisory
 - **Safe agent cap:** 1
 - **UI PR screenshot policy:** before-after (1440 and 390)
+- **Log store:** CloudWatch
+- **Component reuse rules:** `leo-working-with-plannix` → `references/prototype-plannix.md` (fe-common and common components)
+- **E2E audit layout:** `leo-working-with-plannix` → `references/e2e-audit-plannix.md`
 - **Design system artifact:** the Plannix design system (`colors_and_type.css` and the font)
 - **Design system doc:** DESIGN.md
 - **Decision page name:** Deciso (exploration page: Esplorazione)

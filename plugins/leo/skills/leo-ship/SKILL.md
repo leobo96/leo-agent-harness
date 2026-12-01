@@ -34,7 +34,7 @@ Per `Typecheck policy`: with `gates` or `every change`, run the repo's `Typechec
 
 Stop with one `❌ <reason>` line when `state` is not `OPEN` (a `MERGED` PR is not a cue to open a replacement; skip to step 6 if the branch still exists), when the head is a long-lived branch, or when `mergeable` is `CONFLICTING` and the conflict is semantic (the base implements the same behavior differently, or it is unclear): name it and stop. A mechanical conflict follows the rebase rule in `leo-git-and-release-workflow` § Rebase and force-push. A draft is marked ready (`gh pr ready <n>`, report `marked ready`).
 
-Check how far behind the base the branch is: `git -C <primary repo path> rev-list --count HEAD..origin/<baseRefName>`. Above 10, rebase in the branch's own worktree (never the primary tree) onto `origin/<baseRefName>` and push with `--force-with-lease`, re-fetching immediately before the push. A rebase conflict stops: `❌ rebase conflict (<files>) -> resolve manually`.
+Check how far behind the base the branch is: `git -C <primary repo path> rev-list --count HEAD..origin/<baseRefName>`. Above 10, rebase in the branch's own worktree (never the primary tree) onto `origin/<baseRefName>` and push with `--force-with-lease`, re-fetching immediately before the push. A mechanical conflict follows `leo-git-and-release-workflow` § Rebase and force-push; a semantic or unclear one stops: `❌ rebase conflict (<files>) -> resolve manually`. Never rebase a branch another PR is stacked on (`gh pr list --state open --base <headRefName>` non-empty) unless it is an umbrella sub-PR (step 6b); use `leo-rebase-stacked-pr`.
 
 ## 5. Wait for checks, then merge
 Read `references/wait-and-merge.md` before working on this topic.

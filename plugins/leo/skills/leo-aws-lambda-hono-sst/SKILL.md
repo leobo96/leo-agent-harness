@@ -21,6 +21,7 @@ Details in `references/`; read the one matching the file you touch.
 - **STAGE-derived values and table names go in a shared config module**, not in the stack `environment:` block. Smells: `process.env.SST_STAGE === "prod" ? ...` in a stack; `xTable.tableName` in `environment:`.
 - **Validate required env vars at the composition root** (fail fast on a missing one).
 - **Bind a secret only if every invocation reaches it**; otherwise lazy-load it at first use. A bound-but-unset secret takes the whole Lambda down (operational lesson, not a source rule).
+- **A "secret not set" error is often two independent bugs:** the value is not set for that stage, and the secret is not bound to that function (an eagerly read secret needs a bind, a lazily read one does not). Diagnose both before fixing, read the function and stage from the error event not from the link filter, and verify the value from the deploy workflow log, since a local CLI may point at another account.
 - **No static config, secrets or stage strings in a factory's argument list.**
 
 ## Hono routes (`references/hono-routes.md`)

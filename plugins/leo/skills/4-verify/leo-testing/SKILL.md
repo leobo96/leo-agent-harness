@@ -25,7 +25,7 @@ This skill is the only home of the test layer rules and of the e2e run policy; o
 - **The e2e folder is type-checked** (the web app's typecheck includes the e2e tsconfig): type fixtures against real output types so drift fails in the Types job. The PR gate does not run UI specs, so a UI break shows up only in an orchestrator-proposed run, the post-push run or the post-deploy run.
 - **Caching:** every check runs through turbo so its result is cached and shared. A check turbo cannot cache is moved into a turbo task with declared inputs. A shared vitest config at the repo root goes in turbo `globalDependencies`, or the remote cache replays results from the old config.
 
-## Where tests run (all advisory: nothing blocks a merge)
+## Where tests run (advisory UI and e2e suites never block a merge; required PR checks do)
 Read `references/where-tests-run.md` before working on this topic.
 
 ## E2E runs

@@ -31,9 +31,9 @@ Iron law: no fix without a root cause.
 
 ## Verification standard (additions to `superpowers:verification-before-completion`; without it the first bullet is the whole rule)
 Never claim a fix works from static reading alone.
-- **Before declaring work complete**, run the project's typecheck, lint and tests with the commands it documents (CLAUDE.md, README, package scripts, Makefile), never guessed ones. If a check cannot run, say why and what is unverified. Never claim tests pass unless you ran them.
+- **Before declaring work complete**, run the narrowest documented typecheck, lint and tests for what changed, with the commands the project documents (CLAUDE.md, README, package scripts, Makefile), never guessed ones; a coder follows `leo-coder-workflow` → `references/checks.md` and never runs the root commands. If a check cannot run, say why and what is unverified. Never claim tests pass unless you ran them.
 - **UI changes**: run the Storybook story or dev server and exercise the interaction (filters, search, sorting, pagination, form submit) before saying it's done. Green typecheck and green CI are not sufficient.
-- **Codemods and bulk rewrites**: typecheck plus the affected suite after EVERY batch (~10 files, committed separately), and re-read 3 affected files before trusting a scripted rewrite.
+- **Codemods and bulk rewrites**: typecheck plus the affected suite after EVERY batch (~10 files, committed separately) unless the user said "complete all, then check together", and re-read 3 affected files before trusting a scripted rewrite.
 - **Secrets / SSM**: before concluding a parameter is missing, confirm the account and region (`aws sts get-caller-identity`) and print the exact path queried.
 - **Error-monitoring and prod investigations** state the environment tag being filtered on.
 - **Never read an exit code through a pipe or trailing `echo`** (`leo-shell-safety`): a masked exit is a false "verified".

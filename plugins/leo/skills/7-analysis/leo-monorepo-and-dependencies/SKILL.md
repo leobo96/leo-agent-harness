@@ -26,7 +26,7 @@ description: Use when typechecking or speeding up a pnpm/turbo monorepo, adding 
 - **Measure** with raw `pnpm exec tsc --noEmit`, 10 cold iterations after a discarded warmup, report the median (`--filter` hits the turbo cache).
 
 ## Biome and Grit plugins
-- **Keep Grit plugins out of the PR gate.** They cost CPU on every node they match. Gate PRs with `biome check --skip=plugin` (built-in rules, seconds) and run `biome lint --only=plugin` post-push; skipped plugins do not turn their `biome-ignore lint/plugin` comments into unused-suppression warnings.
+- **Prefer keeping Grit plugins out of the PR gate** (a repo whose gate runs them, see `leo-testing` → `references/where-tests-run.md`, states so in its keys). They cost CPU on every node they match. Gate PRs with `biome check --skip=plugin` (built-in rules, seconds) and run `biome lint --only=plugin` post-push; skipped plugins do not turn their `biome-ignore lint/plugin` comments into unused-suppression warnings.
 - **Measure each plugin's CPU before registering it:** a rule with zero hits is not free (one cost +21 CPU-s). Time `biome lint` with only that plugin against a no-plugin baseline in `user+sys`, and scope `includes` to the files it can match; rewriting the regex did not help, the cost is per node.
 - **A plugin's severity lives in its `.grit` file.** A rule with existing hits that CI would fail on (`--error-on-warnings`) goes in as a `warn` copy until cleaned up; fixing every hit can mean thousands of files, so count them first.
 - **A Grit `r"…"` must match the whole text:** wrap it in `(?s).*….*`. Dropping the wrappers silences the rule with no error, so re-run a bad/good fixture after any regex edit.

@@ -25,7 +25,7 @@ Find how the code reads the secret (`Secret read modes`). An eager read needs th
 Grep the accessor form of the secret, not only its constant name (nested secrets are bound by accessor path; a constant-name grep reports a false "bound nowhere"). Map each hit to its enclosing function. Before concluding a value is missing, confirm account and region and print the exact path queried (`leo-debugging-and-verification`). Repo commands: the repo overlay's secret runbook.
 
 ## 4. Fix A, then B
-Run `Secret set command` and verify the value landed. Edit the binding through the normal PR flow (`leo-ship`) and deploy. Never imply the issue is resolved before the deploy.
+Run `Secret set command` and verify the value landed. Edit the binding through the normal PR flow (the user-invoked `leo-ship`: read its `SKILL.md`, it cannot be loaded as a skill) and deploy. Never imply the issue is resolved before the deploy.
 
 ## 5. Report
 State both halves separately: bug A (value set on which stage, which run), bug B (bound to which function, which PR), and that the issue keeps firing until the deploy reaches that environment. If only one half shipped, say which, and that the error persists unchanged until the other lands.

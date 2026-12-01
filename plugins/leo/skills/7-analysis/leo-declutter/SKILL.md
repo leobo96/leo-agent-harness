@@ -40,8 +40,8 @@ questions:
 
 ## 3. Edit in batches — one commit each, the repo's Typecheck command (forced past the cache, scope per `Typecheck policy`) green before each
 
-Work in a fresh worktree off `origin/<Integration branch>` (the Base branch when unset, or when the
-developer wants the prod path), install dependencies first. Run the dead-code tool there, never in the primary checkout.
+Work in a fresh worktree off `origin/<Base branch>` (the Integration branch only when the
+developer asks for the integration path), install dependencies first. Run the dead-code tool there, never in the primary checkout.
 
 1. **Files + deps.** Lockfile diff must be deletions only. Keep anything tied to an open
    ticket (`@deprecated … <ticket id>`, a pending backfill) or a branch in flight.
@@ -55,7 +55,7 @@ developer wants the prod path), install dependencies first. Run the dead-code to
    `git diff | grep '^[-+]' | grep -v '^[-+]\s*\(//\|\*\|/\*\|{/\*\)'` shows no code. A hit
    that is a code line with a trailing comment passes only if the code part is identical.
 
-Open one draft PR with deliberately-skipped items listed; land via `leo-ship`.
+Open one draft PR with deliberately-skipped items listed; land via the user-invoked `leo-ship` (read its `SKILL.md`, it cannot be loaded as a skill).
 
 ## 4. Setup + memory — propose, then apply on approval
 

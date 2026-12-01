@@ -2,7 +2,7 @@
 
 Three passes over the branch diff: **conform** (violations of the skills' rules), **reuse** (hand-rolled UI that an existing design-system primitive covers), **extract** (a repeated pattern worth a component).
 
-Scope: `$ARGUMENTS` if given, else every changed frontend file vs the base branch. `BASE` = the PR base if one is open (`gh pr view --json baseRefName`), else the repo default branch.
+Scope: `$ARGUMENTS` if given, else every changed frontend file vs the base branch. `BASE` = the PR base if one is open (`gh pr view --json baseRefName`), else the `Base branch`.
 
 ## Step 0: Scope
 
@@ -51,7 +51,7 @@ Only two things justify a new component: Storybook-worthy states, or a loosely c
 
 ## Step 5: Verify
 
-Run the repo's typecheck and lint (the `Typecheck command` per `Typecheck policy`, and `Lint command`) and the tests of each touched package. Fix a red test; never weaken the assertion. For a real bug, add the failing test first and prove it fails on the broken version, then fix.
+Run the repo's typecheck and lint (the `Typecheck command` per `Typecheck policy`, and `Lint command`) and the tests of each touched package. Report a red test with its failing line; never weaken an assertion to make it pass. For a real bug, report it with the failing test it needs.
 
 ## Step 6: Report
 
@@ -61,6 +61,6 @@ Format:
 - One line per finding on what is wrong, one on the fix, with `path/file.tsx:123`.
 - Mark each **fixed** or **report-only**.
 
-Group by pass: `path/file.tsx:123`, one line on what is wrong, one on the fix. Mark **fixed** or **report-only**. Code that merely moved in this diff predates the branch; do not refactor it without asking. Name considered-and-rejected extractions with the reason. Zero violations is a valid result.
+Group by pass: `path/file.tsx:123`, one line on what is wrong, one on the fix. Mark each finding report-only: this audit edits nothing. Code that merely moved in this diff predates the branch; do not refactor it without asking. Name considered-and-rejected extractions with the reason. Zero violations is a valid result.
 
 Common mistakes: auditing from memory; flagging a grep hit without opening the file; treating a `tsc`-clean move as verified; staging with a blanket `git add` (it sweeps in screenshot and test-attachment artifacts).

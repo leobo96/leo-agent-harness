@@ -42,7 +42,7 @@ Read `references/ui-specs.md` before working on this topic.
 ## Self-review before reporting
 Read your own diff once: every requirement in the brief implemented, nothing beyond it (YAGNI), names accurate, tests assert behavior not mocks, no stray warnings in test output. Fix what you find, then report.
 
-Before the commit that finishes the work (not after review comments), run `/simplify` on the branch diff, apply its fixes and report what was fixed and what was skipped, with the reason.
+Before the commit that finishes the work (not after review comments), run `/simplify` on the lines you changed (never code outside the brief's scope), apply its fixes and report what was fixed and what was skipped, with the reason.
 
 ## Report, in this order
 0. **Status line first:** `DONE`, `DONE_WITH_CONCERNS`, `BLOCKED` or `NEEDS_CONTEXT`, one line of why when not `DONE`.

@@ -11,8 +11,8 @@ any of them, weigh the cost — and when the user asks to add one, prompt:
 > "This will add ~N tokens to every session's context. Want to proceed, or keep it as on-demand?"
 
 - **Prefer on-demand over always-loaded.** A rule that's only relevant in one area gets `paths:`
-  frontmatter (loads on-demand); a procedure gets a `.claude/commands/*.md` slash-command (zero
-  passive cost). Keep unscoped rules terse and cross-cutting.
+  frontmatter (loads on-demand); a procedure only the user should start gets a skill with
+  `disable-model-invocation: true`, so Claude cannot start it on its own. Keep unscoped rules terse and cross-cutting.
 - **Project skills** live in `.agents/skills/<name>/`, symlinked into `.claude/skills/`
   (`ln -s ../../.agents/skills/<name> .claude/skills/<name>`); unlink dormant ones to save context.
 - **Full audit** of accumulated plugins, permissions, rules, memory, and MCP servers: `/optimize-setup`.

@@ -6,6 +6,5 @@
   "author": {
     "name": "Leo"
   },
-  "skills": "./skills/",
-  "commands": "./commands/"
+  "skills": "./skills/"
 }

@@ -26,7 +26,9 @@ Tool names below (`get_issue`, `create_issue`, …) are Linear's official remote
 - **Inherit team / project / assignee / cycle from the parent** issue or PR. A follow-up split from `<KEY>-NNN` (the `Tracker key`) lands on the same team + project; assignee `"me"` unless told otherwise. Read the parent (`get_issue`) before creating.
 - **Link the source PR and the parent issue** (Linear: `links: [{ url, title }]` and `relatedTo: ["<KEY>-NNN"]`). Don't fabricate a relation when there's no genuine parent/PR — omit it (or ask) rather than link a loosely-related recent issue; a misleading relation is noise.
 - **Priority**: deferred polish/follow-up = Medium even when the parent was High. Don't inherit priority blindly.
-- **Title states the user goal, in plain language.** Someone who never worked on the feature must understand who benefits and what changes: "Customers who bought only the plan can change their email and find their invoices", not "Plan-only settings gating". Name the person (customer, advisor, buyer) and the outcome, not the mechanism. No internal jargon (KPI, engine, wrapper, anchor, read model, allowlist, gating), no file or function names, no audit codes. Keep any existing prefix (`[ROADMAP]`). When renaming old issues, change only the title.
+- **Title: an action verb plus the outcome, in plain language, short enough to scan on a board.** Start with the verb (in Italian the infinitive: «portare l'amico al questionario dopo il riscatto», in English "Let customers who bought only the plan change their email"). Someone who never worked on the feature must understand who benefits and what changes: name the person (customer, advisor, buyer) and the outcome, not the mechanism ("Plan-only settings gating" is wrong). No internal jargon (KPI, engine, wrapper, anchor, read model, allowlist, gating), no file or function names, no audit codes.
+- **A title never carries state.** No «è provato su staging», «è unita», «restano chiusi», «verificato», counts or dated outcomes: the status field and the comments say that. A title has no reason to change while the issue is open.
+- **Keep the existing prefix** (`[ROADMAP]`, «Regala Roadmap:», «Regala Roadmap · Lancio:»). Aim for under about 100 characters. When renaming old issues, change only the title and leave one comment with the old title.
 
 ## Rules that keep issues from going stale
 
@@ -34,7 +36,7 @@ Drawn from Linear's own method pages and community practice (Linear "Write issue
 
 1. **The description says what the issue is and has no reason to change.** Goal, scope, acceptance criteria. Never the issue's status, progress, "state at <date>", open/closed tables or counts that move. Before writing a line ask: does it have a reason to change? If yes it goes in a comment.
 2. **Comments are the log.** Status moves, evidence, decisions and test results go in comments, one per change. Put the decision itself in the comment, not only in a chat thread.
-3. **Title: verb first, the outcome, short enough to scan on a board.** It must still name who benefits (see above).
+3. **Title: verb first, the outcome, no state, short enough to scan on a board.** It must still name who benefits (see the Defaults section).
 4. **One task and one outcome per issue.** If the body needs several unrelated sections, split it. A parent issue only groups its children.
 5. **For an issue written for someone else, describe the problem, not the solution.** The assignee picks the approach.
 6. **Acceptance criteria are yes/no and about the outcome**, not the implementation. Skip them for small obvious tasks. A bug lists environment, reproduction steps, expected and actual behaviour, one defect per issue.

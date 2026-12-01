@@ -26,5 +26,9 @@ Skills name a concept ("the base branch", "the error-monitoring tool"), never a 
 | E2E spec directory | `E2E spec path` | `apps/web/e2e/ui` | `leo-e2e-spec-drift` |
 | Persisted data store and its read-only access | `Data store` | `DynamoDB; read-only profile in personal memory` | `leo-stored-shape-migration` |
 | Identity stores to cross-check users | `Identity stores` | `BetterAuth Postgres, Cognito` | `leo-stored-shape-migration` |
+| Window to quarantine a flaky test, where catches are logged, and the marker for critical journeys | `Flaky quarantine window`, `Test catch log`, `Critical journeys marker` | `24 hours`, `.docs/raw-sources/web/test-catch-log.md`, `@critical tag` | `leo-testing` (`references/test-value.md`) |
+| Persisted query-cache allowlist and the e2e fault helpers | `Persisted cache allowlist`, `Network fault helpers` | `query-persist-allowlist.ts`, `e2e/_fixtures/network-faults.ts` | `leo-frontend-data-flow` |
+| Check that every fetching surface has a `Loading` story | `Loading story check` | `pnpm skeleton-stories` | `leo-react-components` (`references/loading-states.md`) |
+| Hook components call to emit analytics events | `Tracking hook` | `useTracking()` | `leo-tracking-audit` |
 
 Add a concept here when a second skill needs it; a skill that needs a key not listed adds a row in the same change.

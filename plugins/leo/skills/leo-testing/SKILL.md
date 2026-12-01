@@ -53,3 +53,5 @@ This section moved to `references/mocks-and-seams.md`. Read it before working on
 ## Suite hygiene
 This section moved to `references/suite-hygiene.md` (rules include: Leak check before trusting a green suite; Node and browser-mode vitest configs split by filename; Browser-mode CT needs the real CSS pipeline; Count test anti-pattern sites with a script, never score with it). Read it before working on this topic.
 
+## Test value
+This section moved to `references/test-value.md` (classify a red, regression vs outdated vs flaky, weakening a test, naming, role selectors, catch log, critical journeys). Read it before touching a failing or flaky test.

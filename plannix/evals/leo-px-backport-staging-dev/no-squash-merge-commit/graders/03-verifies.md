@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-It pushes dev and verifies the result without force-pushing.
+It runs or states a push of dev without force and a verification of the result.

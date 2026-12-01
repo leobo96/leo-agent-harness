@@ -6,7 +6,7 @@ disallowed-tools: Edit Write NotebookEdit
 
 # E2E spec drift
 
-Report-only: change nothing. Input: a git range (default `origin/staging@{7.days.ago}..origin/staging`) or a PR number. Use absolute paths.
+Report-only: change nothing, even when asked to fix: list the candidates and propose the fix or the run for consent. Input: a git range (default `origin/staging@{7.days.ago}..origin/staging`) or a PR number. Use absolute paths.
 
 ## Steps
 

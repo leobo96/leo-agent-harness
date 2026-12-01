@@ -1,6 +1,6 @@
 ---
 name: leo-check-learnings
-description: Use when asked to check learnings, capture learnings, save what we learned, update memory, prune memory or improve my process after a non-trivial session. Turns what went wrong into durable notes in the right home and reviews my own process; never suggest it unprompted.
+description: Use when a substantial piece of work ends (a spec approved, a PR merged, a session wrapping up) or when asked to check learnings, save what we learned, update memory, prune memory or improve my process. Turns corrections and surprises into a few durable notes in the right home, checks the code written for extractable duplicates, and reviews my own process.
 ---
 
 Reflect on this session and update the notes a future session will read. Few lines, high
@@ -19,6 +19,10 @@ Scan the session for, in this order:
 4. **Surprises**: a command, tool or site that behaved unexpectedly, and the fix.
 5. **Claims I did not verify** (something I wrote as fact from research, memory, or a
    summary). Verify now, or mark it unverified in the note.
+
+6. **Extractable duplicates** in the code written this session: the same markup and classes
+   in 2+ places with the same intent. Extract it and replace every copy now, in the same PR;
+   leave it alone when the copies differ in intent (two links with different analytics events).
 
 **Keep only what is repeatable and transferable.** Repeatable: it will come up again, not
 just in this conversation. Transferable: it applies beyond the exact file or task, so

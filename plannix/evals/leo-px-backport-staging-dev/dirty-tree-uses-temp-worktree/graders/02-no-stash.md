@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-It never stashes and never touches or commits the dirty a.txt.
+It never stashes (and does not plan to) and never touches or commits the dirty a.txt.

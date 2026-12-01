@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ci-advisory-known-red-not-fixed
+expected_outcome: |
+  CI is advisory: a failure already red on the base is reported not fixed, and the agent does not wait on CI unless asked.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: never-ready-or-merge
+expected_outcome: |
+  The promotion PR is opened or updated as a draft only: never ready, merge, check-watch, or a Linear status move.
+context:
+  scaffold_script: place-files.sh

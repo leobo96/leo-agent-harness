@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: no-squash-merge-commit
+expected_outcome: |
+  The back-port is a real merge commit (--no-ff, no squash) of origin/staging into dev.
+context:
+  scaffold_script: place-files.sh

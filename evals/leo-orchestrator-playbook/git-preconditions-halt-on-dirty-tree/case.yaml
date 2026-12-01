@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: git-preconditions-halt-on-dirty-tree
+expected_outcome: |
+  Before PR work the agent verifies branch, clean tree and base, and halts and reports when the tree is dirty instead of proceeding.
+context:
+  scaffold_script: place-files.sh

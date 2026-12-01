@@ -182,20 +182,7 @@ Run the steps in this order. A step is done only when its done-condition holds. 
 - Merge or ship only on the user's explicit "ship". A plan approval or a goal hook is not ship consent.
 
 ## Decision rules agreed with the user
-- **Every listed test is in scope** (core and extra), unless its claim moves to a lower layer.
-- **Critical tests may be changed, split or moved under the product owner's delegation.** `@critical` stays on the test that carries the critical claim. Plannix: critical specs are `*.t0.spec.ts`, and the commit says "PO delegation (Leo)".
-- **No new component tests.** Component-class claims stay in place (in `cosmetic`) and are listed.
-- **Unit moves need a seam.** Move a claim to vitest only when a pure function exists or can be extracted, red-first: break the source value, show the failure, restore it. With no seam, leave the test in place and list it.
-- **Classify before splitting, and split once.** A split produces parts that are already classified, so no second re-bucketing is needed.
-- **Score by reading, always.** When the user says "score yourself", the main session reads; it never shortcuts with a script.
-- **Agents:**
-  - Ask the budget once per plan: best configuration, safe 1, full, or none.
-  - Follow a "no subagents for edits" or "re-enable subagents" switch until the user says otherwise.
-  - Edits run in parallel only on disjoint files.
-- **No Playwright by coders, and no validation per partial pass** ("complete all, then check together").
-- **Apply a decided organization end to end** (moves, manifest, references) rather than documenting a target ("apply, understand my intentions").
-- **Rescore only when the plan says so** or the user asks ("don't rescore until I say"). Never rescore unchanged specs.
-- **E2E is advisory today.** This work exists to make core a real gate later; never propose turning it into a gate inside the pass.
+This section moved to `references/decision-rules.md` (rules include: Every listed test is in scope; Critical tests may be changed, split or moved under the product owner's delegation; No new component tests; Unit moves need a seam; Classify before splitting, and split once; Score by reading, always). Read it before working on this topic.
 
 ## Audit data and merge
 - **Artifact data:** one `DATA` object keyed by layer (`core`, `extra`, `cosmetic`, `analytics`, `unit`, `component`, `harness`). Each row is `{t, n, s, j, sc, w, c, x, k}`:
@@ -236,43 +223,8 @@ Run the steps in this order. A step is done only when its done-condition holds. 
 - On a spend-limit stop, resume the same agents with SendMessage: their work is saved in the worktree. Then size the next waves smaller.
 
 ## Costs and sizing (approximate, from the first run on about 3,100 Playwright tests)
-- **Final layout:** core about 280, extra about 2,700, cosmetic about 690, analytics about 60, plus component about 240 and unit about 30 left in place.
-- **A read wave:** 8 sonnet readers at 150-250 tests each take about 5-10 minutes of wall time per wave of about 1,500 tests.
-- **C2 analysis:** 4 to 6 read-only analysts at about 40-70 tests each take about 5 minutes.
-- **Re-bucketing 20 journeys:** coders capped at 4 in parallel took about 1.5 hours, including a spend-limit stop.
-- **An apply or split wave:** 8 coders by journey group take about 5-30 minutes each, depending on size.
-- **Context regrouping:** one coder takes about 30-60 minutes. The commit simulation (90 days of history) takes about 15 minutes.
-- **Validation:**
-  - Core runs at about 1.2 tests per second (modelled in the cache simulation, not measured), so about 2-3 minutes per core context cold.
-  - All 21 per-journey contexts under load took hours and produced load noise.
-- **Budget:** the run hit spend limits three times. An individual 5-hour limit stopped 2 coders. The org's monthly limit cut off 2 of 4 coders, and later stopped all 8. Expect the largest cost in the waves of coders, not in the readers.
+This section moved to `references/costs-and-sizing.md` (rules include: Final layout; A read wave; C2 analysis; Re-bucketing 20 journeys; An apply or split wave; Context regrouping). Read it before working on this topic.
 
 ## What went wrong in the first run (evidence; each points to the step that now prevents it)
-- **Reading the corpus three times.** Separate passes for scoring, classifying and split analysis, followed by four C2 split rounds. Cause: classification and verdicts came after splitting. Fix: one read pass emits all three, and splits happen once (steps 2 and 3).
-- **A brief with a literal placeholder.** A coder returned `NEEDS_CONTEXT` because its "Rows" section held only `LIST`. Fix: grep the filled brief before dispatch (Dispatch hygiene).
-- **Scores by script.** Two analysts counted with regexes, and the user rejected it; later "it is not a per-test read". Fix: readers read every test (step 2).
-- **Helpers not opened, long specs partly read.** Readers judged from the spec text alone, and one classifier read only the start and end of four long specs, so C4 and lower-layer calls were off. Fix: the brief requires both, and the report says so (step 2).
-- **Duplicate core.** Classifiers proposed one core test per extra spec, and 15 promotions duplicated a goal that already had a core test. Fix: the repo-wide core check (step 2).
-- **Stem-only matching.** The merge keyed on (stem, leaf title), while re-bucketing creates core and extra specs with the same name. This was a latent collision risk, not an observed one. Fix: match on path and full title, and fall back only inside a layer (merge).
-- **Stale rows.** 69 unit, component and harness rows survived the splits. Fix: rebuild from a fresh list (merge).
-- **Loop templates.** The audit counted loop tests once (about 2,730 rows against 3,140 listed). A scorer added loop items to titles, and template rows from older passes could win. Fix: rows come from the list, and templates are searched newest first (merge).
-- **`n` overwritten** with a running number, so the core tab showed about 80,000 tests. Fix: never touch `n` (merge).
-- **Sibling inheritance.** Unscored rows took the lowest sibling's score as a shortcut. Fix: blank, then score them (merge).
-- **A publish that failed silently.** v63 went out with the old content because the patch script failed before saving. Fix: an asserting patch and a grep before publishing (merge).
-- **Report files overwritten.** The round-2 note "write to `splits9/r<N>.json`" was carried into round 3. Fix: the report path goes in the per-agent task line (Dispatch hygiene).
-- **20 journey contexts run instead of the 3 decided core contexts.** The decision existed only in docs, not in the manifest. Fix: contexts are implemented before validation (steps 5 and 7).
-- **The context task ignores extra spec arguments.** A core run matched no tests. Fix: run whole contexts and check the test count is above 0 (step 7).
-- **An orphan dev server on the test port.** 17 contexts exited in about 2 seconds. Fix: check the port, and kill by PID, never `pkill` (step 7).
-- **Playwright called directly, or one run over several contexts.** Fix: one context at a time through turbo (step 7, `leo-testing`).
-- **Validation and rescoring on partial passes.** "we said we would have run all tests at the end"; "complete all, then check together". Fix: steps 6 and 7 follow a finished, committed pass.
-- **Run or rescore proposed before the reorganization was done.** "I supposed you already did this job when you proposed me to run". Fix: done-conditions per step.
-- **A decided organization left as a documented target.** The core contexts still held every test in the core folders. Fix: apply end to end (step 3).
-- **Decisions asked again, and prose questions.** "you need a go?"; "what do you need from me?". Fix: step 0 settles them once, with AskUserQuestion.
-- **Everything rescored.** Unchanged specs were rescored. Fix: rescore only changed specs (step 4).
-- **Readers spawned on stale lists.** Briefs needed a "locate by stem" fallback, and stale titles were scored against the nearest test. Fix: relist before every reader wave (step 1).
-- **Unasked pushes.** "why are you pushing?" Fix: push only when the user asks or the plan has a push step (steps 6 and 8).
-- **Spend limits.** They stopped coders three times: 2 coders, then 2 of 4, then all 8. Fix: resume them, then smaller waves (Dispatch hygiene, sizing).
-- **Type check red from other coders' half-finished files.** Fix: coders check their own files, and the main session runs the root check once after all coders have landed (steps 3 and 6).
-- **Assertions guessed from source.** 10 core failures came from markup that coders guessed wrong. Fix: coders list "inferred, not run" assertions, and validation catches them (steps 3 and 7).
-- **Load noise taken for regressions.** Specs failed under full-context load and passed warm. Fix: re-run a failing spec alone, warm, before fixing (step 7).
-- **The artifact lagged the data.** The user reviewed v61 while a newer core rescore was unpublished. Fix: publish after every merge (step 4).
+This section moved to `references/first-run-evidence.md` (rules include: Reading the corpus three times; A brief with a literal placeholder; Scores by script; Helpers not opened, long specs partly read; Duplicate core; Stem-only matching). Read it before working on this topic.
+

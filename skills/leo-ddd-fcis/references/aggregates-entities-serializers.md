@@ -39,3 +39,18 @@
 - **A field the form produces per entity rides inside the payload object**, nullable where unused, not hoisted to a sibling key.
 - **An amend carries only what changed** (`.partial()`); the entity merges onto stored state.
 - **The boundary validates; the handler trusts.** `handle(command)` takes an already-parsed command; `.parse` happens where the request body is validated.
+
+## Aggregates, entities, serializers (moved from SKILL.md)
+
+- **The aggregate owns all state (private).** Mutators are `void` and record events; events dispatch after `repo.save()`.
+- **State leaves an entity only via `toSnapshot()`.** No `hasX()`/`getZ()` accessors, no getter re-exposing a field. A getter exists only to derive something the snapshot lacks.
+- **The serializer is the only row-to-domain converter**, exposing `fromRow` and `toRow` only, both naming every Row field (no spread, no `return entity.toSnapshot()`). `core/` never calls it.
+- **An aggregate is built by its own `static create(...)`** (mints a prefixed id); no `<X>Factory`. Rehydrating goes through the constructor.
+- Detail: `references/aggregates-entities-serializers.md`.
+- **Model an identity-less domain concept as an immutable value object, not a bare primitive.** Equal by value (`equals()`), no id, no setters; a "change" returns a new instance.
+- **A value object validates itself at construction and is never invalid.** A private constructor plus `static create(...)` throws or returns a result on bad input, so no caller re-checks it.
+- **Keep a value object small, single-concept and side-effect free.** Behavior is pure methods on its own data (`add`, `isBefore`, `format`); no I/O, clock, DI or other-module calls, since it must stay trivially testable.
+- **Parse raw input into value objects once, at the boundary (handler or route), and pass the typed object inward.** Core code never takes the primitive again, so validation is not repeated.
+- **A value object crosses the persistence edge only through the serializer** (`toRow` writes its primitive, `fromRow` rehydrates it); `toSnapshot()` and events carry primitives, never VO instances.
+- **Prefer a value object to a free helper function when the logic belongs to one domain concept.** `Instant.plusDays(n)` over `addDays(iso, n)`: the rule then lives with the data and is found by autocomplete; keep a function only for logic spanning several concepts.
+- **Do not export a helper folded into a value object:** its non-validating variants (`normalize`, `dedupKeyOf`) are statics on the class, so callers reach the logic through the VO only.

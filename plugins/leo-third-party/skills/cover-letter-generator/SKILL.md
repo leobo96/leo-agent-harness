@@ -1,6 +1,7 @@
 ---
 name: cover-letter-generator
 description: Create personalized, compelling cover letters from resume and job description
+disable-model-invocation: true
 ---
 
 # Cover Letter Generator

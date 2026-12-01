@@ -15,7 +15,7 @@ right is essential — they are a frequent source of wrong support advice.
   added manually; coverage must be requested from the data/analysis provider (a developer/team
   action). Workaround: add it as a "prodotto contenitore" and update the value manually.
 - **Plannix credentials are separate** from the bank's own credentials. (Legacy sister products
-  Rendix / LixiInvest / Tradix no longer exist — do NOT reference them.)
+  LixiInvest / Tradix no longer exist (Rendix is a current plan, not a sister product) — do NOT reference them.)
 
 Aggregators/providers: SaltEdge, GoCardless (connection); plus a market-data provider
 (catalog/prices). Prices are not real-time (can be a day old).

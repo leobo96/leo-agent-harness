@@ -2,7 +2,9 @@
 # Regression suite: skills frontmatter, manifest, hook checks, prerequisite scan + gate, Grit rules.
 # Usage: tests/run.sh [path-to-biome-binary]   (Grit step is skipped without a biome binary)
 set -u
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT="$SRC/plugins/leo"
+PX="$SRC/plugins/leo-plannix"
 BIOME="${1:-${BIOME:-}}"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
@@ -12,7 +14,7 @@ bad()  { FAIL=$((FAIL+1)); echo "FAIL: $1"; }
 check() { if [[ "$2" == "$3" ]]; then ok; else bad "$1 (expected '$3', got '$2')"; fi; }
 
 echo "== skills frontmatter (leo and leo-plannix)"
-for file in "$ROOT"/skills/*/SKILL.md "$ROOT"/plannix/skills/*/SKILL.md; do
+for file in "$ROOT"/skills/*/SKILL.md "$PX"/skills/*/SKILL.md; do
   dir="$(basename "$(dirname "$file")")"
   [[ "$(sed -n 1p "$file")" == "---" ]] || bad "$dir: missing frontmatter"
   [[ "$(sed -n 2p "$file")" == "name: $dir" ]] || bad "$dir: name does not match folder"
@@ -35,7 +37,7 @@ ok
 
 echo "== agents listed in README"
 for file in "$ROOT"/agents/*.md; do
-  grep -q "$(basename "$file" .md)" "$ROOT/README.md" || bad "$(basename "$file" .md): not listed in README"
+  grep -q "$(basename "$file" .md)" "$SRC/README.md" || bad "$(basename "$file" .md): not listed in README"
 done; ok
 
 echo "== repo-neutral orchestrator and git skills"
@@ -51,11 +53,12 @@ done < <(jq -r '.prereqs[].template' "$ROOT/prereqs/manifest.json")
 jq -e . "$ROOT/hooks/hooks.json" >/dev/null || bad "hooks.json invalid"
 
 echo "== marketplace manifest"
-MKT="$ROOT/.claude-plugin/marketplace.json"; PJ="$ROOT/.claude-plugin/plugin.json"
+MKT="$SRC/.claude-plugin/marketplace.json"; PJ="$ROOT/.claude-plugin/plugin.json"
 jq -e . "$MKT" >/dev/null && ok || bad "marketplace.json invalid"
 check "marketplace plugin name matches plugin.json" "$(jq -r '.plugins[0].name' "$MKT")" "$(jq -r '.name' "$PJ")"
 check "marketplace plugin version matches plugin.json" "$(jq -r '.plugins[0].version' "$MKT")" "$(jq -r '.version' "$PJ")"
-check "marketplace source resolves to the repo root" "$(cd "$ROOT/$(jq -r '.plugins[0].source' "$MKT")" && pwd)" "$ROOT"
+check "marketplace source resolves to the leo plugin" "$(cd "$SRC/$(jq -r '.plugins[0].source' "$MKT")" && pwd)" "$ROOT"
+check "marketplace plannix source resolves to the plannix plugin" "$(cd "$SRC/$(jq -r '.plugins[1].source' "$MKT")" && pwd)" "$PX"
 
 echo "== style hook"
 hook() { echo "{\"tool_input\":{\"file_path\":\"$1\"}}" | bash "$ROOT/hooks/leo-check-ts-core.sh" | jq -r '.hookSpecificOutput.additionalContext // ""'; }
@@ -323,22 +326,22 @@ git -C "$ARREPO" status --porcelain | grep -q '^A ' && bad "add-rule must not st
 
 echo "== skills, agent and rules moved from ~/.claude"
 # bare /name references that are not a plugin skill or a known path/CLI token
-for file in "$ROOT"/skills/leo-*/SKILL.md "$ROOT"/plannix/skills/leo-*/SKILL.md; do
+for file in "$ROOT"/skills/leo-*/SKILL.md "$PX"/skills/leo-*/SKILL.md; do
   base="$(basename "$(dirname "$file")")"; before=$FAIL
   while read -r ref; do
     [[ -d "$ROOT/skills/$ref" ]] || bad "$base: /leo:$ref has no skill"
   done < <(grep -oE '/leo:leo-[a-z0-9-]+' "$file" | sed 's|^/leo:||' | sort -u)
   while read -r ref; do
-    [[ -d "$ROOT/plannix/skills/$ref" ]] || bad "$base: /leo-plannix:$ref has no skill"
+    [[ -d "$PX/skills/$ref" ]] || bad "$base: /leo-plannix:$ref has no skill"
   done < <(grep -oE '/leo-plannix:leo-[a-z0-9-]+' "$file" | sed 's|^/leo-plannix:||' | sort -u)
   while read -r ref; do
-    [[ -d "$ROOT/skills/$ref" || -d "$ROOT/plannix/skills/$ref" ]] || bad "$base: bare /$ref has no skill"
+    [[ -d "$ROOT/skills/$ref" || -d "$PX/skills/$ref" ]] || bad "$base: bare /$ref has no skill"
   done < <(grep -oE '(^|[ `(])/(leo-)?(backport-staging-dev|dev-servers|promote|prune-landed-branches|triage-dependabot|ship|[a-z]+-[a-z-]+)([ `).,:]|$)' "$file" | grep -vE '/(tmp|sst|mcp|canonical|abs|leo-plannix)' | sed -E 's|^[ `(]?/||; s|[ `).,:]$||' | grep -E '^(leo-|squash-|backport-|dev-servers|promote|prune-|triage-|ship$)' | sort -u)
   grep -nE 'memory `[a-z_]+\.md`' "$file" >/dev/null && bad "$base: references a private memory file"
   [[ $FAIL -eq $before ]] && ok
 done
-[[ -f "$ROOT/plannix/scripts/leo-sentry-triage.mjs" ]] && grep -q 'CLAUDE_PLUGIN_ROOT}/scripts/leo-sentry-triage.mjs' "$ROOT/plannix/skills/leo-px-sentry-triage-prod/SKILL.md" && ok || bad "sentry-triage-prod should run the plugin script"
-grep -qE '/Users/|~/\.claude/scripts' "$ROOT"/skills/leo-*/SKILL.md "$ROOT"/plannix/skills/leo-*/SKILL.md && bad "skill bodies must not carry personal paths" || ok
+[[ -f "$PX/scripts/leo-sentry-triage.mjs" ]] && grep -q 'CLAUDE_PLUGIN_ROOT}/scripts/leo-sentry-triage.mjs' "$PX/skills/leo-px-sentry-triage-prod/SKILL.md" && ok || bad "sentry-triage-prod should run the plugin script"
+grep -qE '/Users/|~/\.claude/scripts' "$ROOT"/skills/leo-*/SKILL.md "$PX"/skills/leo-*/SKILL.md && bad "skill bodies must not carry personal paths" || ok
 grep -rqiE 'plannix|leo-px-' "$ROOT/skills" "$ROOT/agents" "$ROOT/hooks" "$ROOT/rules" && bad "the generic leo plugin must not mention Plannix or its px skills" || ok
 jq -e 'has("extraKnownMarketplaces")' "$ROOT/settings/leo-settings.template.json" >/dev/null && bad "settings template must not carry extraKnownMarketplaces" || ok
 jq -e 'has("env") or has("hooks") or has("pluginConfigs") or (.permissions | has("allow") or has("deny"))' "$ROOT/settings/leo-settings.template.json" >/dev/null && bad "settings template must hold only portable keys" || ok
@@ -412,16 +415,16 @@ check "pr-create guard allows the repo's integration branch" "$(cd "$ORCH" && cm
 check "pr-create guard blocks an unknown base" "$(cd "$ORCH" && cmdin 'gh pr create --draft --base feature-z --title x' | bash "$ROOT/hooks/leo-guard-pr-create.sh" >/dev/null 2>&1; echo $?)" "2"
 
 echo "== README lists every skill"
-for skilldir in "$ROOT"/skills/*/ "$ROOT"/plannix/skills/*/; do
+for skilldir in "$ROOT"/skills/*/ "$PX"/skills/*/; do
   skillname="$(basename "$skilldir")"
-  grep -q "$skillname" "$ROOT/README.md" && ok || bad "README.md does not mention skill $skillname"
+  grep -q "$skillname" "$SRC/README.md" && ok || bad "README.md does not mention skill $skillname"
 done
 
 echo "== one home per core rule"
 check "plan-before-code small-change text lives only in the core, not in skills" "$(grep -rl 'at most 3 files' "$ROOT"/skills | wc -l | tr -d ' ')" "0"
 check "core does not tell every session to load three skills" "$(grep -c 'Load skills `leo-engineering-principles`' "$ROOT/rules/leo-core.md" | tr -d ' ')" "0"
 check "coder agents do not restate the spec-run rule (it lives in leo-coder-workflow)" "$(grep -l 'at most 2 workers' "$ROOT"/agents/leo-*-coder.md | wc -l | tr -d ' ')" "0"
-check "no skill says coders never run Playwright" "$(grep -rli 'coders never run' "$ROOT"/skills "$ROOT/README.md" | wc -l | tr -d ' ')" "0"
+check "no skill says coders never run Playwright" "$(grep -rli 'coders never run' "$ROOT"/skills "$SRC/README.md" | wc -l | tr -d ' ')" "0"
 
 echo; echo "passed: $PASS  failed: $FAIL"
 [[ $FAIL -eq 0 ]]

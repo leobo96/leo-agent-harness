@@ -7,16 +7,13 @@
     "name": "Leo"
   },
   "skills": [
-    "./skills/common/0-core/",
-    "./skills/common/1-specify/",
-    "./skills/common/2-plan/",
-    "./skills/common/3-implement/",
-    "./skills/common/4-verify/",
-    "./skills/common/5-ship/",
-    "./skills/common/6-maintain/",
-    "./skills/common/7-quality/",
-    "./skills/features/",
-    "./skills/bugs/",
-    "./skills/refactors/"
+    "./skills/0-core/",
+    "./skills/1-specify/",
+    "./skills/2-plan/",
+    "./skills/3-implement/",
+    "./skills/4-verify/",
+    "./skills/5-ship/",
+    "./skills/6-maintain/",
+    "./skills/7-analysis/"
   ]
 }

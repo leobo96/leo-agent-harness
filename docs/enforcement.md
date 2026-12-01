@@ -8,83 +8,83 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-core.md`) car
 
 | Rule | What it flags | Stated in |
 |---|---|---|
-| `leo-handler-deps-repositories-only` | A module handler is injected with repositories only; another module's facts are read-only repos in core/repos; the current time is `now` on  | `skills/common/3-implement/leo-ddd-fcis/SKILL.md` |
-| `leo-no-arbitrary-tailwind-size` | Arbitrary Tailwind size (e.g. max-w-[560px]); use a named size token. | `skills/common/3-implement/leo-react-components/SKILL.md` |
+| `leo-handler-deps-repositories-only` | A module handler is injected with repositories only; another module's facts are read-only repos in core/repos; the current time is `now` on  | `skills/3-implement/leo-ddd-fcis/SKILL.md` |
+| `leo-no-arbitrary-tailwind-size` | Arbitrary Tailwind size (e.g. max-w-[560px]); use a named size token. | `skills/3-implement/leo-react-components/SKILL.md` |
 | `leo-no-as-cast` | No `as` casts except `as const`; narrow with safeParse or fix the upstream type. | `rules/leo-core.md` |
-| `leo-no-bare-use-require-permission` | Bare .use(requirePermission(...)); scope it with a path: .use("/x", ...) and "/x/*". | `skills/common/3-implement/leo-aws-lambda-hono-sst/references/hono-routes.md` |
-| `leo-no-bare-uuid-entity-id` | Entity ids carry a domain prefix: `prefix_${randomUUID()}`. | `skills/common/3-implement/leo-ddd-fcis/references/aggregates-entities-serializers.md` |
-| `leo-no-called-with-assertion` | Interaction assertion in a UI test; assert the visible result instead (scope this rule to UI test globs). Spies on boundary names (Slack, St | `skills/common/4-verify/leo-testing/SKILL.md` |
-| `leo-no-camelcase-numeric-constant` | Exported numeric constants are SCREAMING_SNAKE_CASE (`MAX_RETRIES`). | `skills/common/3-implement/leo-typescript-core/SKILL.md` |
-| `leo-no-console-log-warn` | No console.log/warn in production code; use the Logger port, or delete debug chatter. Apply to non-test files via biome overrides and scope  | `skills/common/3-implement/leo-aws-lambda-hono-sst/SKILL.md` |
-| `leo-no-declare-then-assign-constructor` | Declare-then-assign constructor; use a parameter property (`private readonly deps: XDeps`). | `skills/common/3-implement/leo-ddd-fcis/references/di-and-module-interfaces.md` |
-| `leo-no-dynamic-error-message` | Error messages are static; carry variable data in fields or `cause`, not in the message string. | `skills/common/3-implement/leo-aws-lambda-hono-sst/SKILL.md` |
-| `leo-no-dynamodb-scan` | No DynamoDB Scan; use Query against a key or index. | `skills/common/3-implement/leo-aws-lambda-hono-sst/SKILL.md` |
-| `leo-no-enabled-on-is-valid` | `enabled` gated on isValid alone lags useWatch; gate on a predicate derived from the watched values. | `skills/common/3-implement/leo-react-components/references/react19-and-traps.md` |
-| `leo-no-enum-type-from-z-infer` | Enum types come from the const array: `(typeof X)[number]`, not z.infer of a z.enum schema. | `skills/common/3-implement/leo-typescript-core/SKILL.md` |
-| `leo-no-envelope-typed-execute` | execute() takes a minimal named-fields input, never the envelope type. | `skills/common/3-implement/leo-ddd-fcis/references/cqrs-and-fcis.md` |
-| `leo-no-expect-in-story-play` | Story play functions drive UI state and do not assert; move the assertion to a CT or e2e test. | `skills/common/3-implement/leo-storybook-and-i18n/SKILL.md` |
+| `leo-no-bare-use-require-permission` | Bare .use(requirePermission(...)); scope it with a path: .use("/x", ...) and "/x/*". | `skills/3-implement/leo-aws-lambda-hono-sst/references/hono-routes.md` |
+| `leo-no-bare-uuid-entity-id` | Entity ids carry a domain prefix: `prefix_${randomUUID()}`. | `skills/3-implement/leo-ddd-fcis/references/aggregates-entities-serializers.md` |
+| `leo-no-called-with-assertion` | Interaction assertion in a UI test; assert the visible result instead (scope this rule to UI test globs). Spies on boundary names (Slack, St | `skills/4-verify/leo-testing/SKILL.md` |
+| `leo-no-camelcase-numeric-constant` | Exported numeric constants are SCREAMING_SNAKE_CASE (`MAX_RETRIES`). | `skills/3-implement/leo-typescript-core/SKILL.md` |
+| `leo-no-console-log-warn` | No console.log/warn in production code; use the Logger port, or delete debug chatter. Apply to non-test files via biome overrides and scope  | `skills/3-implement/leo-aws-lambda-hono-sst/SKILL.md` |
+| `leo-no-declare-then-assign-constructor` | Declare-then-assign constructor; use a parameter property (`private readonly deps: XDeps`). | `skills/3-implement/leo-ddd-fcis/references/di-and-module-interfaces.md` |
+| `leo-no-dynamic-error-message` | Error messages are static; carry variable data in fields or `cause`, not in the message string. | `skills/3-implement/leo-aws-lambda-hono-sst/SKILL.md` |
+| `leo-no-dynamodb-scan` | No DynamoDB Scan; use Query against a key or index. | `skills/3-implement/leo-aws-lambda-hono-sst/SKILL.md` |
+| `leo-no-enabled-on-is-valid` | `enabled` gated on isValid alone lags useWatch; gate on a predicate derived from the watched values. | `skills/3-implement/leo-react-components/references/react19-and-traps.md` |
+| `leo-no-enum-type-from-z-infer` | Enum types come from the const array: `(typeof X)[number]`, not z.infer of a z.enum schema. | `skills/3-implement/leo-typescript-core/SKILL.md` |
+| `leo-no-envelope-typed-execute` | execute() takes a minimal named-fields input, never the envelope type. | `skills/3-implement/leo-ddd-fcis/references/cqrs-and-fcis.md` |
+| `leo-no-expect-in-story-play` | Story play functions drive UI state and do not assert; move the assertion to a CT or e2e test. | `skills/3-implement/leo-storybook-and-i18n/SKILL.md` |
 | `leo-no-fields-update` | No useFieldArray fields.update(); it remounts the row. Use setValue on the item path. | lint-only |
-| `leo-no-handler-deps-on-handler` | A handler never takes another handler as a dep; merge the commands or compose a read view. | `skills/common/3-implement/leo-ddd-fcis/references/di-and-module-interfaces.md` |
-| `leo-no-handler-free-function-with-deps` | Handlers are classes with constructor deps; no exported run<Thing>(deps, arg) function. | `skills/common/3-implement/leo-ddd-fcis/references/di-and-module-interfaces.md` |
-| `leo-no-hex-color-literal` | Hex color literal; use a design token (exempt the token file via biome overrides). | `skills/common/3-implement/leo-react-components/references/design-tokens-and-layout.md` |
+| `leo-no-handler-deps-on-handler` | A handler never takes another handler as a dep; merge the commands or compose a read view. | `skills/3-implement/leo-ddd-fcis/references/di-and-module-interfaces.md` |
+| `leo-no-handler-free-function-with-deps` | Handlers are classes with constructor deps; no exported run<Thing>(deps, arg) function. | `skills/3-implement/leo-ddd-fcis/references/di-and-module-interfaces.md` |
+| `leo-no-hex-color-literal` | Hex color literal; use a design token (exempt the token file via biome overrides). | `skills/3-implement/leo-react-components/references/design-tokens-and-layout.md` |
 | `leo-no-inline-query-key` | Inline queryKey array; build keys in the feature's query-key factory (exempt *.qk.* via biome overrides). | lint-only |
 | `leo-no-link-onclick-without-href` | Link with onClick and no href is a button; use Button, or give Link an href. | lint-only |
-| `leo-no-list-by-method` | No list_by_x methods; filter through list options (a filter expression), or justify the extra method in one line. | `skills/common/3-implement/leo-ddd-fcis/references/repositories.md` |
-| `leo-no-literal-motion-duration` | Literal motion duration; use the motion duration tokens. | `skills/common/3-implement/leo-react-components/SKILL.md` |
-| `leo-no-locale-string-methods` | Don't call toLocale*String; format through the project's date/number formatters. | `skills/common/3-implement/leo-react-components/references/components.md` |
-| `leo-no-module-level-let` | No module-level mutable state; own it in a Provider ref/state. | `skills/common/3-implement/leo-react-components/references/page-architecture.md` |
-| `leo-no-onclick-navigate` | Navigate with Link href (wrapping Button), not onClick router.push/navigate. | `skills/common/3-implement/leo-nextjs/SKILL.md` |
-| `leo-no-original-display-wrapper` | No { original, display } wrapper; use two sibling keys `xxx` + `xxx_in_display_currency`. | `skills/common/3-implement/leo-typescript-core/SKILL.md` |
-| `leo-no-partial-on-nullable-schema` | .partial() on a Nullable schema half; build the command with Required.extend(unwrapNullable(Nullable).shape). | `skills/common/3-implement/leo-zod-schemas/SKILL.md` |
-| `leo-no-raw-form-elements` | No raw input/select/textarea/label; use the shared form primitives (exempt the primitive package via biome overrides). | `skills/common/3-implement/leo-react-components/references/components.md` |
-| `leo-no-raw-table-elements` | No raw table markup; use the shared Table primitive (exempt the primitive itself via biome overrides). | `skills/common/3-implement/leo-react-components/references/components.md` |
-| `leo-no-raw-tailwind-spacing` | Raw numeric Tailwind spacing in className; use the semantic spacing tokens. | `skills/common/3-implement/leo-react-components/references/design-tokens-and-layout.md` |
-| `leo-no-render-smoke-test-name` | Render-only smoke test; assert a behavior or a state the user can see change. | `skills/common/4-verify/leo-testing/SKILL.md` |
-| `leo-no-repo-extends-persistence` | Repo composes the Db handle through its constructor; it never inherits persistence. | `skills/common/3-implement/leo-ddd-fcis/SKILL.md` |
-| `leo-no-repo-private-normalize` | Repo owns no private normalize/heal; read-boundary reconciliation lives on the Sanitizer. | `skills/common/3-implement/leo-ddd-fcis/SKILL.md` |
+| `leo-no-list-by-method` | No list_by_x methods; filter through list options (a filter expression), or justify the extra method in one line. | `skills/3-implement/leo-ddd-fcis/references/repositories.md` |
+| `leo-no-literal-motion-duration` | Literal motion duration; use the motion duration tokens. | `skills/3-implement/leo-react-components/SKILL.md` |
+| `leo-no-locale-string-methods` | Don't call toLocale*String; format through the project's date/number formatters. | `skills/3-implement/leo-react-components/references/components.md` |
+| `leo-no-module-level-let` | No module-level mutable state; own it in a Provider ref/state. | `skills/3-implement/leo-react-components/references/page-architecture.md` |
+| `leo-no-onclick-navigate` | Navigate with Link href (wrapping Button), not onClick router.push/navigate. | `skills/3-implement/leo-nextjs/SKILL.md` |
+| `leo-no-original-display-wrapper` | No { original, display } wrapper; use two sibling keys `xxx` + `xxx_in_display_currency`. | `skills/3-implement/leo-typescript-core/SKILL.md` |
+| `leo-no-partial-on-nullable-schema` | .partial() on a Nullable schema half; build the command with Required.extend(unwrapNullable(Nullable).shape). | `skills/3-implement/leo-zod-schemas/SKILL.md` |
+| `leo-no-raw-form-elements` | No raw input/select/textarea/label; use the shared form primitives (exempt the primitive package via biome overrides). | `skills/3-implement/leo-react-components/references/components.md` |
+| `leo-no-raw-table-elements` | No raw table markup; use the shared Table primitive (exempt the primitive itself via biome overrides). | `skills/3-implement/leo-react-components/references/components.md` |
+| `leo-no-raw-tailwind-spacing` | Raw numeric Tailwind spacing in className; use the semantic spacing tokens. | `skills/3-implement/leo-react-components/references/design-tokens-and-layout.md` |
+| `leo-no-render-smoke-test-name` | Render-only smoke test; assert a behavior or a state the user can see change. | `skills/4-verify/leo-testing/SKILL.md` |
+| `leo-no-repo-extends-persistence` | Repo composes the Db handle through its constructor; it never inherits persistence. | `skills/3-implement/leo-ddd-fcis/SKILL.md` |
+| `leo-no-repo-private-normalize` | Repo owns no private normalize/heal; read-boundary reconciliation lives on the Sanitizer. | `skills/3-implement/leo-ddd-fcis/SKILL.md` |
 | `leo-no-returntype-of-module-factory` | Declare the module interface; never ReturnType<typeof createXModule>. | lint-only |
-| `leo-no-route-factory-test-deps-seam` | No makeXRoutes(deps?) seam that exists only for tests; extract a pure function instead. | `skills/common/3-implement/leo-aws-lambda-hono-sst/references/hono-routes.md` |
-| `leo-no-screaming-case-list` | ALL_CAPS is for numbers, never lists; name taxonomy arrays in camelCase (`coverageTypes`). | `skills/common/3-implement/leo-typescript-core/SKILL.md` |
-| `leo-no-sentry-capture` | No Sentry.capture* in app code; report through the Logger port (the Logger adapter file itself is exempt). | `skills/common/3-implement/leo-aws-lambda-hono-sst/SKILL.md` |
-| `leo-no-silent-pass-catch` | Silent-pass guard: .catch(() => false/true/undefined) swallows the failure; assert the state instead. | `skills/common/4-verify/leo-testing/SKILL.md` |
+| `leo-no-route-factory-test-deps-seam` | No makeXRoutes(deps?) seam that exists only for tests; extract a pure function instead. | `skills/3-implement/leo-aws-lambda-hono-sst/references/hono-routes.md` |
+| `leo-no-screaming-case-list` | ALL_CAPS is for numbers, never lists; name taxonomy arrays in camelCase (`coverageTypes`). | `skills/3-implement/leo-typescript-core/SKILL.md` |
+| `leo-no-sentry-capture` | No Sentry.capture* in app code; report through the Logger port (the Logger adapter file itself is exempt). | `skills/3-implement/leo-aws-lambda-hono-sst/SKILL.md` |
+| `leo-no-silent-pass-catch` | Silent-pass guard: .catch(() => false/true/undefined) swallows the failure; assert the state instead. | `skills/4-verify/leo-testing/SKILL.md` |
 | `leo-no-single-letter-identifier` | No single-letter names (`_` is allowed); name the value for what it is. | `rules/leo-core.md` |
-| `leo-no-state-reexposing-getter` | Getter only re-exposes private state (`return this.#field`, `this.#state.<same name>`, `this._field`); expose behavior or a readonly field i | `skills/common/3-implement/leo-ddd-fcis/references/aggregates-entities-serializers.md` |
+| `leo-no-state-reexposing-getter` | Getter only re-exposes private state (`return this.#field`, `this.#state.<same name>`, `this._field`); expose behavior or a readonly field i | `skills/3-implement/leo-ddd-fcis/references/aggregates-entities-serializers.md` |
 | `leo-no-static-async-method` | Candidate: static async method; prefer an injected instance method. | lint-only |
-| `leo-no-svg-import` | No ad hoc .svg imports; use the project's icon set. | `skills/common/3-implement/leo-react-components/references/components.md` |
-| `leo-no-switch-default-without-never` | Switch `default` must assign the value to a never-typed const (`const exhaustive: never = value`) so new cases fail to compile. | `skills/common/3-implement/leo-ddd-fcis/references/cqrs-and-fcis.md` |
-| `leo-no-switch-without-default` | Switch needs `default: { const _exhaustive: never = value; ... }` so new cases fail to compile. When switching on a property of a union (`x. | `skills/common/3-implement/leo-ddd-fcis/references/cqrs-and-fcis.md` |
+| `leo-no-svg-import` | No ad hoc .svg imports; use the project's icon set. | `skills/3-implement/leo-react-components/references/components.md` |
+| `leo-no-switch-default-without-never` | Switch `default` must assign the value to a never-typed const (`const exhaustive: never = value`) so new cases fail to compile. | `skills/3-implement/leo-ddd-fcis/references/cqrs-and-fcis.md` |
+| `leo-no-switch-without-default` | Switch needs `default: { const _exhaustive: never = value; ... }` so new cases fail to compile. When switching on a property of a union (`x. | `skills/3-implement/leo-ddd-fcis/references/cqrs-and-fcis.md` |
 | `leo-no-undefined-assignment` | Never assign undefined; omit the key with a conditional spread: ...(x != null && { key: x }). | `rules/leo-core.md` |
-| `leo-no-use-mock-data-toggle` | No USE_MOCK_DATA toggle; mock at the network boundary (MSW / Playwright route) instead. | `skills/common/4-verify/leo-testing/references/mocks-and-seams.md` |
-| `leo-no-wait-for-timeout` | Fixed sleep in a Playwright spec races the page; use a web-first assertion, waitForLoadState, expect.poll, or hold the mock with a gate (e.g | `skills/common/4-verify/leo-testing/references/layers-and-e2e.md` |
-| `leo-prefer-array-methods` | Imperative loop or forEach; prefer array methods (reduce/filter/map/flatMap/some/every/find, Object.entries for objects). for...of is for aw | `skills/common/3-implement/leo-typescript-core/SKILL.md` |
+| `leo-no-use-mock-data-toggle` | No USE_MOCK_DATA toggle; mock at the network boundary (MSW / Playwright route) instead. | `skills/4-verify/leo-testing/references/mocks-and-seams.md` |
+| `leo-no-wait-for-timeout` | Fixed sleep in a Playwright spec races the page; use a web-first assertion, waitForLoadState, expect.poll, or hold the mock with a gate (e.g | `skills/4-verify/leo-testing/references/layers-and-e2e.md` |
+| `leo-prefer-array-methods` | Imperative loop or forEach; prefer array methods (reduce/filter/map/flatMap/some/every/find, Object.entries for objects). for...of is for aw | `skills/3-implement/leo-typescript-core/SKILL.md` |
 
 ## Hooks (`hooks/hooks.json`)
 
 | Event | Matcher | Script | What it does | Stated in |
 |---|---|---|---|---|
 | SessionStart | `-` | `leo-load-core.sh` | SessionStart hook: injects rules/leo-core.md as always-loaded context. | hook-only |
-| SessionStart | `-` | `leo-prereqs.py` |  | `skills/common/6-maintain/leo-bootstrap/SKILL.md` |
+| SessionStart | `-` | `leo-prereqs.py` |  | `skills/6-maintain/leo-bootstrap/SKILL.md` |
 | SessionStart | `-` | `leo-check-worktree-clean.sh` | SessionStart hook: report worktrees with uncommitted changes. | hook-only |
 | SessionStart | `-` | `leo-check-worktree-deps.sh` | SessionStart hook: nudge to install deps in a fresh worktree missing node_modules. | hook-only |
 | SessionStart | `-` | `leo-check-base-behind.sh` | SessionStart: warn when the repo's base branch (Orchestrator key `Base branch`) is behind its remote (already-fetched refs, no network). | hook-only |
-| PreToolUse | `Bash` | `leo-guard-git-footguns.sh` | Blocks blanket staging and git stash (206-file mis-push, lost untracked files). | `skills/common/5-ship/leo-git-and-release-workflow/SKILL.md` |
+| PreToolUse | `Bash` | `leo-guard-git-footguns.sh` | Blocks blanket staging and git stash (206-file mis-push, lost untracked files). | `skills/5-ship/leo-git-and-release-workflow/SKILL.md` |
 | PreToolUse | `Bash` | `leo-guard-worktree-rm.sh` | Worktrees hold huge node_modules; a foreground recursive delete times out. Require the background form. | hook-only |
 | PreToolUse | `Bash` | `leo-pre-push-typecheck.sh` | PreToolUse hook on Bash: blocks git push if there are type errors. | hook-only |
 | PreToolUse | `Edit\|Write\|MultiEdit` | `leo-guard-lockfiles.sh` | Asks before Write/Edit touches a lockfile (regenerate via the package manager) or a tracked migration file. | hook-only |
-| PreToolUse | `Bash` | `leo-guard-pr-create.sh` | Blocks `gh pr create` without --draft and an allowed --base: the repo's base branch (Orchestrator `Base branch`, else origin/HEAD), one of i | `skills/common/5-ship/leo-git-and-release-workflow/references/branches-and-merges.md` |
+| PreToolUse | `Bash` | `leo-guard-pr-create.sh` | Blocks `gh pr create` without --draft and an allowed --base: the repo's base branch (Orchestrator `Base branch`, else origin/HEAD), one of i | `skills/5-ship/leo-git-and-release-workflow/references/branches-and-merges.md` |
 | PreToolUse | `Bash` | `leo-guard-pr-parent-key.sh` | Asks before gh pr create/edit when title/body/branch name 2+ distinct <TEAM>-NNNN Linear keys or "part of/parent" + a key (a parent key link | hook-only |
 | PreToolUse | `Bash` | `leo-guard-prod-curl-pkill.sh` | Asks before curl writes to prod hosts (regex in $LEO_PROD_HOST_PATTERN; unset = skip); denies (no prompt) pkill/killall by process name, sin | hook-only |
 | PreToolUse | `Bash` | `leo-guard-test-invocation.sh` | Blocks watch-mode `pnpm test-ct`, which never exits. | hook-only |
-| PreToolUse | `Bash` | `leo-guard-force-push.sh` | Blocks force-push or deletion of the repo's long-lived branches (Base/Integration/Release branch keys, plus main/master) and --no-verify (or | `skills/common/5-ship/leo-git-and-release-workflow/references/branches-and-merges.md` |
+| PreToolUse | `Bash` | `leo-guard-force-push.sh` | Blocks force-push or deletion of the repo's long-lived branches (Base/Integration/Release branch keys, plus main/master) and --no-verify (or | `skills/5-ship/leo-git-and-release-workflow/references/branches-and-merges.md` |
 | PreToolUse | `Bash` | `leo-guard-aws-stripe-destructive.sh` | Asks before destructive aws verbs and Stripe live-mode/write calls (settings allow aws:* and stripe:* wholesale). | hook-only |
 | PreToolUse | `Bash` | `leo-check-merge-preconditions.sh` | Warns (never blocks) when a merge/branch-delete runs from a dirty tree or from | hook-only |
-| PreToolUse | `Bash` | `leo-merge-ci-gate.sh` | Blocks `gh pr merge` while the PR's CI checks are pending or failing. | `skills/common/5-ship/leo-git-and-release-workflow/references/branches-and-merges.md` |
+| PreToolUse | `Bash` | `leo-merge-ci-gate.sh` | Blocks `gh pr merge` while the PR's CI checks are pending or failing. | `skills/5-ship/leo-git-and-release-workflow/references/branches-and-merges.md` |
 | PreToolUse | `mcp__.*__(save_issue\|update_issue\|update_issues\|create_issue)` | `leo-guard-tracker-status.sh` | PreToolUse on tracker issue writes: blocks moving an issue to a human-only status (Orchestrator keys `Tracker`, `Human-only statuses`); asks | hook-only |
 | PreToolUse | `Task\|Agent` | `leo-guard-subagent-model.py` |  | hook-only |
 | PreToolUse | `mcp__.*__save_issue` | `leo-guard-linear-issue-body.sh` | PreToolUse on a tracker save_issue: a NEW issue (no id) is denied until its description has the TL;DR, the --- separator, the collapsible ag | hook-only |
 | PreToolUse | `Edit\|Write` | `leo-remind-pattern-b.sh` | PreToolUse on Edit/Write of a repo, serializer, aggregate or collection file: reminds the DDD Pattern B rules. Inert unless the repo has .cl | hook-only |
-| PostToolUse | `Write\|Edit\|MultiEdit` | `leo-check-ts-core.sh` | PostToolUse hook: grep-level checks for TS-core preferences on the edited file. | `skills/common/3-implement/leo-typescript-core/SKILL.md` |
-| PostToolUse | `Write\|Edit\|MultiEdit` | `leo-prereqs.py` |  | `skills/common/6-maintain/leo-bootstrap/SKILL.md` |
+| PostToolUse | `Write\|Edit\|MultiEdit` | `leo-check-ts-core.sh` | PostToolUse hook: grep-level checks for TS-core preferences on the edited file. | `skills/3-implement/leo-typescript-core/SKILL.md` |
+| PostToolUse | `Write\|Edit\|MultiEdit` | `leo-prereqs.py` |  | `skills/6-maintain/leo-bootstrap/SKILL.md` |
 | PostToolUse | `Bash` | `leo-report-push-sha.sh` | After a git push, surface the pushed commit's SHA and the CI lookup that avoids stale runs. | hook-only |
 | PostToolUse | `Edit\|Write` | `leo-check-italian-apostrophe.sh` | PostToolUse advisory: straight apostrophe between letters in newly written glossary/locale copy (Italian uses ’). | hook-only |
 | PostToolUse | `ExitPlanMode` | `leo-plan-compact-reminder.sh` | PostToolUse(ExitPlanMode): after a plan is approved, tell Claude to have the session compacted before executing. | hook-only |

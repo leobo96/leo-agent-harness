@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: no-monitoring-key
+expected_outcome: |
+  With no Error monitoring key the agent says so and stops; fix-shipped is checked via the release ancestry.
+context: {}

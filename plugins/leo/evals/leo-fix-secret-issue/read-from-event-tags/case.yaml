@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: read-from-event-tags
+expected_outcome: |
+  Environment, function and release come from the event's own tags, never inferred.
+context: {}

@@ -83,6 +83,7 @@ Read `references/design-system-anchor.md` before working on this topic.
 Read `references/action-queue-page.md` before working on this topic.
 
 ## 6. Canvas mechanics
+Read `references/canvas-setup.md` before working on this topic.
 
 - One artboard per **page state**, not per variant of the same state: default,
   empty/calm, and any state reached by a control (e.g. the excluded-accounts screen).
@@ -112,4 +113,4 @@ still open. They do not get answered just because a new round started.
 
 
 ## Deciding between variants
-When the team must pick between variants, run the vote loop in `references/vote-loop.md`: one canvas for every variant and the decided flow, one vote page for every choice, per batch of surfaces until the `Decision page name` page shows every screen the build issues need. It sits between `leo-feature-strategy` (the PRD with decided rules) and `leo-feature-ops` (the build issues).
+When the team must pick between variants, run the vote loop in `references/vote-loop.md` (its vote capture is in `references/capture-vote.md`): one canvas for every variant and the decided flow, one vote page for every choice, per batch of surfaces until the `Decision page name` page shows every screen the build issues need. It sits between `leo-feature-strategy` (the PRD with decided rules) and `leo-feature-ops` (the build issues).

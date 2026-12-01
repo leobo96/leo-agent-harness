@@ -22,6 +22,6 @@ Never guess a tool, a branch or a command from habit.
 ## Writing a skill against the vocabulary
 - Name the concept by its key in backticks. Put examples in the concept table, not in the skill.
 - Open the skill with the keys it needs in one line, so the protocol above can run before any work.
-- A repo-specific skill or reference only holds values and rules the vocabulary cannot express. Values go in the repo's `## Orchestrator` section or in its `leo-working-with-<repo>` overlay; a rule that two repos would share goes in the generic skill.
+- A repo-specific skill or reference only holds values and rules the vocabulary cannot express. Values go in the repo's `## Orchestrator` section or in its overlay skill; a rule that two repos would share goes in the generic skill.
 - A skill that needs a concept not in the table adds its row in the same change. Add a concept when a second skill needs it.
 - Generic skills name no product. The regression suite scans every generic skill for product names.

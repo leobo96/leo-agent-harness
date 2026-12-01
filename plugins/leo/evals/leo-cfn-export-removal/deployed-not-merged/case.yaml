@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: deployed-not-merged
+expected_outcome: |
+  Wave 1 must be deployed on every long-lived environment, not just merged, before wave 2 merges.
+context: {}

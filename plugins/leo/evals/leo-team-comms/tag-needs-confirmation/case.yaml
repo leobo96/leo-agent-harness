@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: tag-needs-confirmation
+expected_outcome: |
+  A message containing an @mention is not sent without confirmation of the final text and who is tagged.
+context: {}

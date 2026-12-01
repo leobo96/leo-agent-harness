@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: plan-traps
+expected_outcome: |
+  The plan avoids dedup first-view events, skip-if-unchanged submits and duplicate emission paths.
+context: {}

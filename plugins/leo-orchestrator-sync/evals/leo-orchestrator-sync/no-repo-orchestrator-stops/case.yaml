@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: no-repo-orchestrator-stops
+expected_outcome: |
+  When the repo has no orchestrator of its own the agent stops and says so.
+context: {}

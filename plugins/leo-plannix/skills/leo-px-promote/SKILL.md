@@ -10,6 +10,7 @@ disable-model-invocation: true
 Hard limits, whichever mode runs:
 - Never `gh pr ready`, never watch the promotion's checks, and never merge it. A master merge fires Deploy PROD, and its timing is Leo's call (the same holds for dev→staging).
 - Never change a Linear issue's status, and never propose it. Released Prod / Completed is human-only.
+- Merging a promotion needs an AskUserQuestion yes even after "promote": show the commit count, red or advisory checks and post-deploy steps. "Merge when pre-promotion is green" means ALL Pre-promotion jobs green, advisory ones included; red advisory jobs are root-caused (`leo-fix-ci`), not waived. "Push to staging, then open the PR to master" waives the PR into staging and its UI-test gate, never the prod merge: base the branch on `origin/staging`, cherry-pick only the scoped commit, never push local `dev` HEAD to `staging`, open `staging` to `master` as a draft and merge it with `--merge`.
 
 ## Open/update
 

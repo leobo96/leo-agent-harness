@@ -153,3 +153,7 @@ After a successful merge, create or update the PR's Linear issue and move its st
 
 ## Report
 This section moved to `references/report-format.md` (rules include: Both actions — the squash-merge AND the back-port — always get their own line; End the report after the checklist). Read it before working on this topic.
+
+## Consent, base and CI timing
+
+This section moved to `references/consent-and-ci.md` (includes: PR base staging; merge only on an explicit ship per PR; CI-related PRs go to project P-DEV-137; usual CI job durations and when a job is stuck). Read it before merging or waiting on CI.

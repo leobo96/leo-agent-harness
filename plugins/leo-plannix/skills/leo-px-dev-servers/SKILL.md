@@ -61,6 +61,12 @@ Then wait with ONE blocking loop per server on its output file (no repeated poll
 - web ready: `✓ Ready in` · failure: `Error|EADDRINUSE|ELIFECYCLE`
 - sst ready: `✔  Deployed:` (2–10 min; strip ANSI first) · failure: `✖|Error:|ROLLBACK|ELIFECYCLE`
 
+## Rules for the personal stage
+- `pnpm backend:leo` runs `sst dev --stage=leonardo`: it deploys live-Lambda stubs and then keeps running. Never wait for it to exit; watch the log for `Deployed:` or a failure and kill it by PID (a hook blocks `pkill`). Tell coders this in the brief.
+- Start it as `echo y | pnpm backend:leo`: SST asks "run this stage in dev mode?" because leonardo was deployed before, which is expected for the personal stage. Pipe `y` there and do not ask; any other stage still asks.
+- `pnpm backend:leo` is pre-approved for stack verification. Still ask for an explicit yes in the current turn for another developer's stage (`backend:jimmy`, `backend:edo`, `backend:dw`), `sst deploy` on a non-personal stage, and `sst dev` outside the leonardo stage.
+- To verify a real bundle (zip contents, cold start, import errors) use `sst deploy --stage=leonardo`: `sst dev` is not representative. A deploy to the leonardo stage is approved whenever a process that exits is needed.
+
 ## Report
 
 ```

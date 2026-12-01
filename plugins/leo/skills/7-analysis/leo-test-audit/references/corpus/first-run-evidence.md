@@ -22,7 +22,7 @@
 - **Decisions asked again, and prose questions.** "you need a go?"; "what do you need from me?". Fix: step 0 settles them once, with AskUserQuestion.
 - **Everything rescored.** Unchanged specs were rescored. Fix: rescore only changed specs (step 4).
 - **Readers spawned on stale lists.** Briefs needed a "locate by stem" fallback, and stale titles were scored against the nearest test. Fix: relist before every reader wave (step 1).
-- **Unasked pushes.** "why are you pushing?" Fix: push only when the user asks or the plan has a push step (steps 6 and 8).
+- **Unasked pushes.** "why are you pushing?" Fix: on a shared branch push only when the user asks or the plan has a push step (steps 6 and 8); on a feature branch the git skill applies (`leo-git-and-release-workflow`: push without asking).
 - **Spend limits.** They stopped coders three times: 2 coders, then 2 of 4, then all 8. Fix: resume them, then smaller waves (Dispatch hygiene, sizing).
 - **Type check red from other coders' half-finished files.** Fix: coders check their own files, and the main session runs the root check once after all coders have landed (steps 3 and 6).
 - **Assertions guessed from source.** 10 core failures came from markup that coders guessed wrong. Fix: coders list "inferred, not run" assertions, and validation catches them (steps 3 and 7).

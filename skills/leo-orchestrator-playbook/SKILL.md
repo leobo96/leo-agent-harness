@@ -1,0 +1,13 @@
+---
+name: leo-orchestrator-playbook
+description: Use when the leo-orchestrator is on a tier L plan, about to propose an e2e run, waiting on or fixing CI, or running git, PR or worktree preconditions; holds the long-form steps the orchestrator agent points to.
+---
+
+# Orchestrator playbook
+
+The `leo-orchestrator` agent keeps tiers, routing, the agent budget and the hard rules in its own file. The long steps load from here, only when needed. Read the one reference for the step you are on; never run a moved step from memory.
+
+- `references/tier-l.md`: tier L implementation through the superpowers skill, worktrees, umbrella sub-PRs, model choice.
+- `references/e2e.md`: when and how to propose an e2e run.
+- `references/ci.md`: CI is advisory; what to do when asked to wait or fix.
+- `references/git.md`: git preconditions before hotfix, PR or worktree work.

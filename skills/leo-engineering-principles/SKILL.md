@@ -72,6 +72,7 @@ This section moved to `references/authoring-and-conduct.md` (rules include: Plan
 ## References
 - `references/change-safety-and-refactoring.md`: scoped cleanups, copy-rename scope, not softening signals, async-gate evidence, refactor plan/step workflow, AST codemods.
 - `references/authoring-and-conduct.md`: conduct detail, plan and PR authoring, doc/convention hygiene.
+- `references/forwarder-sweep.md`: the reviewer's mandatory forwarder sweep over added or moved functions.
 
 ## Learnings capture
 - **Never proactively suggest `check-learnings`**; run it only when asked by name.

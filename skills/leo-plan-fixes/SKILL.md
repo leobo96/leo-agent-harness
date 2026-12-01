@@ -1,11 +1,12 @@
 ---
 name: leo-plan-fixes
-description: Use when the findings already in this conversation (error-monitoring triage, audit, review) should become a root-caused fix plan shaped as an umbrella PR; report only, no branch until the user says yes.
+description: Use when a set of findings (error-monitoring triage, audit, review) needs root-causing and one umbrella PR with one sub-PR per fix: plans first and stops, builds the umbrella only after the user says yes.
+argument-hint: "[error-monitoring issue ids, or empty = the findings in this conversation]"
 ---
 
 # Plan fixes (umbrella PR)
 
-Input = the findings already in this conversation (e.g. an error-monitoring triage output, an audit, a review). If there are none, run the matching triage first. **Read-only until the user approves** — no branch, worktree, PR, or code.
+Input = `$ARGUMENTS` if given, else the findings already in this conversation (e.g. an error-monitoring triage output, an audit, a review). If there are none, list the top unresolved error-monitoring issues by event count across all environments for the last 30 days and use those. **Read-only until the user approves** — no branch, worktree, PR, or code.
 
 Umbrella rule: multi-PR work that deploys independently gets one umbrella PR into the Base branch plus sub-PRs. "Ship" on a sub-PR = squash it into the umbrella, with no back-port (when the Orchestrator section sets an Integration branch). PRs that must deploy in order get `HOLD` and target the Base branch directly.
 
@@ -23,7 +24,7 @@ Umbrella rule: multi-PR work that deploys independently gets one umbrella PR int
    - No customer emails, names, or user IDs in the file — link the error-monitoring issue instead.
    - Never plan a `Fixes <ID>` footer for an issue that groups more than this root cause.
    - Recovery re-runs only the failed effect, never a whole multi-effect envelope.
-6. **Stop and ask via AskUserQuestion**: approve umbrella + sub-PR split, and which sub-PR's step 0 to run first. Nothing past this point without a yes.
+6. **Stop and ask via AskUserQuestion**: approve umbrella + sub-PR split, and which sub-PR's step 0 to run first. Nothing past this point without a yes. After the yes, read `references/execute-umbrella.md`.
 
 ## Output
 

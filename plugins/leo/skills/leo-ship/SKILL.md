@@ -16,7 +16,6 @@ Invoking this skill **is** the merge consent. It is equally the consent to commi
 - **Umbrella sub-PRs ship into the umbrella.** A base that is none of those branches but is itself the head of an open PR into `<base>` is an umbrella branch: squash the sub-PR into it, never retarget it. Skip the back-port and promotion steps (the umbrella owes them on landing); step 8 documents the sub-PR but leaves its status alone. Never delete the umbrella branch or its worktree in step 6. After the merge, tick the sub-PR in the umbrella PR body and rebase the umbrella's other stacked sub-PRs (step 6b). Shipping the umbrella itself is a normal `<base>` ship.
 - **PRs open as drafts** (`gh pr create --draft`) unless told otherwise. Absolute paths everywhere (`git -C <primary repo path>`); the shell's cwd reverts between calls.
 - **Never a bare force-push.** The only history rewrites are step 4's rebase and step 6b's sub-PR rebases, each pushed with `--force-with-lease=<branch>:<expected-sha>`. Branch and stash rules: `leo-git-and-release-workflow`, Git safety.
-- Never read an exit code through a pipe or a trailing `echo`: run the command bare and read the tool's own exit report.
 - **Resolve the error-monitoring issues the shipped work fixes yourself** (resolved in next release, reason = PR and tracker ID) when `Error monitoring` is set (`leo-triage-errors`); the ship is the consent.
 
 ## 1. Sweep every worktree

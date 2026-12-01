@@ -9,7 +9,7 @@ disallowed-tools: Edit Write NotebookEdit
 
 Report-only: fix nothing. Work from the repo root of the current worktree (`pwd` first; use absolute paths).
 
-Run each command bare, in the foreground, with a long timeout, one at a time — never through a pipe or a trailing `echo` (a masked exit code reads as a false green). Read the Bash tool's own exit report:
+Run each command bare, in the foreground, with a long timeout, one at a time — never through a pipe or a trailing `echo` (`leo-shell-safety`). Read the Bash tool's own exit report:
 
 ## Steps
 

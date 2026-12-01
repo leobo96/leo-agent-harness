@@ -36,7 +36,7 @@ Never claim a fix works from static reading alone.
 - **Codemods and bulk rewrites**: typecheck plus the affected suite after EVERY batch (~10 files, committed separately), and re-read 3 affected files before trusting a scripted rewrite.
 - **Secrets / SSM**: before concluding a parameter is missing, confirm the account and region (`aws sts get-caller-identity`) and print the exact path queried.
 - **Error-monitoring and prod investigations** state the environment tag being filtered on.
-- **Never read an exit code through a pipe or trailing `echo`** (see git-and-release-workflow): a masked exit is a false "verified".
+- **Never read an exit code through a pipe or trailing `echo`** (`leo-shell-safety`): a masked exit is a false "verified".
 - **Measure CPU, not wall time, for a perf change:** a CI runner has about 2 slower cores, so a laptop mispredicts it. Time `user+sys` before and after, and scale by one real CI run.
 - **Validate a counter against raw output before reporting it:** a count identical across rows is counting the wrong thing (75 unused-suppression warnings read as plugin hits).
 - **A new HTTP route is not done until called over HTTP on a deployed stage;** a `{"message":"Not Found"}` 404 is the API Gateway, not the app.

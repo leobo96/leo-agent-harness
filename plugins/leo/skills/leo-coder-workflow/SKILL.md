@@ -13,7 +13,7 @@ Domain conventions come from the agent's other preloaded skills. Test layers and
 - **Research before editing.** Read the code you will change and its siblings (for UI: stories, tests, e2e specs and shared primitives). Never edit a file you haven't read.
 - **Stay in scope.** Change only what the brief requires; no drive-by refactors, no feature flags.
 - **One package per agent.** Work only in the package or module the brief names. Never open a worktree as a new VS Code window (`code <path>`); each window costs about 2.7 GB. Except for the sub-PR worktree above, never create a git worktree or run the package manager's install; work in the directory the brief names, and if it lacks `node_modules`, stop and report.
-- **Never `cd`, never `pkill`/`killall`.** A `cd` (alone or in a compound) prompts whenever it leaves the working dirs; use absolute paths, `git -C` and the package manager's directory flag (e.g. `pnpm -C`). Kill by PID or port (`kill $(lsof -ti :PORT)`), never by process name.
+- **Shell rules** (no `cd`, no `pkill`, foreground destructive commands, zsh quirks, exit codes): `leo-shell-safety`.
 - **Superpowers if present.** When the skill list has `superpowers:test-driven-development`, `superpowers:systematic-debugging` or `superpowers:verification-before-completion`, invoke the matching one (feature or fix, bug or test failure, before claiming done). Also load `leo-debugging-and-verification` for the user's overrides and additions. Without the superpowers skills, the Red first and Checks sections here and that skill's Fallback process are the equivalent. On conflict, this skill's check commands and no-worktree rule win.
 - **Load `leo-testing` (Skill tool) before writing or changing any test.** Static first, then one layer per behavior: follow it. Assert each behavior at exactly one layer, the cheapest that can fail for that reason; never repeat an assertion at two layers.
 - **Ask before guessing, escalate when stuck.** If the brief's requirements, approach or dependencies are unclear, ask before starting. Stop and report `BLOCKED` or `NEEDS_CONTEXT` (what you tried, what you need) when the task needs an architectural decision the brief did not make, restructuring the brief did not anticipate, or you keep reading files without progress. Bad work is worse than no work.
@@ -22,9 +22,7 @@ Domain conventions come from the agent's other preloaded skills. Test layers and
 - **Red first.** Run each new test and see it fail for the stated reason before implementing; report the failure line. A test that passes before the implementation is vacuous: fix the fixture. (A Playwright spec is the exception: see UI specs.)
 - **Flaky test:** quarantine it out of the gating suite with an owner and a deadline, then fix or delete it; never mask a flake with retries. The repo's `## Orchestrator` section ("Flaky tests") or test rules may set the deadline and tracking (`leo-testing`).
 - **Don't "fix" intentional code** the brief or the repo's CLAUDE.md marks as intentional.
-- **Resolve environment before measuring.** The shell is zsh: quote globs and use arrays. With several worktrees running, confirm which dev-server or Storybook port is yours.
 - **If a repo skill or command covers the task, invoke it instead of calling the underlying MCP/CLI directly:** house style and decisions live in the skill, and raw output looks plausible but misses them.
-- **Run destructive commands (remove, destroy, delete-*) in the foreground only, never nohup or `&`:** an interrupt cannot stop a detached process. After an interrupt verify live state, do not assume it stopped.
 
 ## Checks
 Read `references/checks.md` before working on this topic.

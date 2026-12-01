@@ -4,6 +4,9 @@
 - **Encapsulate URLs and translations inside the component**; don't pass them as props.
 - **Multi-step overlays hoist ONE shell at the wizard-container level.** The container owns `step` and passes per-step `title`/`stepper`/`onBack`/`footer` into the single shell; step components render body content only. A shell per step hard-unmounts and remounts the whole overlay tree on every step with no animation covering it. Existing ones predate this: don't refactor them unasked.
 - **String enum values use `snake_case`** (`only_owner`), so lookup sites read `map[value]` without quoting.
+- **A clickable thing with no `href` is a `<button>`** (styled as a link if needed); navigation is a real `<a href>` or router `<Link>`, never `onClick={() => navigate(...)}`.
+- **No defensive ceremony** (dedupe refs, remount detection, "in case it fires twice" guards): check the scenario can happen before adding one.
+- **A failure is always visible:** a broken section shows its error state and the rest of the page still renders. An informational note sits below the thing it explains.
 
 ## Props and responsibilities
 - **Specialized components take no discriminator props.** A grid that only renders for one set inlines the literal instead of taking `set`.

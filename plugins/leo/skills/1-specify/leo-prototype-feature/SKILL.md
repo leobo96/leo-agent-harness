@@ -101,6 +101,8 @@ Read `references/action-queue-page.md` before working on this topic.
   publish and merge onto what it holds now. A publish that fails on a conflict is
   telling you they moved something.
 
+- **A canvas comment is a review request:** apply it, publish, reply, then resolve the thread. The auto-reply is a promise, so post a correction when you did something different.
+
 ## What to say when handing it over
 
 Lead with what changed and why, in the `Issue language`. Then: **name the pieces you are not convinced by**. A prototype handed

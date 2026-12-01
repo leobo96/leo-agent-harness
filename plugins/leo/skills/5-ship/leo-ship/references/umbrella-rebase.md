@@ -1,7 +1,5 @@
 # Step 6b: rebase the umbrella's other sub-PRs
 
-Moved out of `SKILL.md` to keep the always-read body short; step numbers and cross-references are unchanged.
-
 Stacked sub-PRs still carry the merged sub-PR's commits under their old SHAs, so their diffs
 repeat the merged change and the next squash can conflict. Replay only their own commits.
 

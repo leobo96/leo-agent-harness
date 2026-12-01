@@ -7,6 +7,8 @@
 - **One module method per command; the route switches on the discriminator.** The union is a `z.discriminatedUnion("command", ...)`. No `<context>.ch.ts` dispatcher class with a single `execute(command)`: it hides which commands exist behind a type lookup. A shared prologue or epilogue is a named private helper in the module impl, not a dispatcher.
 - **The switch ends in an exhaustiveness guard**: `default: { const _exhaustive: never = body; throw ... }`, or a new command silently no-ops with 200. Verify by deleting a case and confirming the build fails.
 - **A command's `execute` input is a minimal named-fields interface**, never the whole envelope or `z.infer<typeof schema>["data"]`. A local alias one hop from the envelope is the same anti-pattern. A field's own leaf type may be reused; don't hand-copy it. Exception: an adapter whose job is projecting the raw event into the envelope's shape.
+- **Named exception to "queries never write": a read-through cache fill.** A query handler may load, build the aggregate and save it when the aggregate is derived data whose absence is only a miss; it still returns a snapshot, and it never seeds domain state on read.
+- **No events or command bus until something needs them.**
 
 ## FCIS handler shape
 - **Every handler is load -> (validate) -> business logic -> save -> (publish).** `execute`/`handle` reads as those steps and nothing else.

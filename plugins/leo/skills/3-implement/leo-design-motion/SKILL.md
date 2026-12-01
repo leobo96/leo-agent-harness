@@ -22,7 +22,7 @@ Taste is trained: details nobody notices individually add up to an interface tha
 - **Entering or leaving:** ease-out. **Moving on screen:** ease-in-out. **Hover or colour:** ease. **Constant motion:** linear. Default ease-out.
 - Never ease-in for UI: the slow start is the moment the user watches.
 - Built-in CSS easings are weak; use custom curves, for example `cubic-bezier(0.23, 1, 0.32, 1)` (ease-out), `cubic-bezier(0.77, 0, 0.175, 1)` (ease-in-out), `cubic-bezier(0.32, 0.72, 0, 1)` (drawer).
-- Keep UI animations under 300 ms. Press feedback 100 to 160 ms, tooltips 125 to 200, dropdowns 150 to 250, modals and drawers 200 to 500.
+- Keep UI animations under 300 ms, except modals and drawers (up to 500 ms). Press feedback 100 to 160 ms, tooltips 125 to 200, dropdowns 150 to 250, modals and drawers 200 to 500.
 
 ## 3. Component details
 - **Press feedback:** `transform: scale(0.97)` on `:active` (0.95 to 0.98) with a 160 ms ease-out transition.

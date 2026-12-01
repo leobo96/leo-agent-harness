@@ -15,6 +15,8 @@
 - **Multi-table teardown belongs on the aggregate repo's `save`**, children before parent. The leaf repo keeps only the single-row delete and must not override it to spread across sibling tables.
 - **A domain mutator must not rebuild an entity through the serializer.** An entity method returns a fresh entity from domain values through its own constructor.
 - **Domain objects carry no IO or hydration**: no `fromRow`/`fromRecord`/`load`/`hydrate` static taking a stored shape, and no seed data (`create()` returning fixtures).
+- **Domain code is pure:** no `fetch`, no clock read, no logging; time comes in as an argument.
+- **Rebuild stored rows with entity constructors, never factories:** a factory re-runs domain derivation (for example title cleaning) on data that is already derived.
 
 ## Serializer
 - **The serializer is the ONLY row-to-domain converter**, in `implementations/<plural>.serializer.ts`. No `fromRow`/`toRow`/`toRecord`/`hydrate` on the repo, aggregate or entity. No serializer that only relays to another one; a module with no table of its own calls the owner's.
@@ -40,13 +42,8 @@
 - **An amend carries only what changed** (`.partial()`); the entity merges onto stored state.
 - **The boundary validates; the handler trusts.** `handle(command)` takes an already-parsed command; `.parse` happens where the request body is validated.
 
-## Aggregates, entities, serializers (moved from SKILL.md)
+## Value objects
 
-- **The aggregate owns all state (private).** Mutators are `void` and record events; events dispatch after `repo.save()`.
-- **State leaves an entity only via `toSnapshot()`.** No `hasX()`/`getZ()` accessors, no getter re-exposing a field. A getter exists only to derive something the snapshot lacks.
-- **The serializer is the only row-to-domain converter**, exposing `fromRow` and `toRow` only, both naming every Row field (no spread, no `return entity.toSnapshot()`). `core/` never calls it.
-- **An aggregate is built by its own `static create(...)`** (mints a prefixed id); no `<X>Factory`. Rehydrating goes through the constructor.
-- Detail: `references/aggregates-entities-serializers.md`.
 - **Model an identity-less domain concept as an immutable value object, not a bare primitive.** Equal by value (`equals()`), no id, no setters; a "change" returns a new instance.
 - **A value object validates itself at construction and is never invalid.** A private constructor plus `static create(...)` throws or returns a result on bad input, so no caller re-checks it.
 - **Keep a value object small, single-concept and side-effect free.** Behavior is pure methods on its own data (`add`, `isBefore`, `format`); no I/O, clock, DI or other-module calls, since it must stay trivially testable.

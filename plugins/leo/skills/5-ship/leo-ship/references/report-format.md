@@ -1,7 +1,5 @@
 # Report
 
-Moved out of `SKILL.md` unchanged to keep the always-read body short.
-
 **Emit ONLY the checklist below — no prose, no preamble, no summary paragraph, no closing line.** One
 line per item, `✅` succeeded / `❌` failed, skipped, or owed. Under ~80 chars, detail
 inline.
@@ -70,8 +68,8 @@ Rules:
 - Killed dev servers get their own line, only when some were found:
   `✅ killed 2 dev servers in worktree (storybook :6006, :6007)`. None → no line.
 - the tracker always gets one line after a merge, saying what happened to issue + project:
-  `✅ tracker ABC-3012 (created) → project "Portfolios reconcile" (new) → the repo's `Status after base merge``,
-  `✅ tracker ABC-123 → project "Payments" (existing) → the repo's `Status after base merge``,
+  `✅ tracker ABC-3012 (created) → project "Portfolios reconcile" (new) → <Status after base merge>`,
+  `✅ tracker ABC-123 → project "Payments" (existing) → <Status after base merge>`,
   `❌ tracker ABC-3013 created, project left unattached (declined)`.
 - The merge line and the back-port line are mandatory whenever the merge happened.
   Other lines appear only for steps that actually ran — never pad.

@@ -29,7 +29,7 @@ You score and classify Playwright tests **by reading them**. Never write or run 
 - Tracking specs score on the event contract (exact name and properties, after a flush), not on a visible result.
 
 **Classes (decided; do not re-decide):**
-- **core:** the main happy path of ONE user goal (goal = spec name). At most one core test per goal; for `.t0`/`@critical` specs, it is the test carrying the critical claim.
+- **core:** the main happy path of ONE user goal (goal = spec name). Exactly one core test per goal; for `.t0`/`@critical` specs, it is the test carrying the critical claim.
 - **extra (default):** edge cases and UX around a goal.
 - **cosmetic:** layout, geometry, computed style, paint, skeleton timing, DOM position.
 - **analytics:** events and vendor calls leaving the app.

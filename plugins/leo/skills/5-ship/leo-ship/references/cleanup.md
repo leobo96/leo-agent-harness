@@ -1,7 +1,5 @@
 # 6. Clean up branch + worktree
 
-Moved out of `SKILL.md` unchanged to keep the always-read body short.
-
 ```bash
 git -C <primary repo path> fetch origin --prune
 git -C <primary repo path> worktree list
@@ -22,7 +20,7 @@ For the merged branch only — never delete a worktree that isn't its:
   Empty → fully landed, proceed. Non-empty → confirm each file is incoming base work
   (`git log <branch-tip>..origin/<base> -- <file>`) before deleting anything.
 - **Kill dev servers running from that worktree BEFORE removing it.** A Storybook or
-  `pnpm <integ>` started inside keeps running after the directory is gone, holding its
+  `pnpm dev` started inside keeps running after the directory is gone, holding its
   port (6006/6007/6008, 3000) against a path that no longer exists — the Storybook
   MCP servers then 500 on every call, every session, until killed by hand.
   ```bash
@@ -33,7 +31,7 @@ For the merged branch only — never delete a worktree that isn't its:
   worktree being deleted.
 - `git -C <primary repo path> worktree remove <path>` — worktrees hold
   large `node_modules`; if it hangs, remove in the background
-  (`rm -rf <path> >/<integ>/null 2>&1 &`) and verify with `test -d`.
+  (`rm -rf <path> >/dev/null 2>&1 &`) and verify with `test -d`.
 - `git -C <primary repo path> branch -D <headRefName>` (safe: the
   squash means `-d` would refuse even though it landed).
 - Remote: if `git ls-remote --heads origin <headRefName>` still shows it,

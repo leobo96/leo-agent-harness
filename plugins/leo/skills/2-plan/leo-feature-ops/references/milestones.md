@@ -1,14 +1,14 @@
 # 1. Propose the milestones, confirm, then create
 
-The default plan has six milestones, in this order, each with **one macro issue**:
+The default plan has six milestones, in this order, each with **one macro issue** (names in the `Issue language`):
 
 | # | Milestone | What goes in it | Gate |
 |---|---|---|---|
-| 1 | Specifiche | spec and decision work: the PRD, open decisions, research, the codebase study | every card decided |
-| 2 | Backend: comandi e regole | domain commands and rules: state changes, validations, invariants, checkout | before Design, so screens are designed on fixed rules |
+| 1 | Specs | spec and decision work: the PRD, open decisions, research, the codebase study | every card decided |
+| 2 | Backend: commands and rules | domain commands and rules: state changes, validations, invariants, checkout | before Design, so screens are designed on fixed rules |
 | 3 | Design | every user-visible choice voted through the repo's UI decision skill | after 2 |
-| 4 | Frontend e resto del backend | pages, **the queries the pages read** (shaped by the voted design), jobs, scheduled sends, notifications, tracking, emails, CRM tags, payment setup in code | after 3 |
-| 5 | Lancio | manual setup outside code, promotion to production, a real check in production for each release | after 4 (one row per release date) |
+| 4 | Frontend and the rest of the backend | pages, **the queries the pages read** (shaped by the voted design), jobs, scheduled sends, notifications, tracking, emails, CRM tags, payment setup in code | after 3 |
+| 5 | Launch | manual setup outside code, promotion to production, a real check in production for each release | after 4 (one row per release date) |
 | 6 | Follow-up | after launch: reminders, rewards, refunds, internal views, measurement, data deletion | after 5 |
 
 Rules behind the split:

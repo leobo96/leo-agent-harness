@@ -1,7 +1,5 @@
 # Costs and sizing (approximate, from the first run on about 3,100 Playwright tests)
 
-Moved out of `SKILL.md` unchanged to keep the always-read body short.
-
 - **Final layout:** core about 280, extra about 2,700, cosmetic about 690, analytics about 60, plus component about 240 and unit about 30 left in place.
 - **A read wave:** 8 sonnet readers at 150-250 tests each take about 5-10 minutes of wall time per wave of about 1,500 tests.
 - **C2 analysis:** 4 to 6 read-only analysts at about 40-70 tests each take about 5 minutes.

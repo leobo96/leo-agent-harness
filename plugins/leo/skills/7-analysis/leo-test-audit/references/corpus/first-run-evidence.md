@@ -1,7 +1,5 @@
 # What went wrong in the first run (evidence; each points to the step that now prevents it)
 
-Moved out of `SKILL.md` unchanged to keep the always-read body short.
-
 - **Reading the corpus three times.** Separate passes for scoring, classifying and split analysis, followed by four C2 split rounds. Cause: classification and verdicts came after splitting. Fix: one read pass emits all three, and splits happen once (steps 2 and 3).
 - **A brief with a literal placeholder.** A coder returned `NEEDS_CONTEXT` because its "Rows" section held only `LIST`. Fix: grep the filled brief before dispatch (Dispatch hygiene).
 - **Scores by script.** Two analysts counted with regexes, and the user rejected it; later "it is not a per-test read". Fix: readers read every test (step 2).

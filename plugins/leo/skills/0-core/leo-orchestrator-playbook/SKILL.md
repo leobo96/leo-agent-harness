@@ -1,6 +1,6 @@
 ---
 name: leo-orchestrator-playbook
-description: Use when the leo-orchestrator is on a tier L plan, about to propose an e2e run, waiting on or fixing CI, or running git, PR or worktree preconditions; holds the long-form steps the orchestrator agent points to.
+description: Use when the leo-orchestrator sizes a change (tier S, M, L), plans, routes or briefs coders, runs a tier L plan, proposes an e2e run, waits on CI, or checks git, PR and worktree preconditions; holds the long steps the agent points to.
 ---
 
 # Orchestrator playbook

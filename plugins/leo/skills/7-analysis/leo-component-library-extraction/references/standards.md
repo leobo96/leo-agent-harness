@@ -22,7 +22,7 @@ Items marked [K] come from established knowledge of the primary source and were 
 - `asChild`/Slot polymorphism (Radix Slot) instead of `as` prop; child must forward props and ref. https://www.radix-ui.com/primitives/docs/guides/composition [K]
 - Controlled/uncontrolled: support `value`/`defaultValue` + `onValueChange` pair; never switch mode during lifetime (React warns). https://react.dev/learn/sharing-state-between-components#controlled-and-uncontrolled-components [K]
 - Refs: React 19 allows `ref` as a plain prop on function components; `forwardRef` is no longer needed and will be deprecated. https://react.dev/blog/2024/12/05/react-19#ref-as-a-prop [K] Rule: every leaf component that renders a DOM element accepts `ref` and spreads `...rest` (`React.ComponentProps<'button'>`).
-- Rules: extend native element props; keep `className` passthrough; no internal data fetching; no hard-coded copy (accept children/labels); expose `data-slot`/`data-state` attributes for styling hooks.
+- Rules: extend native element props; no `className` or `style` prop (placement belongs to the parent wrapper, per `SKILL.md`); no internal data fetching; no hard-coded copy (accept children/labels); expose `data-slot`/`data-state` attributes for styling hooks.
 
 ## 3. Tokens
 - DTCG format: first stable version 2025.10 published 2025-10-28 (Final Community Group Report, not a W3C Recommendation). Announcement https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/ ; spec https://www.designtokens.org/tr/2025.10/ ; a later draft (dated 2026-09-08, preview, not to implement) at https://www.designtokens.org/tr/drafts/format/ [V]

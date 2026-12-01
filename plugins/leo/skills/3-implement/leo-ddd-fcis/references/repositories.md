@@ -9,7 +9,7 @@
 
 ## Standard surface
 - **`find` / `list` / `save`.**
-  - `find(userId, id, { include_deleted = false })` returns the entity or `undefined`; the consumer decides what a miss means.
+  - `find(userId, id, { include_deleted = false })` returns the entity or `null`; the consumer decides what a miss means.
   - `list(userId, { include_deleted = false })` returns every live one.
   - `save` persists the aggregate.
 - **Inside an existing interface, a new method matches its siblings' naming** (e.g. snake_case) rather than importing another file's convention mid-interface; if genuinely ambiguous, ask. New repos use the standard surface above.

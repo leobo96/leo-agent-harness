@@ -3,7 +3,7 @@
 ## Shape
 - Entry file = `export const main = wrapHandler(...)`: read env, resolve deps, call a handler function, format the response. Nothing else.
 - The wrapper owns env-var access, auth, body/query validation, response formatting, error capture and trace tags. Add tags through the wrapper's argument, not the SDK scope.
-- Handlers take deps as arguments (`runConsumer(deps, msg)`), so they test without the registry.
+- Entry-point wiring (Lambda consumer, route, cron: the wiring layer, not a DDD command or query handler) takes deps as arguments (`runConsumer(deps, msg)`), so it tests without the registry. A command or query handler stays a class (`leo-ddd-fcis`).
 - A queue/cron/webhook entry is the same plumbing as a route with a different trigger.
 
 ## Errors
@@ -11,7 +11,7 @@
 - Static message plus context: `throw new InternalError("Order not found", { orderId })`. Never interpolate ids into the message (it fragments error grouping).
 
 ## Logging
-- Take a `Logger` port as a dependency (registry token, `deps.logger`, or a parameter on a static helper). An entry point without a registry passes the concrete reporter adapter.
+- Logging lives in the wiring layer; a command or query handler never logs (`leo-ddd-fcis`). Take a `Logger` port as a dependency (registry token, `deps.logger`, or a parameter on a static helper). An entry point without a registry passes the concrete reporter adapter.
 - Skip-and-warn for recoverable anomalies: `logger.log("warning", "Short stable message", { extra: {...} })`. `console.warn` only reaches the log group and is invisible to trend monitoring.
 - Never call the error-reporting SDK (`captureMessage`/`captureException`/`setUser`) from domain, integration or route code. Exactly two files import it: the logger adapter and the runtime init/wrapper. Tests assert on a `RecordingLogger.entries`.
 - **Level**: `warning` only for something that shouldn't normally happen. A legitimate outcome of a legitimate input (deleting an unreferenced item) is `info`. Ask "would I want this to trend as a problem?"

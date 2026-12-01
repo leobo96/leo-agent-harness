@@ -1,7 +1,5 @@
 # The traps (each cost a round)
 
-Moved out of `SKILL.md` unchanged; read it before writing the entity, serializer or handlers.
-
 ### 1. A cleared field is silently not cleared
 
 Only bites a repo doing **partial updates**. `buildUpdateExpression` emits SET

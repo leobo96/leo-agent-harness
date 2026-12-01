@@ -1,7 +1,5 @@
 # Structure, Splitting follow-ups
 
-Moved verbatim from SKILL.md; the rules are unchanged.
-
 ## Structure
 
 ### Two audiences, two parts — always
@@ -31,7 +29,7 @@ stakeholder. It answers: what new files appear and where, which EXISTING files c
 risky each one is, what to watch for, what breaks if it's wrong. A `file → change → risk`
 table is its core. It is NOT a feature summary or a "what this does for users" pitch.
 
-Apply the `i-have-adhd` shape to it: lead with the concrete, tables over prose, numbered build
+Shape the agent part so a reader can act on it: lead with the concrete, tables over prose, numbered build
 order, concrete time estimates, ≤5 items per list, no preamble, no closing pleasantries.
 Readable standalone in under a minute.
 
@@ -45,7 +43,7 @@ Same split for comments: engineer-facing body, `---`, then the `# ⚙️ FOR AGE
 
 - **TL;DR first.** Lead with a plain-language `## TL;DR` (what's wrong, what this fixes, scope boundary), then a `---`, then the detailed body. A non-author should grasp the issue from the TL;DR alone.
 - **Code-anchor the scope.** Name exact file paths (and approx line numbers) for each change; quote the current shape (schema/type/snippet) so the issue is executable without re-discovery. Mark what already shipped under "do not redo".
-- **Never reference a local-only file.** Plans, specs and findings under `.claude/plans/` are gitignored and exist only on the author's machine, so a path to one is dead for every other reader — and for an agent on a fresh clone. **Inline the content the issue needs** instead. If a document is genuinely too big to inline, summarise its load-bearing claims in the agent section and say the detail was not carried over; never point at a path nobody else can open. The same goes for scratch dirs, `/tmp`, and anything under a home directory.
+- **Never reference a local-only file.** Plans, specs and findings under the `Plans folder` are gitignored and exist only on the author's machine, so a path to one is dead for every other reader — and for an agent on a fresh clone. **Inline the content the issue needs** instead. If a document is genuinely too big to inline, summarise its load-bearing claims in the agent section and say the detail was not carried over; never point at a path nobody else can open. The same goes for scratch dirs, `/tmp`, and anything under a home directory.
 - Standard sections: Context → Scope → Acceptance criteria → Verification. Add Back-compat / Open questions when relevant.
 - **Say plainly what needs the developer's decision**, in its own section. An issue that hides a blocking question inside prose gets it missed.
 

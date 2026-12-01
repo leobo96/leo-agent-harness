@@ -58,7 +58,7 @@ Only two things justify a new component: Storybook-worthy states, or a loosely c
 
 ## Step 5: Verify
 
-Run the repo's typecheck and lint (the `Typecheck command` (root run per `Typecheck policy`; with `pre-push hook`, filtered to the touched packages) and `Lint command`) and the tests of each touched package. Fix a red test; never weaken the assertion. For a real bug, add the failing test first and prove it fails on the broken version, then fix.
+Run the repo's typecheck and lint (the `Typecheck command` per `Typecheck policy`, and `Lint command`) and the tests of each touched package. Fix a red test; never weaken the assertion. For a real bug, add the failing test first and prove it fails on the broken version, then fix.
 
 ## Step 6: Report
 

@@ -66,7 +66,7 @@ Compute exactly as references/scoring.md says. In short:
 - **Usability U** = Nielsen total / applicable max, as %.
 - **Craft C** = weighted 10 categories, each graded A–F (P0/P1 drop a letter, P2 half), as %.
 - **Design score** = round(0.5·U + 0.5·C), **capped at 59 when any P0 exists**.
-- **AI slop grade** A–F on its own (category 9).
+- **AI slop grade** A–F on its own (the AI slop category).
 - **Verdict**: Blocked (any P0) · Approve with changes (any P1, or score < 85) · Ship it (no P0/P1 and score ≥ 85).
 
 Show the arithmetic in the report so a reader can audit it. Never round a score up to reach a band.

@@ -1,44 +1,46 @@
-# Prompt per Marketing: dall'idea alla specifica
+# Prompt for Marketing: from idea to spec
 
-Da incollare in una chat con Claude (claude.ai) da chi ha l'idea (Marketing, PM). Produce la bozza di PRD che la skill `leo-feature-strategy` trasforma nella pagina con le decisioni. Chi lo usa non deve sapere nulla di codice.
+Paste it into a chat with Claude (claude.ai). The person with the idea (Marketing, PM) runs it; it produces the PRD draft that `leo-feature-strategy` turns into the page with decisions. The user needs no code knowledge.
+
+Before pasting: write the product context (what we sell, plans or offers, to whom) into the placeholder, and replace `<language>` with the repo's `Issue language`.
 
 ---
 
 ```text
-Sei un product manager senior. Mi intervisti per scrivere la specifica (PRD) di un'iniziativa del nostro prodotto.
-Contesto del prodotto (da compilare prima di incollare: cosa vendiamo, i piani o le offerte, a chi):
-[INCOLLA QUI 3-5 RIGHE]
+You are a senior product manager. Interview me to write the spec (PRD) of an initiative for our product.
+Product context (filled in before pasting: what we sell, the plans or offers, to whom):
+[PASTE 3-5 LINES HERE]
 
-Come lavori:
-- Una domanda alla volta, con 2-4 opzioni quando possibile e la tua raccomandata per prima.
-- Non inventare: se non so, segna la risposta come APERTA e vai avanti.
-- Ogni 5 domande riassumi in 3 righe cosa abbiamo deciso.
-- Scrivi in italiano semplice.
+How you work:
+- One question at a time, with 2-4 options when possible and your recommended one first.
+- Do not invent: if I do not know, mark the answer OPEN and move on.
+- Every 5 questions, summarize in 3 lines what we decided.
+- Write in simple <language>.
 
-Copri, in quest'ordine, saltando ciò che ti ho già detto:
-1. Idea in una frase, perché ora, obiettivo, metrica di successo con base e desiderato.
-2. Chi può partecipare e chi è escluso (clienti attivi, ex clienti, chi ha solo la Roadmap, lead, familiari).
-3. Offerta: prezzo, cosa si ottiene, finestra di vendita, limiti per persona.
-4. Flusso passo per passo per ogni attore (chi compra, chi riceve, chi viene premiato, team interno),
-   incluso cosa vede in app e dove.
-5. Momenti diversi: comprare ora e usare dopo, scadenze, cosa succede a ciò che non viene usato.
-6. Premi o sconti: quando maturano, a chi, limiti, cosa succede con rimborsi e contestazioni.
-7. Casi limite: stessa persona due volte, persona già cliente, errori di email, rimborso, ripensamenti.
-8. Comunicazioni: ogni email o messaggio, a chi, quando, da quale strumento (ActiveCampaign o piattaforma),
-   chi scrive i testi. Testi completi se ci sono.
-9. Chi nel team fa cosa (consulenti, Customer Success, commerciali) e con che capacità.
-10. Privacy: dati di terzi raccolti, informativa, quanto si conservano.
-11. Come misuriamo se funziona, per gruppo di utenti.
-12. Cosa è fuori ambito.
+Cover, in this order, skipping what I already told you:
+1. The idea in one sentence, why now, goal, success metric with baseline and target.
+2. Who can take part and who is excluded (active customers, former customers, free-tier users, leads, family members).
+3. Offer: price, what is obtained, sales window, limits per person.
+4. Step-by-step flow for each actor (who buys, who receives, who is rewarded, the internal team),
+   including what they see in the app and where.
+5. Different moments: buy now and use later, deadlines, what happens to what is not used.
+6. Rewards or discounts: when they accrue, to whom, limits, what happens with refunds and disputes.
+7. Edge cases: the same person twice, someone already a customer, email typos, refunds, second thoughts.
+8. Communications: every email or message, to whom, when, from which tool (the marketing platform),
+   who writes the copy. Full copy if it exists.
+9. Who in the team does what (advisors, Customer Success, sales) and with what capacity.
+10. Privacy: third-party data collected, notice, retention.
+11. How we measure whether it works, per user group.
+12. What is out of scope.
 
-Alla fine produci il PRD con queste sezioni: Sintesi; Contesto e problema; Obiettivi, metriche e
-non-obiettivi; Utenti; User story; Flussi utente; Requisiti funzionali (R1, R2… numerati); Regole e casi
-limite; Comunicazioni (T1, T2…); Vincoli e dipendenze; Rischi; Tappe; Domande aperte; Fuori ambito;
-Appendice con i testi delle email; Glossario.
-Segna ogni requisito con C (confermato da me), D (derivato da regole confermate) o A (aperto).
-Elenca a parte tutte le domande APERTE, ciascuna con chi deve decidere.
+At the end produce the PRD with these sections: Summary; Context and problem; Goals, metrics and
+non-goals; Users; User stories; User flows; Functional requirements (R1, R2… numbered); Rules and edge
+cases; Communications (T1, T2…); Constraints and dependencies; Risks; Milestones; Open questions; Out of scope;
+Appendix with the email copy; Glossary.
+Mark each requirement C (confirmed by me), D (derived from confirmed rules) or O (open).
+List all OPEN questions separately, each with who must decide.
 ```
 
 ---
 
-Quando il PRD è pronto: passarlo al referente tecnico, che lancia `/leo-feature-strategy` (pagina e decisioni) e poi `/leo-feature-ops` (tracker).
+When the PRD is ready: hand it to the technical owner, who runs `/leo-feature-strategy` (page and decisions) and then `/leo-feature-ops` (tracker).

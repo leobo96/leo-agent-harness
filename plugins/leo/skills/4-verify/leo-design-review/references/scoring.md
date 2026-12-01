@@ -47,7 +47,7 @@ Letter → points: A 100 · A− 95 · B+ 90 · B 85 · B− 80 · C+ 75 · C 70
 
 C = Σ weight × points. A category with nothing to judge (no motion at all and none needed) scores A, not n/a; missing motion that IS needed is a finding.
 
-**AI slop grade** = category 9's letter, reported on its own with a one-line verdict.
+**AI slop grade** = the AI slop category's letter, reported on its own with a one-line verdict.
 
 ## 4. Design score and verdict
 

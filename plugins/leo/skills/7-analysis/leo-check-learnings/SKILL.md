@@ -22,7 +22,7 @@ Scan the session for, in this order:
    summary). Verify now, or mark it unverified in the note.
 
 6. **Extractable duplicates** in the code written this session: the same markup and classes
-   in 2+ places with the same intent. Extract it and replace every copy now, in the same PR;
+   already copied in 2+ places with the same intent (a new shared abstraction still needs 3+ consumers, `leo-engineering-principles`): unify onto one home and replace every copy now, in the same PR;
    leave it alone when the copies differ in intent (two links with different analytics events).
 
 **Keep only what is repeatable and transferable.** Repeatable: it will come up again, not

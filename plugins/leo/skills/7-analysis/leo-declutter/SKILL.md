@@ -23,7 +23,7 @@ via `AskUserQuestion` (multiSelect) which areas, each with a time/cost estimate.
 
 ## 1. Branches
 
-**REQUIRED:** run `prune-landed-branches`. Stale/held rows are reported, never deleted
+**REQUIRED:** run `leo-prune-landed-branches`. Stale/held rows are reported, never deleted
 here; an unlanded branch is deleted only when the developer names it (patches first).
 
 ## 2. Scout in parallel (read-only)
@@ -33,19 +33,19 @@ questions:
 - **Dead code:** the repo's Dead-code command (Orchestrator key; e.g. `pnpm knip` + `pnpm sherif`); grep each hit in
   every source root, handler/entry-point strings and workflows. Bucket SAFE / SUSPECT.
 - **Comments:** `node ${CLAUDE_PLUGIN_ROOT}/skills/7-analysis/leo-declutter/scripts/scan-comments.mjs <repo> <scratchpad>/comments.txt`
-  then hand-sort hits against codestyle § Comments (history, plan pointers, dividers,
+  then hand-sort hits against the Comments rules of `leo-typescript-core` (history, plan pointers, dividers,
   commented-out code, orphan `.docs` paths).
 - **Setup + memory:** always-loaded token budget, broken symlinks, dead hooks, memory
   duplicates / redundant-with-rules / shipped / contradicted (verify each with one command).
 
-## 3. Edit in batches — one commit each, the repo's Typecheck command (forced past the cache (root run per `Typecheck policy`; with `pre-push hook`, filtered to the touched packages) green before each
+## 3. Edit in batches — one commit each, the repo's Typecheck command (forced past the cache, scope per `Typecheck policy`) green before each
 
 Work in a fresh worktree off `origin/<Integration branch>` (the Base branch when unset, or when the
 developer wants the prod path), install dependencies first. Run the dead-code tool there, never in the primary checkout.
 
 1. **Files + deps.** Lockfile diff must be deletions only. Keep anything tied to an open
    ticket (`@deprecated … <ticket id>`, a pending backfill) or a branch in flight.
-2. **Un-export.** the Dead-code command's autofix for exports and types (e.g. `pnpm knip --fix --fix-type exports,types`), then `git checkout --` every
+2. **Un-export.** Run the `Dead-code command`'s autofix for exports and types (e.g. `pnpm knip --fix --fix-type exports,types`), then `git checkout --` every
    `index.ts` barrel, file declaring a TS `namespace` (e.g. a vendor `*.types.ts`) and
    `*.events.ts`. A barrel type error → restore that
    one `export`. Then `biome lint --only=correctness/noUnusedVariables --max-diagnostics=500`
@@ -55,7 +55,7 @@ developer wants the prod path), install dependencies first. Run the dead-code to
    `git diff | grep '^[-+]' | grep -v '^[-+]\s*\(//\|\*\|/\*\|{/\*\)'` shows no code. A hit
    that is a code line with a trailing comment passes only if the code part is identical.
 
-Open one draft PR with deliberately-skipped items listed; land via `ship`.
+Open one draft PR with deliberately-skipped items listed; land via `leo-ship`.
 
 ## 4. Setup + memory — propose, then apply on approval
 
@@ -66,7 +66,7 @@ Open one draft PR with deliberately-skipped items listed; land via `ship`.
   change; anything else → restore that file from the backup.
 - Disabled skills: move dirs to `~/.claude/skills-archive/`; **keep** their
   `skillOverrides` entries — removing them re-enables the skills.
-- Plans older than 30 days → `.claude/plans/archive/`.
+- Plans older than 30 days → `archive/` inside the `Plans folder`.
 - Repo config (rules, hooks) ships as its own small PR.
 
 ## Traps

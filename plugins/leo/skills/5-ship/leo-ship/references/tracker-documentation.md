@@ -1,7 +1,5 @@
 # Step 8: document in the tracker
 
-Moved out of `SKILL.md` to keep the always-read body short; step numbers and cross-references are unchanged.
-
 Every shipped PR ends up as a tracker issue inside a project. Runs only after a successful merge (a step-5 stop skips it). Use the repo's `Tracker` (its MCP tools; tracker-specific mechanics are in the matching skill, for example `leo-create-linear-issue`); resolve every team, status and project ID with the list tools, never guess one. Project naming, status and labels come from the repo's tracker conventions. A tracker failure never undoes the merge: `❌ tracker ... (<reason>)`.
 
 ### 8a. Is the PR part of multi-PR work?
@@ -34,7 +32,7 @@ not just the shipped PR (8a).
    `leo-create-linear-issue`: in the repo's `Issue language`, TL;DR + two-part body (engineer part =
    `file → change → risk` table from the PR diff; agent part = root cause, fix,
    verification from the PR body), the repo's tracker team, assignee `me`, one Type label, PR in `links`.
-   Never reference `.claude/plans/` paths — inline instead.
+   Never reference `Plans folder` paths — inline instead.
    If the PR follows up a feature that has its own tracker issue, file it as a sub-issue of that issue and inherit its project instead of asking which project.
 
 Then attach the PR link(s) (shipped PR + back-port commit when step 7 produced one) if missing.
@@ -50,15 +48,15 @@ Skip when the issue already has a project.
   leave unattached. Create only on an explicit yes, then set it on the issue.
 - **Single PR** → `list_projects` (active statuses: Backlog, Planned, In Progress) and rank by fit
   against the PR title, touched paths and the issue's area. `AskUserQuestion` with the top ≤3
-  candidates (best first, one-line why each) plus `Chores` (the catch-all project for CI, tooling and
+  candidates (best first, one-line why each) plus the `Housekeeping project` (the catch-all for CI, tooling and
   housekeeping PRs; suggest it instead of "leave unattached", and rank it first for such PRs). Never create a project
   for a single PR, and never attach to a guess without the answer.
 
 ### 8d. Status
 
-- Base `<base>` → move the issue to `the repo's `Status after base merge`` (`list_issue_statuses` to confirm it
+- Base `<base>` → move the issue to the `Status after base merge` value (`list_issue_statuses` to confirm it
   exists for the team, then `save_issue`). Status missing → `❌ tracker <ID> not moved (no
-  the repo's `Status after base merge` state)`; never invent a different status.
+  `Status after base merge` state)`; never invent a different status.
 - Umbrella sub-PR → leave the status alone; the umbrella's ship moves it.
 - Series PR without an umbrella, outside the repo's bug-backlog project → move the shared issue only when this
   PR's marker is the last one (`n/N` with n = N). Otherwise, or with no marker, leave it alone:

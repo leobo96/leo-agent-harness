@@ -6,5 +6,5 @@ Values for the generic `leo-ship` beyond the keys in `plannix-keys`.
 - Linear: issues are written in Italian with a TL;DR and the two-part body (engineer part, then the agent part headed `# ⚙️ PER GLI AGENTI`), team `DEV`, assignee `me`, one Type label, the PR in `links`. A sub-PR without its own issue goes under the umbrella's, else under the `Zero Bug Backlog` project. Status after a base merge is `Released Staging`; `Done` is allowed, `Released Prod / Completed` is human-only.
 - Before step 3, run the secrets check in `secrets-bound-or-lazy` when the PR touches a secret.
 - Consent, base and CI timing: `ship-consent-and-ci`.
-- Resolve the Sentry issues the shipped work fixes with `resolvedInNextRelease`, reason = PR and Linear ID.
+- Plannix has a `Release branch`, so a ship leaves Sentry issues open and linked; `leo-promote` resolves them with `resolvedInNextRelease` once the release deploy is green (reason = PR and Linear ID).
 - Umbrella branches are named `leo/<umbrella>`; a hook blocks `gh pr create` for a stacked base without that prefix.

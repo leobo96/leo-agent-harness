@@ -21,7 +21,7 @@ CI waiting, the root typecheck, the Safe agent cap and UI PR screenshots are the
 
 - If the pre-push hook fails with hundreds of unrelated Zod type errors, suspect duplicate zod versions in the local pnpm store: run `pnpm store prune && pnpm install` before investigating code.
 
-New conflict: `leo-orchestrator-playbook` → `references/repo-orchestrator.md` (Resolution lines).
+New conflict: run `leo-orchestrator-sync` (the format is in `leo-orchestrator-playbook` → `references/repo-orchestrator.md`, Resolution lines).
 
 ## References
 - `references/plannix-keys.md`: the `## Orchestrator` keys to paste into the Plannix CLAUDE.md for the generic skills.

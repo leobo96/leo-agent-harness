@@ -2,7 +2,7 @@
 
 Leo's TypeScript coding preferences, grouped by technology, plus his working style.
 
-Plugins in one marketplace (`leo-local`): `leo` (generic, `plugins/leo/`) plus value overlays that depend on it: `leo-plannix` (`plugins/leo-plannix/`) and `leo-cinema-milano` (`plugins/leo-cinema-milano/`). Overlays hold only repo values and facts, defined against the concepts in `leo-vocabulary`. Slash names: `/leo:<skill>`.
+Plugins in one marketplace (`leo-local`): `leo` (generic, `plugins/leo/`) plus a value overlay that depends on it: `leo-plannix` (`plugins/leo-plannix/`). Overlays hold only repo values and facts, defined against the concepts in `leo-vocabulary`. Slash names: `/leo:<skill>`.
 
 ## Install from the local checkout
 ```

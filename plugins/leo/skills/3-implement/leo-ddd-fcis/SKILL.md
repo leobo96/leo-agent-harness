@@ -14,7 +14,7 @@ Read `references/module-layout.md` before working on this topic.
 Read `references/aggregates-entities-serializers.md` before working on this topic.
 
 ## Repositories
-- **Standard surface is `find` / `list` / `save`.** `find` returns the entity or `undefined`; `list` returns live ones, soft-deleted only on request; every method returns the entity the repo manages.
+- **Standard surface is `find` / `list` / `save`.** `find` returns the entity or `null`; `list` returns live ones, soft-deleted only on request; every method returns the entity the repo manages.
 - **`<X>Row` is the stored item, lists its own fields, never leaves `implementations/`.** The domain speaks entities or a suffix-less record from `core/domain/<entity>.entity.ts`.
 - **Reads never write; writes never sanitize.** Legacy reshaping is a pure `normalizeOnRead`; write-back is a separate heal task, never an `IRepo` method.
 - **A repo composes its db handle; it never inherits persistence, and never calls an engine.**

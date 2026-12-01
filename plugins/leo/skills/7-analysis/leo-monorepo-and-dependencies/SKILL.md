@@ -6,8 +6,8 @@ description: Use when typechecking or speeding up a pnpm/turbo monorepo, adding 
 # Monorepo and dependencies
 
 ## Typechecking
-- **Typecheck from the repo root.** A per-package `tsc` only sees its own `include`; sibling packages with their own tsconfig (e.g. a Lambda glue layer, shared libs) can be red while it reads 0. Package-level tsc is a fast inner loop, never the completion signal.
-- **Force the root check** (`TURBO_FORCE=true`, or the repo's equivalent) before claiming "0 errors": turbo caches each package by its own input hash, so an untouched consumer stays cached-green against a contract that no longer compiles.
+- **The root check is the completion signal, run per `Typecheck policy`** (with `pre-push hook` the hook runs it, not the agent). A per-package `tsc` only sees its own `include`; sibling packages with their own tsconfig (e.g. a Lambda glue layer, shared libs) can be red while it reads 0. Package-level tsc is a fast inner loop, never the completion signal.
+- **Force the root check** (`TURBO_FORCE=true`, or the repo's equivalent) when it runs, before claiming "0 errors": turbo caches each package by its own input hash, so an untouched consumer stays cached-green against a contract that no longer compiles.
 
 ## Dependencies
 - **Surface a new dependency as a decision before `pnpm add`**: name, why, footprint, release channel (flag dev/preview ones), and the no-dep alternative even if worse. It must not first appear as a line in a diff.

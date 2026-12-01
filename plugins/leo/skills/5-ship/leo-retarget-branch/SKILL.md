@@ -51,7 +51,7 @@ Resolve conflicts toward NEW's version when the same logic exists on both sides;
 
 ## Step 3: Verify
 
-A clean rebase exit is not proof. Run the repo's `Typecheck command` (root run per `Typecheck policy`; with `pre-push hook`, filtered to the touched packages) and the test suites of every touched package, not only the conflicted ones.
+A clean rebase exit is not proof. Run the repo's `Typecheck command`, scope per `Typecheck policy` and the test suites of every touched package, not only the conflicted ones.
 
 Stray-file audit before any push:
 

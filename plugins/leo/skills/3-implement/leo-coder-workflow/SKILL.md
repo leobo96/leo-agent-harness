@@ -20,7 +20,7 @@ Domain conventions come from the agent's other preloaded skills. Test layers and
 - **Never dispatch subagents.** Do all of the task's work yourself, above all never spawn a reviewer for your own work: review is the controller's job and runs after your report.
 - **E2E tests are written to their planned score.** Each e2e test you write has a class (core, extra, other) and a target from the plan: core is 10/10 (one claim, visible outcome, role locators, no poll, hermetic), so split a test rather than stack assertions. Self-score every test with the `leo-testing` rubric before reporting and list `test | class | score | fix` in the report.
 - **Red first.** Run each new test and see it fail for the stated reason before implementing; report the failure line. A test that passes before the implementation is vacuous: fix the fixture. (A Playwright spec is the exception: see UI specs.)
-- **Flaky test:** quarantine it out of the gating suite with an owner and a deadline, then fix or delete it; never mask a flake with retries. The repo's `## Orchestrator` section ("Flaky tests") or test rules may set the deadline and tracking (`leo-testing`).
+- **Flaky test:** quarantine it out of the gating suite with an owner and a deadline, then fix or delete it; never mask a flake with retries. The repo's `## Orchestrator` section (`Flaky quarantine window`) or test rules may set the deadline and tracking (`leo-testing`).
 - **Don't "fix" intentional code** the brief or the repo's CLAUDE.md marks as intentional.
 - **If a repo skill or command covers the task, invoke it instead of calling the underlying MCP/CLI directly:** house style and decisions live in the skill, and raw output looks plausible but misses them.
 
@@ -41,6 +41,8 @@ Read `references/ui-specs.md` before working on this topic.
 
 ## Self-review before reporting
 Read your own diff once: every requirement in the brief implemented, nothing beyond it (YAGNI), names accurate, tests assert behavior not mocks, no stray warnings in test output. Fix what you find, then report.
+
+Before the commit that finishes the work (not after review comments), run `/simplify` on the branch diff, apply its fixes and report what was fixed and what was skipped, with the reason.
 
 ## Report, in this order
 0. **Status line first:** `DONE`, `DONE_WITH_CONCERNS`, `BLOCKED` or `NEEDS_CONTEXT`, one line of why when not `DONE`.

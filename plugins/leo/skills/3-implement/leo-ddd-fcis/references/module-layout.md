@@ -50,13 +50,8 @@ modules/<plural>/
   - **Filtering, sorting, selection live in the query handler that needs them**, not in shared exported helpers. Two queries sorting in opposite directions are separate projections.
   - **A derivation over one row goes on the entity when any command reads it, on an engine when only queries do.**
 
-## Module boundary and layout (moved from SKILL.md)
+## More placement rules
 
-- **A module is `modules/<plural>/index.ts` + `internal/`.** `index.ts` is the only door (its export list, like `package.json` `exports`); everything else is under `internal/`, and a cross-module import names the bare module root.
-- **Never re-export an imported symbol** except in a module's own `index.ts`. No `_public/`, no `*.dto.ts`, no ad-hoc barrels. A type lives in the file that owns it; `index.ts` re-exports it outward.
-- **File name carries its kind**, kebab-case: `.engine.ts`, `.ch.ts`, `.qh.ts`, `.schema.ts`, `.aggregate.ts`, `.entity.ts`, `.repo.ts`, `.table.ts`, `.serializer.ts`. Never PascalCase class-named files.
-- **Modules, folders and repositories are plural; what they hold is singular.** The module follows its aggregate: name the aggregate first, the module is its plural (`PortfolioProduct` -> `portfolio-products/`, `IPortfolioProductsRepository`); if they don't pluralise to each other, one is misnamed, so fix it before the PR. Tests live in `__tests__/` beside their subject and mirror its name, kind included.
-- Layout and placement rules: `references/module-layout.md`.
 - **A file named for a class matches that class.** `WealthDates` lives in `wealth-dates.ts` (kebab-case of the main class); rename the file with the class, since a mismatch hides the symbol from search.
 - **Test-only in-memory repos, mocks and fixtures live in `internal/testing/`**, never in `implementations/` or `__fixtures__/`; an in-memory repo that production or a prototype's runtime uses stays an implementation, so `implementations/` holds only what ships.
 - **Name a command or module method for the domain concept, never for another module's feature.** `grantCredit`, not `grantGiftPackCredit`: the callee stays generic and never learns about its callers.

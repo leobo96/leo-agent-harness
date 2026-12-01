@@ -31,7 +31,7 @@ Every project issue against the current page version: needs an update (comment i
 
 ## 4. Project
 
-Description starts with «PRD corrente» (link and version), a table of what changed, the milestone table with macro issues; summary updated; page link in resources.
+Description starts with a "current PRD" line (link and version), a table of what changed, the milestone table with macro issues; summary updated; page link in resources.
 
 ## 5. Build handoff
 

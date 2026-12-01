@@ -42,7 +42,7 @@ Name the mode before judging a pixel. The mode is what the visitor's win looks l
 - Font count ≤3
 - Scale follows a ratio (1.25 or 1.333)
 - Line-height ~1.5× body, 1.15-1.25× headings
-- Measure 45-75 chars (66 ideal)
+- Measure 45-80 chars (TYPE-003)
 - No skipped heading levels
 - ≥2 weights used for hierarchy
 - No banned fonts (Papyrus, Comic Sans, Lobster, Impact, Jokerman, Bleeding Cowboys, Permanent Marker, Bradley Hand, Brush Script, Hobo, Trajan, Raleway, Clash Display, Courier New)
@@ -52,7 +52,7 @@ Name the mode before judging a pixel. The mode is what the visitor's win looks l
 
 ## 3. Color & contrast
 _Token contrast, focus rings, states, spacing/radius scales, motion timing and touch sizes come from the component library; see SKILL.md section 2, item 6. Judge only what composition adds._
-- Palette coherent (≤12 non-gray colors)
+- Palette coherent (≤12 distinct non-gray color values on the built page; non-neutral hues per canvas board are COLOR-002)
 - No color-only encoding; no red/green-only pairs
 - Neutrals consistently warm or cool
 - Dark mode (if present): elevation not inversion, off-white text, accent desaturated 10-20%, `color-scheme: dark`

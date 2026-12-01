@@ -5,7 +5,7 @@ description: Use when starting the dev servers for the current worktree, after c
 
 # Dev servers for this worktree
 
-Keys: `Dev servers` (one command per server, with its ready and failure log patterns), `Local env files` (gitignored files a worktree needs, copied from the primary checkout), `Dev server preflight` (extra repo checks, optional), `Install command for fresh worktrees`. One undefined: `leo-vocabulary`.
+Keys: `Dev servers` (one command per server, with its ready and failure log patterns), `Local env files` (gitignored files a worktree needs, copied from the primary checkout), `Dev server preflight` (extra repo checks, optional), `Install command`. One undefined: `leo-vocabulary`.
 
 "Start dev servers" means ALL servers in `Dev servers`, run from the worktree the session works in. Absolute paths: `P=$(git worktree list --porcelain | awk '/^worktree /{print $2; exit}')` is the primary checkout, `W=$(git rev-parse --show-toplevel)` the worktree. Never echo a secret value; check files by existence, never `cat` them.
 

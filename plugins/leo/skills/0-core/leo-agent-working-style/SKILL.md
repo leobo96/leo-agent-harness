@@ -6,7 +6,7 @@ description: Use when a request is ambiguous or large, when answering or reviewi
 # Agent working style
 
 ## Token discipline
-- **Subagent model default**: when neither the spawn call nor the agent definition names a model, use Sonnet. Never override a model an agent definition pins. Reserve Opus for hard reasoning.
+- **Name the model on every dispatch** (`haiku` mechanical, `sonnet` integration and per-task review, `opus` architecture and whole-branch review). Never override a model an agent definition pins.
 - **Minimize fan-out**: one scoped Explore over several overlapping ones.
 - **Read narrow ranges** (offset/limit) and use narrow Grep/Glob; never re-read a just-edited file.
 - **Estimate cost and offer a cheaper scoped option** before big operations (full rebuilds, deep passes, large fan-outs).

@@ -7,7 +7,7 @@ description: Use when writing or reviewing TanStack Query hooks, query/command f
 
 ## Layout and ownership
 - **A shared feature's queries and commands live in the feature's own `api/` folder**, never nested under the first component that used them. The next consumer won't find it and re-declares the mutation.
-- **One folder per query, named for the use case** (`see-gift-offer-before-buying/`, the backend query's name; `get-<name>/` only when the use case is a plain lookup), holding `<name>.tsx` (hook) and `<name>.mock.tsx` (fixture).
+- **One folder per query, named for the use case** (`see-gift-offer-before-buying/`, the backend query's name; `get-<name>/` only when the use case is a plain lookup), holding `<name>.tsx` (hook) and `<name>.mock.ts` (fixture).
 - **Commands (mutations): one folder per command, named for the use case**, holding its schema (no mock file, no response schema, no `.parse()`). Where the backend takes one discriminated union, a single command hook (`commands/use-<feature>-command.ts`) owns the union and the shared invalidate and toast wiring; otherwise one `submit-<name>.tsx` per command.
 - **Cache keys come from one key-factory file per module.** Mutations call `queryClient.invalidateQueries` on the keys they affect.
 - **Orchestrator hooks** compose state from several queries or add constants the backend doesn't know. Backend returns raw facts (`completedSections`); section order, step labels and next/prev helpers stay in frontend code.

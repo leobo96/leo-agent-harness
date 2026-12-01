@@ -1,7 +1,5 @@
 # Decision rules agreed with the user
 
-Moved out of `SKILL.md` unchanged to keep the always-read body short.
-
 - **Every listed test is in scope** (core and extra), unless its claim moves to a lower layer.
 - **Critical tests may be changed, split or moved under the product owner's delegation.** `@critical` stays on the test that carries the critical claim.
 - **No new component tests.** Component-class claims stay in place (in `cosmetic`) and are listed.

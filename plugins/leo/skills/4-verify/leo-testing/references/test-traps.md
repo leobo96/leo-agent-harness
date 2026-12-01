@@ -25,3 +25,4 @@
 - **Run vitest through the package-manager directory flag (e.g. `pnpm -C <package dir> exec vitest ...`).** Path aliases resolve relative to the package root; from another cwd every file fails with "Cannot find package" on files you never touched. Don't diagnose that as a real failure.
 - **Vitest always runs in run mode** (`vitest run` or `vitest related --run`). Watch mode never exits, so a background run hangs with no summary.
 - **Before trusting a local UI result from a worktree, check who owns the port.** `reuseExistingServer: true` silently reuses a dev server from another checkout, so the test exercises stale code. Check `lsof -i :<port>` and that the listener's cwd is this tree; kill it by PID and rerun, since an IDE may respawn it.
+- **Mutation-check a guard with a copy, never `git checkout -- <file>`.** Back the file up (`cp`), break it, run the test, restore from the copy: a checkout also wipes the uncommitted fix being tested.

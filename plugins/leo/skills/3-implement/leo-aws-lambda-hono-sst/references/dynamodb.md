@@ -17,7 +17,7 @@
 - Two deletes sharing tables but enforcing different invariants are separate mutations (`drop()` vs `healDelete()`), never one with a flag.
 
 ## Repository shape
-- **Standard surface: `find` / `list` / `save`.** `find(userId, id, { include_deleted })` returns the entity or `undefined`; `list` returns every live one; `save` persists the aggregate. Methods return the entity the repo manages, never a row, ref or `<X>With<Y>` projection. `getById`/`safeGetById`/`safe_get` are legacy.
+- **Standard surface: `find` / `list` / `save`.** `find(userId, id, { include_deleted })` returns the entity or `null`; `list` returns every live one; `save` persists the aggregate. Methods return the entity the repo manages, never a row, ref or `<X>With<Y>` projection. `getById`/`safeGetById`/`safe_get` are legacy.
 - **Compose the DB wrapper, never inherit persistence**: `constructor(private readonly deps: { db: Db })`. A base class made read semantics a property of the parent (an overridden `get` silently changed `safe_get`).
 - **Row is the stored item including key attributes** (partition/sort/GSI keys), lives in the table file, never enters domain code. List its fields in full; never `Entity & { key }`. A serializer converts row to entity.
 - **Stored shape differs from Row** (legacy/absent columns): declare `StoredXRow` as the normalizer's input.

@@ -20,5 +20,6 @@ description: Use when writing or reviewing TanStack Router code: code-based rout
 - Wrap the router's `Link` in one app-level link component with variants (the repo's values: names and styles), and never pass `className` at call sites (`leo-react-components` → `references/components.md`).
 
 ## Related
+- `references/start-server-functions.md`: TanStack Start server functions, the module boundary and the client-bundle rule.
 - `leo-nextjs`: the same layering for the Next.js Pages Router.
 - `leo-frontend-data-flow`: redirects, loaders and effects.

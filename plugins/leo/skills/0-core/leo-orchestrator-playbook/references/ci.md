@@ -1,4 +1,4 @@
-# CI (step 7)
+# CI
 
 Default `CI wait policy` is `advisory`; with `wait`, stop until CI is green before the next task.
 

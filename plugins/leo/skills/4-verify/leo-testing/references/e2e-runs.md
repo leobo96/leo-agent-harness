@@ -1,7 +1,5 @@
 # E2E runs
 
-Moved out of `SKILL.md` unchanged to keep the always-read body short.
-
 1. **Coders run the specs they wrote or changed, one spec file at a time, at most 2 workers, right after writing them, with no consent needed.** They check statically first (the e2e tsc through the package's filtered type check, Biome on the touched files). Before running they start the repo's **Dev server** (its `## Orchestrator` key: command, port, how to override the port), on a free port when the default is taken. Never stop another checkout's server, never `pkill`: track the PID of the server you started and kill it by PID when done. If the spec cannot run (no free port, no override), the report says "not run" and why. A real page bug found by a run is reported, not patched in the page.
 2. **Every other run is a proposal made by the orchestrator, only with the user's explicit consent:** a context run, several specs in one run, more than 2 workers, `build:app` or a local production build. The consent covers three things: the mode, the specs or contexts, and the worker count. Never run without it.
 3. **The proposal happens only when a full planned body of work (a plan or umbrella) is complete**, never per edit and never per coder. Therefore any work that involves e2e must have a plan, whatever its size.

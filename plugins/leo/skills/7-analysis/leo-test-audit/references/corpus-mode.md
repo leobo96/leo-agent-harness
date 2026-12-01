@@ -31,7 +31,7 @@ Related rules, not restated here:
 
 ## The classes (decide them in step 0, never re-decide)
 - **core:** the single test whose failure means the goal is broken for a real user.
-  - One goal is one spec name, and a goal has at most one core test.
+  - One goal is one spec name, and a goal has exactly one core test (`leo-testing` → `references/layers-and-e2e.md`).
   - For a critical spec (`.t0` / `@critical`), the core test is the one carrying the critical claim.
   - Parts split off a critical test do not stay core automatically: each part is classified on its own merits.
 - **extra (the default):** validation, error and empty states, navigation, keyboard, URL state, display preferences, secondary parts of a goal, one claim of a split.

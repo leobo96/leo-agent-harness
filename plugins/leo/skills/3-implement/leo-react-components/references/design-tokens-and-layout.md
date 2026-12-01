@@ -14,7 +14,7 @@
 - **Stacked UI blocks always get a gap** (a list then an alert, a card then a card, a form then a note): wrap siblings in a flex/grid container with a spacing token (`gap-xl`, `gap-3xl`), never rely on adjacency or a block's own margin.
 
 ## Motion
-- **Time motion with tokens, never a literal**: `duration-(--duration-*)` / `ease-*` tokens in CSS, shared duration and easing constants in JS animation. Nothing above 280ms in product UI.
+- **Time motion with tokens, never a literal**: `duration-(--duration-*)` / `ease-*` tokens in CSS, shared duration and easing constants in JS animation. Duration limits are owned by `leo-design-motion`.
 - **Animate `transform` and `opacity` only.**
 - **Reduced motion**: CSS is covered by one global guard; JS animation components gate on a reduced-motion hook.
 - **Page loading belongs to the router**, not page components. Data a loader awaits gets no in-page skeleton or entrance. A section fed by a read the loader deliberately doesn't await reserves its final size and fades in (~150ms).
@@ -27,6 +27,8 @@ These type-check and silently no-op.
 - **Don't use the default Tailwind gray hexes** when the project defines its own neutral palette; check the palette file.
 - **Visual values come only from the shipped design doc.** A decision marked "decided, rolling out" is off-limits until it ships.
 - **A documented accessibility trade-off is a decision, not a bug.** E.g. feedback surfaces using `-600` text on a `-100` tint knowingly sit below WCAG AA; don't "fix" it without a design decision.
+- **Check that an unfamiliar or custom utility emits CSS.** Tailwind silently ignores unknown classes.
+- **With `cn()`/tailwind-merge, overriding a responsive class needs the same breakpoint** (`sm:max-w-lg` → `sm:max-w-none`).
 
 ## Preset migrations
 - **Never blanket-migrate call sites onto a color override** (e.g. Typography `colorScheme="current"`, a semantic accent). It is right only where the parent owns the color and the site already inherited it on purpose. Mechanical replacement is fine only where the result is provably identical; every long-tail site is opened and checked visually (story or live page), then gets the nearest preset, a new preset (3+ sites share the intent), an accent the design genuinely needs, or raw axes with a comment.

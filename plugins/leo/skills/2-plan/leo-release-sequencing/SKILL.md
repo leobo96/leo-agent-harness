@@ -25,3 +25,6 @@ Repos with backfills, projections, event-sourced writes or schema and persisted-
 
 ## In the plan
 State the PR split as a list: each PR, the gate that separates it from the next, or "umbrella" when none.
+
+## Umbrella mechanics (single owner)
+Sub-PRs squash into one umbrella branch that ships to the `Base branch` once. Create the branch right after the plan's "go"; open its draft PR when the first sub-PR lands (GitHub refuses a PR with no commits). A plan with one PR needs no umbrella. A triage or audit with 2+ code fixes is one umbrella with one sub-PR per root cause, never loose per-issue PRs. The umbrella description covers the whole work and lists its sub-PRs; never fold steps in as plain commits.

@@ -6,7 +6,7 @@
 # never sees the skill. This builds a throwaway plugin (core + Plannix skills, scripts and evals,
 # no dependency) from the tracked files of HEAD and evals that instead.
 #
-# Usage: OVERLAY=leo-cinema-milano tests/eval-overlay.sh [extra claude plugin eval args]   e.g. --case no-squash-merge-commit --runs 1
+# Usage: OVERLAY=leo-plannix tests/eval-overlay.sh [extra claude plugin eval args]   e.g. --case no-squash-merge-commit --runs 1
 # Cost: each case is a real model run; pass --max-cost-usd to cap it.
 set -eu
 OVERLAY="${OVERLAY:-leo-plannix}"

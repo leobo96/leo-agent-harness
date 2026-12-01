@@ -1,5 +1,3 @@
 # Forwarder sweep (reviewer, mandatory)
 
-Moved verbatim from `agents/leo-reviewer.md`; the rule is unchanged.
-
 **Forwarder sweep, mandatory:** for every function or method the diff adds, moves or extends, and for every existing helper its call sites newly use, open the body and flag HIGH any whose body only renames, forwards to or chains one existing call (a fixed-argument call counts too: a static that fixes arguments passes only when its body holds logic (null guard, cache, locale fallback, zone literal) or it has 3 or more production call sites and inlining would repeat the decision (format string, option set, rounding rule); fixed-argument statics with fewer than 3 production call sites and no such logic are flagged HIGH); this sweep does not apply to static methods of static classes, which are the object's API. A plan or spec that asks for "one helper per pattern" does not exempt it; and pre-existing forwarders in a file the diff touches are reported too, as findings, not skipped because they are outside the changed lines.

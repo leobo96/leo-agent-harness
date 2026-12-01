@@ -45,3 +45,4 @@ Never claim a fix works from static reading alone.
 
 ## References
 - `references/verify-before-asserting.md`: stale sources (memory, plans, explorer agents), reading and reproducing, tests as evidence (false RED, dead-gate oracle, behavior preservation), branch and CI health, tooling and environment traps (shell, pnpm/TS errors, error-monitoring triage).
+- `references/hosting-and-scheduling-gotchas.md`: dropped scheduled runs, previews behind host auth, curl-blocking sites, store limits.

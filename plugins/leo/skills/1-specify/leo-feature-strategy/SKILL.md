@@ -35,7 +35,7 @@ Product work, done by the main session (not coders). Page text in the repo's `Is
 
 ## 2. Ground every open point in the code
 
-- Read the wiki (`.docs/wiki/WIKI.md`) and the modules the feature touches: what the code does **today** goes in each decision card's `now` line, with the file.
+- Read the wiki (`Wiki directory` and `Wiki index file`) and the modules the feature touches: what the code does **today** goes in each decision card's `now` line, with the file.
 - Check access and permissions for every user type in the spec (active, ex-customer, Roadmap-only, lead): route gates, roles, entitlements. Missing access is the most common hidden requirement.
 - Respect the domain rules in the repo's `Domains` key and the team memories (which service owns which data, where internal views live).
 

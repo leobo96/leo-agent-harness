@@ -37,7 +37,7 @@
 - Verify first (root check (`Typecheck command`, per `Typecheck policy`), branch CI via `workflow_dispatch` on a scratch branch is fine). Detached worktree at `origin/<red branch>`, confirm ancestor, `git push origin HEAD:<red branch>`, never force, eyeball the `To` line. An already-open PR for the fix is rebased, pushed, then closed with a one-line comment. This overrides a skill's "stop and ask before pushing" gate for this case only.
 - **Deferring UI tests until after push is feature-branch-only.** A direct push to a shared branch must be green locally first; no gate exists after it.
 
-## Branch and release flow (moved from SKILL.md)
+## Branch and release flow
 
 - **Check the PR base before opening it**, and verify with `gh pr view --json baseRefName` before a squash-merge. Feature PRs target the base branch.
 - **When a Release branch is set, release PRs go base to release, as drafts.** Never merge one or mark it ready unless explicitly told to.

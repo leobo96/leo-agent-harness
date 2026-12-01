@@ -35,7 +35,7 @@ Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.m
 - **Dev servers:** `pnpm web` (ready `✓ Ready in`, failure `Error|EADDRINUSE|ELIFECYCLE`); `echo y | pnpm backend:leo` (ready `✔  Deployed:`, failure `✖|Error:|ROLLBACK|ELIFECYCLE`)
 - **Local env files:** apps/web/.env.local, apps/web/better-auth.db, bruno/.env, infra/.env.leonardo
 - **Dev server preflight:** `leo-working-with-plannix` → `references/dev-servers-plannix.md` (gateway URL, Better Auth migration, personal stage rules)
-- **Install command for fresh worktrees:** pnpm install --frozen-lockfile --prefer-offline
+- **Install command:** pnpm install --frozen-lockfile --prefer-offline
 - **Secret store:** AWS SSM Parameter Store
 - **Secret set command:** gh workflow run set-secret.yml (runbook: `leo-working-with-plannix` → `references/secret-fix-a-and-b.md`)
 - **Secret binding:** the `bind:` list of the function in infra/stacks/frozen/api.ts (runbook: `leo-working-with-plannix` → `references/secret-bind-and-value-checks.md`)
@@ -51,7 +51,7 @@ Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.m
 - **Decision page name:** Deciso (exploration page: Esplorazione)
 - **UI decisions folder:** .docs/decisions/ui/
 - **UI decision skill:** px-ui-decision
-- **E2E audit artifact:** https://claude.ai/artifact/542CRSGJAhqJfLkEW33pXm?sk=dIdS2aWCYN-wVg8IbWz2tg
+- **E2E audit artifact:** the artifact URL in personal memory (a share link carries a key; never commit it)
 - **Refactor reference modules:** `leo-working-with-plannix` → `references/refactor-pillars-plannix.md`
 - **Wire contract check:** balanced add and remove of `*_in_display_currency` keys in the diff
 - **Secret read modes:** `getSecret` (eager, needs a bind) and `getSecretLazy` (runtime, no bind)
@@ -64,7 +64,7 @@ Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.m
 - **Product knowledge:** support-data-model reference of leo-working-with-plannix
 - **Support knowledge ids:** support-wiki-ids reference of leo-working-with-plannix
 - **Domains:** Helix manages subscriptions only; product data and internal views live in the module and plannix-internal-web
-```
+- **Housekeeping project:** Chores
 - **Flaky quarantine window:** 24 hours (`test.fixme` plus a Linear ticket).
 - **Test catch log:** `.docs/raw-sources/web/test-catch-log.md`.
 - **Critical journeys marker:** `@critical` tag (`pnpm -C apps/web e2e:ui:critical`, `*.t0.spec.ts`).
@@ -73,3 +73,4 @@ Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.m
 - **Loading story check:** `pnpm skeleton-stories` (allowlist `scripts/check-skeleton-stories.allowlist.json`).
 - **Tracking hook:** `useTracking()`.
 - **Wiki directory:** `.docs/wiki/`; **Wiki index file:** `WIKI.md`; **Wiki raw sources:** `.docs/raw-sources/**`; **Wiki language:** Italian; **Wiki layout:** `wiki-plannix` reference of leo-working-with-plannix; **Wiki external sources:** `.understand-anything/*.json` and `.claude/rules/*.md` (list in `.docs/raw-sources/external-sources.md`); **Wiki protected paths:** `.claude/rules/`, `.understand-anything/`, `.docs/plans/`, `.docs/superpowers/`.
+```

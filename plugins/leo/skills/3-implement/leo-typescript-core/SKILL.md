@@ -10,7 +10,7 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
 - **Zero in every file type** (YAML, shell, git hooks), not only TypeScript: before reporting, grep the diff for added comment lines and remove them; documentation goes in a skill or reference.
 - **Hard limit: 2 lines**, for `//`, `/* */` and JSDoc alike. A longer explanation goes to a doc, with a one-line pointer at the call site.
 - **Justified `<=2`-line cases:** a why that can't be named; an invariant, workaround or bug ref that must travel with the code (`// keep before X: Z depends on the side effect`); an intentional anti-pattern a reviewer would "fix".
-- **Comment every non-obvious side effect, with the why.**
+- **A non-obvious side effect earns one comment with the why** (the single exception to zero by default).
 - **An approved `as` cast carries a one-line comment naming the runtime invariant that makes it safe.**
 - **Delete on sight, including in code you only edit nearby:**
   - diff narration (`// add null check`)
@@ -60,6 +60,10 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
 - Before threading a new parameter through a call chain, check whether an existing container object already carries it.
 - **Separate a function body into paragraphs with one blank line:** a guard or control-flow statement, a multi-line statement, a change of kind (declarations, calls, return) each get air, so the steps read at a glance; same-kind one-liners stay together.
 - **Never destructure a function's or handler's input parameter** (`const { recipientPlan } = input`, `({ a, b }: Input)`); read `input.recipientPlan`, so every field names the object it comes from.
+
+- **Lookup maps keyed by a union use `satisfies Record<Union, V>`,** so a new member fails the build. **Type a nested element by indexing its parent** (`Snapshot["films"][number]`), not with a parallel type that can drift.
+- **A doc comment may exceed 2 lines only when it documents an external contract the code depends on** (a site's markup, a title format a regex parses) and lives with the code that changes with it.
+- **Extracting something shared means grepping for and replacing every occurrence** in the same change.
 
 ## References
 - **Typing traps and safe edits** (`references/typing-and-safe-edits.md`): `Extract` over a generic key collapses to an intersection; explicit, fail-closed lists over computed complements; YAGNI on provider-neutral types; no blind literal replace across files.

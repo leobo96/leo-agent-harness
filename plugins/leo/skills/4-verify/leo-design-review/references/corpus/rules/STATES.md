@@ -9,13 +9,12 @@ What a still screen set must show. Behavior of the states (timing, focus, announ
 - **Outcome:** a different state of the system after the action (gift sent, gift edited, email corrected are three outcomes); variants of one outcome share one success state.
 
 ## Counting
-- STATES-001 covers a data surface the boards add or change, or one whose empty, loading or error state would change what the user does next. An unchanged existing surface is out of scope.
 - STATES-001 covers every data surface the boards add, change or depend on for the flow. An unchanged existing surface the flow only passes through is out of scope unless a board redraws it. One finding per surface, listing its missing states; severity by the worst one.
 - An empty state is required only where a user can reach the surface with no data. A business stop state (no connection, blocked, expired) is the error state if it says what to do next.
 - A board named for a state that its frame crops is one finding under HIER-005 (cites STATES-001 or STATES-003), scored once there, never also under STATES. A state that no board draws at all is a STATES finding.
 - A consequence line counts as a destructive confirmation only on the board that holds the destructive button, before the button. A hint on an earlier board, or one that exists only in Play, does not.
 - STATES-002: same carve-out as STATES-001. One finding per control label, listing every board where it appears. A link to an external URL is an outcome. A cropped dead link is a finding only if its target is not drawn elsewhere. Exempt navigation is the signed-in app's own (tab bar, header, account menu); a public page's header links are not exempt.
-- STATES-003: a toast is the success state only if it names what changed (a bare «Fatto» is not). A hint line under a control is neither a success state nor a destructive confirmation.
+- STATES-003: a toast is the success state only if it names what changed (a bare "Done" is not). A hint line under a control is neither a success state nor a destructive confirmation.
 - Scoring: all STATES findings together cost Completeness at most 40 points (see canvas `references/scoring`).
 
 ## STATES-001 Every data surface has its empty, loading and error state drawn
@@ -27,7 +26,7 @@ Fix: add the missing state with copy and a next step.
 Source: leo-design-review completeness mode.
 
 ## STATES-002 Every control leads somewhere drawn
-Rule: every button, link and menu item has a target screen or an outcome on the canvas, or a visible «Prototipo» note. The app's existing navigation (tab bar, header, account menu) is exempt.
+Rule: every button, link and menu item has a target screen or an outcome on the canvas, or a visible "Prototype" note. The app's existing navigation (tab bar, header, account menu) is exempt.
 Why: a control that leads nowhere is a broken promise.
 Check: C. Click-path walk: each control resolves to a board or a stated outcome.
 Severity: P1.

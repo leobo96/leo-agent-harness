@@ -32,7 +32,7 @@ Read `references/where-tests-run.md` before working on this topic.
 Read `references/e2e-runs.md` before working on this topic.
 
 ## Flaky tests
-- **Quarantine a flaky test out of the gating suite with an owner and a deadline, then fix it at its root or delete it; never mask it with retries.** A repo may set the deadline and the tracking (for example a ticket per quarantine) in the `## Orchestrator` section of its CLAUDE.md ("Flaky tests" value) or its own test rules; when it does, follow the repo.
+- **Quarantine a flaky test out of the gating suite with an owner and a deadline, then fix it at its root or delete it; never mask it with retries.** A repo may set the deadline and the tracking (for example a ticket per quarantine) in the `## Orchestrator` section of its CLAUDE.md (`Flaky quarantine window`) or its own test rules; when it does, follow the repo.
 - **Retries are never a fix** (one retry on CI with a trace is only a signal). A test that needs them has a bug to fix.
 
 ## Assertions

@@ -54,4 +54,4 @@ Read `references/mocks-and-seams.md` before working on this topic.
 Read `references/suite-hygiene.md` before working on this topic.
 
 ## Test value
-This section moved to `references/test-value.md` (classify a red, regression vs outdated vs flaky, weakening a test, naming, role selectors, catch log, critical journeys). Read it before touching a failing or flaky test.
+Read `references/test-value.md` before touching a failing or flaky test.

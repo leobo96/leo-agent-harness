@@ -14,7 +14,7 @@ In a Plannix session the repo's `plannix:orchestrator` leads and these lines adj
 - UI PR screenshots | repo: required, before and after at 1440 and 390 | personal: never capture or ask | choice: Repo wins | sha7: 58975be
 
 ## Extras (no repo counterpart)
-This section moved to `references/extras.md` (includes: model per dispatch, umbrella PR rules, e2e runs and workers, built-artifact runs, skip-ci-gate, Belfort and Helix, Helix scope, user-data-raw, Vercel frontend, domain owners, report order). Read it before dispatching or merging.
+Read `references/extras.md` before dispatching or merging.
 
 ## Overrides of the repo orchestrator (from the resolutions above)
 - CI is advisory and not mine to wait on. Never stop and ask before a push because UI tests have not run. Arm one background watch on the pushed SHA and start the next independent task without asking (never on the branch under CI), without waiting for the yes `ci-wait` asks for.

@@ -39,4 +39,4 @@ Implementation leaves this skill: the orchestrator sizes each sub-issue (tier S,
 
 ## Linear mechanics that bite
 
-This section moved to `references/linear.md` (includes: issue-ID tags break patches, milestones and resource labels cannot be reordered or renamed by the MCP, human-only statuses, folding issues that already have children). Read it before editing Linear issues.
+Read `references/linear.md` before editing Linear issues.

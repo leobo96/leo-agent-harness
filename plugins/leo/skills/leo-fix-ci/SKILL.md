@@ -75,7 +75,7 @@ git commit -m "fix(ci): <what was actually wrong, per shard>"
 git push
 ```
 
-- Push to the branch the failure is on. Do not stop and ask because UI specs have not run locally (with the default `CI wait policy`, they are advisory and run after the push).
+- Push to the branch the failure is on. Do not stop and ask because UI specs have not run locally (with the default `CI wait policy`, they are advisory and run after the push). On a shared branch a direct push must be green locally first (`leo-git-and-release-workflow`).
 - Then run § 0 for the new SHA.
 
 ## Output

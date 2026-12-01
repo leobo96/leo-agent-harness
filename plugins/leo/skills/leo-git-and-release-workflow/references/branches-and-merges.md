@@ -18,7 +18,7 @@
 - Scope what the base changed in your area first (`git log --oneline <base> -- <dirs>`, `git show <base>:<file>`); it may already implement your feature differently. Decide redundant vs novel and tell the user before grinding conflicts.
 - Tip-level diffs do not prove touched files match: `git diff origin/<a> origin/<b> -- <your files>`. `--onto` can auto-merge into a semantic conflict with no markers (two `const header`); run the root check (`Typecheck command`) and touched tests right after.
 - Blanket `git add` across repeated `--amend` cycles sweeps the base's newer files in as deletions. Before the first push audit `git diff --name-only origin/<base> HEAD`; restore strays with `git checkout origin/<base> -- <files>`.
-- **Bring a feature branch current by rebase, never by merging the base:** the PR Files tab lists merge-brought files even at net-zero diff. In a rebase, HEAD/ours is the base and incoming is your commit (swapped vs a merge).
+- Bring a feature branch current by rebase, never by merging the base: `rebase-and-force-push.md`.
 
 ## Is it landed?
 - **Never judge "landed" by `git diff base..branch` size** against a moving base: the base's newer commits show as the branch's deletions. Use `git rev-list --count origin/<base>..<branch>` (0) plus `merge-base --is-ancestor`; for a squash, `git diff --name-only <branch> origin/<base>` empty or the named squash commit in the base log; `git cherry` is squash-tolerant but rebase-fooled, so corroborate.
@@ -44,7 +44,7 @@
 - **Wait for CI to finish before merging** unless told to skip. If the repo's CI skips drafts, a draft has no check results: mark the PR ready when CI needs to run.
 - **Back-port after every base-branch merge or direct push**, when an Integration branch is set, in the same turn and without waiting to be asked. Never abandon the back-port.
 - **Check every worktree before work that will end in a merge**: `git worktree list`, then `git -C <path> status --porcelain` each; report dirty trees.
-- **A dirty primary tree does not block a back-port**: use a temp worktree (`git worktree add --detach <tmp> origin/<integration>`, merge `origin/<base>`, install dependencies, `git push origin HEAD:<integration>`, remove it). Never touch, stash or commit dirty files.
+- **A dirty primary tree does not block a back-port**: the back-port always runs in a temporary worktree (steps in `leo-promote` `references/backport.md`). Never touch, stash or commit dirty files.
 - **After merge**: delete the remote and local branch, remove the worktree, kill any dev servers started from it.
 - **Name PRs with a topic.** Never a bare `PR #NNN` or `#NNN` in a reply; add one or two words saying what it is about, e.g. `#4590 (retry on timeout)`, `#4615 (release promotion)`.
 - **Keep PR descriptions true without asking.** When a description no longer matches its code, rewrite it (`gh pr edit --body`) and say so in one line.

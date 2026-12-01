@@ -23,3 +23,6 @@ actual font stack plus any font-feature settings.
   value and say which is which.
 - **Three tints of one hue that all clear 3:1 on white usually don't exist.** A
   categorical scale varies hue, not just lightness — and never red against green.
+
+- **Reuse, never invent.** Sandbox pages and modules reuse `packages/fe-common` and the app common components and layouts (`@/common/...`: List, the layouts, Alert, Card, TextField, Tag, StatStrip, StepProgress, EmptyStateScaffold); a prototype that graduates must already look like the product. Before a coder builds or a reviewer checks sandbox UI, grep for raw elements (`<ul>`, `<li>`, `<header>`, `<button>`, custom bg/border/rounded classes) and compare with the fe-common components.
+- **Close fe-common gaps instead of working around them.** A missing prop, a11y wiring or state is fixed in fe-common with a small generic change, a story or usage that proves it, no behavior change for existing consumers (grep them), and its own line in the PR body. Only a large or contested design change stays a graduation note and goes to Leo.

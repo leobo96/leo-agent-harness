@@ -61,7 +61,7 @@ Agents merged: `leo-rules-reviewer`, `leo-be-guidelines-auditor`, `leo-copy-conf
 - **Test corpus and strategy:** `leo-test-corpus-evaluation-and-optimization`, `leo-test-strategy-audit`
 - **Setup:** `leo-bootstrap` (installs missing prerequisites)
 - **Superpowers fallback:** `leo-superpowers-fallback` (coverage map and stand-ins when `superpowers` is absent)
-- **Plannix workflows (moved from `~/.claude`; the `leo-px-*` ones now live in `plugins/leo-plannix/skills/`):** `leo-conventions-review`, `leo-declutter`, `leo-px-tracking-quality`, `leo-px-prototype-feature-page`, `leo-px-refactor-wealth-pillar`, `leo-px-stored-shape-migration`, `leo-unattended-workflows`, `leo-px-intercom-fin-wiki`, `leo-optimize-test-import-time`, `leo-rebase-stacked-pr`
+- **Plannix workflows (moved from `~/.claude`; the `leo-px-*` ones now live in `plugins/leo-plannix/skills/`):** `leo-conventions-review`, `leo-declutter`, `leo-px-tracking-quality`, `leo-px-comms`, `leo-px-prototype-feature-page`, `leo-px-refactor-wealth-pillar`, `leo-px-stored-shape-migration`, `leo-unattended-workflows`, `leo-px-intercom-fin-wiki`, `leo-optimize-test-import-time`, `leo-rebase-stacked-pr`
 
 ## Authoring skills
 One skeleton per kind (rules, procedure, audit), size limits and frontmatter rules: `docs/contributing/skill-skeletons.md`.

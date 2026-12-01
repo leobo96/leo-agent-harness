@@ -33,7 +33,7 @@ New conflict: run `leo-orchestrator-sync` (the format is in `leo-orchestrator-pl
 - `references/support-data-model.md`, `references/support-deflection-strategy.md`, `references/support-wiki-ids.md`: values for `leo-support-deflection-wiki`.
 - `references/stored-shape-plannix.md`, `references/infra-plannix.md`: values for `leo-stored-shape-migration`, `leo-cfn-export-removal`, `leo-full-wipe-stage`.
 - `references/secret-plannix.md`: error shapes and eager-or-lazy facts for `leo-fix-secret-issue`.
-- `references/refactor-target-shape-plannix.md`, `references/refactor-traps-plannix.md`: the migration notes for the module refactor.
+- `references/refactor-traps-plannix.md`: the Plannix migration traps for the module refactor (the target shape is generic: `leo-ddd-fcis` → `references/refactor-target-shape.md`).
 - `references/comms-plannix.md`, `references/storybook-plannix.md`, `references/dev-servers-plannix.md`, `references/dev-servers-failures.md`, `references/local-login.md`: values for `leo-team-comms`, `leo-storybook-run` and `leo-dev-servers`.
 - `references/secret-bind-and-value-checks.md`, `references/secret-fix-a-and-b.md`: the secret runbook for `leo-fix-secret-issue`.
 - `references/prototype-plannix.md`, `references/refactor-pillars-plannix.md`: values for `leo-prototype-feature` and the module refactor in `leo-ddd-fcis`.

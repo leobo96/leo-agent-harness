@@ -40,7 +40,7 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
 ## Money
 - A field shown in two currencies is two sibling keys, `xxx` + `xxx_in_display_currency`, never a `{ original, display }` wrapper.
 - The pair applies only to fields the customer typed in a source currency. Totals, aggregates and engine-derived figures carry `xxx_in_display_currency` only; assigning one computed number to both keys is the smell.
-- Annotate monetary schema fields `.describe("in eur")`.
+- Annotate monetary schema fields `.describe("in <currency>")`.
 - If the client picks the display currency, the cache key includes it. When the producer owns the choice (it emits `display_currency` itself), the key stays currency-free.
 
 ## Nullish

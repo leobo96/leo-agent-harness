@@ -3,13 +3,7 @@
 Values for the wiki keys that `/leo:leo-curate-wiki` reads. The wiki is in Italian.
 
 ## Keys
-- **Wiki directory:** `.docs/wiki/`
-- **Wiki index file:** `WIKI.md`
-- **Wiki raw sources:** `.docs/raw-sources/**`
-- **Wiki language:** Italian
-- **Wiki layout:** this file, section Layout
-- **Wiki external sources:** `.understand-anything/*.json` (code graph, approximate, may be stale) and `.claude/rules/*.md`; the list is `.docs/raw-sources/external-sources.md`
-- **Wiki protected paths:** `.claude/rules/`, `.understand-anything/`, `.docs/plans/`, `.docs/superpowers/`
+The wiki keys are in `plannix-keys.md` (one copy). The layout they point to is the next section.
 
 ## Layout
 - `WIKI.md`: the ordered path home ("Inizia qui", Panoramica, Concetti, Domini, Infrastruttura).

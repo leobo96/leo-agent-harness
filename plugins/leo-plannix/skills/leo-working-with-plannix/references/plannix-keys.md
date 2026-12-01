@@ -72,5 +72,5 @@ Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.m
 - **Network fault helpers:** `apps/web/e2e/_fixtures/network-faults.ts` (`failRoute`, `slowRoute`).
 - **Loading story check:** `pnpm skeleton-stories` (allowlist `scripts/check-skeleton-stories.allowlist.json`).
 - **Tracking hook:** `useTracking()`.
-- **Wiki directory:** `.docs/wiki/`; **Wiki index file:** `WIKI.md`; **Wiki raw sources:** `.docs/raw-sources/**`; **Wiki language:** Italian; **Wiki layout:** `wiki-plannix` reference of leo-working-with-plannix; **Wiki external sources:** `.understand-anything/*.json` and `.claude/rules/*.md` (list in `.docs/raw-sources/external-sources.md`); **Wiki protected paths:** `.claude/rules/`, `.understand-anything/`, `.docs/plans/`, `.docs/superpowers/`.
+- **Wiki directory:** `.docs/wiki/`; **Wiki index file:** `WIKI.md`; **Wiki raw sources:** `.docs/raw-sources/**`; **Wiki language:** Italian; **Wiki layout:** `wiki-plannix` reference of leo-working-with-plannix, section Layout; **Wiki external sources:** `.understand-anything/*.json` and `.claude/rules/*.md` (list in `.docs/raw-sources/external-sources.md`); **Wiki protected paths:** `.claude/rules/`, `.understand-anything/`, `.docs/plans/`, `.docs/superpowers/`.
 ```

@@ -1,13 +1,4 @@
-# Authoring plans, PRs and docs; conduct
-
-## Conduct
-- **Exploratory questions get chat answers.** "What could / how would / what if / is it common" is discussion: no files, no commits. Imperative phrasing ("write a report", "add a section", "commit this") is an artifact request. When unsure, ask whether to capture it or keep it in chat. Reset the assumption each turn; earlier artifact requests in the session are not standing permission.
-- **Never change a stated requirement without consent**, including one the user picked in a question-tool answer. If it looks blocked, awkward or architecturally wrong, stop before editing and put the concrete obstacle to the user with real options (including "do it anyway, here is the cost"). A one-line "I'll do X instead" buried in a summary is not consent. "A plain function can't call a hook" usually means convert it, not relocate the work.
-- **Decisions that are the user's go through the question tool**, not prose or an OPEN_QUESTIONS list in the reply: product calls, signal-softening go-aheads, PR scope/order, plan forks. Batch up to 4 per call, recommended option first, trade-off in each description. Facts you can verify yourself are not decisions: check them.
-- **Surface defects in the user's WIP edit; never bury them.** A bug a green typecheck and linter will not catch (a discarded return from an immutable method, a handler returning `void` that wipes a query cache) is named in the reply with its failure mode. Out of this turn's scope: offer a separate fix. Inside code the turn already rewrites: fix it as part of the rewrite. "Don't soften signals" guards deliberate guards; it is no licence for silence.
-- **Resolve an ambiguous "the file/command" from git tracking state before acting.** With 2+ candidates run `git status --porcelain <dir>` and name the file back; "not committed" points at the untracked one, and a wrong guess costs an edit-revert cycle.
-- **Chat replies open with a TL;DR (the outcome), then detail under themed headings, not chronology.** Skip headings when there is one theme; keep deviations and still-outstanding items in their own sections.
-- **After a user correction mid-design, act on it and put the next decision to the user.** Call the advisor before the design crystallizes and before done, not after every correction; the user is the better oracle.
+# Authoring plans, PRs and docs
 
 ## Plans
 - **Plan opens with a `## Summary`**: bullets, at most 2 sentences total, what changes and how it is validated.

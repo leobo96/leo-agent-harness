@@ -14,3 +14,6 @@
 - **A 500 from a raw API host is a wrong-stage error until the host is confirmed**, not a handler bug; a prod-account list that returns 0 may simply be the wrong region.
 - **Verify a token against its source before posting with it** (for example compare a hash prefix with what the analytics or tracker tool reports); never trust the file a token came from.
 - Prod writes still get one confirmation first.
+
+## Error-monitoring API auth
+Use a personal user token stored outside the repo with read-only scopes (org, project, event). Never use a build-plugin or org-level token.

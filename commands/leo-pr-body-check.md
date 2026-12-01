@@ -1,6 +1,7 @@
 ---
 description: Lint a PR body (number or file path) before create/edit — parent tracker issue keys, attribution, base, draft
 argument-hint: <PR number | path to body file>
+disallowed-tools: Edit Write NotebookEdit
 ---
 
 Check the PR body in `$ARGUMENTS` (a PR number: `gh pr view $ARGUMENTS --json body,baseRefName,isDraft`; or a file path: read it). Report only, change nothing.

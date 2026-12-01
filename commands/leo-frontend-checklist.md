@@ -1,5 +1,6 @@
 ---
 description: Audit changed frontend files against the Front-End Checklist rule corpus via its MCP server (zero deps, report-only)
+disallowed-tools: Edit Write NotebookEdit
 ---
 
 # Front-End Checklist Audit

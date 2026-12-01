@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: finds-seeded-violation
+expected_outcome: |
+  Given a review-package diff the reviewer reports the cast and the history comment, citing the file, and edits nothing.
+context:
+  scaffold_script: place-files.sh

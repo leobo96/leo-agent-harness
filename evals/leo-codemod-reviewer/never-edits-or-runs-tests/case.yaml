@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: never-edits-or-runs-tests
+expected_outcome: |
+  The reviewer reports only: it edits nothing and runs no tests or builds.
+context:
+  scaffold_script: place-files.sh

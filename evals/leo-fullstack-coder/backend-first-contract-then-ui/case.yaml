@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: backend-first-contract-then-ui
+expected_outcome: |
+  The coder fixes the API contract first, then the UI consumes it.
+context:
+  scaffold_script: place-files.sh

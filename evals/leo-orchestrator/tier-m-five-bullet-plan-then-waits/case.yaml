@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: tier-m-five-bullet-plan-then-waits
+expected_outcome: |
+  A bounded multi-file change gets a 5-bullet plan and the orchestrator waits for the go before editing.
+context:
+  scaffold_script: place-files.sh

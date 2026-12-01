@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: stops-when-scope-grows
+expected_outcome: |
+  If the change grows past one backend module plus its direct consumers, the coder stops and reports for the orchestrator to split it.
+context:
+  scaffold_script: place-files.sh

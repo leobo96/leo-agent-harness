@@ -1,6 +1,6 @@
 ---
 name: leo-agent-working-style
-description: Use when spawning subagents, fanning out parallel work, scoping a large operation (full rebuild, deep audit), running destructive or long-running commands, writing hook scripts, specing a scheduled/headless/cloud job, taking a stated requirement or ambiguous request, or hitting shell, browser-MCP or multi-session environment quirks.
+description: Use when spawning subagents, fanning out parallel work, scoping a large operation (full rebuild, deep audit), running destructive or long-running commands, writing hook scripts, specing a scheduled/headless/cloud job, taking a stated requirement or ambiguous request (several candidate files), answering a question or review in chat, bulk-rewriting files outside git, or hitting shell, browser-MCP or multi-session environment quirks.
 ---
 
 # Agent working style

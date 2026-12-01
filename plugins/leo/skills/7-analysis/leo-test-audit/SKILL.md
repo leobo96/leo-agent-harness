@@ -1,6 +1,6 @@
 ---
 name: leo-test-audit
-description: Use when auditing or speeding up a test suite: testing strategy, CI speed or flaky tests; scoring and re-layering a large UI/e2e corpus; or a suite that is slow from module import time, not assertions.
+description: Use when auditing or speeding up a test suite (strategy, CI speed, flaky tests, import-time slowness, scoring a large UI/e2e corpus), or when CI shows red UI/e2e specs after merges and you need the specs a merged change may have broken.
 ---
 
 # Test audit
@@ -20,3 +20,6 @@ Strategy usually comes first; corpus and import-time are the deep dives it point
 - Strategy mode: `references/strategy/audit-method.md`, `references/strategy/industry-landscape.md`, `references/strategy/report-structure.md`
 - Corpus mode, process and rules: `references/corpus/optimal-process.md`, `references/corpus/decision-rules.md`, `references/corpus/costs-and-sizing.md`, `references/corpus/first-run-evidence.md`, `references/corpus/audit-data-and-merge.md`
 - Corpus mode, subagent briefs: `references/corpus/read-pass-brief.md`, `references/corpus/classifier-brief.md`, `references/corpus/apply-pass-brief.md`
+
+## Also covers
+- **E2E spec drift:** When CI shows red UI or e2e specs after merges: read `references/e2e-spec-drift.md`.

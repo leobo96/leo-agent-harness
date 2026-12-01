@@ -1,6 +1,6 @@
 ---
 name: leo-check-learnings
-description: Use when the user explicitly asks to check or capture learnings, save what we learned, update or prune memory, or improve the process after a non-trivial session. Never activates on its own.
+description: Use when the user explicitly asks to check or capture learnings, update or prune memory, improve the process after a non-trivial session, or triage the /insights report for net-new suggestions. Never activates on its own.
 disable-model-invocation: true
 ---
 
@@ -91,3 +91,6 @@ existing notes. Say how many sessions were scanned.
 Read every memory file and flag: stale (a snapshot with no lasting lesson), covered by a
 committed rule, duplicate, contradicted, or padded. Ask before deleting or rewriting, and
 fix the `MEMORY.md` index afterwards.
+
+## Also covers
+- **Triage the insights report:** When asked to triage insights or act on the /insights report: read `references/triage-insights.md`.

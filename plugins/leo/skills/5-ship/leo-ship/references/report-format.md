@@ -62,7 +62,7 @@ Checks failed, merge withheld (step 5 stop — no further steps run):
 Rules:
 - A `❌` line MUST name the cause on the same line — `❌ checks 11/12 (e2e-ui red)`,
   `❌ worktree kept (uncommitted changes)`, `❌ back-port stopped (dirty tree) → run
-  /leo-backport manually`.
+  /leo-promote manually`.
 - Dirty non-blocking worktrees get one line naming them:
   `⚠️ 2 worktrees dirty (gen-module, model-ptf-reframe) — not blocking`.
 - Killed dev servers get their own line, only when some were found:

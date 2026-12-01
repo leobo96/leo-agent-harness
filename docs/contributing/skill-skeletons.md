@@ -37,4 +37,4 @@ Scope and inputs.
 ## Checks   (numbered, each with its evidence)
 ## Report   (format, severities)
 ```
-An audit says "report only" in its body and never edits. Examples: `leo-conventions-review`, `leo-frontend-diff-audit`.
+An audit says "report only" in its body and never edits. Examples: `leo-conventions-review`, `leo-conventions-review`.

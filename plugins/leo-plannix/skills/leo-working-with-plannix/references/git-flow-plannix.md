@@ -1,6 +1,6 @@
 # Git flow on Plannix (values for the generic skills)
 
-The generic `leo-promote`, `leo-hotfix`, `leo-backport`, `leo-preflight` and `leo-ship` read the keys in `plannix-keys`. The Plannix specifics that used to sit in thin overrides:
+The generic `leo-promote`, `leo-hotfix`, `leo-promote`, `leo-preflight` and `leo-ship` read the keys in `plannix-keys`. The Plannix specifics that used to sit in thin overrides:
 
 ## leo-promote
 
@@ -24,11 +24,11 @@ Plannix values:
 - Install: `pnpm -C <abs worktree> install --frozen-lockfile --prefer-offline`.
 - Verify: `pnpm test <changed paths>`; the root check is the pre-push hook's (`TURBO_FORCE=true pnpm check`, because the shared contracts cache goes stale-green). hono-apps vitest runs from that package root.
 - E2E: `pnpm exec playwright test --config playwright.ui.config.ts --workers=<confirmed N> --project=ui-chromium ui/<area>/<spec>.spec.ts`. Confirm the worker count with the user first (default 1 on a dev server; `leo-testing`, E2E runs).
-- Back-port: `leo-backport`.
+- Back-port: `leo-promote`.
 
-## leo-backport
+## leo-promote
 
-Run `leo-backport` with the Plannix roles: `<base>` = `staging`, `<integ>` = `dev`.
+Run `leo-promote` with the Plannix roles: `<base>` = `staging`, `<integ>` = `dev`.
 
 Plannix values:
 - Install in the temporary worktree: `pnpm -C <tmp> install --frozen-lockfile --prefer-offline` (the pre-push hook needs it).

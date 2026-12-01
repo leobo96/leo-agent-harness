@@ -1,4 +1,4 @@
-# Secrets (Plannix values for `leo-fix-secret-issue`)
+# Secrets (Plannix values for `leo-sst-ops`)
 
 Error shapes, the eager-or-lazy check and where each fact lives in this repo. The bind and value commands are in `secret-bind-and-value-checks`, the fixes in `secret-fix-a-and-b`.
 

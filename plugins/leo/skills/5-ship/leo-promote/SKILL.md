@@ -1,6 +1,6 @@
 ---
 name: leo-promote
-description: Use when opening or updating a promotion draft PR between the repo's long-lived branches, with a changelog grouped by tracker issue, or after a release merge to verify the deploy and resolve linked error-monitoring issues. Needs a `Release branch` or `Integration branch`.
+description: Use when opening or updating a promotion draft PR between long-lived branches (changelog grouped by tracker issue), verifying a release deploy, or back-porting the base branch into the integration branch with a no-squash merge commit. Needs a `Release branch` or `Integration branch`.
 argument-hint: [integration | merged]   (default: base to release)
 ---
 
@@ -35,3 +35,6 @@ Hard limits, whichever mode runs:
 3. **Frontend:** follow the frontend check in `Release deploy checks` for the merge SHA until it reaches success. Key unset: say it was skipped.
 4. **Error monitoring:** only once steps 2 and 3 are green, set each ID from the PR body's list to resolved through the `Error monitoring` tool. Skip any issue with new events after the deploy time and report it as still firing.
 5. Report the deploy status per side and the issues resolved or skipped, with IDs. A failed deploy stops before step 4; report the failing job and log line.
+
+## Also covers
+- **Back-port the base branch:** When the base branch must be back-ported into the integration branch: read `references/backport.md`.

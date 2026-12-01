@@ -1,6 +1,6 @@
 ---
 name: leo-testing
-description: Use when writing, reviewing or restructuring tests: vitest unit tests, Playwright UI/e2e specs, spies and mocks, or choosing which test layer covers a behavior. The user's result-over-interaction assertion style and layer rules.
+description: Use when writing, reviewing or restructuring tests: vitest, Playwright UI/e2e specs, spies and mocks, choosing the test layer, or converting a file from interaction assertions (toHaveBeenCalledWith) to result assertions. Result-over-interaction style and layer rules.
 ---
 
 # Testing conventions
@@ -55,3 +55,6 @@ Read `references/suite-hygiene.md` before working on this topic.
 
 ## Test value
 Read `references/test-value.md` before touching a failing or flaky test.
+
+## Also covers
+- **Convert interaction assertions to result assertions:** When converting one test file from call assertions to result assertions: read `references/convert-interaction-test.md`.

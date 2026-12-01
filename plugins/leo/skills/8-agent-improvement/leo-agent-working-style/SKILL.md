@@ -1,6 +1,6 @@
 ---
 name: leo-agent-working-style
-description: Use when a request is ambiguous or large, when answering or reviewing in chat, writing a spec or plan document, spawning subagents, or before a big operation whose token cost matters.
+description: Use when a request is ambiguous or large, when answering or reviewing in chat, writing a spec or plan, spawning subagents, before a costly operation, for anything scheduled, headless or cloud-run, or when weighing adding a skill, rule or always-loaded instruction.
 ---
 
 # Agent working style
@@ -27,10 +27,14 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 
 ## Other skills
 - **Dispatching 2+ agents in parallel, a multi-module audit, or a migration fan-out:** read `references/subagents.md` § Parallel dispatch.
-- **Anything scheduled, headless or cloud-run:** invoke `leo-unattended-workflows` first.
+- **Anything scheduled, headless or cloud-run:** read `references/unattended-workflows.md` first.
 - **Destructive, long-running or background commands, env files, hook scripts:** `leo-shell-safety`.
 - **A disabled plugin whose workflow the task needs (for example Sentry, Vercel, Slack, PostHog):** open the plugin-skills index kept in the user's Claude config dir and read the matching SKILL.md.
 
 ## References
 - `references/conduct.md`: request conduct.
 - `references/subagents.md`: briefing and verifying subagents, async vs foreground, fan-out limits, final whole-branch review.
+
+## Also covers
+- **Scheduled, headless or cloud-run work:** Before writing the spec for anything scheduled, headless or cloud-run: read `references/unattended-workflows.md`.
+- **Weigh adding a skill, plugin, MCP server or rule:** When weighing adding a plugin, skill, MCP server, rule or always-loaded instruction: read `references/skill-installation.md`.

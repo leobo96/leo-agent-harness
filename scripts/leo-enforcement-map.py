@@ -37,7 +37,7 @@ GRIT = {
     'leo-no-literal-motion-duration': ('leo-react-components', 'duration'),
     'leo-no-locale-string-methods': ('leo-react-components', 'toLocale'),
     'leo-no-module-level-let': ('leo-react-components', 'No module-level mutable state'),
-    'leo-no-onclick-navigate': ('leo-nextjs', 'router.push'),
+    'leo-no-onclick-navigate': ('leo-routing', 'router.push'),
     'leo-no-original-display-wrapper': ('leo-typescript-core', 'in_display_currency'),
     'leo-no-partial-on-nullable-schema': ('leo-zod-schemas', 'unwrapNullable'),
     'leo-no-raw-form-elements': ('leo-react-components', 'over raw'),

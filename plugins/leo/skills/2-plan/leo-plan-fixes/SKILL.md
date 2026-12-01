@@ -1,6 +1,6 @@
 ---
 name: leo-plan-fixes
-description: Use when a set of findings (error-monitoring triage, audit, review) needs root-causing and one umbrella PR with one sub-PR per fix: plans first and stops, builds the umbrella only after the user says yes.
+description: Use when listing and triaging unresolved error-monitoring issues, or when findings (triage, audit, review) need root-causing and one umbrella PR with one sub-PR per fix: plans first and stops, builds the umbrella only after the user says yes.
 argument-hint: "[error-monitoring issue ids, or empty = the findings in this conversation]"
 ---
 
@@ -29,3 +29,6 @@ Umbrella rule: multi-PR work that deploys independently gets one umbrella PR int
 ## Output
 
 TL;DR table, the plan path, then the AskUserQuestion. No per-issue essays in chat — the plan file holds the detail.
+
+## Also covers
+- **Triage error-monitoring issues:** When listing and categorizing unresolved error-monitoring issues: read `references/triage-errors.md`.

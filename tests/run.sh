@@ -45,7 +45,7 @@ for file in "$ROOT"/agents/*.md; do
 done; ok
 
 echo "== repo-neutral orchestrator and git skills"
-for file in "$ROOT/agents/leo-orchestrator.md" "$(sk leo-git-and-release-workflow)/SKILL.md" "$(sk leo-release-sequencing)/SKILL.md"; do
+for file in "$ROOT/agents/leo-orchestrator.md" "$(sk leo-git-and-release-workflow)/SKILL.md" "$(sk leo-stored-shape-migration)/SKILL.md"; do
   grep -n -iE 'plannix|apps/web|apps/plannix|staging|origin/dev' "$file" >/dev/null && bad "$(basename "$(dirname "$file")")/$(basename "$file"): repo-specific literal (plannix, apps/web, apps/plannix, staging, origin/dev)"
 done; ok
 
@@ -456,7 +456,7 @@ import os, re, sys
 root = sys.argv[1]
 products = ["Linear", "Sentry", "CloudWatch", "Slack", "Mixpanel", "Intercom", "Vercel", "Airtable", "Belfort", "Helix", "Bruno", "PostHog", "Better Auth", "Plannix", "Deciso", "fe-common", "px-ui-decision"]
 pattern = re.compile(r"\b(" + "|".join(products) + r")\b")
-exempt = ("leo-create-linear-issue", "leo-vocabulary", "leo-component-library-extraction", "leo-full-wipe-stage")
+exempt = ("leo-create-linear-issue", "leo-vocabulary", "leo-component-library-extraction", "leo-sst-ops")
 hits = []
 for base in ("skills", "agents", "rules"):
     for dirpath, _, files in os.walk(os.path.join(root, base)):

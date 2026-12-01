@@ -1,6 +1,6 @@
 ---
 name: leo-declutter
-description: Use when asked to declutter ("declutter this repo", "go wild"), tidy, "marie kondo", prune or clean up the repo, its branches/worktrees, dead code, unused dependencies, stale comments, Claude config, or the memory dir — or when a periodic hygiene sweep is due.
+description: Use when asked to declutter, tidy, "marie kondo" or prune the repo: branches and worktrees (judged by merge status), dead code, unused dependencies, stale comments, Claude config, the memory dir; also for a periodic hygiene sweep.
 ---
 
 # Declutter
@@ -23,7 +23,7 @@ via `AskUserQuestion` (multiSelect) which areas, each with a time/cost estimate.
 
 ## 1. Branches
 
-**REQUIRED:** run `leo-prune-landed-branches`. Stale/held rows are reported, never deleted
+**REQUIRED:** follow `references/prune-landed-branches.md`. Stale/held rows are reported, never deleted
 here; an unlanded branch is deleted only when the developer names it (patches first).
 
 ## 2. Scout in parallel (read-only)
@@ -83,3 +83,6 @@ Open one draft PR with deliberately-skipped items listed; land via `leo-ship`.
 
 TL;DR table, one row per picked area (before → after; branches/setup rows show counts, not
 PRs), then: PR links, what was deliberately left, open questions, one `Next:`.
+
+## Also covers
+- **Prune landed branches and worktrees:** When auditing local branches and worktrees for cleanup: read `references/prune-landed-branches.md`.

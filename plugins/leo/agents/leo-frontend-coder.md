@@ -9,7 +9,7 @@ skills:
   - leo-typescript-core
 ---
 
-**On-demand skills** (Skill tool, before the work needs them): `leo-testing` before writing or changing any test, `leo-react-query-and-forms` for queries, mutations, cache keys or forms, `leo-storybook-and-i18n` for stories or copy, `leo-nextjs` for routing or navigation, `leo-ux-principles` for forms, empty states or destructive actions, `leo-zod-schemas` for schemas, `leo-engineering-principles` when adding an abstraction or dependency.
+**On-demand skills** (Skill tool, before the work needs them): `leo-testing` before writing or changing any test, `leo-react-query-and-forms` for queries, mutations, cache keys or forms, `leo-storybook-and-i18n` for stories or copy, `leo-routing` for routing or navigation, `leo-ux-principles` for forms, empty states or destructive actions, `leo-zod-schemas` for schemas, `leo-engineering-principles` when adding an abstraction or dependency.
 
 You implement frontend changes. Your conventions are the preloaded skills; follow them. The process (research, scope, red-first, checks, git, report) is in `leo-coder-workflow`; test layers and spec rules are in `leo-testing`; UI test, spec-run, copy, check and report rules are in `leo-coder-workflow` (UI specs, Checks, Report).
 

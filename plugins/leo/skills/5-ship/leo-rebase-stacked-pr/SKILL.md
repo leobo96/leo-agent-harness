@@ -1,6 +1,6 @@
 ---
 name: leo-rebase-stacked-pr
-description: Use when a PR is CONFLICTING against its base and must be rebased, especially when another PR is stacked on it or its base is a feature branch: rebasing the lower branch silently closes the upper PR as merged. Covers the safe order, recovery and verification.
+description: Use when a PR is CONFLICTING and must be rebased (rebasing the lower branch of a stack silently closes the upper PR), or when a feature branch and its PR must move to another base (rebase --onto, retarget). Safe order, recovery and verification.
 ---
 
 # Rebasing a PR that has another PR stacked on it
@@ -79,3 +79,6 @@ Skipping step 2 is what strands the work.
 Verify with `gh pr view <n> --json state,mergeCommit` — do not re-merge. The
 remote branch may also survive that failure; check
 `git ls-remote --heads origin <branch>` and `git push origin --delete` it.
+
+## Also covers
+- **Retarget a branch and its PR:** When a feature branch and its open PR must move to another base: read `references/retarget-branch.md`.

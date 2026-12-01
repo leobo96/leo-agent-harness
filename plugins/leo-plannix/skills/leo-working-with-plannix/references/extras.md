@@ -1,5 +1,5 @@
 # Extras (no repo counterpart)
-- Umbrella PR sub-PR procedure on Plannix: `plannix:git-workflow` `references/umbrella.md` (the generic rule is `leo-release-sequencing`).
+- Umbrella PR sub-PR procedure on Plannix: `plannix:git-workflow` `references/umbrella.md` (the generic rule is `leo-stored-shape-migration`).
 - Sub-PRs ship without consent or CI: merge into the umbrella on the local gates, never wait for CI; full CI runs once on the umbrella PR. Umbrella to base still needs an explicit ship.
 - Minor review findings are fixed in the same round as Critical and Important, never deferred; only a finding the reviewer marks no-action, or one needing a user decision, is recorded with that reason.
 - Implement-myself budget: work inline under the coder rules (`plannix:coder-workflow`, red first, narrow checks, the coder's report format), then review my own diff by reading the `plannix:reviewer` agent file and applying the checklists the diff needs, and report what I checked. Tier L uses `superpowers:executing-plans`. Auth, secrets or schema changes get a separate reviewer.

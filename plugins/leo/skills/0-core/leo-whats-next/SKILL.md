@@ -1,6 +1,6 @@
 ---
 name: leo-whats-next
-description: Use when asked what is next, where things stand, or what to do after a pause: reports open PRs, runs in flight, leftover worktrees and branches, and open items from the conversation, then ranks at most five next actions. Report-only, never executes them.
+description: Use when asked what is next, where things stand, or for a progress bar ("pb"): reports open PRs, runs, worktrees and open items and ranks at most five next actions, or prints a 20-cell progress bar with percent and one next action. Report-only.
 disable-model-invocation: true
 disallowed-tools: Edit Write NotebookEdit
 ---
@@ -19,3 +19,6 @@ Report-only. Build the answer from the live state, never from memory alone. `<ba
 - A numbered list of at most 5 next actions, most important first.
 - Each action is concrete, starts in under two minutes, and carries a time estimate.
 - End with the single action to take first. Execute none of them.
+
+## Also covers
+- **Progress bar:** When asked for a progress bar or "pb": read `references/progress-bar.md`.

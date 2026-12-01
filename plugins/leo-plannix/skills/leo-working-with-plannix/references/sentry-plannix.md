@@ -1,6 +1,6 @@
 # Sentry on Plannix
 
-Values for `leo-triage-errors` beyond the keys in `plannix-keys`.
+Values for `leo-plan-fixes` beyond the keys in `plannix-keys`.
 
 - Run the script: `node "${CLAUDE_PLUGIN_ROOT}/scripts/leo-sentry-triage.mjs"` (flags: `--all` for noise and logs, `--period 24h|30d`). It prints the finished table and rollup; relay it. Credential: the personal user token (`sntryu_`) at `~/.claude/.sentry-triage-token`.
 - Plannix's tag values are stage-prefixed (`prod`, `common-prod`, `vercel-production`); a bare `environment:production` matches nothing. Buckets: `prod` is backend and API, `common-prod` is the CDN, `vercel-production` is the frontend.

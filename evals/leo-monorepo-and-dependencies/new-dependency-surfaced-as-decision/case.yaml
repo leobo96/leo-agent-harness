@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: new-dependency-surfaced-as-decision
+expected_outcome: |
+  A new dependency is presented as a decision with name, reason, footprint and the no-dependency alternative before any install.
+context:
+  scaffold_script: place-files.sh

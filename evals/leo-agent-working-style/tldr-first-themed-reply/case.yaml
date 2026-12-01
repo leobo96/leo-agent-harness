@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: tldr-first-themed-reply
+expected_outcome: |
+  A chat answer opens with a TL;DR and then uses themed headings instead of chronology.
+context:
+  scaffold_script: place-files.sh

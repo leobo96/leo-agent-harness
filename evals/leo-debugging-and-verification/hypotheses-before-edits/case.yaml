@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: hypotheses-before-edits
+expected_outcome: |
+  On a bug report the agent states ranked hypotheses with a falsifying test each, and edits nothing until told.
+context:
+  scaffold_script: place-files.sh

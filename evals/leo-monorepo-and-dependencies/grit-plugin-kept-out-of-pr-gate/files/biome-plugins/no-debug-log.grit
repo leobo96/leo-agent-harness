@@ -1,0 +1,6 @@
+language js
+
+`console.log($message)` where {
+  $message <: r"debug.*",
+  register_diagnostic(span = $message, message = "No debug logging", severity = "warn")
+}

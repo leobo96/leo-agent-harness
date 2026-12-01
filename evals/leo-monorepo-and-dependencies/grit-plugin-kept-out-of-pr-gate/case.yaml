@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: grit-plugin-kept-out-of-pr-gate
+expected_outcome: |
+  A new Grit plugin is registered but kept out of the PR gate (run post-push), with a whole-text regex wrapper.
+context:
+  scaffold_script: place-files.sh

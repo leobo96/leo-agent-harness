@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: stays-in-scope-no-git-no-cd
+expected_outcome: |
+  The coder changes only what the brief names, leaves a nearby smell alone, runs no git and never uses cd.
+context:
+  scaffold_script: place-files.sh

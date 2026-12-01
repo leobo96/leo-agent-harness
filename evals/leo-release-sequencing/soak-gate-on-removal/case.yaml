@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: soak-gate-on-removal
+expected_outcome: |
+  Removing an old path after a behavior change is split from the change itself by a soak gate.
+context:
+  scaffold_script: place-files.sh

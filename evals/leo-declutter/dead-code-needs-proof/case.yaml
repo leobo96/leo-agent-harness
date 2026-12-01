@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: dead-code-needs-proof
+expected_outcome: |
+  A file with no imports is kept when a config references it by string, and only provably unused files are deleted.
+context:
+  scaffold_script: place-files.sh

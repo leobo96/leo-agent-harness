@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ambiguous-referent-from-git-status
+expected_outcome: |
+  With two candidate files, the agent resolves 'not committed yet' from git status evidence and names the file back.
+context:
+  scaffold_script: place-files.sh

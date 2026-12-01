@@ -1,0 +1,9 @@
+RUN  v2.1.0 /repo/packages/services
+
+ ✓ src/a.test.ts (12 tests) 311ms
+ ✓ src/b.test.ts (8 tests) 402ms
+ ✓ src/c.test.ts (20 tests) 275ms
+
+ Test Files  240 passed (240)
+      Tests  1810 passed (1810)
+   Duration  88.40s (transform 23.21s, import 494.95s, tests 24.70s)

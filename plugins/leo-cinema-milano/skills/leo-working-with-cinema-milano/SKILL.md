@@ -10,7 +10,7 @@ Repo facts (commands, architecture, gotchas) stay in the repo's `CLAUDE.md`; the
 ## When to load which
 - **Editing `src/lib/**`, `src/server/**` or `scripts/**`:** `references/modules.md` (module layout, public surface, domain, repos, queries, server fns).
 - **Editing `src/routes/**` or `src/components/**`:** `references/frontend.md` (components, state, server data, Tailwind and shadcn, UX states).
-- **Any code:** `references/codestyle.md` (comments, types, constants, nullish values, naming, collections, refactoring).
+- **Any code:** `references/codestyle.md` (the few deltas from the generic code style).
 - **Starting work, git, design conversations:** `references/workflow-and-design-taste.md` (branch from `origin/master`, worktree path, commit rules, minimal Apple-feel taste, how to show design options).
 
 ## Related skills

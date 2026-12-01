@@ -1,6 +1,6 @@
 ---
 name: leo-skill-installation
-description: Use when adding a plugin, skill, MCP server, rule or always-loaded instruction, or when a session's startup context feels heavy. Weigh the per-session token cost and prefer on-demand over always-loaded.
+description: Use when asked to weigh adding a plugin, skill, MCP server, rule or always-loaded instruction, or why a session's startup context feels heavy: weigh the per-session token cost and prefer on-demand over always-loaded.
 ---
 
 # Context bloat prevention

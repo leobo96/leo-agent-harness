@@ -1,6 +1,7 @@
 ---
 name: leo-whats-next
 description: Use when asked what is next, where things stand, or what to do after a pause: reports open PRs, runs in flight, leftover worktrees and branches, and open items from the conversation, then ranks at most five next actions. Report-only, never executes them.
+disable-model-invocation: true
 disallowed-tools: Edit Write NotebookEdit
 ---
 

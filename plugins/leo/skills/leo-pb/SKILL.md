@@ -1,6 +1,7 @@
 ---
 name: leo-pb
 description: Use when asked for a progress bar, "pb", or where the current task or plan stands: prints one block of 20 cells with the percent and the done, in-progress and not-started steps, then one next action. Optional percent argument draws a bar for that number only.
+disable-model-invocation: true
 ---
 
 # Progress bar

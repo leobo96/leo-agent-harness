@@ -4,7 +4,7 @@ Usage: leo-apply-renames.py <path>... [--dry-run]   (paths: repo roots, folders 
 import os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SKIP = {".git", "node_modules", ".turbo", ".next", "pilot"}
+SKIP = {".git", "node_modules", ".turbo", ".next", "pilot", "worktrees"}
 TEXT_EXT = {".md", ".mdx", ".json", ".jsonc", ".yml", ".yaml", ".sh", ".py", ".ts", ".tsx", ".js", ".mjs", ".cjs", ".txt", ".toml", ".tsv"}
 
 def load():

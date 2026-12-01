@@ -1,0 +1,11 @@
+## guard-module-cycles
+- **required-by**: ddd-fcis (module = one door; a module never imports its own barrel; modules form a DAG).
+- **why**: type-only cycles type-check clean and break at module-init.
+- **detection**: `$G 'stronglyConnectedComponents' --include='*.test.ts' .`
+- **kind** guard-test · **mode** ASK · **questions**: same as `guard-module-boundary` (shares its `guard-config.ts`).
+- **template**: `templates/guard-module-cycles/module-cycles.test.ts`
+- **Adapt**: imports from `./guard-config` and `./guard-fs`.
+- **Where to place**: same `__tests__/` as the boundary guard.
+- **How to implement**: install `guard-module-boundary` first, then copy this file and fix its two relative imports.
+- **Usage**: red output `["orders <-> billing"]` names the cycle whole.
+- **Verify**: `vitest run module-cycles`

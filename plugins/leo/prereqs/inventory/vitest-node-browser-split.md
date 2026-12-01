@@ -1,0 +1,12 @@
+## vitest-node-browser-split
+- **required-by**: testing, "Node and browser-mode configs split by filename; each excludes the other's files".
+- **status**: for repos that still use browser-mode CT; Plannix retired it, and new repos should not adopt it.
+- **why**: otherwise the Node run fails on a missing `document` and the browser run re-runs Node tests.
+- **detection**: `grep -lE '\*\.ct\.test\.tsx' vitest*.ts vitest.*.config.ts vite*.ts 2>/dev/null` (skip when the repo has no component tests).
+- **kind** config · **mode** ASK · **questions**: browser provider and browser; CSS pipeline plugin; Storybook vitest plugin; task-runner cache inputs.
+- **template**: `templates/vitest-node-browser-split/` (`vitest.config.ts`, `vitest.browser.config.ts`).
+- **Adapt**: browser block at the `TODO(ask)`; add the shared root config to turbo `globalDependencies`.
+- **Where to place**: package root of the app with components.
+- **How to implement**: copy both; add scripts `test` (node) and `test:ct` (`vitest run -c vitest.browser.config.ts`).
+- **Usage**: `Button.ct.test.tsx` runs only in the browser config; `price.test.ts` only in Node.
+- **Verify**: `vitest run` and `vitest run -c vitest.browser.config.ts` each run only their own files.

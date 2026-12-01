@@ -1,0 +1,11 @@
+## biome-no-as-cast
+- **required-by**: rules/leo-core.md + typescript-core, "No `as` casts without asking".
+- **why**: lint-time enforcement of the cast rule; the hook only greps.
+- **detection**: `grep -lE 'leo-no-as-cast\.grit' biome.json biome.jsonc 2>/dev/null`
+- **kind** lint-config · **mode** AUTO
+- **template**: `templates/biome-no-as-cast/biome.snippet.jsonc` (rule itself: `$PLUGIN/biome-plugins/leo-no-as-cast.grit`, with fixtures and `test.sh`).
+- **Adapt**: the `includes` globs.
+- **Where to place**: copy the `.grit` to `<repo>/biome-plugins/`; merge the snippet into `biome.json` `overrides`.
+- **How to implement**: 1. `cp $PLUGIN/biome-plugins/leo-no-as-cast.grit biome-plugins/`. 2. Merge the snippet. 3. Fix or `biome-ignore` existing casts only with approval.
+- **Usage**: `const value = raw as Foo;` now fails lint; `const kinds = ["a"] as const;` passes.
+- **Verify**: `echo 'export const x = 1 as number;' > /tmp/probe.ts && biome lint /tmp/probe.ts` reports a plugin diagnostic (copy under the repo if `includes` excludes /tmp).

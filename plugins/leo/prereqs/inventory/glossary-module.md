@@ -1,0 +1,11 @@
+## glossary-module
+- **required-by**: storybook-and-i18n, testing (copy assertions come verbatim from the glossary, never retyped).
+- **why**: tests and components read one typed copy source; `satisfies Record<Type, string>` fails the build on a new member.
+- **detection**: `$G 'satisfies Record<[A-Za-z]+, string>' --include='*.ts' .` and `find . -name 'glossary*' -not -path '*/node_modules/*'`
+- **kind** config · **mode** ASK · **questions**: i18n library and file format (JSON namespaces vs typed TS const); module-glossary location; languages. No dedicated test-copy helper exists in the source repo: its tests import the glossary JSON directly.
+- **template**: `templates/glossary-module/glossary.ts` + `glossary.test.ts`.
+- **Adapt**: format and keys.
+- **Where to place**: default module root `<module>/glossary.ts`; shared keys in the shared constants glossary.
+- **How to implement**: 1. Decide format. 2. Copy per module. 3. Route all JSX literals through `t(glossary.…)`.
+- **Usage**: `expect(screen.getByRole("button", { name: portfolioGlossary.cta.continue })).toBeEnabled();`
+- **Verify**: `vitest run glossary`

@@ -1,0 +1,11 @@
+## biome-no-vendor-sdk-import
+- **required-by**: aws-lambda-hono-sst (only the logger adapter imports the vendor SDK).
+- **why**: lint backstop for the adapter boundary.
+- **detection**: `grep -lE 'no-vendor-sdk-import|no-sentry-sdk-import' biome.json biome.jsonc 2>/dev/null`
+- **kind** lint-config · **mode** ASK · **questions**: vendor package pattern(s); files allowed to import it (adapter, runtime init).
+- **template**: `templates/biome-no-vendor-sdk-import/no-vendor-sdk-import.grit`
+- **Adapt**: regex at the `TODO(ask)`.
+- **Where to place**: `biome-plugins/`.
+- **How to implement**: copy; add override `{ "includes": ["src/**", "!src/shared/logging/vendor-logger.adapter.ts"], "plugins": [...] }`.
+- **Usage**: `import * as Sentry from "@sentry/node"` in a route fails lint.
+- **Verify**: lint a probe file with the import; expect one plugin diagnostic.

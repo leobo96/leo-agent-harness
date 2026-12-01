@@ -1,0 +1,12 @@
+## notifier
+- **required-by**: react-query-and-forms, "Use the app's shared toast helper; `onSuccess` and `onError` toasts are mandatory".
+- **why**: a recordable port in front of the toast library.
+- **detection**: `$G 'useToast|toast\.(success|error)|interface Notifier' --include='*.ts' --include='*.tsx' .`
+- **kind** wrapper · **mode** ASK · **questions**: toast library (sonner, radix, custom); existing helper to adopt instead.
+- **template**: `templates/notifier/notifier.ts` (+ `notifier.test.ts`)
+- **Adapt**: implement over the toast library; expose via context.
+- **Where to place**: default `src/shared/notifier/`.
+- **How to implement**: if the repo already has a helper, skip and record its path; else copy and implement.
+- **Usage**: `useMutation({ mutationFn, onSuccess: () => notifier.success(glossary.saved), onError: () => notifier.error(glossary.failed) })`
+- **Verify**: `tsc --noEmit && vitest run notifier`
+- **Verification status**: tested (vitest 5.0.5: `RecordingNotifier` records successes and errors separately) and type-checked (strict). Only the recording double exists; the toast-backed `Notifier` is a `TODO(ask)` and unverified.

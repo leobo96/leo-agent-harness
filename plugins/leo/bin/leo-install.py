@@ -74,7 +74,7 @@ def install(prereq_id, dry_run):
             if copy_missing(os.path.join(base, name), dest, dry_run) and not dry_run:
                 created += 1
                 warn_imports(dest)
-    print(f"{prereq_id}: {created} file(s) created. Run the Verify command in prereqs/INVENTORY.md.")
+    print(f"{prereq_id}: {created} file(s) created. Run the Verify command in prereqs/inventory/{prereq_id}.md.")
 
 
 def find_biome(explicit):

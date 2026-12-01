@@ -26,10 +26,10 @@ This skill is the only home of the test layer rules and of the e2e run policy; o
 - **Caching:** every check runs through turbo so its result is cached and shared. A check turbo cannot cache is moved into a turbo task with declared inputs. A shared vitest config at the repo root goes in turbo `globalDependencies`, or the remote cache replays results from the old config.
 
 ## Where tests run (all advisory: nothing blocks a merge)
-This section moved to `references/where-tests-run.md` (rules include: PR gate; UI suite; Locally). Read it before working on this topic.
+Read `references/where-tests-run.md` before working on this topic.
 
 ## E2E runs
-This section moved to `references/e2e-runs.md` (rules include: Dev server; Modes; (a) A few specs changed; (b) A context changed; (c) Size; The context name). Read it before working on this topic.
+Read `references/e2e-runs.md` before working on this topic.
 
 ## Flaky tests
 - **Quarantine a flaky test out of the gating suite with an owner and a deadline, then fix it at its root or delete it; never mask it with retries.** A repo may set the deadline and the tracking (for example a ticket per quarantine) in the `## Orchestrator` section of its CLAUDE.md ("Flaky tests" value) or its own test rules; when it does, follow the repo.
@@ -45,13 +45,13 @@ This section moved to `references/e2e-runs.md` (rules include: Dev server; Modes
 - **A non-default timeout carries a one-line comment with the WHY** (cold build, mutation + refetch chain).
 
 ## Mocks and seams
-This section moved to `references/mocks-and-seams.md`. Read it before working on this topic.
+Read `references/mocks-and-seams.md` before working on this topic.
 
 ## Don't test wiring
 - **Never unit-test a file whose imports reach the DI container**: lambda/handler entry points, webhook routes, `main` exports, and "extracted for testability" helpers in the same file. It is parse, dispatch, log. Importing it loads the whole app graph. Extract real logic into a command/query handler taking its deps as parameters and test that. If asked to test a handler-shaped file, push back and ask which underlying domain function to test.
 
 ## Suite hygiene
-This section moved to `references/suite-hygiene.md` (rules include: Leak check before trusting a green suite; Node and browser-mode vitest configs split by filename; Browser-mode CT needs the real CSS pipeline; Count test anti-pattern sites with a script, never score with it). Read it before working on this topic.
+Read `references/suite-hygiene.md` before working on this topic.
 
 ## Test value
 This section moved to `references/test-value.md` (classify a red, regression vs outdated vs flaky, weakening a test, naming, role selectors, catch log, critical journeys). Read it before touching a failing or flaky test.

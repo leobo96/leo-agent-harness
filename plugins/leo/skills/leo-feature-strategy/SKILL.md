@@ -44,10 +44,10 @@ Product work, done by the main session (not coders). Page text in the repo's `Is
 One background `general-purpose` agent on `sonnet`: how 6–10 established products handle the pattern, a comparison table, standard practices, recommendations for this product, source URLs, unverified claims marked. Its findings become options and recommendations on the cards, and one paragraph in the page (the versions row or a research section).
 
 ## 4. Build or update the page
-This section moved to `references/build-page.md`. Read it before working on this topic.
+Read `references/build-page.md` before working on this topic.
 
 ## 5. Decide
-This section moved to `references/decide.md`. Read it before working on this topic.
+Read `references/decide.md` before working on this topic.
 
 ## 6. Communicate
 

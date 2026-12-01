@@ -16,7 +16,7 @@ The concepts and keys the git-flow skills read (`leo-promote`, `leo-hotfix`, `le
 If `Base branch` has no value, ask the user once via AskUserQuestion and suggest saving the answer under that key. Flows that need an Integration or Release branch (promotion PRs, back-port) apply only when the Orchestrator section sets it, and are skipped otherwise.
 
 ## Branch and release flow
-This section moved to `references/branches-and-merges.md` (rules include: Check the PR base before opening it; When a Release branch is set, release PRs go base to release, as drafts; Wait for CI to finish before merging; Back-port after every base-branch merge or direct push; Check every worktree before work that will end in a merge; A dirty primary tree does not block a back-port). Read it before working on this topic.
+Read `references/branches-and-merges.md` before working on this topic.
 
 ## Consent and pushing
 - **Consent is for shared branches only** (the base branch and, when set, the integration and release branches): merging a PR into one, or pushing to one directly. Feature branches never need it: create, push, open, mark ready, and merge a stacked PR into another feature branch without asking.

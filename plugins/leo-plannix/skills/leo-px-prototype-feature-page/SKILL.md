@@ -77,10 +77,10 @@ version, added the alternative as a third artboard. Seeing it beat arguing about
 answers can each be reasonable and still leave a column with one number in it.
 
 ## 4. Anchor on the real design system
-This section moved to `references/design-system-anchor.md`. Read it before working on this topic.
+Read `references/design-system-anchor.md` before working on this topic.
 
 ## 5. The action-queue page shape
-This section moved to `references/action-queue-page.md`. Read it before working on this topic.
+Read `references/action-queue-page.md` before working on this topic.
 
 ## 6. Canvas mechanics
 

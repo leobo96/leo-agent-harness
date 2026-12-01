@@ -25,7 +25,7 @@ Both the primary tree (the back-port) and the PR's own worktree must be clean, a
 - Report every dirty tree with its exact files. Stop only when the PR's own worktree is dirty (it blocks cleanup in step 6). A dirty primary repo does not stop the run: step 7 back-ports from a temporary worktree. Never stash to clear a tree.
 
 ## 2. No open PR yet? Commit and open one first
-This section moved to `references/open-pr.md`. Read it before working on this topic.
+Read `references/open-pr.md` before working on this topic.
 
 ## 3. Local gates
 Run the repo's `Typecheck command` from the repo root (never a per-package variant that would miss cross-package breakage), then the `Related-test command` for the change, in the foreground with a long timeout. Do not start a full production build or a long local e2e run to reproduce a CI failure: push and let CI verify. A red result still opens the draft PR, but the checks line in the report stays `❌` and names what failed.
@@ -38,10 +38,10 @@ Stop with one `❌ <reason>` line when `state` is not `OPEN` (a `MERGED` PR is n
 Check how far behind the base the branch is: `git -C <primary repo path> rev-list --count HEAD..origin/<baseRefName>`. Above 10, rebase in the branch's own worktree (never the primary tree) onto `origin/<baseRefName>` and push with `--force-with-lease`, re-fetching immediately before the push. A rebase conflict stops: `❌ rebase conflict (<files>) -> resolve manually`.
 
 ## 5. Wait for checks, then merge
-This section moved to `references/wait-and-merge.md`. Read it before working on this topic.
+Read `references/wait-and-merge.md` before working on this topic.
 
 ## 6. Clean up branch and worktree
-This section moved to `references/cleanup.md`. Read it before working on this topic.
+Read `references/cleanup.md` before working on this topic.
 
 ## 6b. Rebase the umbrella's other sub-PRs (umbrella sub-PR only)
 After the squash of an umbrella sub-PR, replay only the other stacked sub-PRs' own commits and lease-push them: read `references/umbrella-rebase.md` and run it in full; skipping it leaves stale SHAs that conflict at the next squash.
@@ -56,4 +56,4 @@ After the back-port, open the promotion PR as a draft if none is open, never rea
 After a successful merge, create or update the PR's tracker issue and move its status (8a to 8d: multi-PR detection, find or create the issue, project, status). Read `references/tracker-documentation.md` before touching the tracker; creating or attaching to a project still asks.
 
 ## Report
-This section moved to `references/report-format.md`. Read it before reporting.
+Read `references/report-format.md` before reporting.

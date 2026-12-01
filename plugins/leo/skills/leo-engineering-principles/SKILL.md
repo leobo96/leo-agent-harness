@@ -18,7 +18,7 @@ Project rules override these wherever they conflict.
 - **Apply a decided organization end to end.** Move the files, update manifests and contexts, and fix every reference now, instead of leaving a documented target or a "not applied" note; understand the intent and remove the frictions yourself (sequencing, a check running mid-edit, renames) rather than stopping to ask.
 
 ## Plan before code
-This section moved to `references/authoring-and-conduct.md` (rules include: Plan before code, and its small-change exception, are defined in `leo-core`; Checkpoint ticket work in `.claude/handoff/<ticket>.md`; No feature flags, rollout gates or config toggles unless explicitly asked; Refactors don't change behavior; Refactors stay inside the modules the current PR or ticket touches; Group PRs of one change that can deploy together under one umbrella branch). Read it before working on this topic.
+Read `references/authoring-and-conduct.md` before working on this topic.
 
 ## Code style
 - **Avoid** nested ternaries, clever one-liners, excessive chaining, premature abstraction.

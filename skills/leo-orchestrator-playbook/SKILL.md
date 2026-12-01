@@ -7,9 +7,14 @@ description: Use when the leo-orchestrator is on a tier L plan, about to propose
 
 The `leo-orchestrator` agent keeps tiers, routing, the agent budget and the hard rules in its own file. The long steps load from here, only when needed. Read the one reference for the step you are on; never run a moved step from memory.
 
+## References
+
 - `references/tier-l.md`: tier L implementation through the superpowers skill, worktrees, umbrella sub-PRs, model choice.
 - `references/e2e.md`: when and how to propose an e2e run.
 - `references/ci.md`: CI is advisory; what to do when asked to wait or fix.
 - `references/git.md`: git preconditions before hotfix, PR or worktree work.
 - `references/agent-budget.md`: the "Implement myself" budget option in full.
 - `references/review.md`: dispatching the one reviewer, what to pass it, how findings are handled.
+- `references/repo-setup.md`: repo values from `## Orchestrator`, the repo orchestrator merge, the base branch.
+- `references/plan-first.md`: tier L umbrella rules, the tests bullet, the e2e plan.
+- `references/brief.md`: what every coder and reviewer brief contains.

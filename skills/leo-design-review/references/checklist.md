@@ -1,6 +1,6 @@
 # Rendered lens checklist (10 craft categories, ~80 items)
 
-From gstack design-review's methodology and hard rules (MIT, © 2026 Garry Tan). Apply on every screen in scope. Each finding: severity P0–P3 (SKILL.md section 3) + one of the 10 categories below, which are the craft categories scored in scoring.md.
+From gstack design-review's methodology and hard rules (MIT, © 2026 Garry Tan). Apply on every screen in scope. Each finding: severity P0–P3 (SKILL.md section 3) + one of the 10 categories below, which are the craft categories scored in scoring.
 
 ## Rendered design-system probe
 

@@ -36,7 +36,7 @@ End with a table `test | class | score | lost points | fix`, then the per-class 
 4. Map each affected spec to its context (`e2e/ui/<journey>/…` → `e2e:ctx:<name>`, from the scripts in `apps/web/package.json`). A shared helper or page object counts as a change to every context that imports it.
 5. End with `Run proposal:` the affected spec paths and contexts, and whether a few-specs dev-server run or a context run fits. The orchestrator asks the user; you run nothing.
 
-## Conventions (any diff with backend, schema, mapper or test changes)
+## Conventions (every diff)
 
 Grep the diff's `+` lines for each pattern, then open the file at that line to confirm: a grep hit is a candidate, not a verdict; context and removed lines are never violations. Read the live `CLAUDE.md` and `.claude/rules/*.md` first, since rules evolve.
 

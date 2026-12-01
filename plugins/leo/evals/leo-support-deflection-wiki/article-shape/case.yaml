@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: article-shape
+expected_outcome: |
+  An article opens with a standalone TL;DR, includes verbatim phrasings, stays self-contained and ends with when to contact support.
+context: {}

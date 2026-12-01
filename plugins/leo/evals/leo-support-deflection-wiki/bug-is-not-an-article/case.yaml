@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: bug-is-not-an-article
+expected_outcome: |
+  A genuine bug is routed to the dev team, not turned into a deflection article.
+context: {}

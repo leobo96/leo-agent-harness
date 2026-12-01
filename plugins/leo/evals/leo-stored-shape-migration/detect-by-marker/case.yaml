@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: detect-by-marker
+expected_outcome: |
+  Stored shapes are detected by an explicit shape_version marker, never by key names, and rollback is unavailable after PR 1.
+context: {}

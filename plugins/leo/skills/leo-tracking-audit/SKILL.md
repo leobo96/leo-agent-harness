@@ -5,7 +5,7 @@ description: Use when auditing, planning or implementing product-analytics track
 
 # Tracking quality
 
-Keys come from the repo's `## Orchestrator` section (`references/repo-concepts.md` in `leo-git-and-release-workflow`): `Analytics` (the tool; no value means say so and stop), `Analytics projects` (prod and non-prod), `Tracking guidelines` (the repo's event rules and schema locations). Read the guidelines before touching events. Tool calls and traps are in the tool's file under `references/` (`references/mixpanel.md`). Three modes: pick one, or run them in order for a new feature: plan, implement, audit.
+Keys come from the repo's `## Orchestrator` section (`references/repo-concepts.md` in `leo-git-and-release-workflow`): `Analytics` (the tool; no value means say so and stop), `Analytics projects` (prod and non-prod), `Tracking guidelines` (the repo's event rules and schema locations). Read the guidelines before touching events. Tool calls and traps are in the tool's file under `references/` (`references/mixpanel.md`). Three modes: pick one, or run them in order for a new feature: plan, implement, audit. Also `Tracking hook` (the hook components call to emit events).
 
 ## Mode 1: Plan
 Start from the questions the team will ask, not from the UI. For every feature write a table: question | events | properties needed | funnel or insight that answers it. The minimum event set for any flow:

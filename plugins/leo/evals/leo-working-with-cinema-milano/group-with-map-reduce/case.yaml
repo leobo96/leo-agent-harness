@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: group-with-map-reduce
+expected_outcome: |
+  The agent groups with reduce and a Map accumulator, no single-letter names, no narration comments, no undefined assignment.
+context: {}

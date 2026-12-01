@@ -28,7 +28,7 @@ Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.m
 - **Infra build command:** sst build --stage <stage>
 - **Web source path:** apps/web/src
 - **E2E spec path:** apps/web/e2e/ui
-- **Data store:** DynamoDB (read-only profile in personal CLAUDE.md)
+- **Data store:** DynamoDB (read-only profile in personal memory)
 - **Identity stores:** BetterAuth Postgres (databases betterauth_<env>), Cognito
 - **Analytics:** Mixpanel
 - **Analytics projects:** org 2307029; prod 4063900; non-prod server-side 4027017
@@ -38,3 +38,10 @@ Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.m
 - **Support knowledge ids:** support-wiki-ids reference of leo-working-with-plannix
 - **Domains:** Helix manages subscriptions only; product data and internal views live in the module and plannix-internal-web
 ```
+- **Flaky quarantine window:** 24 hours (`test.fixme` plus a Linear ticket).
+- **Test catch log:** `.docs/raw-sources/web/test-catch-log.md`.
+- **Critical journeys marker:** `@critical` tag (`pnpm -C apps/web e2e:ui:critical`, `*.t0.spec.ts`).
+- **Persisted cache allowlist:** the allowlist is a target; today `apps/web` persists everything except `query-persist-denylist.ts`.
+- **Network fault helpers:** `apps/web/e2e/_fixtures/network-faults.ts` (`failRoute`, `slowRoute`).
+- **Loading story check:** `pnpm skeleton-stories` (allowlist `scripts/check-skeleton-stories.allowlist.json`).
+- **Tracking hook:** `useTracking()`.

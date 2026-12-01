@@ -5,7 +5,7 @@ Preferences observed across sessions. Follow them without being asked.
 ## Workflow
 
 - Branch every piece of work from `origin/master`. Never stack on another feature branch without asking first.
-- Work in a git worktree (`../cinema-milano.worktrees/<name>`), never in the primary tree. Another session may be editing it with uncommitted changes, so don't switch its branch. Copy `.env` (PostHog keys; the dev server 500s without them) and `.env.local`, and run `pnpm install` in the worktree.
+- Work in a git worktree (`<repo root>/.claude/worktrees/<name>`), never in the primary tree. Another session may be editing it with uncommitted changes, so don't switch its branch. Copy `.env` (PostHog keys; the dev server 500s without them) and `.env.local`, and run `pnpm install` in the worktree.
 - One feature per branch and per PR into `master`. Docs and product decisions (`PRODUCT.md`, specs) are their own commit.
 - Commit or push only when asked. "Push to master" means open a PR into master. Only "push direct" means straight to master.
 - Check git state and `git fetch` at the start. Report dirty trees and unmerged branches before working.
@@ -18,7 +18,7 @@ Preferences observed across sessions. Follow them without being asked.
 
 - **Minimal** in the interface, the copy and the scope: fewest elements and words that do the job. No explanatory notes (the booking link reads just "Biglietti").
 - **Static look over motion.** Apply good motion defaults without designing them: springs or ease-out, drag to dismiss, a reduced-motion fallback.
-- **Apple feel.** Translucent materials, large titles, grouped lists, pill controls, restrained accent. Skills: `emil-design-eng`, `apple-design` (enabled in global `skillOverrides`; run `/reload-plugins` after changing).
+- **Apple feel.** Translucent materials, large titles, grouped lists, pill controls, restrained accent. Skill: `leo-design-motion` (easing, springs, gestures, reduced motion).
 - **Thumb reach.** Primary mobile controls sit at the bottom, not the top.
 - **No layout shift.** Detail opens in a drawer (phone) or side panel (desktop), never by expanding inline.
 - **Posters first.** The film view is a poster gallery.

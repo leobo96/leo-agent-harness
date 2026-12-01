@@ -14,6 +14,7 @@ Repo facts (commands, architecture, gotchas) stay in the repo's `CLAUDE.md`; the
 - **Starting work, git, design conversations:** `references/workflow-and-design-taste.md` (branch from `origin/master`, worktree path, commit rules, minimal Apple-feel taste, how to show design options).
 
 ## Related skills
-- `leo-add-cinema`: add a cinema adapter or fix a broken one.
+- `add-cinema` (in the repo's own `.claude/skills`): add a cinema adapter or fix a broken one.
 - `leo-design-refs`: fetch Mobbin and Refero references before designing a UI element.
+- `leo-design-motion`: animation and interaction feel.
 - The repo's `Base branch` is `master`; the generic git skills read it from the repo's `## Orchestrator` section.

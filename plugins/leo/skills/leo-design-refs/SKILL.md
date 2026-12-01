@@ -18,3 +18,6 @@ Input: what to design (the argument).
 5. End with 2 or 3 concrete options for this product, recommendation first. Build nothing: the user picks, then the normal brainstorm, spec, plan flow applies.
 
 Show every Mobbin `ai_usage_notice` word for word when one is returned.
+
+## References
+- `references/research-method.md`: the reference-first method (layers, rules, flow) for new screens, redesigns and landing pages.

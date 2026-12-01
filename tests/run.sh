@@ -2,7 +2,9 @@
 # Regression suite: skills frontmatter, manifest, hook checks, prerequisite scan + gate, Grit rules.
 # Usage: tests/run.sh [path-to-biome-binary]   (Grit step is skipped without a biome binary)
 set -u
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT="$SRC/plugins/leo"
+PX="$SRC/plugins/leo-plannix"
 BIOME="${1:-${BIOME:-}}"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
@@ -12,7 +14,7 @@ bad()  { FAIL=$((FAIL+1)); echo "FAIL: $1"; }
 check() { if [[ "$2" == "$3" ]]; then ok; else bad "$1 (expected '$3', got '$2')"; fi; }
 
 echo "== skills frontmatter (leo and leo-plannix)"
-for file in "$ROOT"/skills/*/SKILL.md "$ROOT"/plannix/skills/*/SKILL.md; do
+for file in "$ROOT"/skills/*/SKILL.md "$PX"/skills/*/SKILL.md; do
   dir="$(basename "$(dirname "$file")")"
   [[ "$(sed -n 1p "$file")" == "---" ]] || bad "$dir: missing frontmatter"
   [[ "$(sed -n 2p "$file")" == "name: $dir" ]] || bad "$dir: name does not match folder"
@@ -30,12 +32,12 @@ for file in "$ROOT"/agents/*.md; do
 done; ok
 
 echo "== rename dictionary is fully applied"
-[[ "$(python3 "$ROOT/scripts/leo-apply-renames.py" "$ROOT" --dry-run | tail -1)" == "0 change(s) (dry run)" ]] || bad "scripts/leo-renames.tsv has renames not yet applied in this repo"
+[[ "$(python3 "$ROOT/bin/leo-apply-renames.py" "$SRC" --dry-run | tail -1)" == "0 change(s) (dry run)" ]] || bad "bin/leo-renames.tsv has renames not yet applied in this repo"
 ok
 
 echo "== agents listed in README"
 for file in "$ROOT"/agents/*.md; do
-  grep -q "$(basename "$file" .md)" "$ROOT/README.md" || bad "$(basename "$file" .md): not listed in README"
+  grep -q "$(basename "$file" .md)" "$SRC/README.md" || bad "$(basename "$file" .md): not listed in README"
 done; ok
 
 echo "== repo-neutral orchestrator and git skills"
@@ -51,14 +53,15 @@ done < <(jq -r '.prereqs[].template' "$ROOT/prereqs/manifest.json")
 jq -e . "$ROOT/hooks/hooks.json" >/dev/null || bad "hooks.json invalid"
 
 echo "== marketplace manifest"
-MKT="$ROOT/.claude-plugin/marketplace.json"; PJ="$ROOT/.claude-plugin/plugin.json"
+MKT="$SRC/.claude-plugin/marketplace.json"; PJ="$ROOT/.claude-plugin/plugin.json"
 jq -e . "$MKT" >/dev/null && ok || bad "marketplace.json invalid"
 check "marketplace plugin name matches plugin.json" "$(jq -r '.plugins[0].name' "$MKT")" "$(jq -r '.name' "$PJ")"
 check "marketplace plugin version matches plugin.json" "$(jq -r '.plugins[0].version' "$MKT")" "$(jq -r '.version' "$PJ")"
-check "marketplace source resolves to the repo root" "$(cd "$ROOT/$(jq -r '.plugins[0].source' "$MKT")" && pwd)" "$ROOT"
+check "marketplace source resolves to the leo plugin" "$(cd "$SRC/$(jq -r '.plugins[0].source' "$MKT")" && pwd)" "$ROOT"
+check "marketplace plannix source resolves to the plannix plugin" "$(cd "$SRC/$(jq -r '.plugins[1].source' "$MKT")" && pwd)" "$PX"
 
 echo "== style hook"
-hook() { echo "{\"tool_input\":{\"file_path\":\"$1\"}}" | bash "$ROOT/scripts/leo-check-ts-core.sh" | jq -r '.hookSpecificOutput.additionalContext // ""'; }
+hook() { echo "{\"tool_input\":{\"file_path\":\"$1\"}}" | bash "$ROOT/hooks/leo-check-ts-core.sh" | jq -r '.hookSpecificOutput.additionalContext // ""'; }
 mkdir -p "$WORK/hook/modules/plan/ui" "$WORK/hook/modules/plan/api" "$WORK/hook/components/ui"
 printf '// previously this mapped values\n// second\n// third\nconst total = rows.map(r => r.n);\nconst o = { value: input ?? undefined };\nconst v = data as unknown as Foo;\nconst d = date.toLocaleDateString();\nconst s = x.scan();\nconsole.warn("x");\n' > "$WORK/hook/bad.ts"
 for needle in "History in a comment" "longer than 2 lines" "'as' cast" "Assigning undefined" "Single-letter" "toLocale" "console.warn"; do
@@ -88,34 +91,34 @@ printf 'import { xNullableSchema } from "./x";\nexport const a = xNullableSchema
 git add tsconfig.json biome.json package.json src/thing.schema.ts
 git -c user.email=t@t -c user.name=t commit -qm init
 export CLAUDE_PROJECT_DIR="$REPO" CLAUDE_PLUGIN_ROOT="$ROOT"
-session="$(python3 "$ROOT/scripts/leo-prereqs.py" session | jq -r '.hookSpecificOutput.additionalContext')"
+session="$(python3 "$ROOT/hooks/leo-prereqs.py" session | jq -r '.hookSpecificOutput.additionalContext')"
 for id in unwrap-nullable biome-plugin-pack logger-port; do echo "$session" | grep -q "$id" && ok || bad "session scan should list $id"; done
 mkdir -p .claude && echo '{"unwrap-nullable":{"ignore":true}}' > .claude/prereqs.json
-python3 "$ROOT/scripts/leo-prereqs.py" session | jq -r '.hookSpecificOutput.additionalContext' | grep -q unwrap-nullable && bad "ignore override must hide unwrap-nullable" || ok
+python3 "$ROOT/hooks/leo-prereqs.py" session | jq -r '.hookSpecificOutput.additionalContext' | grep -q unwrap-nullable && bad "ignore override must hide unwrap-nullable" || ok
 rm -rf .claude
-gate() { echo "{\"session_id\":\"suite-$$\",\"tool_input\":{\"file_path\":\"$REPO/src/thing.schema.ts\"}}" | python3 "$ROOT/scripts/leo-prereqs.py" gate | jq -r '.hookSpecificOutput.additionalContext // ""'; }
+gate() { echo "{\"session_id\":\"suite-$$\",\"tool_input\":{\"file_path\":\"$REPO/src/thing.schema.ts\"}}" | python3 "$ROOT/hooks/leo-prereqs.py" gate | jq -r '.hookSpecificOutput.additionalContext // ""'; }
 gate | grep -q unwrap-nullable && ok || bad "gate should fire for unwrap-nullable"
 check "gate fires once per session" "$(gate)" ""
 rm -rf "${TMPDIR:-/tmp}/leo-prereqs-suite-$$"
 mkdir -p src/shared; printf 'export function unwrapNullable() {}\n' > src/shared/unwrap-nullable.ts; git add src/shared/unwrap-nullable.ts
 mkdir -p "$WORK/fresh-tmp"
-TMPDIR="$WORK/fresh-tmp" python3 "$ROOT/scripts/leo-prereqs.py" session | jq -r '.hookSpecificOutput.additionalContext' | grep -q unwrap-nullable && bad "installed util must count as present" || ok
+TMPDIR="$WORK/fresh-tmp" python3 "$ROOT/hooks/leo-prereqs.py" session | jq -r '.hookSpecificOutput.additionalContext' | grep -q unwrap-nullable && bad "installed util must count as present" || ok
 
 echo "== installer"
 IREPO="$WORK/irepo"; mkdir -p "$IREPO"; cd "$IREPO" || exit 1
 git init -q -b main; echo '{}' > tsconfig.json; echo '{"dependencies":{"zod":"4"}}' > package.json
 export CLAUDE_PROJECT_DIR="$IREPO"
-out1="$(python3 "$ROOT/scripts/leo-install.py" install unwrap-nullable)"
+out1="$(python3 "$ROOT/bin/leo-install.py" install unwrap-nullable)"
 echo "$out1" | grep -q "CREATE src/shared/schemas/unwrap-nullable.ts" && ok || bad "install should create unwrap-nullable.ts"
 [[ -f "$IREPO/src/shared/schemas/unwrap-nullable.test.ts" ]] && ok || bad "install should create the template test"
-out2="$(python3 "$ROOT/scripts/leo-install.py" install unwrap-nullable)"
+out2="$(python3 "$ROOT/bin/leo-install.py" install unwrap-nullable)"
 echo "$out2" | grep -q "SKIP (exists)" && ok || bad "second install must skip, never overwrite"
 git add tsconfig.json package.json src/shared/schemas/unwrap-nullable.ts
-python3 "$ROOT/scripts/leo-prereqs.py" session | jq -r '.hookSpecificOutput.additionalContext' | grep -q "unwrap-nullable" && bad "installed util must be detected" || ok
-python3 "$ROOT/scripts/leo-install.py" install glossary-module 2>&1 | grep -q "placeholder" && ok || bad "placeholder paths must be refused"
+python3 "$ROOT/hooks/leo-prereqs.py" session | jq -r '.hookSpecificOutput.additionalContext' | grep -q "unwrap-nullable" && bad "installed util must be detected" || ok
+python3 "$ROOT/bin/leo-install.py" install glossary-module 2>&1 | grep -q "placeholder" && ok || bad "placeholder paths must be refused"
 
 echo "== git and workflow guards"
-guard() { jq -nc --arg c "$2" '{tool_input:{command:$c}}' | bash "$ROOT/scripts/$1" >/dev/null 2>&1; echo $?; }
+guard() { jq -nc --arg c "$2" '{tool_input:{command:$c}}' | bash "$ROOT/hooks/$1" >/dev/null 2>&1; echo $?; }
 check "blocks blanket add -A" "$(guard leo-guard-git-footguns.sh 'git add -A')" "2"
 check "blocks blanket add ." "$(guard leo-guard-git-footguns.sh 'git -C /x add .')" "2"
 check "blocks stash" "$(guard leo-guard-git-footguns.sh 'git stash')" "2"
@@ -124,16 +127,16 @@ check "allows stash list" "$(guard leo-guard-git-footguns.sh 'git stash list')" 
 check "blocks foreground rm -rf on a worktree" "$(guard leo-guard-worktree-rm.sh 'rm -rf /r/.claude/worktrees/x')" "2"
 check "allows background rm -rf on a worktree" "$(guard leo-guard-worktree-rm.sh 'rm -rf /r/.claude/worktrees/x >/dev/null 2>&1 &')" "0"
 check "allows rm -rf elsewhere" "$(guard leo-guard-worktree-rm.sh 'rm -rf /tmp/x')" "0"
-echo '{"tool_input":{"file_path":"/r/pnpm-lock.yaml"}}' | bash "$ROOT/scripts/leo-guard-lockfiles.sh" | grep -q '"ask"' && ok || bad "lockfile edit should ask"
-check "lockfile guard ignores other files" "$(echo '{"tool_input":{"file_path":"/r/a.ts"}}' | bash "$ROOT/scripts/leo-guard-lockfiles.sh")" ""
+echo '{"tool_input":{"file_path":"/r/pnpm-lock.yaml"}}' | bash "$ROOT/hooks/leo-guard-lockfiles.sh" | grep -q '"ask"' && ok || bad "lockfile edit should ask"
+check "lockfile guard ignores other files" "$(echo '{"tool_input":{"file_path":"/r/a.ts"}}' | bash "$ROOT/hooks/leo-guard-lockfiles.sh")" ""
 GREPO="$WORK/grepo"; mkdir -p "$GREPO"; git -C "$GREPO" init -q -b main; git -C "$GREPO" -c user.email=t@t -c user.name=t commit -q --allow-empty -m i
 GSHA="$(git -C "$GREPO" rev-parse --short HEAD)"
-pushed() { jq -nc --arg c "$1" --arg d "$GREPO" --arg o "   ${GSHA}..${GSHA}  x -> x" '{tool_input:{command:$c},cwd:$d,tool_response:{stdout:$o}}' | bash "$ROOT/scripts/leo-report-push-sha.sh"; }
+pushed() { jq -nc --arg c "$1" --arg d "$GREPO" --arg o "   ${GSHA}..${GSHA}  x -> x" '{tool_input:{command:$c},cwd:$d,tool_response:{stdout:$o}}' | bash "$ROOT/hooks/leo-report-push-sha.sh"; }
 pushed "git push origin x" | grep -q "gh run list --commit" && ok || bad "a push should report the CI lookup"
 check "push report ignores other commands" "$(pushed 'git status')" ""
 echo '{"scripts":{}}' > "$GREPO/package.json"
-check "typecheck hook skips repos without a check script" "$(jq -nc --arg c 'git push origin x' '{tool_input:{command:$c}}' | (cd "$GREPO" && bash "$ROOT/scripts/leo-pre-push-typecheck.sh" 2>&1))" ""
-check "typecheck hook ignores non-push commands" "$(echo '{"tool_input":{"command":"ls"}}' | bash "$ROOT/scripts/leo-pre-push-typecheck.sh" 2>&1)" ""
+check "typecheck hook skips repos without a check script" "$(jq -nc --arg c 'git push origin x' '{tool_input:{command:$c}}' | (cd "$GREPO" && bash "$ROOT/hooks/leo-pre-push-typecheck.sh" 2>&1))" ""
+check "typecheck hook ignores non-push commands" "$(echo '{"tool_input":{"command":"ls"}}' | bash "$ROOT/hooks/leo-pre-push-typecheck.sh" 2>&1)" ""
 TCBIN="$WORK/tcbin"; mkdir -p "$TCBIN"
 cat > "$TCBIN/pnpm" <<'EOF'
 #!/usr/bin/env bash
@@ -145,25 +148,25 @@ esac
 EOF
 chmod +x "$TCBIN/pnpm"
 tcrepo() { local r="$WORK/tc-$1"; mkdir -p "$r"; git -C "$r" init -q -b main; git -C "$r" -c user.email=t@t -c user.name=t commit -q --allow-empty -m i; echo '{"scripts":{"check":"x"}}' > "$r/package.json"; echo "$r"; }
-tcpush() { jq -nc --arg c 'git push origin x' '{tool_input:{command:$c}}' | (cd "$2" && PATH="$TCBIN:$PATH" FAKE_PNPM_MODE="$1" bash "$ROOT/scripts/leo-pre-push-typecheck.sh" 2>/dev/null); }
+tcpush() { jq -nc --arg c 'git push origin x' '{tool_input:{command:$c}}' | (cd "$2" && PATH="$TCBIN:$PATH" FAKE_PNPM_MODE="$1" bash "$ROOT/hooks/leo-pre-push-typecheck.sh" 2>/dev/null); }
 check "typecheck hook blocks on a TS error" "$(tcpush ts "$(tcrepo ts)" | jq -r '.decision + "|" + (.reason | contains("error TS2322") | tostring)')" "block|true"
 check "typecheck hook blocks on a non-TS failure and shows the output tail" "$(tcpush crash "$(tcrepo crash)" | jq -r '.decision + "|" + (.reason | contains("ELIFECYCLE") | tostring)')" "block|true"
 check "typecheck hook allows a passing check" "$(tcpush ok "$(tcrepo ok)")" ""
-check "load-core injects the core rules without CLAUDE_PLUGIN_ROOT" "$(env -u CLAUDE_PLUGIN_ROOT bash "$ROOT/scripts/leo-load-core.sh" | jq -r '.hookSpecificOutput.additionalContext' | head -1)" "$(head -1 "$ROOT/rules/leo-core.md")"
-check "load-core honours CLAUDE_PLUGIN_ROOT" "$(CLAUDE_PLUGIN_ROOT="$ROOT" bash "$ROOT/scripts/leo-load-core.sh" | jq -r '.hookSpecificOutput.additionalContext' | head -1)" "$(head -1 "$ROOT/rules/leo-core.md")"
+check "load-core injects the core rules without CLAUDE_PLUGIN_ROOT" "$(env -u CLAUDE_PLUGIN_ROOT bash "$ROOT/hooks/leo-load-core.sh" | jq -r '.hookSpecificOutput.additionalContext' | head -1)" "$(head -1 "$ROOT/rules/leo-core.md")"
+check "load-core honours CLAUDE_PLUGIN_ROOT" "$(CLAUDE_PLUGIN_ROOT="$ROOT" bash "$ROOT/hooks/leo-load-core.sh" | jq -r '.hookSpecificOutput.additionalContext' | head -1)" "$(head -1 "$ROOT/rules/leo-core.md")"
 jq -e '.hooks.PreToolUse and .hooks.Stop' "$ROOT/hooks/hooks.json" >/dev/null && ok || bad "hooks.json should register the guards"
 
 echo "== shared hook scripts"
 cmdin() { jq -nc --arg c "$1" '{tool_input:{command:$c}}'; }
-runs() { cmdin "$2" | bash "$ROOT/scripts/$1" 2>/dev/null; }
-rc() { cmdin "$2" | bash "$ROOT/scripts/$1" >/dev/null 2>&1; echo $?; }
-decision() { cmdin "$2" | bash "$ROOT/scripts/$1" 2>/dev/null | jq -r '.hookSpecificOutput.permissionDecision // ""'; }
+runs() { cmdin "$2" | bash "$ROOT/hooks/$1" 2>/dev/null; }
+rc() { cmdin "$2" | bash "$ROOT/hooks/$1" >/dev/null 2>&1; echo $?; }
+decision() { cmdin "$2" | bash "$ROOT/hooks/$1" 2>/dev/null | jq -r '.hookSpecificOutput.permissionDecision // ""'; }
 check "force-push guard blocks a force-push to staging" "$(rc leo-guard-force-push.sh 'git push --force origin staging')" "2"
 check "force-push guard blocks --no-verify" "$(rc leo-guard-force-push.sh 'git push --no-verify origin x')" "2"
 check "force-push guard allows a plain push" "$(rc leo-guard-force-push.sh 'git push origin feat/x')" "0"
 check "force-push guard allows a force-push to a feature branch" "$(rc leo-guard-force-push.sh 'git push --force-with-lease origin feat/x')" "0"
 FPREPO="$(mktemp -d)"; git -C "$FPREPO" init -q -b staging; git -C "$FPREPO" -c user.email=t@t -c user.name=t commit -q --allow-empty -m i
-rcd() { jq -nc --arg c "$2" --arg d "$3" '{tool_input:{command:$c},cwd:$d}' | bash "$ROOT/scripts/$1" >/dev/null 2>&1; echo $?; }
+rcd() { jq -nc --arg c "$2" --arg d "$3" '{tool_input:{command:$c},cwd:$d}' | bash "$ROOT/hooks/$1" >/dev/null 2>&1; echo $?; }
 check "force-push guard blocks a refspec-less force-push on staging" "$(rcd leo-guard-force-push.sh 'git push --force' "$FPREPO")" "2"
 check "force-push guard blocks a remote-only force-push on staging" "$(rcd leo-guard-force-push.sh 'git push -f origin' "$FPREPO")" "2"
 check "force-push guard blocks pushing HEAD with a lease from staging" "$(rcd leo-guard-force-push.sh 'git push --force-with-lease origin HEAD' "$FPREPO")" "2"
@@ -179,7 +182,7 @@ check "pr-create guard blocks a non-draft PR" "$(rc leo-guard-pr-create.sh 'gh p
 check "pr-create guard blocks a missing base" "$(rc leo-guard-pr-create.sh 'gh pr create --draft --title x')" "2"
 check "pr-create guard allows a draft PR on staging" "$(rc leo-guard-pr-create.sh 'gh pr create --draft --base staging --title x')" "0"
 PKREPO="$(mktemp -d)"; git -C "$PKREPO" init -q -b main; printf 'Linear: team `DEV`.\n' > "$PKREPO/CLAUDE.md"
-inpk() { (cd "$PKREPO" && cmdin "$1" | bash "$ROOT/scripts/leo-guard-pr-parent-key.sh" 2>/dev/null); }
+inpk() { (cd "$PKREPO" && cmdin "$1" | bash "$ROOT/hooks/leo-guard-pr-parent-key.sh" 2>/dev/null); }
 check "pr-parent-key guard asks on two DEV keys" "$(inpk 'gh pr edit 1 --body "closes DEV-100, DEV-101"' | jq -r '.hookSpecificOutput.permissionDecision // ""')" "ask"
 check "pr-parent-key guard asks on part-of a key" "$(inpk 'gh pr edit 1 --body "part of DEV-100"' | jq -r '.hookSpecificOutput.permissionDecision // ""')" "ask"
 check "pr-parent-key guard allows one key" "$(inpk 'gh pr edit 1 --body "closes DEV-100"')" ""
@@ -214,26 +217,26 @@ cat > "$ORCH/CLAUDE.md" <<'MD'
 - **Copy language:** Italian
 - **Typecheck command:** `make types`
 MD
-linear() { jq -nc --arg s "$2" '{tool_name:"mcp__claude_ai_Linear__save_issue",tool_input:{id:"ABC-1",state:$s}}' | (cd "$ORCH" && bash "$ROOT/scripts/$1" 2>/dev/null); }
+linear() { jq -nc --arg s "$2" '{tool_name:"mcp__claude_ai_Linear__save_issue",tool_input:{id:"ABC-1",state:$s}}' | (cd "$ORCH" && bash "$ROOT/hooks/$1" 2>/dev/null); }
 check "tracker guard blocks a human-only status" "$(linear leo-guard-tracker-status.sh 'Shipped'; echo $?)" "2"
 check "tracker guard asks on a state given as an ID" "$(linear leo-guard-tracker-status.sh 0b1b2c3d-0000-4000-8000-000000000000 | jq -r '.hookSpecificOutput.permissionDecision')" "ask"
 check "tracker guard allows In Progress" "$(linear leo-guard-tracker-status.sh 'In Progress')" ""
-check "tracker guard is inert without a Tracker key" "$(jq -nc '{tool_input:{id:"X-1",state:"Done"}}' | (cd "$GREPO" && bash "$ROOT/scripts/leo-guard-tracker-status.sh" 2>&1; echo $?))" "0"
-check "tracker guard ignores another tracker's tool" "$(jq -nc '{tool_name:"mcp__jira__update_issue",tool_input:{id:"X-1",state:"Done"}}' | (cd "$ORCH" && bash "$ROOT/scripts/leo-guard-tracker-status.sh" 2>&1; echo $?))" "0"
+check "tracker guard is inert without a Tracker key" "$(jq -nc '{tool_input:{id:"X-1",state:"Done"}}' | (cd "$GREPO" && bash "$ROOT/hooks/leo-guard-tracker-status.sh" 2>&1; echo $?))" "0"
+check "tracker guard ignores another tracker's tool" "$(jq -nc '{tool_name:"mcp__jira__update_issue",tool_input:{id:"X-1",state:"Done"}}' | (cd "$ORCH" && bash "$ROOT/hooks/leo-guard-tracker-status.sh" 2>&1; echo $?))" "0"
 HREPO="$WORK/hrepo"; mkdir -p "$HREPO/db/migrations"; git -C "$HREPO" init -q -b main
 echo a > "$HREPO/db/migrations/001.sql"; echo a > "$HREPO/tracked.txt"
 git -C "$HREPO" add db/migrations/001.sql tracked.txt; git -C "$HREPO" -c user.email=t@t -c user.name=t commit -qm i
 echo b >> "$HREPO/tracked.txt"
-lockg() { jq -nc --arg f "$1" '{tool_input:{file_path:$f}}' | bash "$ROOT/scripts/leo-guard-lockfiles.sh" | jq -r '.hookSpecificOutput.permissionDecision // ""'; }
+lockg() { jq -nc --arg f "$1" '{tool_input:{file_path:$f}}' | bash "$ROOT/hooks/leo-guard-lockfiles.sh" | jq -r '.hookSpecificOutput.permissionDecision // ""'; }
 check "lockfile guard asks on a tracked migration file" "$(lockg "$HREPO/db/migrations/001.sql")" "ask"
 echo b > "$HREPO/db/migrations/002.sql"
 check "lockfile guard allows a new untracked migration file" "$(lockg "$HREPO/db/migrations/002.sql")" ""
-mp() { cmdin "$1" | (cd "$HREPO" && bash "$ROOT/scripts/leo-check-merge-preconditions.sh") | jq -r '.hookSpecificOutput.additionalContext // ""'; }
+mp() { cmdin "$1" | (cd "$HREPO" && bash "$ROOT/hooks/leo-check-merge-preconditions.sh") | jq -r '.hookSpecificOutput.additionalContext // ""'; }
 mp 'gh pr merge 1 --squash' | grep -q "dirty working tree" && ok || bad "merge preconditions should warn on a dirty tree"
 check "merge preconditions ignore other commands" "$(mp 'ls')" ""
 FAKEBIN="$WORK/fakebin"; mkdir -p "$FAKEBIN"
 printf '#!/usr/bin/env bash\necho "build fail 1m"\nexit 1\n' > "$FAKEBIN/gh"; chmod +x "$FAKEBIN/gh"
-gate_pr() { cmdin "$1" | PATH="$FAKEBIN:$PATH" bash "$ROOT/scripts/leo-merge-ci-gate.sh" | jq -r '.hookSpecificOutput.permissionDecision // ""'; }
+gate_pr() { cmdin "$1" | PATH="$FAKEBIN:$PATH" bash "$ROOT/hooks/leo-merge-ci-gate.sh" | jq -r '.hookSpecificOutput.permissionDecision // ""'; }
 check "merge gate denies a merge with failing checks" "$(gate_pr 'gh pr merge 1 --squash')" "deny"
 check "merge gate honours skip-ci-gate" "$(gate_pr 'gh pr merge 1 --squash # skip-ci-gate')" ""
 check "merge gate ignores other commands" "$(gate_pr 'gh pr view 1')" ""
@@ -248,7 +251,7 @@ check "merge gate stops the selector at a chained command" "$(gate_args 'gh pr m
 printf '#!/usr/bin/env bash\nexit 0\n' > "$FAKEBIN/gh"
 check "merge gate allows a merge with green checks" "$(gate_pr 'gh pr merge 1 --squash')" ""
 printf '#!/usr/bin/env bash\nprintf "bug\\nHOLD\\n"\n' > "$FAKEBIN/gh"
-mp_hold() { cmdin "$1" | (cd "$CREPO0" && PATH="$FAKEBIN:$PATH" bash "$ROOT/scripts/leo-check-merge-preconditions.sh") | jq -r '.hookSpecificOutput.additionalContext // ""'; }
+mp_hold() { cmdin "$1" | (cd "$CREPO0" && PATH="$FAKEBIN:$PATH" bash "$ROOT/hooks/leo-check-merge-preconditions.sh") | jq -r '.hookSpecificOutput.additionalContext // ""'; }
 CREPO0="$WORK/crepo0"; mkdir -p "$CREPO0"; git -C "$CREPO0" init -q -b main; printf 'Linear: team `DEV`.\n' > "$CREPO0/CLAUDE.md"; git -C "$CREPO0" -c user.email=t@t -c user.name=t commit -q --allow-empty -m i
 mp_hold 'gh pr merge --squash 123' | grep -q "PR 123 is labelled HOLD" && ok || bad "merge preconditions should warn on a HOLD-labelled PR"
 mp_hold 'gh pr merge --squash --body "fix 12" 123' | grep -q "PR 123 is labelled HOLD" && ok || bad "HOLD warning should find the PR after a quoted value flag"
@@ -257,11 +260,11 @@ check "merge preconditions stay silent on a PR without HOLD" "$(mp_hold 'gh pr m
 printf '#!/usr/bin/env bash\nif [ "$2" = list ]; then printf "[{\\"number\\":9,\\"files\\":[{\\"path\\":\\"a.ts\\"}]}]"; else printf "{\\"number\\":1,\\"baseRefName\\":\\"staging\\",\\"title\\":\\"x\\",\\"headRefName\\":\\"b\\",\\"files\\":[{\\"path\\":\\"a.ts\\"}]}"; fi\n' > "$FAKEBIN/gh"
 mp_hold 'gh pr merge 1' | grep -q "no DEV key" && ok || bad "merge preconditions should warn when the PR has no DEV key"
 mp_hold 'gh pr merge 1' | grep -q "same files: #9" && ok || bad "merge preconditions should warn on an open PR touching the same files"
-wtc() { echo '{}' | CLAUDE_PROJECT_DIR="$1" bash "$ROOT/scripts/leo-check-worktree-clean.sh" | jq -r '.hookSpecificOutput.additionalContext // ""'; }
+wtc() { echo '{}' | CLAUDE_PROJECT_DIR="$1" bash "$ROOT/hooks/leo-check-worktree-clean.sh" | jq -r '.hookSpecificOutput.additionalContext // ""'; }
 wtc "$HREPO" | grep -q "uncommitted changes" && ok || bad "worktree-clean should report a dirty tree"
 CREPO="$WORK/crepo"; mkdir -p "$CREPO"; git -C "$CREPO" init -q -b main; git -C "$CREPO" -c user.email=t@t -c user.name=t commit -q --allow-empty -m i
 check "worktree-clean is silent on a clean tree" "$(wtc "$CREPO")" ""
-apos() { jq -nc --arg f "$1" --arg s "$2" '{tool_input:{file_path:$f,new_string:$s}}' | (cd "${APOS_DIR:-$ORCH}" && bash "$ROOT/scripts/leo-check-italian-apostrophe.sh") | jq -r '.hookSpecificOutput.additionalContext // ""'; }
+apos() { jq -nc --arg f "$1" --arg s "$2" '{tool_input:{file_path:$f,new_string:$s}}' | (cd "${APOS_DIR:-$ORCH}" && bash "$ROOT/hooks/leo-check-italian-apostrophe.sh") | jq -r '.hookSpecificOutput.additionalContext // ""'; }
 apos "/r/src/x.glossary.ts" "l'anno" | grep -q "Straight apostrophe" && ok || bad "apostrophe check should flag a straight apostrophe in glossary copy"
 check "apostrophe check allows the curly apostrophe" "$(apos "/r/src/x.glossary.ts" "l’anno")" ""
 APOS_DIR="$GREPO" check "apostrophe check is inert without Copy language Italian" "$(APOS_DIR="$GREPO" apos "/r/src/x.glossary.ts" "l'anno")" ""
@@ -270,12 +273,12 @@ for hook in leo-guard-force-push leo-guard-aws-stripe-destructive leo-guard-trac
   grep -q "$hook\." "$ROOT/hooks/hooks.json" && ok || bad "hooks.json should register $hook"
 done
 for hook in leo-guard-pr-create leo-guard-pr-parent-key leo-guard-prod-curl-pkill leo-guard-test-invocation; do
-  [[ -f "$ROOT/scripts/$hook.sh" ]] && ok || bad "scripts/$hook.sh should ship in the plugin"
+  [[ -f "$ROOT/hooks/$hook.sh" ]] && ok || bad "hooks/$hook.sh should ship in the plugin"
   grep -q "$hook" "$ROOT/hooks/hooks.json" && ok || bad "hooks.json should register $hook"
 done
 jq -e '.hooks.SessionStart' "$ROOT/hooks/hooks.json" >/dev/null && ok || bad "hooks.json should register session hooks"
 while read -r hookcmd; do
-  hookfile="$(printf '%s' "$hookcmd" | sed -nE 's|.*\$\{CLAUDE_PLUGIN_ROOT\}/(scripts/[^" ]+).*|\1|p')"
+  hookfile="$(printf '%s' "$hookcmd" | sed -nE 's|.*\$\{CLAUDE_PLUGIN_ROOT\}/(hooks/[^" ]+).*|\1|p')"
   [[ -n "$hookfile" && -f "$ROOT/$hookfile" ]] && ok || bad "hooks.json command does not resolve to a script: $hookcmd"
 done < <(jq -r '.. | .command? // empty' "$ROOT/hooks/hooks.json")
 
@@ -283,16 +286,16 @@ echo "== module generator and skill linking"
 MREPO="$WORK/mrepo"; mkdir -p "$MREPO/.agents/skills/alpha"; cd "$MREPO" || exit 1
 git init -q -b main; echo '{"dependencies":{"zod":"4"}}' > package.json
 export CLAUDE_PROJECT_DIR="$MREPO"
-python3 "$ROOT/scripts/leo-install.py" install module-generator | grep -q "CREATE scripts/gen-module.ts" && ok || bad "install should create scripts/gen-module.ts"
+python3 "$ROOT/bin/leo-install.py" install module-generator | grep -q "CREATE scripts/gen-module.ts" && ok || bad "install should create scripts/gen-module.ts"
 [[ -f "$MREPO/scripts/gen-module/templates.ts" && -f "$MREPO/scripts/gen-module/__tests__/derive-names.test.ts" ]] && ok || bad "install should copy the generator tree and its tests"
-python3 "$ROOT/scripts/leo-install.py" install module-generator | grep -q "SKIP (exists)" && ok || bad "second generator install must skip"
+python3 "$ROOT/bin/leo-install.py" install module-generator | grep -q "SKIP (exists)" && ok || bad "second generator install must skip"
 ESREPO="$WORK/esrepo"; mkdir -p "$ESREPO"; git -C "$ESREPO" init -q -b main; echo '{}' > "$ESREPO/package.json"
-CLAUDE_PROJECT_DIR="$ESREPO" python3 "$ROOT/scripts/leo-install.py" install es-module-generator >/dev/null
+CLAUDE_PROJECT_DIR="$ESREPO" python3 "$ROOT/bin/leo-install.py" install es-module-generator >/dev/null
 [[ -f "$ESREPO/scripts/gen-es-module.ts" && -f "$ESREPO/scripts/gen-module/derive-names.ts" ]] && ok || bad "es-module-generator should install its required module-generator"
-bash "$ROOT/scripts/leo-link-team-skills.sh" >/dev/null 2>&1
+bash "$ROOT/bin/leo-link-team-skills.sh" >/dev/null 2>&1
 [[ -L "$MREPO/.claude/skills/alpha" ]] && ok || bad "link-team-skills should symlink .agents/skills/alpha"
 mkdir -p "$MREPO/.agents/plugins/leo/skills/leo-beta"
-bash "$ROOT/scripts/leo-link-team-skills.sh" >/dev/null 2>&1
+bash "$ROOT/bin/leo-link-team-skills.sh" >/dev/null 2>&1
 [[ -L "$MREPO/.claude/skills/leo-beta" && -d "$MREPO/.claude/skills/leo-beta" ]] && ok || bad "link-team-skills should link vendored plugin skills"
 cd "$ROOT" || exit 1
 
@@ -304,7 +307,7 @@ printf -- '---\nname: leo-demo\ndescription: Use when demo\n---\n\n## Alpha\n- *
 cp "$ARPLUGIN/skills/leo-demo/SKILL.md" "$ARREPO/.agents/plugins/leo/skills/leo-demo/SKILL.md"
 sed 's/leo-demo/repo-only/' "$ARPLUGIN/skills/leo-demo/SKILL.md" > "$ARREPO/.agents/skills/repo-only/SKILL.md"
 git -C "$ARREPO" init -q -b main
-addrule() { env -u CLAUDE_PLUGIN_ROOT -u LEO_PLUGIN_DIR python3 "$ROOT/scripts/leo-add-rule.py" "$@" 2>&1; }
+addrule() { env -u CLAUDE_PLUGIN_ROOT -u LEO_PLUGIN_DIR python3 "$ROOT/bin/leo-add-rule.py" "$@" 2>&1; }
 addrule leo-demo Alpha "**Two.** second" --plugin "$ARPLUGIN" --repo "$ARREPO" --dry-run | grep -q "WOULD ADD" && ok || bad "dry-run should report WOULD ADD"
 grep -q Two "$ARPLUGIN/skills/leo-demo/SKILL.md" && bad "dry-run must not write" || ok
 addrule leo-demo Alpha "**Two.** second" --plugin "$ARPLUGIN" --repo "$ARREPO" | grep -q "ADDED \[repo\]" && ok || bad "add-rule should edit the vendored mirror"
@@ -314,31 +317,31 @@ addrule leo-demo Alpha "**Two.** second" --plugin "$ARPLUGIN" --repo "$ARREPO" |
 addrule leo-demo Missing "x" --plugin "$ARPLUGIN" --repo "$ARREPO" | grep -q "Sections: Alpha, References" && ok || bad "unknown section should list sections"
 addrule leo-demo References "x" --plugin "$ARPLUGIN" --repo "$ARREPO" | grep -q "bullet list" && ok || bad "non-list section must be refused"
 addrule leo-demo Alpha "**Three.** third" --plugin "$ARPLUGIN" --repo "$ARREPO" --plugin-only | grep -q "\[repo\]" && bad "--plugin-only must not touch the repo" || ok
-mkdir -p "$ARREPO/.agents/plugins/leo/scripts"; cp "$ROOT/scripts/leo-add-rule.py" "$ARREPO/.agents/plugins/leo/scripts/leo-add-rule.py"
-(cd "$ARREPO" && env -u CLAUDE_PLUGIN_ROOT -u LEO_PLUGIN_DIR python3 .agents/plugins/leo/scripts/leo-add-rule.py leo-demo Alpha "**Four.** fourth" --repo "$ARREPO" 2>&1 | grep -q "plugin source not found") && ok || bad "a vendored script without a plugin source should fail clearly"
-(cd "$ARREPO" && env -u CLAUDE_PLUGIN_ROOT LEO_PLUGIN_DIR="$ARPLUGIN" python3 .agents/plugins/leo/scripts/leo-add-rule.py leo-demo Alpha "**Four.** fourth" --repo "$ARREPO" 2>&1 | grep -q "ADDED \[plugin\]") && ok || bad "a vendored script should reach the plugin through LEO_PLUGIN_DIR"
+mkdir -p "$ARREPO/.agents/plugins/leo/bin"; cp "$ROOT/bin/leo-add-rule.py" "$ARREPO/.agents/plugins/leo/bin/leo-add-rule.py"
+(cd "$ARREPO" && env -u CLAUDE_PLUGIN_ROOT -u LEO_PLUGIN_DIR python3 .agents/plugins/leo/bin/leo-add-rule.py leo-demo Alpha "**Four.** fourth" --repo "$ARREPO" 2>&1 | grep -q "plugin source not found") && ok || bad "a vendored script without a plugin source should fail clearly"
+(cd "$ARREPO" && env -u CLAUDE_PLUGIN_ROOT LEO_PLUGIN_DIR="$ARPLUGIN" python3 .agents/plugins/leo/bin/leo-add-rule.py leo-demo Alpha "**Four.** fourth" --repo "$ARREPO" 2>&1 | grep -q "ADDED \[plugin\]") && ok || bad "a vendored script should reach the plugin through LEO_PLUGIN_DIR"
 addrule repo-only Alpha "**Five.** fifth" --repo "$ARREPO" | grep -q "ADDED \[repo\].*skills/repo-only" && ok || bad "a non-leo skill should edit only the repo skill"
 addrule repo-only Alpha "**Six.** sixth" --repo "$ARREPO" | grep -q "\[plugin\]" && bad "a non-leo skill must not touch the plugin" || ok
 git -C "$ARREPO" status --porcelain | grep -q '^A ' && bad "add-rule must not stage" || ok
 
 echo "== skills, agent and rules moved from ~/.claude"
 # bare /name references that are not a plugin skill or a known path/CLI token
-for file in "$ROOT"/skills/leo-*/SKILL.md "$ROOT"/plannix/skills/leo-*/SKILL.md; do
+for file in "$ROOT"/skills/leo-*/SKILL.md "$PX"/skills/leo-*/SKILL.md; do
   base="$(basename "$(dirname "$file")")"; before=$FAIL
   while read -r ref; do
     [[ -d "$ROOT/skills/$ref" ]] || bad "$base: /leo:$ref has no skill"
   done < <(grep -oE '/leo:leo-[a-z0-9-]+' "$file" | sed 's|^/leo:||' | sort -u)
   while read -r ref; do
-    [[ -d "$ROOT/plannix/skills/$ref" ]] || bad "$base: /leo-plannix:$ref has no skill"
+    [[ -d "$PX/skills/$ref" ]] || bad "$base: /leo-plannix:$ref has no skill"
   done < <(grep -oE '/leo-plannix:leo-[a-z0-9-]+' "$file" | sed 's|^/leo-plannix:||' | sort -u)
   while read -r ref; do
-    [[ -d "$ROOT/skills/$ref" || -d "$ROOT/plannix/skills/$ref" ]] || bad "$base: bare /$ref has no skill"
+    [[ -d "$ROOT/skills/$ref" || -d "$PX/skills/$ref" ]] || bad "$base: bare /$ref has no skill"
   done < <(grep -oE '(^|[ `(])/(leo-)?(backport-staging-dev|dev-servers|promote|prune-landed-branches|triage-dependabot|ship|[a-z]+-[a-z-]+)([ `).,:]|$)' "$file" | grep -vE '/(tmp|sst|mcp|canonical|abs|leo-plannix)' | sed -E 's|^[ `(]?/||; s|[ `).,:]$||' | grep -E '^(leo-|squash-|backport-|dev-servers|promote|prune-|triage-|ship$)' | sort -u)
   grep -nE 'memory `[a-z_]+\.md`' "$file" >/dev/null && bad "$base: references a private memory file"
   [[ $FAIL -eq $before ]] && ok
 done
-[[ -f "$ROOT/plannix/scripts/leo-sentry-triage.mjs" ]] && grep -q 'CLAUDE_PLUGIN_ROOT}/scripts/leo-sentry-triage.mjs' "$ROOT/plannix/skills/leo-px-sentry-triage-prod/SKILL.md" && ok || bad "sentry-triage-prod should run the plugin script"
-grep -qE '/Users/|~/\.claude/scripts' "$ROOT"/skills/leo-*/SKILL.md "$ROOT"/plannix/skills/leo-*/SKILL.md && bad "skill bodies must not carry personal paths" || ok
+[[ -f "$PX/scripts/leo-sentry-triage.mjs" ]] && grep -q 'CLAUDE_PLUGIN_ROOT}/scripts/leo-sentry-triage.mjs' "$PX/skills/leo-px-sentry-triage-prod/SKILL.md" && ok || bad "sentry-triage-prod should run the plugin script"
+grep -qE '/Users/|~/\.claude/scripts' "$ROOT"/skills/leo-*/SKILL.md "$PX"/skills/leo-*/SKILL.md && bad "skill bodies must not carry personal paths" || ok
 grep -rqiE 'plannix|leo-px-' "$ROOT/skills" "$ROOT/agents" "$ROOT/hooks" "$ROOT/rules" && bad "the generic leo plugin must not mention Plannix or its px skills" || ok
 jq -e 'has("extraKnownMarketplaces")' "$ROOT/settings/leo-settings.template.json" >/dev/null && bad "settings template must not carry extraKnownMarketplaces" || ok
 jq -e 'has("env") or has("hooks") or has("pluginConfigs") or (.permissions | has("allow") or has("deny"))' "$ROOT/settings/leo-settings.template.json" >/dev/null && bad "settings template must hold only portable keys" || ok
@@ -348,7 +351,7 @@ SHOME="$WORK/home"; STARGET="$WORK/settings-target/settings.json"; mkdir -p "$SH
 printf '{"permissions":{"allow":["Bash(ls:*)"],"defaultMode":"default"},"env":{"K":"v"},"model":"opus","extra":[1,2]}\n' > "$STARGET"
 printf '{"permissions":{"defaultMode":"default"},"keep":"home"}\n' > "$SHOME/.claude/settings.json"
 HOME_SUM="$(cksum < "$SHOME/.claude/settings.json")"
-inst() { HOME="$SHOME" python3 "$ROOT/scripts/leo-install-settings.py" --target "$STARGET" "$@"; }
+inst() { HOME="$SHOME" python3 "$ROOT/bin/leo-install-settings.py" --target "$STARGET" "$@"; }
 baks() { ls "$(dirname "$STARGET")" | grep -c 'settings.json.bak-'; }
 cp "$STARGET" "$WORK/settings-before.json"
 inst --dry-run | grep -q "CHANGE permissions.defaultMode" && ok || bad "dry-run should print a key-level diff"
@@ -376,18 +379,18 @@ rm -f "$STARGET"; inst >/dev/null
 check "a missing target is created from the template" "$(jq -S -c . "$STARGET")" "$(jq -S -c . "$ROOT/settings/leo-settings.template.json")"
 check "the HOME settings stay untouched" "$(cksum < "$SHOME/.claude/settings.json")" "$HOME_SUM"
 SLDIR="$WORK/symlink"; mkdir -p "$SLDIR/real"; printf '{"model":"opus"}\n' > "$SLDIR/real/settings.json"; ln -s "$SLDIR/real/settings.json" "$SLDIR/settings.json"
-HOME="$SHOME" python3 "$ROOT/scripts/leo-install-settings.py" --target "$SLDIR/settings.json" >/dev/null
+HOME="$SHOME" python3 "$ROOT/bin/leo-install-settings.py" --target "$SLDIR/settings.json" >/dev/null
 [[ -L "$SLDIR/settings.json" ]] && ok || bad "a symlinked target must stay a symlink"
 check "the symlink points at the updated file" "$(jq -r '.model' "$SLDIR/real/settings.json")" "sonnet"
 [[ "$(ls "$SLDIR/real" | grep -c 'settings.json.bak-')" == "1" ]] && ok || bad "the backup should sit beside the real file"
 NSHOME="$WORK/nohome"; mkdir -p "$NSHOME/.claude"; printf '{"model":"opus"}\n' > "$NSHOME/.claude/settings.json"
-HOME="$NSHOME" python3 "$ROOT/scripts/leo-install-settings.py" >/dev/null
+HOME="$NSHOME" python3 "$ROOT/bin/leo-install-settings.py" >/dev/null
 check "no --target edits the HOME settings" "$(jq -r '.model' "$NSHOME/.claude/settings.json")" "sonnet"
 check "no --target leaves the other HOME untouched" "$(cksum < "$SHOME/.claude/settings.json")" "$HOME_SUM"
 check "the temp-file leftovers are gone" "$(ls -A "$(dirname "$STARGET")" | grep -c '\.tmp$')" "0"
 
 echo "== rule to enforcer map"
-python3 "$ROOT/scripts/leo-enforcement-map.py" --check >"$WORK/map.out" 2>&1 || bad "ENFORCEMENT.md is stale or a rule has no entry: $(head -3 "$WORK/map.out" | tr '\n' ' ')"
+python3 "$ROOT/bin/leo-enforcement-map.py" --check >"$WORK/map.out" 2>&1 || bad "docs/enforcement.md is stale or a rule has no entry: $(head -3 "$WORK/map.out" | tr '\n' ' ')"
 ok
 
 echo "== grit rules"
@@ -398,7 +401,7 @@ else
 fi
 
 echo "== repo values (## Orchestrator keys)"
-LV() { (cd "$ORCH" && . "$ROOT/scripts/leo-lib.sh" && "$@"); }
+LV() { (cd "$ORCH" && . "$ROOT/hooks/leo-lib.sh" && "$@"); }
 check "repo value reads a key" "$(LV leo_repo_token 'Base branch')" "trunk"
 check "integration branch key" "$(LV leo_integration_branch)" "next"
 check "release branch key" "$(LV leo_release_branch)" "stable"
@@ -407,15 +410,21 @@ check "tracker key from team token" "$(LV leo_tracker_key)" "ABC"
 check "protected branches follow the roles" "$(LV leo_protected_branches)" "main|master|trunk|next|stable"
 check "typecheck command key" "$(LV leo_typecheck_cmd)" "make types"
 check "unset key is empty" "$(LV leo_repo_value 'Error monitoring' || true)" ""
-check "force-push guard blocks the repo's own release branch" "$(cd "$ORCH" && cmdin 'git push --force origin stable' | bash "$ROOT/scripts/leo-guard-force-push.sh" >/dev/null 2>&1; echo $?)" "2"
-check "pr-create guard allows the repo's integration branch" "$(cd "$ORCH" && cmdin 'gh pr create --draft --base next --title x' | bash "$ROOT/scripts/leo-guard-pr-create.sh" >/dev/null 2>&1; echo $?)" "0"
-check "pr-create guard blocks an unknown base" "$(cd "$ORCH" && cmdin 'gh pr create --draft --base feature-z --title x' | bash "$ROOT/scripts/leo-guard-pr-create.sh" >/dev/null 2>&1; echo $?)" "2"
+check "force-push guard blocks the repo's own release branch" "$(cd "$ORCH" && cmdin 'git push --force origin stable' | bash "$ROOT/hooks/leo-guard-force-push.sh" >/dev/null 2>&1; echo $?)" "2"
+check "pr-create guard allows the repo's integration branch" "$(cd "$ORCH" && cmdin 'gh pr create --draft --base next --title x' | bash "$ROOT/hooks/leo-guard-pr-create.sh" >/dev/null 2>&1; echo $?)" "0"
+check "pr-create guard blocks an unknown base" "$(cd "$ORCH" && cmdin 'gh pr create --draft --base feature-z --title x' | bash "$ROOT/hooks/leo-guard-pr-create.sh" >/dev/null 2>&1; echo $?)" "2"
+
+echo "== README lists every skill"
+for skilldir in "$ROOT"/skills/*/ "$PX"/skills/*/; do
+  skillname="$(basename "$skilldir")"
+  grep -q "$skillname" "$SRC/README.md" && ok || bad "README.md does not mention skill $skillname"
+done
 
 echo "== one home per core rule"
 check "plan-before-code small-change text lives only in the core, not in skills" "$(grep -rl 'at most 3 files' "$ROOT"/skills | wc -l | tr -d ' ')" "0"
 check "core does not tell every session to load three skills" "$(grep -c 'Load skills `leo-engineering-principles`' "$ROOT/rules/leo-core.md" | tr -d ' ')" "0"
 check "coder agents do not restate the spec-run rule (it lives in leo-coder-workflow)" "$(grep -l 'at most 2 workers' "$ROOT"/agents/leo-*-coder.md | wc -l | tr -d ' ')" "0"
-check "no skill says coders never run Playwright" "$(grep -rli 'coders never run' "$ROOT"/skills "$ROOT/README.md" | wc -l | tr -d ' ')" "0"
+check "no skill says coders never run Playwright" "$(grep -rli 'coders never run' "$ROOT"/skills "$SRC/README.md" | wc -l | tr -d ' ')" "0"
 
 echo; echo "passed: $PASS  failed: $FAIL"
 [[ $FAIL -eq 0 ]]

@@ -54,7 +54,7 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-core.md`) car
 | `leo-no-switch-default-without-never` | Switch `default` must assign the value to a never-typed const (`const exhaustive: never = value`) so new cases fail to compile. | `skills/leo-ddd-fcis/references/cqrs-and-fcis.md` |
 | `leo-no-switch-without-default` | Switch needs `default: { const _exhaustive: never = value; ... }` so new cases fail to compile. When switching on a property of a union (`x. | `skills/leo-ddd-fcis/references/cqrs-and-fcis.md` |
 | `leo-no-undefined-assignment` | Never assign undefined; omit the key with a conditional spread: ...(x != null && { key: x }). | `rules/leo-core.md` |
-| `leo-no-use-mock-data-toggle` | No USE_MOCK_DATA toggle; mock at the network boundary (MSW / Playwright route) instead. | `skills/leo-testing/SKILL.md` |
+| `leo-no-use-mock-data-toggle` | No USE_MOCK_DATA toggle; mock at the network boundary (MSW / Playwright route) instead. | `skills/leo-testing/references/mocks-and-seams.md` |
 | `leo-no-wait-for-timeout` | Fixed sleep in a Playwright spec races the page; use a web-first assertion, waitForLoadState, expect.poll, or hold the mock with a gate (e.g | `skills/leo-testing/references/layers-and-e2e.md` |
 | `leo-prefer-array-methods` | Imperative loop or forEach; prefer array methods (reduce/filter/map/flatMap/some/every/find, Object.entries for objects). for...of is for aw | `skills/leo-typescript-core/SKILL.md` |
 

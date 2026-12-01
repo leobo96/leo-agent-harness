@@ -44,33 +44,10 @@ Product work, done by the main session (not coders). Page text in Italian; this 
 One background `general-purpose` agent on `sonnet`: how 6–10 established products handle the pattern, a comparison table, standard practices, recommendations for Plannix, source URLs, unverified claims marked. Its findings become options and recommendations on the cards, and one paragraph in the page (the versions row or a research section).
 
 ## 4. Build or update the page
-
-- **New page:** copy [prd-page.template.html](prd-page.template.html) to the scratchpad, replace every `{{…}}`. Load `artifact-capabilities`; publish with `capabilities: {db: {}, user: {scopes: ["profile"]}}` from the **plannix.co Team organisation** (a personal account cannot share the decisions database).
-- **Existing page:** Artifact `read` saves the full page to a local file and names it: edit that file and republish it to the same URL with the next version, from the same Team organisation.
-- Document rules: canonical PRD sections; every requirement and row tagged C (confirmed), D (derived) or A (open, points to a card); requirement IDs stable (new ones appended, never renumbered); a diagram only where it replaces text; a row in **C · Versioni** per version saying what changed and from which input.
-- Decision cards live in the `DECISIONS` array: `id`, `owner` (a key of `OWNER_LABEL`), `title` (the question), `ctx` (why, where it came from, what it blocks), `now` (code today), `fields` (radio with the recommended option first, plus a note). Group IDs by source (A from the spec, Q technical, M copy, L links…). A **round** is one run that brings new input: its new cards continue the numbering of the round's group (G23 after G22), or open a new letter when the topic is new. IDs are never reused.
-- **Change of owner** (someone says a card is theirs): change `owner` on the card, the owners table in the page, and a line in `ctx` with the date.
-- **State lives in the database, cards in the array.** The `DECISIONS` array defines the question and options; the `decisions` collection holds the answer. The page's «Salva» overwrites the doc (which clears `reopened`); «Riapri» deletes it.
-- After editing the script, check it parses (`node --check` on the extracted `<script>`).
+This section moved to `references/build-page.md`. Read it before working on this topic.
 
 ## 5. Decide
-
-- **Classify each new input item** before touching anything:
-
-| Item | Action |
-|---|---|
-| Already covered by a decided card or requirement | nothing; cite it |
-| Contradicts a decided card (whoever brings it: PM, meeting, owner) | **reopen** it: add the new option first, update `ctx` with the source and date, `update` its doc with `reopened: true` and a `note` (the previous choice stays as context); never overwrite silently. The card's owner decides again |
-| Adds an option or wording to an open card | add it as the first option or in `ctx`, credit the source; record nothing |
-| Changes a date (deadline, launch, delivery) | update the cards and requirements that depend on it, the **Tappe** table and the **Comunicazioni** rows; `leo-px-feature-ops` moves the due dates |
-| New requirement or open question | new card |
-| Task for a person (review, share, measure) | a message or a line for `leo-px-feature-ops`, not a card |
-
-- Before asking, check each input against the **other** decided cards and the dates; put any clash in the same round.
-- Ask the person running only about **their own** cards: AskUserQuestion, at most 4 questions per round, recommended option first with a one-line why, blocking cards first (anything due before launch).
-- An answer that asks to check something (code, permissions) is checked before saving.
-- Save with `ArtifactData`: `set` on `decisions/<id>` with `recordedFor`, `at`, the answer fields and `note`. A doc that exists (a reopened card has one) needs `if_version` from the `get` or `list` that read it; keep its old note as context in the new one. Several answers go in one `batch`. Cards owned by someone else stay open: never record a decision for them.
-- Then update the document tab: requirements, flows, rules, communications, versions.
+This section moved to `references/decide.md`. Read it before working on this topic.
 
 ## 6. Communicate
 

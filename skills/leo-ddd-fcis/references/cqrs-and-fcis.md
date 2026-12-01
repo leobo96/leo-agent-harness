@@ -27,7 +27,7 @@
 ## Engines
 - **`<Name>Engine` is an `export class` of static methods in `<name>.engine.ts`**, pure and dependency-free, exposing composable primitives only (no `to<Endpoint>` methods, never a method named `project<X>`). All derivation lives in an engine or entity method, never inline in the handler. Default at the source; guards belong in the producing method.
 - **An engine is for math** (totals, rates, projections, scores). A lookup or mapping (find a row, read a field, branch on null) is not an engine; inline it. Smell: an engine whose methods are `find`/`?.`/ternaries with no arithmetic.
-- **A repo never calls an engine** (see repositories.md).
+- **A repo never calls an engine** (see the repositories reference listed in `SKILL.md`).
 - **Engine methods take the minimum input the calculation needs** and own their domain's totals. A total takes just the slice it sums and composes intermediates internally. Cross-domain composition lives in ONE composer that delegates to the per-domain totals rather than re-summing; downstream consumers take the specific sub-results they read, never a monolithic "everything" aggregate. A total reused by 2+ callers gets a named method. Smell: a total taking the whole input object when it reads one field (it forces `as` casts in tests).
 - **Engines return raw domain values, not display-scaled ones.** A rate is the 0-1 fraction; `x 100`, rounding and locale formatting live at the presentation boundary.
 - **A monetary read returns a `Money` value (amount plus currency); the consumer names the currency at the edge** (`.display(rates, currency)`). A method never carries a currency in its name (`...InDisplayCurrency`) and never has paired twins per currency.

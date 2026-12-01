@@ -10,4 +10,4 @@ Compiler rules (no `useCallback`/`useMemo`, no `form.watch()`/`formState.*`, ~50
 - **Overflow and `max-height` bugs depend on the ancestor chain.** Reproduce in the real page context (full page story or live route), never an isolated component story whose decorator gives different ancestors; forcing a parent's height in isolation is a tautology. Confirm which AXIS scrolls first (`overflow-auto` is both). A fixed-width column overflowing by a few px makes a phantom horizontal scrollbar; measure `scrollWidth > clientWidth + 0.5`, since a larger threshold hides sub-pixel cases. Walk the scroller's ancestors to find which supplies the definite-height base.
 - **A layout fix removes only the offending space.** Never delete copy, translation entries or tests as part of a visual fix.
 
-Token and Tailwind namespace traps: see `design-tokens-and-layout.md`.
+Token and Tailwind namespace traps: see the design tokens and layout reference listed in `SKILL.md`.

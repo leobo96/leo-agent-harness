@@ -22,7 +22,7 @@
 ## Module and folder structure
 - **A module hosting several user-facing features has one folder per feature plus `_common/`** for assets shared across all. A feature's own sub-components live in `<feature>/_common/components/`, never the module-root `_common/`.
 - **A read-model type used by 2+ files across the FE/BE seam (or 2+ features)** lives in `_common/schemas/<name>.schema.ts` as a hand-written TS type. A one-consumer type stays co-located; don't pre-split speculatively.
-- **Form schema, validation and form-to-read mappers stay in the section's own `use-<section>-form.ts`**, not `_common/` (see `forms-and-validation.md`).
+- **Form schema, validation and form-to-read mappers stay in the section's own `use-<section>-form.ts`**, not `_common/` (see the forms and validation reference listed in `SKILL.md`).
 - **Picker/option constants** consumed by one section's form or sheet get their own file (`<section>-options.tsx`), not folded into the form schema file.
 - **Derived/scored business logic** (adequacy, attainment, thresholds) reading output data is an output/report-layer concern, living beside the renderer that displays it. A data-entry section only collects; it doesn't also score.
 - **Prefer importing a shared enum directly over a local narrowed re-export**, unless 2+ files consume the narrowed type; then one shared export beside the type it narrows, never the same `Exclude<...>` at each call site.

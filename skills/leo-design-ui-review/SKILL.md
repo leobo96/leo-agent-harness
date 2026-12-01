@@ -1,6 +1,6 @@
 ---
 name: leo-design-ui-review
-description: Use when reviewing an implemented UI (real page, real data) for design quality and a score - fidelity to the canvas, design rules on the real UI, and the frontend build rules; replaces leo-reviewer's UI checks, leo-px-fe-audit and px-ui-done for UI diffs.
+description: Use when reviewing an implemented UI (real page, real data) for design quality and a score - fidelity to the canvas, design rules on the real UI, and the frontend build rules; replaces leo-reviewer's UI checks for UI diffs.
 ---
 
 # UI review (implemented UI)
@@ -22,7 +22,7 @@ Floor (any failure is P0): the real task completes, keyboard reaches and operate
 Every finding: rule ID and its owning skill, element, evidence, fix, confidence. Never edits.
 
 ## Replaces (to map before retiring)
-The UI parts of `leo-reviewer`, `leo-px-fe-audit` and `px-ui-done`. Until the mapping is done and each check has a home here, keep running them; `leo-reviewer` stays for backend and non-UI diffs.
+The UI parts of `leo-reviewer` (the retired frontend audit and UI-done checks are folded in). Until each check has a home here, keep running `leo-reviewer`, which stays for backend and non-UI diffs.
 
 ## Score
 See `reference/scoring.md`. Baseline file: `design-baseline.json` with `"reviewer": "ui"`. Not comparable with canvas scores.

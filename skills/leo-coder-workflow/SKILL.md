@@ -27,37 +27,10 @@ Domain conventions come from the agent's other preloaded skills. Test layers and
 - **Run destructive commands (remove, destroy, delete-*) in the foreground only, never nohup or `&`:** an interrupt cannot stop a detached process. After an interrupt verify live state, do not assume it stopped.
 
 ## Checks
-- **Run checks when all edits are done**, not between edits; re-run only after a fix.
-- **One after another, in the foreground.** Never run two checks at once, never `run_in_background` a check.
-- **Heavy checks:** run the narrowest check yourself (filtered to the package, 1-2 workers, never the full suite, never more than one heavy job at a time). Give the Bash call a generous `timeout` (600000 ms) so a tool timeout does not kill the run mid-way.
-- **Sole coder or parallel coder: the brief says which.** If it does not say, act as a parallel coder (single related test file, no package-wide test run) and say so in the report.
-- Run, in this order:
-  1. **The tests related to your change:** the repo's Related-test command (Orchestrator key; detected from the lockfile and package.json scripts when unset; e.g. `pnpm -C <package dir> exec vitest related --run <abs paths of changed files>`). Where a package's default vitest config is a browser config (e.g. a Storybook one), use its unit config (`--config <unit config>`). A parallel coder runs only its single related test file (e.g. `pnpm -C <package dir> exec vitest run <that test file>`).
-  2. **Package type check** (the repo's Typecheck command, Orchestrator key; detected when unset), filtered to your package (checks the package and its dependents). Use the package's own filtered type check; for e2e specs, the e2e tsc through that same filtered check.
-  3. **Package unit tests, sole coder only:** that package's tests only, not its dependents.
-  4. **Biome on the touched files only** (the post-edit hook already fixes each edited file).
-- **If a check cannot run locally,** do not retry in a loop. Report it as not run; PR Checks runs it.
-- **The root type check is not yours.** The pre-push hook runs the root Typecheck command on every push (e.g. `pnpm check`), and the PR gate runs it on affected packages. Never run an unfiltered type check. (Where a brief or plan explicitly says to run the root typecheck once after the last commit as a pre-push simulation, do exactly that, once.)
-- **Biome:** lint-staged formats staged files. Never run a whole-repo Lint command (autofix or not).
-- **Stalled cache:** if a turbo run reports every task as `MISS` on packages you did not touch, `.turbo/config.json` (turbo's gitignored remote-cache link, copied from the primary repo) is missing in this checkout: stop and report it instead of waiting.
-- **Completion contract.** Complete only when the brief's steps ran, the checks passed in this session, and the report carries the status line. Never claim done or passing without evidence (the command and its result in the report).
-
-### Forbidden runs (the one list; other files point here)
-- raw `tsc` or `tsc --noEmit`
-- the root Typecheck command (e.g. `pnpm check`), the root test command (`pnpm test`), `turbo run check`/`turbo run test`, or a package's `test` script (full-package `vitest run`)
-- `vitest` without `run` or `related --run` (watch mode never exits), `test-ct`, `test-storybook` (browser-mode component tests are retired)
-- any `build` or `build:*` script (Plannix: `build:app`), `next build`, or any other local production build
-- `playwright test` and the repo's e2e scripts (`E2E values` key), except ONE spec file you wrote or changed, run singly with at most 2 workers on the repo's dev server (`leo-testing` -> E2E runs). Context runs, several specs in one run, more workers, `--repeat-each` and the full UI suite need the orchestrator's consented proposal
-- a Storybook build, a whole-repo Lint command
-- any check in the background or in parallel with another check
+This section moved to `references/checks.md` (includes: Forbidden runs (the one list; other files point he). Read it before working on this topic.
 
 ## UI specs
-- **UI changes update the tests that cover them:** stories, and the repo's page-level e2e specs (fix the specs the change breaks, write a new spec when none covers a user-visible change). Page-level behavior goes in e2e, not a page component test. Follow `leo-testing`.
-- **No new component tests (CT).** They are retired from CI; cover new behavior with a unit test or a UI spec. Only a design-system primitive in the shared UI package with no page to test through may get one. In any new test, do not assert geometry or callback spies; assert the visible result.
-- **Copy:** no inline copy in components; use the repo's message or glossary files. Copy assertions in tests are taken from them, never retyped.
-- **Check specs statically too:** the filtered package type check includes the e2e folder; Biome on the touched files.
-- **Run each spec you wrote or changed, one spec file at a time, at most 2 workers, right after writing it, without asking.** Start the repo's dev server first and kill it by PID after (also any Storybook you start). In the report, give each spec's result, or "not run" with the reason.
-- Context runs, several specs in one run, more workers and any build are the orchestrator's proposal to the user: see `leo-testing` -> E2E runs.
+This section moved to `references/ui-specs.md`. Read it before working on this topic.
 
 ## Git
 - **No git unless the brief asks for commits.** Never branch, push, open a PR, or touch the repo's Base, Integration or Release branch (Orchestrator keys).

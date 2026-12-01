@@ -7,7 +7,7 @@
     {
       "name": "leo",
       "source": "./plugins/leo",
-      "description": "Leo's TypeScript coding preferences grouped by technology: always-loaded core, post-edit style checks, and on-demand skills.",
+      "description": "Leo's TypeScript coding preferences one skill per technology or topic: always-loaded core, post-edit style checks, and on-demand skills.",
       "version": "0.5.1"
     },
     {
@@ -20,12 +20,6 @@
       "name": "leo-orchestrator-sync",
       "source": "./plugins/leo-orchestrator-sync",
       "description": "Bring your own orchestrator: layer Leo's personal orchestrator on a repo's own one, resolve conflicts once, and get a session-start warning when the repo orchestrator changed. Optional; needs the leo plugin.",
-      "version": "0.1.0"
-    },
-    {
-      "name": "leo-third-party",
-      "source": "./plugins/leo-third-party",
-      "description": "Third-party skills Leo likes, vendored with their licences (find-skills). Independent of the other plugins.",
       "version": "0.1.0"
     }
   ]

@@ -2,7 +2,7 @@
 
 **Layout:** `.claude-plugin/marketplace.json` (the `leo-local` marketplace), `plugins/leo/` and `plugins/leo-plannix/` (the main plugins), `tests/`, `docs/`. Every path in the tables below is relative to `plugins/leo/` unless it starts with `plugins/`, `tests/` or `docs/`.
 
-**Plugins in one marketplace (`leo-local`):** `leo-orchestrator-sync` and `leo-third-party` are optional. The two main ones: `leo` (`plugins/leo/`, generic) and `leo-plannix` (`plugins/leo-plannix/`, the `leo-working-with-plannix` values overlay and the Sentry triage script; the former `leo-px-*` skills are generic skills in `leo`). `leo-plannix` depends on `leo`, so installing it installs `leo` too. Its slash names are `/leo-plannix:<skill>`; `leo`'s are `/leo:<skill>`. A test fails if the generic plugin ever names a `leo-plannix` skill.
+**Plugins in one marketplace (`leo-local`):** `leo-orchestrator-sync` is optional. The two main ones: `leo` (`plugins/leo/`, generic) and `leo-plannix` (`plugins/leo-plannix/`, the `leo-working-with-plannix` values overlay and the Sentry triage script; the former `leo-px-*` skills are generic skills in `leo`). `leo-plannix` depends on `leo`, so installing it installs `leo` too. Its slash names are `/leo-plannix:<skill>`; `leo`'s are `/leo:<skill>`. A test fails if the generic plugin ever names a `leo-plannix` skill.
 
 | Layer | What | Where |
 |---|---|---|

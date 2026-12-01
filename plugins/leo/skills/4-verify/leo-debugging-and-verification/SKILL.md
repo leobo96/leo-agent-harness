@@ -1,6 +1,6 @@
 ---
 name: leo-debugging-and-verification
-description: Use when asked to fix or investigate a bug (a report such as "totals are off", "users report X"), a failing test, a monitored issue marked fixed, prod or customer ticket, or before claiming work is done, fixed or passing (typecheck/lint/tests, UI checks, codemod batches, secret/SSM lookups).
+description: Use when asked to fix or investigate a bug or failing test, to prove something exists, is still used or is gone (a repo-wide search, logs, data), or before claiming work is done, fixed or passing (typecheck, lint, tests, UI checks).
 ---
 
 # Debugging and verification
@@ -17,6 +17,7 @@ Iron law: no fix without a root cause.
 6. Write the failing test first, make one fix, verify. After 3 failed fixes stop and question the design instead of trying a fourth.
 
 ## The user's overrides and additions to debugging
+- **Proof is a command, quoted.** Never claim something "doesn't exist" or "is still used" without running the query or a repo-wide grep, and paste that exact command verbatim in the final answer (a fenced block), never only a description of what you searched.
 - **Hypotheses before edits.** On any bug, however obvious, state the top 5 hypotheses ranked by likelihood and the cheapest falsifying test for each before touching code. A fix without a stated root cause is a guess.
 - **Inspect the running system before the source.** Live DOM and computed styles, CI logs for the exact SHA, actual response bodies beat reading files; source is the fallback.
 - **Time-box the hunt.** After ~4 dead-end theories, stop and report what was ruled out. A handoff beats a longer detour.
@@ -25,7 +26,6 @@ Iron law: no fix without a root cause.
 - **Logs: the `Log store` first.** Check any log question (prod tickets, staging, a suspected backend warning) in the `Log store` before the `Error monitoring` tool, with prod data early and unprompted; its logs only hold what the backend forwards, so an empty result there proves nothing.
 - **Root cause before a hotfix.** Check upstream payloads (e.g. a provider's response) before shipping a symptom patch.
 - **Take the customer's report at face value.** Don't reinterpret the field or metric they name.
-- **Never claim "doesn't exist" without proof** (historical data, traces, config entries): run a query or grep and show the command.
 - **"Fixed" needs runtime evidence, not just a commit.** A fix commit can be undeployed or cover a different path. Before marking a monitored issue fixed, check it stopped firing (last-seen predates the deploy, volume ~0); a still-firing issue stays open.
 - **Red before green.** A bug's reproduction is a failing test. New tests must fail first, then pass; check the fixture actually exercises the branch (vacuous passes have happened).
 

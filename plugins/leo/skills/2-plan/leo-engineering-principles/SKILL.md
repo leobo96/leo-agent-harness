@@ -11,6 +11,7 @@ Project rules override these wherever they conflict.
 - **State assumptions before implementing.** If the request is ambiguous, ask; never silently pick an interpretation.
 - **State the definition of done before implementing.**
 - **Features get tests** for the requested behavior and important edge cases.
+- **A behavior change updates the tests that pin the old behavior in the same change.** Recompute the expected values; never delete, skip or loosen a test to make it pass, even when the brief says to keep the diff small.
 - **Small fix or larger subsystem?** If a request could mean either, ask before building the larger one.
 - **Finish the whole planned pass before validating it.** Every manifest row is fixed, moved or deleted (none left "on purpose" or skipped as "judgment" without doing it or asking) and committed before any validation run; on "complete all, then check together", never validate or stop on a partial pass.
 - **Apply a decided organization end to end.** Move the files, update manifests and contexts, and fix every reference now, instead of leaving a documented target or a "not applied" note; understand the intent and remove the frictions yourself (sequencing, a check running mid-edit, renames) rather than stopping to ask.

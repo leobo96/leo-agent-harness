@@ -7,6 +7,9 @@ description: Use when working in the Cinema Milano repo (TanStack Start page of 
 
 Repo facts (commands, architecture, gotchas) stay in the repo's `CLAUDE.md`; these are the rules that apply while editing. Load the reference that matches the files in play.
 
+## Starting work
+Work in a git worktree (`<repo root>/.claude/worktrees/<name>`), never in the primary tree. Copy `.env` and `.env.local` into it and run `pnpm install` there. More in `references/workflow-and-design-taste.md`.
+
 ## When to load which
 - **Editing `src/lib/**`, `src/server/**` or `scripts/**`:** `references/modules.md` (module layout, public surface, domain, repos, queries, server fns).
 - **Editing `src/routes/**` or `src/components/**`:** `references/frontend.md` (components, state, server data, Tailwind and shadcn, UX states).

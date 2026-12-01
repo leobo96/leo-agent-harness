@@ -55,8 +55,7 @@ description: Use when writing or reviewing TypeScript that writes comments, decl
 - **No `forEach`; keep side effects out of loops:** build values with `reduce`/`map`/`flatMap`/`Object.fromEntries`/`new Map(...)`; collect effects as data (a list of writes, calls or `expect`ed values) and run them together once (`await Promise.all(items.map(...))`, one batch call, one assertion on the whole array); an irreducible per-item effect (aggregate mutator, DOM, observer) is a `for...of` of call statements.
 
 ## Refactoring
-- Abstract only with 3+ production call sites (a test importing it doesn't count).
-- A helper hides a decision. Inline one whose body is no longer than its signature or that only wraps one call or forwards arguments into a constructor, library or value-object method (no `daysFrom` over `Instant.plusDays`).
+- Abstraction and forwarder rules (3+ production consumers, a helper hides a decision, inline pure forwarders) are owned by `leo-engineering-principles`.
 - Before threading a new parameter through a call chain, check whether an existing container object already carries it.
 - **Separate a function body into paragraphs with one blank line:** a guard or control-flow statement, a multi-line statement, a change of kind (declarations, calls, return) each get air, so the steps read at a glance; same-kind one-liners stay together.
 - **Never destructure a function's or handler's input parameter** (`const { recipientPlan } = input`, `({ a, b }: Input)`); read `input.recipientPlan`, so every field names the object it comes from.

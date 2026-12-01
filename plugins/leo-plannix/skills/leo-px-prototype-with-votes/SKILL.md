@@ -17,7 +17,7 @@ Product work, done by the main session (no coders). Copy and issue text in Itali
 - `DESIGN.md` and `.docs/decisions/ui/`: what is already decided never becomes a variant.
 
 ## 1. Set up the canvas once
-This section moved to `references/canvas-setup.md`. Read it before working on this topic.
+Read `references/canvas-setup.md` before working on this topic.
 
 ## 2. Build a batch of variants
 
@@ -27,7 +27,7 @@ This section moved to `references/canvas-setup.md`. Read it before working on th
 - Link the boards so Play walks the flow (`<a href="Other.dc.html">`); a button that leaves the flow may stay `#`.
 
 ## 3. Capture and publish the vote
-This section moved to `references/capture-vote.md`. Read it before working on this topic.
+Read `references/capture-vote.md` before working on this topic.
 
 ## 4. Apply the votes
 

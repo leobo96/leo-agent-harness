@@ -48,7 +48,7 @@ A task list a coder with no context can follow. Start with a **Global constraint
 Order tasks so each leaves the repo green. Save as `.docs/plans-local/YYYY-MM-DD-<topic>-plan.md`. Self-review once: every requirement maps to a task, no placeholders ("TBD", "handle errors"), names consistent across tasks. Execution starts only after the user's "go"; after it, run the tasks in order without asking between them.
 
 ## 3. Implement: choose the mode, then run it (after the plan has the user's "go")
-This section moved to `references/implement.md` (includes: 3a. Subagents; 3b. Inline or one coder). Read it before working on this topic.
+Read `references/implement.md` before working on this topic.
 
 ## 4. Request a review (after the last task, before opening the PR)
 

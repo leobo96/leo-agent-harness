@@ -27,10 +27,10 @@ Domain conventions come from the agent's other preloaded skills. Test layers and
 - **Run destructive commands (remove, destroy, delete-*) in the foreground only, never nohup or `&`:** an interrupt cannot stop a detached process. After an interrupt verify live state, do not assume it stopped.
 
 ## Checks
-This section moved to `references/checks.md` (includes: Forbidden runs (the one list; other files point he). Read it before working on this topic.
+Read `references/checks.md` before working on this topic.
 
 ## UI specs
-This section moved to `references/ui-specs.md`. Read it before working on this topic.
+Read `references/ui-specs.md` before working on this topic.
 
 ## Git
 - **No git unless the brief asks for commits.** Never branch, push, open a PR, or touch the repo's Base, Integration or Release branch (Orchestrator keys).

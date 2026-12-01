@@ -46,7 +46,7 @@ Drawn from Linear's own method pages and community practice (Linear "Write issue
 
 ## Structure and related sections
 
-This section moved to `references/structure-and-splitting.md` (rules include: the two-part issue layout (engineer view, then agent context), and how to split follow-ups). Read it before working on this topic.
+Read `references/structure-and-splitting.md` before working on this topic.
 
 ## Language
 

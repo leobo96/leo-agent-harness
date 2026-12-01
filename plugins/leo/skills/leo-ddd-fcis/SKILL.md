@@ -8,10 +8,10 @@ description: Use when writing or reviewing backend TypeScript organised as DDD/C
 Assume TypeScript, one folder per module, constructor DI. Detail lives in `references/`; read the matching file before writing that kind of code.
 
 ## Module boundary and layout
-This section moved to `references/module-layout.md` (rules include: A module is `modules/<plural>/index.ts` + `internal/`; Never re-export an imported symbol; File name carries its kind; Modules, folders and repositories are plural; what they hold is singular; A file named for a class matches that class; Test-only in-memory repos, mocks and fixtures live in `internal/testing/`). Read it before working on this topic.
+Read `references/module-layout.md` before working on this topic.
 
 ## Aggregates, entities, serializers
-This section moved to `references/aggregates-entities-serializers.md` (rules include: The aggregate owns all state (private); State leaves an entity only via `toSnapshot()`; The serializer is the only row-to-domain converter; An aggregate is built by its own `static create(...)`; Model an identity-less domain concept as an immutable value object, not a bare primitive; A value object validates itself at construction and is never invalid). Read it before working on this topic.
+Read `references/aggregates-entities-serializers.md` before working on this topic.
 
 ## Repositories
 - **Standard surface is `find` / `list` / `save`.** `find` returns the entity or `undefined`; `list` returns live ones, soft-deleted only on request; every method returns the entity the repo manages.

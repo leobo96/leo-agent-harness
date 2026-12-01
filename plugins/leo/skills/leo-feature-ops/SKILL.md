@@ -16,7 +16,7 @@ Product work, done by the main session (not coders). Issue text in the repo's `I
 3. Say in one line which stages run: 1 runs when the project has no milestones or the page changed the plan; 2–5 run when the page version is newer than the one the project description cites.
 
 ## 1. Propose the milestones, confirm, then create
-This section moved to `references/milestones.md`. Read it before working on this topic.
+Read `references/milestones.md` before working on this topic.
 
 ## 2. Macro issues and sub-issues
 

@@ -31,10 +31,10 @@ The review is only worth something if it is not anchored on the work. When this 
 For a wide target (more than ~6 screens) you may split into two isolated subagents, **Rendered** (sections 4 and 5) and **Code** (section 6), then merge them yourself (section 8). Never let one see the other's output before merging.
 
 ## 1b. Adversarial stance
-This section moved to `references/adversarial-stance.md`. Read it before working on this topic.
+Read `references/adversarial-stance.md` before working on this topic.
 
 ## 2. Setup
-This section moved to `references/setup.md`. Read it before working on this topic.
+Read `references/setup.md` before working on this topic.
 
 ## 3. Severity, one scale for every lens
 
@@ -46,7 +46,7 @@ This section moved to `references/setup.md`. Read it before working on this topi
 Every finding carries: ID, severity, lens (R rendered / U usability / C code), category, where (screen + element, and `file:line` for code), evidence (screenshot id or source line), what's wrong, why it hurts the user, the concrete fix ("change X to Y because Z"), and confidence (high / medium). Merge duplicates across lenses into one finding listing every lens that saw it; agreement across lenses raises confidence.
 
 ## 4. Rendered lens (what the user sees and does)
-This section moved to `references/rendered-lens.md`. Read it before working on this topic.
+Read `references/rendered-lens.md` before working on this topic.
 
 ## 5. Usability lens (heuristics, load, people)
 
@@ -97,6 +97,6 @@ After the user acts on the report, append one line per finding to `evals/leo-des
 5. Re-run the review on the affected screens in a fresh subagent and report the score delta. A fix loop that never re-scores independently can't claim an improvement.
 
 ## 11. Rules
-This section moved to `references/rules.md` (rules include: One state, one fixture (when designing and when reviewing); Overlay stacking check (every review and every design that has overlays); Canvas layout is part of the design (when designing and when reviewing); Lanes sit side by side, never stacked; Branches are drawn as forks, never as a line). Read it before working on this topic.
+Read `references/rules.md` before working on this topic.
 - `references/completeness/worst-case-data.md` and `references/completeness/prd-traceability.md`: the completeness-mode checks for worst-case data and PRD-to-screen traceability.
 - `references/completeness/NOTICE.md`: license notice for the completeness checklist; the provenance of the merged sources is at the end of `references/evals.md`.

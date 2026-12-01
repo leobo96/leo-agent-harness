@@ -5,7 +5,7 @@ description: Use when a feature with a PRD page has to become or stay tracker wo
 
 # leo-feature-ops: from decided specs to tracker work
 
-The **PRD page** built by [`leo-feature-strategy`](../leo-feature-strategy/SKILL.md) is the source of truth; the tracker mirrors it. This skill owns everything in the tracker and nothing on the page: it **reads** the page and its decisions, never edits them. A product question found here goes back to `leo-feature-strategy`, not into an issue.
+The **PRD page** built by [`leo-feature-strategy`](../../1-specify/leo-feature-strategy/SKILL.md) is the source of truth; the tracker mirrors it. This skill owns everything in the tracker and nothing on the page: it **reads** the page and its decisions, never edits them. A product question found here goes back to `leo-feature-strategy`, not into an issue.
 
 Product work, done by the main session (not coders). Issue text in the repo's `Issue language` (else English); this skill in English. The tool is the repo's `Tracker` key; tracker-specific calls and traps are in `references/linear.md`. For example, when the `Tracker` is Linear, load `leo-create-linear-issue` before creating or editing any issue (two parts, in `Issue language`, file → change → risk table).
 

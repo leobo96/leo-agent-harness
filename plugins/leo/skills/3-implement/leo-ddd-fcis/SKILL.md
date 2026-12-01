@@ -51,7 +51,7 @@ Read `references/aggregates-entities-serializers.md` before working on this topi
 - **Every query handler is load a bundle, then a pure projection, then return.** All facts are read up front into one bundle and the shaping, filtering and derivation is a pure function over it (no read after a decision, no I/O or logging in the projection); the same shape as a command minus save and publish.
 - **Lay a handler's `execute` out as paragraphs split by one blank line:** load, guard (early throw), decision, save and publish; the steps then read at a glance. Never extract a destructured local used once; read it from the input where used.
 - **A handler file holds the handler class and its types, never spare functions or constants around it.** Logic the steps need is a method of the entity, engine or value object (derivation math is an engine, `GiftProgressEngine`-style; shaping a read is inline, never a `project<X>` method); only a type may sit beside the class.
-- **Never log in the application layer (handlers, flows), above all not once per loop item.** A sweep collects its failures as data and throws one error carrying the ids and error names (no person data); the wiring layer (router, listener, cron entry) logs once.
+- **Never log in the application layer (handlers, flows), above all not once per loop item.** A sweep collects its failures as data and throws one error carrying the ids and error names (no person data); the wiring layer logs once. Logger port, levels and aggregate log: `leo-aws-lambda-hono-sst` (Lambda handlers).
 
 ## Before wiring or designing (`references/design-evidence.md`)
 - **Grep an existing repo's writers and other consumers before wiring it into a new read**; zero consumers means orphaned scaffolding.

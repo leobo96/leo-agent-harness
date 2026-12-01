@@ -129,7 +129,7 @@ diverging the two long-lived branches.
 
 - `staging` → **run the back-port now**, don't just flag it. Invoking this skill is
   the consent, same as for the merge. Follow `/leo-px-backport-staging-dev`
-  (`.agents/commands/leo-px-backport-staging-dev.md`) step by step — it merges ALL of
+  (`skills/leo-px-backport-staging-dev/SKILL.md` in the leo plugin) step by step — it merges ALL of
   `origin/staging` into `dev` with a real merge commit (never a squash) and pushes.
   - A dirty primary tree is not a stop: the command's step 1 routes the back-port
     through a temporary worktree. It STOPS on a merge conflict or a rejected push.

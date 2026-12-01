@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: one-page-no-invention
+expected_outcome: |
+  One page at a time; every claim traces to a source; the where-the-code-lives section carries the stale disclaimer.
+context: {}

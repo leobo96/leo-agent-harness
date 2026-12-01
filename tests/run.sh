@@ -434,6 +434,8 @@ check "no skill says coders never run Playwright" "$(grep -rli 'coders never run
 
 echo "== size budgets"
 check "always-loaded core stays under 2.4 KB" "$([[ $(wc -c < "$ROOT/rules/leo-core.md") -le 2400 ]] && echo ok || echo big)" "ok"
+check "every skill description stays under 450 characters" "$(for f in "$ROOT"/skills/*/SKILL.md "$PX"/skills/*/SKILL.md; do sed -n 3p "$f" | awk -v n="$(basename "$(dirname "$f")")" 'length($0) > 460 {print n}'; done | tr '\n' ' ')" ""
+check "every leo SKILL.md stays under 10 KB" "$(for f in "$ROOT"/skills/*/SKILL.md; do [[ $(wc -c < "$f") -gt 10240 ]] && basename "$(dirname "$f")"; done | tr '\n' ' ')" ""
 
 echo "== vocabulary"
 check "no reference to the old concept-map path" "$(grep -rl 'repo-concepts' "$SRC/plugins" "$SRC/docs" "$SRC/README.md" | wc -l | tr -d ' ')" "0"

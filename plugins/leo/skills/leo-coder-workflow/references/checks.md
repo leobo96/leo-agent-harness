@@ -9,7 +9,7 @@
   3. **Package unit tests, sole coder only:** that package's tests only, not its dependents.
   4. **Biome on the touched files only** (the post-edit hook already fixes each edited file).
 - **If a check cannot run locally,** do not retry in a loop. Report it as not run; PR Checks runs it.
-- **The root type check is not yours.** The pre-push hook runs the root Typecheck command on every push (e.g. `pnpm check`), and the PR gate runs it on affected packages. Never run an unfiltered type check. (Where a brief or plan explicitly says to run the root typecheck once after the last commit as a pre-push simulation, do exactly that, once.)
+- **The root type check is not a coder's.** The gate skills (`leo-ship`, `leo-pre-pr`, a rebase) run it as `Typecheck policy` says; the pre-push hook runs it on every push, and the PR gate on affected packages. A coder never runs an unfiltered type check. (Where a brief or plan explicitly says to run the root typecheck once after the last commit as a pre-push simulation, do exactly that, once.)
 - **Biome:** lint-staged formats staged files. Never run a whole-repo Lint command (autofix or not).
 - **Stalled cache:** if a turbo run reports every task as `MISS` on packages you did not touch, `.turbo/config.json` (turbo's gitignored remote-cache link, copied from the primary repo) is missing in this checkout: stop and report it instead of waiting.
 - **Completion contract.** Complete only when the brief's steps ran, the checks passed in this session, and the report carries the status line. Never claim done or passing without evidence (the command and its result in the report).

@@ -37,3 +37,4 @@
 ## Clickable cards and shared-library audits
 - **A whole-card or row link needs a tabbable child.** A shared `Link` that hardcodes `tabIndex={-1}` for non-string children yields a mouse-only link, and a `tabIndex` prop is usually not in its type. Keep a real tabbable child inside the wrap (the text-link style of the shared Button) and pass `fullWidth` so the anchor spans the row.
 - **Usage audits of a shared component package count internal composition too**, not only external consumers. A component with few external render sites can be load-bearing inside the package. Report counts as external | internal; a delete candidate needs both near zero.
+- **Wrap the router's `Link` once.** One app-level link component (variants for inline, card, nav, brand, unstyled) owns the styling; call sites never pass `className` to the router's `Link` and never import it directly.

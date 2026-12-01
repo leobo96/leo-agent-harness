@@ -9,6 +9,7 @@ description: Use when writing or reviewing Storybook stories, component tests th
 - **No hardcoded user-facing strings.** Every literal that lands in JSX goes through the translation function; never inline copy in components, use the project's message/glossary files.
 - **Module copy lives in one typed glossary const per module**, consumed as `t(moduleGlossary.cta.continue)`.
 - **Don't store labels inside nav/data constants.** Keep `{ id, step, href }`; the UI reads labels from the glossary keyed by id. Copy and data have different change cycles.
+- **Dynamic strings are functions in the glossary** (`inStock(15)`, `minChars(8)`), never string concatenation in JSX.
 - **Test copy assertions are taken from the glossary file, never retyped.**
 - **Promote shared keys** (actions, labels, constants) instead of duplicating translations.
 

@@ -64,39 +64,7 @@ Then `git -C <each path> status --porcelain`.
   unrelated WIP. Never stash to clear one.
 
 ## 2. No open PR yet? Commit + open one first
-
-Only when `$ARGUMENTS` is empty AND the current branch has no open PR. If a PR number
-was passed, skip to step 3 — never open a second PR for it.
-
-The feature-PR guard rail applies here first: if the current branch IS `dev`,
-`staging`, or `master`, STOP with `❌ on <branch> — commit feature work on its own
-branch`. Never commit to a long-lived branch to manufacture a PR.
-
-```bash
-git -C <primary repo path> status --porcelain
-gh pr list --head "$(git -C <primary repo path> branch --show-current)" --state open --json number
-```
-
-- **Dirty tree** → stage explicit paths (`leo-git-and-release-workflow` § Git safety) and
-  commit. Untracked files belonging to the change get staged too — they are the
-  easiest work to lose in step 6. After committing, eyeball `git show --stat HEAD`.
-- **Clean tree, unpushed commits** → push as-is.
-- **Clean tree, nothing to push, no PR** → STOP: `❌ nothing to merge (no PR, no commits)`.
-
-Base `staging` unless the developer said otherwise:
-
-```bash
-git -C <primary repo path> push -u origin <branch>
-gh pr create --draft --base staging --title "..." --body "..."
-```
-
-Body states root cause, the fix, and verification actually run. Reference the issue
-key (`Fixes BACKENDV2-21N`) when the work closes a tracked issue. Add
-`✅ opened #<n> "title" → <base> (draft)` to the report and continue.
-
-It is NOT consent to invent scope: commit only what is already changed.
-
-- **After opening a PR with non-trivial changes, run read-only reviewer subagents and apply their fixes before shipping;** never end a turn asking whether to review (trivial docs-only PRs skip).
+This section moved to `references/open-pr.md`. Read it before working on this topic.
 
 ## 3. Local gates
 
@@ -145,48 +113,7 @@ the primary tree) onto `origin/<baseRefName>`, force-push with `--force-with-lea
 A rebase conflict STOPS the run: `❌ rebase conflict (<files>) → resolve manually`.
 
 ## 5. Wait for checks, then merge
-
-```bash
-gh pr checks $ARGUMENTS --watch
-```
-
-`--watch` blocks until every check reaches a terminal state, instead of reading a
-still-`pending`/`skipping` snapshot as done. Freshly-triggered checks (marked ready
-in step 4, or pushed in step 2) need a moment to register — an immediate `skipping`
-is a not-started state, not a real skip.
-
-After `--watch` returns, re-fetch for the PR's current head SHA before deciding —
-never trust a cached or earlier run:
-
-```bash
-gh pr checks $ARGUMENTS
-gh run list --commit "$(gh pr view $ARGUMENTS --json headRefOid --jq .headRefOid)"
-```
-
-- **All required checks pass** → merge:
-  ```bash
-  gh pr merge $ARGUMENTS --squash --delete-branch
-  ```
-  Checks line: `✅ checks 12/12`.
-- **A check fails or stays red** → STOP, do not merge. Report
-  `❌ checks 11/12 (<failing check>) → not merged, fix or confirm override` and end
-  the run — steps 6-7 do not execute.
-- **The developer explicitly said to merge despite red checks this turn** → that
-  overrides the stop; merge and keep the checks line `❌` so the override is on the
-  record. Invoking this skill alone is NOT that override.
-
-Then confirm the merge landed:
-
-```bash
-gh pr view <n> --json state,mergedAt,mergeCommit
-```
-
-`--delete-branch` often reports a **local** sync failure (`cannot delete branch … used
-by worktree`, or `'<base>' is already used by worktree at …` when another worktree has
-the base checked out) while the merge itself succeeded — treat that as noise, verify
-`state` is `MERGED`, don't re-merge. It aborts the rest of `--delete-branch`, so step 6
-still has to delete BOTH the local and the remote branch by hand; don't read the flag
-as having done it.
+This section moved to `references/wait-and-merge.md`. Read it before working on this topic.
 
 ## 6. Clean up branch + worktree
 This section moved to `references/cleanup.md` (rules include: Worktree first, branch second; Don't use `log origin/<base>..HEAD` as the landed-oracle; Kill dev servers running from that worktree BEFORE removing it). Read it before working on this topic.

@@ -4,7 +4,11 @@ description: Use when starting to implement or ship a ticket, opening a branch f
 disallowed-tools: Edit Write NotebookEdit
 ---
 
+# Preflight
+
 Report-only: change nothing. Input: a ticket key (`DEV-1234`), a keyword, or nothing (use the current branch name). Use absolute paths.
+
+## Checks
 
 1. **Overlap.** `gh pr list --base staging --state all --limit 30 --search "<key or keyword>"` and `gh pr list --state open --json number,title,headRefName,files` filtered to the files the work will touch. Also `git log origin/staging --since=30.days -S"<keyword>" --oneline`. List every hit with its state; a merged or open hit means the work may already exist.
 2. **Staging freshness.** `git fetch origin staging dev`, then `git rev-list --count staging..origin/staging` (a stale local `staging` misleads diffs). Branch work from `origin/staging`, never the local branch.

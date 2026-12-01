@@ -4,7 +4,11 @@ description: Use when CI shows red UI or e2e specs after merges, before proposin
 disallowed-tools: Edit Write NotebookEdit
 ---
 
+# E2E spec drift
+
 Report-only: change nothing. Input: a git range (default `origin/staging@{7.days.ago}..origin/staging`) or a PR number. Use absolute paths.
+
+## Steps
 
 1. `git fetch origin staging`, then list the changed `apps/web/src/**` files in the range (`git diff --name-only <range> -- apps/web/src`).
 2. For each changed file, grep `apps/web/e2e/ui/` for its route, component name, `data-testid`s and any visible copy it changed (read the diff for removed or reworded strings, removed props, new gates or buttons that break substring locators).

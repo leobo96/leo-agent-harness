@@ -5,6 +5,8 @@ description: Use when writing or reviewing Next.js Pages Router code that touche
 
 # Next.js (Pages Router) conventions
 
+## Rules
+
 - **The routing layer is `pages/*.tsx`.** It owns routing, query params and auth; modules hold UI + logic.
 - **Framework-coupled hooks live in pages, never in a module**: `useRouter`, `useSearchParams`, and URL-derived hooks (e.g. reading a coupon from the URL). Modules stay framework-agnostic and reusable in other apps.
 - **Navigation callbacks wire to the router in the page.** The module exposes `onBack?: () => void`; the page binds it to `router.back()` or `router.push(url)`.

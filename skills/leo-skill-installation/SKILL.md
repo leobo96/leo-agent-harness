@@ -10,6 +10,7 @@ any of them, weigh the cost — and when the user asks to add one, prompt:
 
 > "This will add ~N tokens to every session's context. Want to proceed, or keep it as on-demand?"
 
+## Rules
 - **Prefer on-demand over always-loaded.** A rule that's only relevant in one area gets `paths:`
   frontmatter (loads on-demand); a procedure gets a `.claude/commands/*.md` slash-command (zero
   passive cost). Keep unscoped rules terse and cross-cutting.

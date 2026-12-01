@@ -1,6 +1,6 @@
 ---
 name: leo-px-full-wipe-stage
-description: Use when fully wiping a personal SST stage: all CFN stacks AND every non-stack-tracked resource
+description: Use when fully wiping a personal SST stage down to zero resources: all CFN stacks AND every non-stack-tracked resource (retained tables, buckets, orphans). Confirms scope first; irreversible.
 disable-model-invocation: true
 ---
 

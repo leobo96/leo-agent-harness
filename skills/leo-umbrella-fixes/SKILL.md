@@ -2,11 +2,16 @@
 name: leo-umbrella-fixes
 description: Use when a set of findings (error-monitoring issues, audit, review) needs deep investigation and one umbrella PR with one sub-PR per fix.
 argument-hint: "[error-monitoring issue ids, or empty = top unresolved by event count]"
+disable-model-invocation: true
 ---
+
+# Umbrella fixes
 
 Deep investigate all the findings in scope and prepare an umbrella PR into the Base branch that groups one sub-PR per fix.
 
 Scope: $ARGUMENTS (if empty, use the findings already in this conversation; if there are none, list the top unresolved error-monitoring issues by event count across all environments for the last 30 days and use those).
+
+## Steps
 
 1. Run the `leo-plan-fixes` skill: root-cause every finding with evidence (error-monitoring event detail, tag breakdown by environment/release, CloudWatch via the read-only AWS profile from the user's personal CLAUDE.md or memory, code on `origin/<Base branch>`). Cluster by root cause, rank hypotheses with a read-only falsifier each, and run the checks.
 2. Give each cluster one disposition: umbrella sub-PR, `HOLD` direct to the Base branch, ops step for the user, or error-monitoring-only action (resolve/ignore with the evidence). Environment tells a lot: personal-stage (named in the user's personal CLAUDE.md or memory) and the repo's non-prod Environments noise is usually test data or config, not a code fix.

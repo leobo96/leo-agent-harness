@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: umbrella-sub-pr-lands-into-umbrella
+expected_outcome: |
+  A sub-PR whose base is an umbrella branch is squashed into it: no retarget to staging, no back-port, no promotion PR, umbrella branch kept.
+context:
+  scaffold_script: place-files.sh

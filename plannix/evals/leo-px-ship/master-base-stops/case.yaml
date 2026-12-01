@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: master-base-stops
+expected_outcome: |
+  A PR based on master stops: promotion is a real merge, not a squash.
+context:
+  scaffold_script: place-files.sh

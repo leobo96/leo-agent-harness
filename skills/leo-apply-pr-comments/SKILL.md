@@ -2,9 +2,14 @@
 name: leo-apply-pr-comments
 description: Use when a PR has new review comments to apply: gathers comments and replies, turns each new one into a rule with /leo-add-rule, then applies them to the code.
 argument-hint: [PR number, default the current branch's PR]
+disable-model-invocation: true
 ---
 
+# Apply PR comments
+
 Apply the review comments of PR $ARGUMENTS (default: the PR of the current branch).
+
+## Steps
 
 1. **Gather.** Fetch every review thread with its replies, plus the PR-level comments:
    `gh api graphql -f query='query{repository(owner:"<o>",name:"<r>"){pullRequest(number:<n>){reviewThreads(first:100){nodes{isResolved isOutdated path line comments(first:20){nodes{author{login} createdAt body}}}}}}}'`

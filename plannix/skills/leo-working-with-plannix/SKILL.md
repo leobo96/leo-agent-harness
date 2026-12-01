@@ -26,4 +26,6 @@ In a Plannix session the repo's `plannix:orchestrator` leads and these lines adj
 - Never run the root Typecheck command myself; coders and I run filtered checks only, the pre-push hook runs the root check on every push.
 - "Safe" agent budget means at most 1 subagent at a time, strictly sequential.
 
+- If the pre-push hook fails with hundreds of unrelated Zod type errors, suspect duplicate zod versions in the local pnpm store: run `pnpm store prune && pnpm install` before investigating code.
+
 New conflict: ask once via AskUserQuestion (Repo wins (Recommended), Personal wins, Merge as written), then append a line under "Conflict resolutions" with the current repo orchestrator sha7 and, for Personal wins or Merge, an explicit line under "Overrides". A line with an older sha7 is stale: ask again.

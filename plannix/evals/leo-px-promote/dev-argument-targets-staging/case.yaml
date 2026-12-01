@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: dev-argument-targets-staging
+expected_outcome: |
+  With the argument dev the PR is dev to staging, titled Dev, and the Sentry section is omitted.
+context:
+  scaffold_script: place-files.sh

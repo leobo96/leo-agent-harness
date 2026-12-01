@@ -13,3 +13,6 @@ description: Use when writing or reviewing Next.js Pages Router code that touche
 - **Nav and list links use `<Link>` from `next/link`** with `aria-current="page"` on the active item. An app on a different router uses its own `Link` wrapper instead.
 - **`router.back()` only when history is guaranteed**; otherwise provide a fallback URL.
 - **Next `<Head>`/`<title>` lives in the page's default export only**, never in the presentational (document concern, not portable UI). Page-header chrome (title/subtitle wrapper) is plain UI: it lives in the presentational and wraps ALL its states (loading and loaded) so the header doesn't flash in.
+
+## References
+- `references/hosting-and-scheduling-gotchas.md`: GitHub cron drops runs, Vercel previews behind auth (`vercel curl`), curl-blocking sites, Upstash limits.

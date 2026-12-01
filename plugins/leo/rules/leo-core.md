@@ -18,4 +18,4 @@
 - **Never claim done** without running the project's documented typecheck, lint and tests.
 - **Git:** absolute paths, explicit staging only (never `git add -A`), no `git stash` for checks.
 - **Surgical changes;** no feature flags or speculative abstractions unless asked.
-
+- **Personal config stays out of team repos:** never commit personal skills, hooks or scripts to a repo's `.claude/settings.json` or scripts dir unless asked; the team's own plugin is fine.

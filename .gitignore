@@ -1,3 +1,5 @@
 pilot/
-docs/
+docs/*
+!docs/contributing/
+!docs/enforcement.md
 .DS_Store

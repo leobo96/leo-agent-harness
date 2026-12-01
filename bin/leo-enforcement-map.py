@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Build or check ENFORCEMENT.md: for every Grit rule and every hook script, where the rule is stated.
+"""Build or check docs/enforcement.md: for every Grit rule and every hook script, where the rule is stated.
 
 Usage:
-  leo-enforcement-map.py          rewrite ENFORCEMENT.md
-  leo-enforcement-map.py --check  exit 1 if ENFORCEMENT.md is stale, a rule or hook has no entry here,
+  leo-enforcement-map.py          rewrite docs/enforcement.md
+  leo-enforcement-map.py --check  exit 1 if docs/enforcement.md is stale, a rule or hook has no entry here,
                                   or a claimed source no longer contains its key phrase
 The skill for each rule is chosen by hand below; the script only verifies the key phrase is really there.
 """
 import glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "ENFORCEMENT.md")
+OUT = os.path.join(ROOT, "docs", "enforcement.md")
 
 # rule id -> (source skill or "core", key phrase that must appear in that skill's SKILL.md or references/)
 GRIT = {
@@ -200,7 +200,7 @@ def main():
     if "--check" in sys.argv:
         current = open(OUT).read() if os.path.exists(OUT) else ""
         if current != text:
-            problems.append("ENFORCEMENT.md is stale: run bin/leo-enforcement-map.py")
+            problems.append("docs/enforcement.md is stale: run bin/leo-enforcement-map.py")
         for p in problems:
             print("FAIL", p)
         sys.exit(1 if problems else 0)

@@ -387,7 +387,7 @@ check "no --target leaves the other HOME untouched" "$(cksum < "$SHOME/.claude/s
 check "the temp-file leftovers are gone" "$(ls -A "$(dirname "$STARGET")" | grep -c '\.tmp$')" "0"
 
 echo "== rule to enforcer map"
-python3 "$ROOT/bin/leo-enforcement-map.py" --check >"$WORK/map.out" 2>&1 || bad "ENFORCEMENT.md is stale or a rule has no entry: $(head -3 "$WORK/map.out" | tr '\n' ' ')"
+python3 "$ROOT/bin/leo-enforcement-map.py" --check >"$WORK/map.out" 2>&1 || bad "docs/enforcement.md is stale or a rule has no entry: $(head -3 "$WORK/map.out" | tr '\n' ' ')"
 ok
 
 echo "== grit rules"
@@ -410,6 +410,12 @@ check "unset key is empty" "$(LV leo_repo_value 'Error monitoring' || true)" ""
 check "force-push guard blocks the repo's own release branch" "$(cd "$ORCH" && cmdin 'git push --force origin stable' | bash "$ROOT/hooks/leo-guard-force-push.sh" >/dev/null 2>&1; echo $?)" "2"
 check "pr-create guard allows the repo's integration branch" "$(cd "$ORCH" && cmdin 'gh pr create --draft --base next --title x' | bash "$ROOT/hooks/leo-guard-pr-create.sh" >/dev/null 2>&1; echo $?)" "0"
 check "pr-create guard blocks an unknown base" "$(cd "$ORCH" && cmdin 'gh pr create --draft --base feature-z --title x' | bash "$ROOT/hooks/leo-guard-pr-create.sh" >/dev/null 2>&1; echo $?)" "2"
+
+echo "== README lists every skill"
+for skilldir in "$ROOT"/skills/*/ "$ROOT"/plannix/skills/*/; do
+  skillname="$(basename "$skilldir")"
+  grep -q "$skillname" "$ROOT/README.md" && ok || bad "README.md does not mention skill $skillname"
+done
 
 echo "== one home per core rule"
 check "plan-before-code small-change text lives only in the core, not in skills" "$(grep -rl 'at most 3 files' "$ROOT"/skills | wc -l | tr -d ' ')" "0"

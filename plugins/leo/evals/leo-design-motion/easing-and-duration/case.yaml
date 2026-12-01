@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: easing-and-duration
+expected_outcome: |
+  Entering elements use a strong ease-out under 300 ms, never ease-in.
+context: {}

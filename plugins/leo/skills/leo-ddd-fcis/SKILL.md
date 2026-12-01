@@ -62,3 +62,6 @@ Read `references/aggregates-entities-serializers.md` before working on this topi
 - **A schema chunk shared by 2+ queries lives in `core/queries/_shared/<entity>.schema.ts`**, named for the entity, never imported sideways from a sibling query's file.
 - **POST body schema is `*.body.schema.ts`; response is `*.schema.ts`**; `.command.` is reserved for mutations.
 - **Zod only where something is parsed** (command union, query output). Internal shapes (entity, row, snapshot) are hand-declared types; a `z.infer` type stays in its edge file.
+
+## Refactoring an existing module
+Read `references/refactor-module.md` before moving a module onto this shape (order, gates, scope per PR; traps in `references/refactor-traps.md`).

@@ -12,14 +12,14 @@ Agents (preloaded skills per agent are in `plugins/leo/agents/`): `leo-reviewer`
 - **Shell and environment:** `leo-shell-safety` (destructive and background commands, env files, hook scripts, zsh and BSD quirks)
 - **Working style:** `leo-engineering-principles`, `leo-debugging-and-verification`, `leo-git-and-release-workflow`, `leo-agent-working-style`, `leo-monorepo-and-dependencies`
 - **Session:** `leo-check-learnings`, `leo-triage-insights`
-- **Plannix feature work (`leo-plannix`):** `leo-px-prototype-with-votes` (after `leo-feature-strategy`, before `leo-feature-ops`)
+- **Plannix feature work (`leo-plannix`):** `leo-prototype-feature` (after `leo-feature-strategy`, before `leo-feature-ops`)
 - **Orchestration and review:** `leo-orchestrator-playbook` (long-form steps of the orchestrator agent), `leo-apply-pr-comments` (turn review comments into rules, then apply them)
 - **Test corpus and strategy:** `leo-test-audit` (strategy, corpus and import-time modes)
 - **Setup:** `leo-bootstrap` (installs missing prerequisites)
 - **Superpowers fallback:** `leo-superpowers-fallback` (coverage map and stand-ins when `superpowers` is absent)
-- **Plannix workflows (moved from `~/.claude`; the `leo-px-*` ones now live in `plugins/leo-plannix/skills/`):** `leo-conventions-review`, `leo-declutter`, `leo-team-comms`, `leo-px-prototype-feature-page`, `leo-px-refactor-wealth-pillar`, `leo-unattended-workflows`, `leo-rebase-stacked-pr`
+- **Generalized from Plannix workflows (values in `leo-working-with-plannix`):** `leo-conventions-review`, `leo-declutter`, `leo-team-comms`, `leo-prototype-feature`, `leo-ddd-fcis`, `leo-unattended-workflows`, `leo-rebase-stacked-pr`
 - **Coders:** `leo-coder-workflow` (research, scope, test-first, verify and report rules shared by every coder agent)
-- **Ported from personal commands:** `leo-whats-next` (report-only: open PRs, runs, worktrees, ranked next actions) in `leo`; `leo-storybook-run` (free port, narrowed globs, story links) and `leo-px-e2e-refresh-audit` (re-list, classify and republish the E2E Spec Audit artifact) in `leo-plannix`.
+- **Ported from personal commands:** `leo-whats-next` (report-only: open PRs, runs, worktrees, ranked next actions) in `leo`; `leo-storybook-run` (free port, narrowed globs, story links) and `leo-test-audit` (re-list, classify and republish the E2E Spec Audit artifact) in `leo-plannix`.
 - **Design references:** `leo-design-refs` (Mobbin and Refero references, user-invoked; the reference-first method is in its references). `leo-working-with-cinema-milano` carries the code style, frontend, module (DDD) and workflow rules that used to live in Cinema Milano's `.claude/rules`; its `add-cinema` adapter skill stays in that repo.
 - **Wiki curation:** `leo-curate-wiki` (propose and approve wiki updates from raw sources, user-invoked) reads the repo's `Wiki ...` keys; Plannix's values and Italian layout are in `leo-working-with-plannix` → `references/wiki-plannix.md`.
 - **Ported from `~/.claude`:** `leo-pb` (progress bar, user-invoked by name) and `leo-component-library-extraction` (extract, set up and audit a component library; long detail in references) in `leo`; the optional `leo-orchestrator-sync` plugin (skill `leo-orchestrator-sync` plus a SessionStart stale-check hook) layers a personal orchestrator on a repo's own one.

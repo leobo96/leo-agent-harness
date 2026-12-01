@@ -8,8 +8,8 @@ skill	plannix-tracking-quality	leo-px-tracking-quality	word
 skill	leo-plannix-tracking-quality	leo-px-tracking-quality	word
 skill	plannix-sentry-triage-to-fix	leo-px-sentry-triage-to-fix	word
 skill	wealth-es-subdomain	leo-px-wealth-es-subdomain	word
-skill	leo-refactor-wealth-pillar	leo-px-refactor-wealth-pillar	word
-skill	leo-prototype-feature-page	leo-px-prototype-feature-page	word
+skill	leo-refactor-wealth-pillar	leo-ddd-fcis	word
+skill	leo-prototype-feature-page	leo-prototype-feature	word
 command	plannix-curate-wiki	leo-curate-wiki	word
 command	plannix-fe-audit	leo-px-fe-audit	word
 command	plannix-intercom-dev-tickets	leo-px-intercom-dev-tickets	word
@@ -56,3 +56,7 @@ skill	leo-px-comms	leo-team-comms	word
 skill	leo-px-storybook	leo-storybook-run	word
 skill	leo-px-dev-servers	leo-dev-servers	word
 skill	leo-px-fix-secret-issue	leo-fix-secret-issue	word
+skill	leo-px-prototype-feature-page	leo-prototype-feature	word
+skill	leo-px-prototype-with-votes	leo-prototype-feature	word
+skill	leo-px-e2e-refresh-audit	leo-test-audit	word
+skill	leo-px-refactor-wealth-pillar	leo-ddd-fcis	word

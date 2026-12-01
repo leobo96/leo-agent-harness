@@ -1,6 +1,6 @@
 {
   "name": "leo-third-party",
-  "description": "Third-party skills Leo likes, vendored so the setup is portable (find-skills with its MIT licence; three resume and cover-letter skills with no recorded licence). See THIRD-PARTY.md for sources.",
+  "description": "Third-party skills Leo likes, vendored so the setup is portable (find-skills and three resume and cover-letter skills, each with its MIT licence). See THIRD-PARTY.md for sources.",
   "version": "0.1.0",
   "license": "MIT",
   "author": { "name": "Leo" },

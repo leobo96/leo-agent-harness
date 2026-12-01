@@ -32,7 +32,7 @@ for file in "$ROOT"/agents/*.md; do
 done; ok
 
 echo "== rename dictionary is fully applied"
-[[ "$(python3 "$ROOT/bin/leo-apply-renames.py" "$ROOT" --dry-run | tail -1)" == "0 change(s) (dry run)" ]] || bad "bin/leo-renames.tsv has renames not yet applied in this repo"
+[[ "$(python3 "$ROOT/bin/leo-apply-renames.py" "$SRC" --dry-run | tail -1)" == "0 change(s) (dry run)" ]] || bad "bin/leo-renames.tsv has renames not yet applied in this repo"
 ok
 
 echo "== agents listed in README"

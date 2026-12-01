@@ -2,7 +2,6 @@
 name: leo-pre-pr
 description: Use when running the pre-PR hygiene gate before opening or updating a PR, or when linting a PR body (number or file path) before create or edit: the repo's typecheck, lint and dead-code commands, git state, a reviewer pass and the PR body checks; report only, fixes nothing.
 argument-hint: "[PR number | path to body file, to lint the body only]"
-disable-model-invocation: true
 disallowed-tools: Edit Write NotebookEdit
 ---
 

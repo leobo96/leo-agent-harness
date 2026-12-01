@@ -2,7 +2,7 @@
 # Run `claude plugin eval` for the leo-plannix skills with the skills actually loaded.
 #
 # Why: leo-plannix declares dependencies ["leo"], and the eval sandbox has an isolated config with no
-# installed plugins, so `claude plugin eval ./plannix` reports dependency-unsatisfied and the agent
+# installed plugins, so `claude plugin eval ./plugins/leo-plannix` reports dependency-unsatisfied and the agent
 # never sees the skill. This builds a throwaway plugin (core + Plannix skills, scripts and evals,
 # no dependency) from the tracked files of HEAD and evals that instead.
 #

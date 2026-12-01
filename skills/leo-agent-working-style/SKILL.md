@@ -37,7 +37,7 @@ description: Use when spawning subagents, fanning out parallel work, scoping a l
 - **On a one-to-three-word design correction** ("keep label", "progress"), state in one line which side is the source of truth (canvas or component) and the literal reading, then make the minimal edit.
 
 ## Pointers to other skills
-- **Before dispatching 2+ agents in parallel, a multi-module audit, or a migration fan-out**, invoke skill `leo-parallel-agent-dispatch` (output contract, no clarifying questions, auditor + verifier split, pre-fan-out proof).
+- **Before dispatching 2+ agents in parallel, a multi-module audit, or a migration fan-out**, read `references/subagents.md` § Parallel dispatch (output contract, no clarifying questions, auditor + verifier split, pre-fan-out proof).
 - **Before speccing anything scheduled, headless or cloud-run**, invoke skill `leo-unattended-workflows` (probe and report the capability surface first).
 
 ## Environment gotchas

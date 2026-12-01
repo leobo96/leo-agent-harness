@@ -38,7 +38,7 @@ may exist nowhere else. Only a positive landed proof authorizes deletion.
   on the audit's own initiative. Exception: deletions of tracked files that are all
   present in HEAD (`git status --porcelain | grep -v '^ D'` is empty) are recoverable
   committed content — say so and proceed.
-- Never `git add -A`, never `git stash`, never force-push.
+- Never force-push. Staging and stash rules: `leo-git-and-release-workflow` § Git safety.
 
 ## 1. Inventory
 

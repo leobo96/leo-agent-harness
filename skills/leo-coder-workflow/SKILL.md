@@ -34,7 +34,7 @@ This section moved to `references/ui-specs.md`. Read it before working on this t
 
 ## Git
 - **No git unless the brief asks for commits.** Never branch, push, open a PR, or touch the repo's Base, Integration or Release branch (Orchestrator keys).
-- When committing: stage explicit paths only (never `git add -A`/`-u`), end each message with the attribution line the brief gives, and check `git show --stat HEAD` afterwards.
+- When committing: stage explicit paths only (`leo-git-and-release-workflow` § Git safety), end each message with the attribution line the brief gives, and check `git show --stat HEAD` afterwards.
 - **Tests are advisory.** Never hold back a commit or ask before a push because UI specs have not run. Failures CI finds after the push are fixed in a second pass (`leo-fix-ci`).
 
 ## Plan-driven briefs

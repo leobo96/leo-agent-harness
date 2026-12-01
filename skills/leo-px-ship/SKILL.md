@@ -39,7 +39,7 @@ to an existing one is NOT covered — step 8 asks. Everything else stops and rep
   reverts between calls — never trust an earlier `cd`.
 - Never a bare force-push. The only history rewrites are step 4's rebase and step 6b's
   sub-PR rebases, each pushed with `--force-with-lease=<branch>:<expected-sha>`.
-- Never `git add -A`, never `git stash`.
+- Staging and stash rules: `leo-git-and-release-workflow` § Git safety.
 - Never read an exit code through a pipe or trailing `echo` — run the command bare
   and read the tool's own exit report.
 - **Resolve the Sentry issues the shipped work fixes yourself (`resolvedInNextRelease`, reason = PR + Linear ID), never leave it for the user:** the ship is consent, and a repeated prompt costs a turn.
@@ -77,7 +77,7 @@ git -C <primary repo path> status --porcelain
 gh pr list --head "$(git -C <primary repo path> branch --show-current)" --state open --json number
 ```
 
-- **Dirty tree** → stage explicit paths (never `git add -A`, never `git stash`) and
+- **Dirty tree** → stage explicit paths (`leo-git-and-release-workflow` § Git safety) and
   commit. Untracked files belonging to the change get staged too — they are the
   easiest work to lose in step 6. After committing, eyeball `git show --stat HEAD`.
 - **Clean tree, unpushed commits** → push as-is.

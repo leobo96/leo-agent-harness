@@ -70,7 +70,7 @@ Skipping step 2 is what strands the work.
   worked. Keep it; delete only what your change genuinely replaced.
 - Verify before force-pushing — a hand-resolved conflict is unproven code:
   the repo's `Typecheck command` run in the worktree (uncached; Plannix: `TURBO_FORCE=true pnpm -C <worktree> check`), then the suite.
-- `--force-with-lease`, never bare `--force`.
+- Force-push rule: `leo-git-and-release-workflow` § Git safety.
 
 ## After the merge
 

@@ -1,8 +1,3 @@
----
-name: leo-optimize-test-import-time
-description: Use when a test suite is slow and the cost looks like module loading rather than assertions — profiling import time, finding what drags the module graph in, and deciding which tests should not exist. Derived from cutting a backend services package from 495s to 73s of import.
----
-
 # Optimizing test import time
 
 A suite whose cost is module loading, not assertions. The method below took

@@ -1,8 +1,3 @@
----
-name: leo-test-strategy-audit
-description: Use when asked to audit a repo's testing strategy, CI speed, flaky tests, or how test and CI load behaves with many parallel coding agents, and to turn the findings into a report and a ranked improvement list.
----
-
 # Test strategy audit
 
 Produce an evidence-based audit: industry baseline, what the repo does today (measured), ranked opportunities. Read-only until the report is agreed; fixes are a separate, planned step.
@@ -15,12 +10,12 @@ Produce an evidence-based audit: industry baseline, what the repo does today (me
 - **Delegate wide reads, not conclusions.** Subagents scout (inventory, run history, infra files); you write the findings and verify any claim you plan to publish.
 
 ## Procedure
-1. **Frame** (5 min): constraints above; read `CLAUDE.md`, CI workflows, the task runner config, test configs. Optionally read `references/industry-landscape.md` for the baseline.
-2. **Inventory:** test files per layer (static, unit, component, UI/e2e, live), which run where (PR, post-deploy, nightly), CI job graph. Commands: `references/audit-method.md`.
+1. **Frame** (5 min): constraints above; read `CLAUDE.md`, CI workflows, the task runner config, test configs. Optionally read `references/strategy/industry-landscape.md` for the baseline.
+2. **Inventory:** test files per layer (static, unit, component, UI/e2e, live), which run where (PR, post-deploy, nightly), CI job graph. Commands: `references/strategy/audit-method.md`.
 3. **Measure:** PR checks wall time per job (last 20–30 runs), cache hit vs miss for the type check, peak RSS of each heavy local run at default and capped workers, flaky history (failed runs, which specs repeat). Never run a full production build or long e2e locally to measure; use CI run data.
 4. **Audit the agent infrastructure too:** rules, skills, agents, hooks, memory. Find stale facts (where tests run, dead links), instructions that make agents run heavy jobs unbounded, and duplicated personal vs repo copies.
 5. **Rank opportunities** by effect on feedback time or trust in the signal, with effort, risk and the evidence line. Keep to ten; separate non-test items.
-6. **Publish the report as an artifact** and return its link as the result. Load the artifact-design skill first (and dataviz for the charts), build the page from `references/report-structure.md`, publish it with the Artifact tool, then give the user the URL with a short summary. Update the same artifact (same file path or URL) on revisions; do not paste the report into the reply. Say what you did not verify.
+6. **Publish the report as an artifact** and return its link as the result. Load the artifact-design skill first (and dataviz for the charts), build the page from `references/strategy/report-structure.md`, publish it with the Artifact tool, then give the user the URL with a short summary. Update the same artifact (same file path or URL) on revisions; do not paste the report into the reply. Say what you did not verify.
 7. **Hand off:** offer the plan step (brainstorm the ranked list, then a plan); do not start fixing.
 
 ## Pitfalls

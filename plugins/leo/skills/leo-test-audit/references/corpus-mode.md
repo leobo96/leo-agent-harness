@@ -1,8 +1,3 @@
----
-name: leo-test-corpus-evaluation-and-optimization
-description: Use when evaluating and optimizing a large UI/e2e test corpus (hundreds to thousands of Playwright tests) - scoring every test on a rubric, classifying tests into core/extra/other layers, re-bucketing files by journey, splitting multi-claim tests, raising scores to a target, moving logic to unit tests, regrouping run contexts for cache and runtime, and publishing an audit artifact. The user's optimal process, decision rules and the traps of the first run.
----
-
 # Test corpus evaluation and optimization
 
 The outcome of a full pass:
@@ -17,7 +12,7 @@ Repo values (spec root, context manifest, context command, timeouts module, crit
 
 Related rules, not restated here:
 - `leo-testing`: E2E runs, plus the two context-run rules above it.
-- `leo-testing` `references/layers-and-e2e.md`, "Writing a 10/10 UI test": the fixes a coder applies.
+- `leo-testing` `references/corpus/layers-and-e2e.md`, "Writing a 10/10 UI test": the fixes a coder applies.
 - `leo-engineering-principles`: "Finish the whole planned pass before validating it" and "Apply a decided organization end to end".
 
 ## The rubric (0-2 each)
@@ -50,10 +45,10 @@ Related rules, not restated here:
 An attribute that is the user-visible outcome (a link's destination) is not demoted to cosmetic, unit or component.
 
 ## Optimal process
-Moved to `references/optimal-process.md` unchanged. Read it before this section; do not work from memory.
+Moved to `references/corpus/optimal-process.md` unchanged. Read it before this section; do not work from memory.
 
 ## Decision rules agreed with the user
-This section moved to `references/decision-rules.md` (rules include: Every listed test is in scope; Critical tests may be changed, split or moved under the product owner's delegation; No new component tests; Unit moves need a seam; Classify before splitting, and split once; Score by reading, always). Read it before working on this topic.
+This section moved to `references/corpus/decision-rules.md` (rules include: Every listed test is in scope; Critical tests may be changed, split or moved under the product owner's delegation; No new component tests; Unit moves need a seam; Classify before splitting, and split once; Score by reading, always). Read it before working on this topic.
 
 ## Audit data and merge
 - **Artifact data:** one `DATA` object keyed by layer (`core`, `extra`, `cosmetic`, `analytics`, `unit`, `component`, `harness`). Each row is `{t, n, s, j, sc, w, c, x, k}`:
@@ -77,9 +72,9 @@ This section moved to `references/decision-rules.md` (rules include: Every liste
 - **Publish:**
   - Patch the `DATA` block and the per-layer notes in one script that asserts each replacement.
   - Before publishing, grep the saved file for the new numbers, then publish.
-  - The full algorithm and the check list are in `references/audit-data-and-merge.md`.
+  - The full algorithm and the check list are in `references/corpus/audit-data-and-merge.md`.
 
-## Reusable artifacts (`references/`)
+## Reusable artifacts (`references/corpus/`)
 - **`read-pass-brief.md`:** the scorer and classifier with C2 verdicts. Mode A is step 2; Mode B is the step 4 rescore of changed specs.
 - **`apply-pass-brief.md`:** one coder per journey. It covers the re-bucketing moves, the C2 splits with classified parts, trims, quality fixes and unit moves. The step 4 residual split pass reuses it with only the remaining rows.
 - **`classifier-brief.md`:** reclassification only, for example after a rebase or outside changes.
@@ -94,7 +89,7 @@ This section moved to `references/decision-rules.md` (rules include: Every liste
 - On a spend-limit stop, resume the same agents with SendMessage: their work is saved in the worktree. Then size the next waves smaller.
 
 ## Costs and sizing (approximate, from the first run on about 3,100 Playwright tests)
-This section moved to `references/costs-and-sizing.md` (rules include: Final layout; A read wave; C2 analysis; Re-bucketing 20 journeys; An apply or split wave; Context regrouping). Read it before working on this topic.
+This section moved to `references/corpus/costs-and-sizing.md` (rules include: Final layout; A read wave; C2 analysis; Re-bucketing 20 journeys; An apply or split wave; Context regrouping). Read it before working on this topic.
 
 ## What went wrong in the first run (evidence; each points to the step that now prevents it)
-This section moved to `references/first-run-evidence.md` (rules include: Reading the corpus three times; A brief with a literal placeholder; Scores by script; Helpers not opened, long specs partly read; Duplicate core; Stem-only matching). Read it before working on this topic.
+This section moved to `references/corpus/first-run-evidence.md` (rules include: Reading the corpus three times; A brief with a literal placeholder; Scores by script; Helpers not opened, long specs partly read; Duplicate core; Stem-only matching). Read it before working on this topic.

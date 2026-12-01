@@ -55,3 +55,4 @@
 - **Name a workflow only other workflows call** (`workflow_call`, never triggered on its own) with the `ops-` prefix in `.github/workflows`; a step sequence with no jobs, matrix or per-job timeouts is a composite action in `.github/actions` instead, because a reusable workflow cannot live there.
 - **Never wait for CI on a sub-PR into an umbrella:** merge it on the local gates (filtered checks run in the umbrella after landing); full CI runs once, on the umbrella PR.
 - **Work asked "on PR N" lands in PR N's umbrella branch as sub-PRs, never on a parallel umbrella merged in later.** A parallel base inflates the diff and needs a late merge of a stale branch.
+- **"Push to the base branch" means a PR, not a direct push.** Commit on a feature branch, push it and open a PR against that base; only an explicit "push direct" allows pushing commits straight to it. When the wording is ambiguous, open the PR.

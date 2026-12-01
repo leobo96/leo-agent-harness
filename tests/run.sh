@@ -224,6 +224,11 @@ check "tracker guard asks on a state given as an ID" "$(linear leo-guard-tracker
 check "tracker guard allows In Progress" "$(linear leo-guard-tracker-status.sh 'In Progress')" ""
 check "tracker guard is inert without a Tracker key" "$(jq -nc '{tool_input:{id:"X-1",state:"Done"}}' | (cd "$GREPO" && bash "$ROOT/hooks/guards/leo-guard-tracker-status.sh" 2>&1; echo $?))" "0"
 check "tracker guard ignores another tracker's tool" "$(jq -nc '{tool_name:"mcp__jira__update_issue",tool_input:{id:"X-1",state:"Done"}}' | (cd "$ORCH" && bash "$ROOT/hooks/guards/leo-guard-tracker-status.sh" 2>&1; echo $?))" "0"
+check "subagent model guard blocks an unset model" "$(echo '{"tool_input":{}}' | python3 "$ROOT/hooks/guards/leo-guard-subagent-model.py" >/dev/null 2>&1; echo $?)" "2"
+check "subagent model guard allows an explicit model" "$(echo '{"tool_input":{"model":"sonnet"}}' | python3 "$ROOT/hooks/guards/leo-guard-subagent-model.py" 2>&1; echo $?)" "0"
+check "linear body guard denies a new issue without a TL;DR" "$(jq -nc '{tool_input:{description:"x"}}' | (cd "$ORCH" && bash "$ROOT/hooks/guards/leo-guard-linear-issue-body.sh") | jq -r '.hookSpecificOutput.permissionDecision')" "deny"
+check "linear body guard is inert without a Tracker key" "$(jq -nc '{tool_input:{description:"x"}}' | (cd "$GREPO" && bash "$ROOT/hooks/guards/leo-guard-linear-issue-body.sh" 2>&1))" ""
+check "linear body guard ignores an update" "$(jq -nc '{tool_input:{id:"X-1",description:"x"}}' | (cd "$ORCH" && bash "$ROOT/hooks/guards/leo-guard-linear-issue-body.sh" 2>&1))" ""
 HREPO="$WORK/hrepo"; mkdir -p "$HREPO/db/migrations"; git -C "$HREPO" init -q -b main
 echo a > "$HREPO/db/migrations/001.sql"; echo a > "$HREPO/tracked.txt"
 git -C "$HREPO" add db/migrations/001.sql tracked.txt; git -C "$HREPO" -c user.email=t@t -c user.name=t commit -qm i

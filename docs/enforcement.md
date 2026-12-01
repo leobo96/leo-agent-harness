@@ -80,6 +80,9 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-core.md`) car
 | PreToolUse | `Bash` | `leo-check-merge-preconditions.sh` | Warns (never blocks) when a merge/branch-delete runs from a dirty tree or from | hook-only |
 | PreToolUse | `Bash` | `leo-merge-ci-gate.sh` | Blocks `gh pr merge` while the PR's CI checks are pending or failing. | `skills/leo-git-and-release-workflow/references/branches-and-merges.md` |
 | PreToolUse | `mcp__.*__(save_issue\|update_issue\|update_issues\|create_issue)` | `leo-guard-tracker-status.sh` | PreToolUse on tracker issue writes: blocks moving an issue to a human-only status (Orchestrator keys `Tracker`, `Human-only statuses`); asks | hook-only |
+| PreToolUse | `Task\|Agent` | `leo-guard-subagent-model.py` |  | hook-only |
+| PreToolUse | `mcp__.*__save_issue` | `leo-guard-linear-issue-body.sh` | PreToolUse on a tracker save_issue: a NEW issue (no id) is denied until its description has the TL;DR, the --- separator, the collapsible ag | hook-only |
+| PreToolUse | `Edit\|Write` | `leo-remind-pattern-b.sh` | PreToolUse on Edit/Write of a repo, serializer, aggregate or collection file: reminds the DDD Pattern B rules. Inert unless the repo has .cl | hook-only |
 | PostToolUse | `Write\|Edit\|MultiEdit` | `leo-check-ts-core.sh` | PostToolUse hook: grep-level checks for TS-core preferences on the edited file. | `skills/leo-typescript-core/SKILL.md` |
 | PostToolUse | `Write\|Edit\|MultiEdit` | `leo-prereqs.py` |  | `skills/leo-bootstrap/SKILL.md` |
 | PostToolUse | `Bash` | `leo-report-push-sha.sh` | After a git push, surface the pushed commit's SHA and the CI lookup that avoids stale runs. | hook-only |

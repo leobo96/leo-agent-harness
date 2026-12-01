@@ -1,6 +1,6 @@
 ---
 name: leo-px-prototype-feature-page
-description: Use when asked to prototype a page or feature from meeting notes, a kickoff doc, or a list of requirements, especially when the prototype is a decision aid, not a build spec. Turns notes or a raw feature brief into a Design-canvas prototype that shows what a user can DO: requirement extraction, the grill-before-you-draw loop, anchoring on the real design system, and the action-queue page shape.
+description: Use when asked to prototype a page or feature from meeting notes, a kickoff doc, or a list of requirements, especially when the prototype is a decision aid, not a build spec. Turns notes or a raw feature brief into a Design-canvas prototype that shows what a user can DO: requirement extraction, the grill-before-drawing loop, anchoring on the real design system, and the action-queue page shape.
 ---
 
 # Prototyping a feature page from notes
@@ -77,58 +77,10 @@ version, added the alternative as a third artboard. Seeing it beat arguing about
 answers can each be reasonable and still leave a column with one number in it.
 
 ## 4. Anchor on the real design system
-
-**Before writing markup**, check whether a design system Artifact exists
-(`action: "list"`, `type: "Design System"`). If not, extract the real tokens from the
-codebase with one scoped agent, and offer to create the design-system Artifact so the
-next prototype starts anchored.
-
-Ask the agent for **values, not component names**: hexes per ramp stop, the type
-preset table with resolved size/weight/color, spacing and radius scales, and the
-actual font stack plus any font-feature settings.
-
-**Traps:**
-
-- **A committed `tokens.json` may be a stale export.** Check whether the live CSS
-  disagrees; prefer the source the app actually compiles.
-- **Font feature settings are part of the look.** Inter with `cv01`/`ss03` and Inter
-  without them are visibly different typefaces. Missing these is the most common way
-  a mock reads as not-the-product.
-- **A pillar/domain color ramp may exist.** A cash page is green because cash is
-  green, not because green was picked.
-- **Check contrast numerically, don't eyeball it.** Compute ratios. A repo can ship
-  feedback text one stop too light; if so, record both the shipped and the accessible
-  value and say which is which.
-- **Three tints of one hue that all clear 3:1 on white usually don't exist.** A
-  categorical scale varies hue, not just lightness — and never red against green.
+This section moved to `references/design-system-anchor.md`. Read it before working on this topic.
 
 ## 5. The action-queue page shape
-
-The shape that survived review, for a page whose job is "what can I do here":
-
-```
-Header      title · quiet reference figure · [state link] [primary add]
-Da sistemare  ONLY items with a real problem AND an action that closes it
-Suggerimenti  optional things, grey, one line, link not button
-Lista         the content. reference, not a control panel
-Grafico       only if it has one stated job
-```
-
-**The rules that produced it** — apply them as tests, not as style:
-
-- **A KPI exists only if an action that fixes it exists.** Total balance, account
-  count, allocation breakdown: no action, cut them.
-- **No "all ok" state.** An empty queue disappears; the space is not refilled with a
-  green panel or a zero counter. The page just gets shorter.
-- **Optional ≠ broken.** An item that can't be resolved ("set thresholds") does not
-  belong in a queue called "to fix" — it teaches people to ignore the queue,
-  including the real alarms. Demote it to a suggestion line.
-- **The list is information.** Once a queue owns the alarms, the rows must not repeat
-  them: no tinted backgrounds, no filled badges, no per-row buttons. A small dot plus
-  text is enough. All row actions go in the kebab.
-- **Severity follows consequence.** Uninsured exposure is a warning, not an error —
-  the money is there. Reserve error for loss or irreversibility.
-- **Name the state by what it does.** "2 non conteggiati" over "2 nascosti".
+This section moved to `references/action-queue-page.md`. Read it before working on this topic.
 
 ## 6. Canvas mechanics
 

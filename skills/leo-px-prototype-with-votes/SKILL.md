@@ -17,15 +17,7 @@ Product work, done by the main session (no coders). Copy and issue text in Itali
 - `DESIGN.md` and `.docs/decisions/ui/`: what is already decided never becomes a variant.
 
 ## 1. Set up the canvas once
-
-- Start from the Design artifact type (`Artifact` `quickstart`, intent `design`) and the Plannix design system; install its `colors_and_type.css` and font with `{artifact, path}` copies.
-- One shared `project/px.css` built from `DESIGN.md` values (shell, rows, pills, buttons, fields, sheet, dialog, toast, timeline). Known traps, fix them in `px.css` once:
-  - `.px button` overrides button colours: scope resets with `:where(.px) :where(button,…)`.
-  - `.px a` colours `<a class="btn-primary">` text blue on blue: add `.px a.btn-primary{color:#fff}` and the outline twin.
-  - Sheets and dialogs are `position: fixed`, or their footer falls off a tall board.
-- Pages: «Deciso» (launch page), «Esplorazione», then one page per later batch (for example «Checkout», «Riscatto»). Each row has a `title1` note naming the surface, its PRD ids and, once voted, `· deciso: X`. A green sticky on «Deciso» lists every vote and the click path in Play.
-- Boards are `.dc.html` with `expand: "fill"`, worst-case data (the longest name and email, three packs), and `Tweaks` (`data-props`) for every state the code has. Name variants `<Surface>-<A|B|C>-<Word>`; decided boards `Deciso-<Surface>`.
-- Before every index publish, re-read `project/canvas.json` with `out_dir`, edit the saved copy, publish with `root` set to the canvas folder and only the changed files in `files`.
+This section moved to `references/canvas-setup.md`. Read it before working on this topic.
 
 ## 2. Build a batch of variants
 
@@ -35,12 +27,7 @@ Product work, done by the main session (no coders). Copy and issue text in Itali
 - Link the boards so Play walks the flow (`<a href="Other.dc.html">`); a button that leaves the flow may stay `#`.
 
 ## 3. Capture and publish the vote
-
-- Screenshots with Claude in Chrome: window 1440 × 960, open `<canvas>#play-<Board>`, wait 7 s, hover the bottom-right corner, `screenshot` with `save_to_disk: true` and `scale: 0.5`; for a state behind a click, click first. Copy each saved file by its index from the screenshots folder into `vote/shots/<Id>.jpg`. Do not crop with `sips` (it fails on these files): crop in CSS (`aspect-ratio` plus `object-position: bottom`).
-- Upload with `Artifact` `asset: true` and `file_paths` (one approval), reference each `/_blob/<id>` verbatim.
-- The vote page is the `px-ui-decision` template (capabilities `db`, `user`, `assets`; one collection per feature and date; documents `<card>~<uid>`). Add each batch as a new area at the top and rename the previous "now" area to «Votate il …». Each card: PRD ids in the context, where it is implemented, one recommended option with a one-line why, canvas links per option, «Nessuna, da rifare» and a note.
-- Syntax-check the page script (`node --check` on the extracted `<script>`) before publishing.
-- Report a table per card: options, recommended, why. Then stop: the owner votes, the user says "votes done".
+This section moved to `references/capture-vote.md`. Read it before working on this topic.
 
 ## 4. Apply the votes
 

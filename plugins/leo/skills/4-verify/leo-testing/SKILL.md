@@ -1,6 +1,6 @@
 ---
 name: leo-testing
-description: Use when writing, reviewing or restructuring tests: vitest unit tests, Playwright UI/e2e specs, spies and mocks, or choosing which test layer covers a behavior. The user's result-over-interaction assertion style and layer rules.
+description: Use when writing, reviewing or restructuring tests: vitest, Playwright UI/e2e specs, spies and mocks, choosing the test layer, or converting a file from interaction assertions (toHaveBeenCalledWith) to result assertions. Result-over-interaction style and layer rules.
 ---
 
 # Testing conventions
@@ -25,7 +25,7 @@ This skill is the only home of the test layer rules and of the e2e run policy; o
 - **The e2e folder is type-checked** (the web app's typecheck includes the e2e tsconfig): type fixtures against real output types so drift fails in the Types job. The PR gate does not run UI specs, so a UI break shows up only in an orchestrator-proposed run, the post-push run or the post-deploy run.
 - **Caching:** every check runs through turbo so its result is cached and shared. A check turbo cannot cache is moved into a turbo task with declared inputs. A shared vitest config at the repo root goes in turbo `globalDependencies`, or the remote cache replays results from the old config.
 
-## Where tests run (all advisory: nothing blocks a merge)
+## Where tests run (advisory UI and e2e suites never block a merge; required PR checks do)
 Read `references/where-tests-run.md` before working on this topic.
 
 ## E2E runs
@@ -48,10 +48,13 @@ Read `references/e2e-runs.md` before working on this topic.
 Read `references/mocks-and-seams.md` before working on this topic.
 
 ## Don't test wiring
-- **Never unit-test a file whose imports reach the DI container**: lambda/handler entry points, webhook routes, `main` exports, and "extracted for testability" helpers in the same file. It is parse, dispatch, log. Importing it loads the whole app graph. Extract real logic into a command/query handler taking its deps as parameters and test that. If asked to test a handler-shaped file, push back and ask which underlying domain function to test.
+- **Never unit-test wiring** (entry points, `main` exports, routers, the DI registry): `leo-aws-lambda-hono-sst` → `references/testing-wiring.md`.
 
 ## Suite hygiene
 Read `references/suite-hygiene.md` before working on this topic.
 
 ## Test value
 Read `references/test-value.md` before touching a failing or flaky test.
+
+## Also covers
+- **Convert interaction assertions to result assertions:** When converting one test file from call assertions to result assertions: read `references/convert-interaction-test.md`.

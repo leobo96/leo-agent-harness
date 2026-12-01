@@ -45,13 +45,13 @@ description: Use when building or reviewing user-facing forms, entity add/edit/r
 ## Gated actions and screen composition
 - **A CTA gated on data that may be absent fails safe, never to a plausible-wrong fallback.** Three states: feature off, known generic fallback; on with data, the specific destination; on with data absent, disabled and inert (no navigation, no tracking), plus a loud signal so the gap is observable. Never collapse the last two into `specific ?? fallback`.
 - **A screen holds only the elements needed to take the action**; layout of design pages and the standing exceptions: `references/screen-composition.md`.
-- **A feature's design is complete when its canvas has a `Screens` page (named in the `Copy language`): every screen and state as its own static artboard, in rows.** Happy-path rows first in order of occurrence (buyer, then recipient), then edge-case rows by surface (refusals, errors, expired, blocked); nothing hidden behind Play or Tweaks; superseded pages move to an `Archive · …` page, never deleted.
+- **A feature's design is complete when its canvas has a `Screens` page (named in the `Copy language`): every screen and state as its own static artboard (lane layout: `leo-design-review` → `references/rules.md` rule 11).** Happy path first in order of occurrence, then edge cases by surface (refusals, errors, expired, blocked); nothing hidden behind Play or Tweaks; superseded pages move to an `Archive · …` page, never deleted.
 
 ## Scroll-spy navigation
 - **Table-of-contents sidebars: see `references/scroll-spy.md`** (click lock, max-ratio active item, retained last-active).
 
 ## Design taste (defaults when the repo's design doc is silent)
-- **Minimal in the interface, the copy and the scope:** the fewest elements and words that do the job; no explanatory notes.
+- **Minimal in the interface, the copy and the scope:** the fewest elements and words that do the job; no explanatory notes (a field's one-line description is not a note).
 - **Static look over motion.** Apply good motion defaults without designing them (`leo-design-motion`: springs or ease-out, drag to dismiss, reduced-motion fallback).
 - **Thumb reach:** primary mobile controls sit at the bottom.
 - **No layout shift:** detail opens in a drawer (phone) or side panel (desktop), never by expanding inline.

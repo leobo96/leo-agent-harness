@@ -21,6 +21,6 @@ Also: `git status --porcelain` (dirty?), current branch vs `origin/<branch>`, ba
 
 PR body: when `$ARGUMENTS` names a PR number or a body file, or a PR is already open for the branch, also run the checks in `references/pr-body.md` and add one row per check to the table. With `$ARGUMENTS` and nothing else asked, run only those checks.
 
-Then dispatch one `leo-reviewer` (Sonnet, read-only); it applies the backend, copy and secrets checklists the diff needs. Add its verdict to the table.
+Then dispatch one `leo-reviewer` (opus, read-only); it applies the backend, copy and secrets checklists the diff needs. Add its verdict to the table.
 
 Output a table: step | pass/fail | first failing line (`error TS…`, `Failed:`, `ELIFECYCLE`). If something could not run, say why and what stays unverified. End with the single first fix.

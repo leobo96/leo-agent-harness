@@ -26,7 +26,7 @@ gh pr create --draft --base <base> --title "..." --body "..."
 ```
 
 Body states root cause, the fix, and verification actually run. Reference the issue
-key (`Fixes BACKENDV2-21N`) when the work closes a tracked issue. Add
+key (for example `Fixes <KEY>-123`) when the work closes a tracked issue. Add
 `✅ opened #<n> "title" → <base> (draft)` to the report and continue.
 
 It is NOT consent to invent scope: commit only what is already changed.

@@ -5,33 +5,33 @@ One row per concept: what it means, the key a repo defines, an example value and
 | Concept | Key | Example value | Used by |
 |---|---|---|---|
 | Where feature PRs land | `Base branch` | `staging` | every git flow skill |
-| Receives every base merge | `Integration branch` | `dev` | `leo-backport`, `leo-hotfix`, `leo-promote` |
+| Receives every base merge | `Integration branch` | `dev` | `leo-promote`, `leo-hotfix`, `leo-promote` |
 | Production ships from | `Release branch` | `master` | `leo-promote` |
 | Issue tracker and its key | `Tracker`, `Tracker key` | `Linear`, `DEV` | `leo-promote`, `leo-preflight` |
 | Statuses only a human sets: no skill changes or proposes them | `Human-only statuses` | `Released Prod / Completed` | `leo-promote`, `leo-feature-ops`, `leo-create-linear-issue`, `leo-preflight` |
-| Error-monitoring tool | `Error monitoring` | `Sentry` | `leo-promote` |
+| Error-monitoring tool | `Error monitoring` | `Sentry` | `leo-promote`, `leo-plan-fixes`, `leo-ship`, `leo-sst-ops` |
 | Paths whose change triggers a backend deploy | `Backend paths` | `apps/api/**, infra/**` | `leo-promote` |
-| Error-monitoring org, environments and excluded projects | `Error monitoring org`, `Prod environments`, `Non-prod environments`, `Excluded projects` | `acme`, `prod, vercel-production`, `staging, dev`, `legacy-app` | `leo-triage-errors` |
-| A repo script that does the triage | `Triage script` | `node scripts/triage.mjs` | `leo-triage-errors` |
+| Error-monitoring org, environments and excluded projects | `Error monitoring org`, `Prod environments`, `Non-prod environments`, `Excluded projects` | `acme`, `prod, vercel-production`, `staging, dev`, `legacy-app` | `leo-plan-fixes` |
+| A repo script that does the triage | `Triage script` | `node scripts/triage.mjs` | `leo-plan-fixes` |
 | Product analytics tool, its projects and the repo's event rules | `Analytics`, `Analytics projects`, `Tracking guidelines` | `Mixpanel`, `prod 123, non-prod 456`, `docs/TRACKING.md` | `leo-tracking-audit` |
 | Domain ownership rules a spec must respect | `Domains` | `billing owns payments; sales views live in internal web` | `leo-feature-strategy` |
-| Support inbox, its knowledge reference and ids | `Support inbox`, `Product knowledge`, `Support knowledge ids` | `Intercom`, `docs/product-model.md`, `wrapper skill` | `leo-support-deflection-wiki` |
+| Support inbox, its knowledge reference and ids | `Support inbox`, `Product knowledge`, `Support knowledge ids` | `Intercom`, `docs/product-model.md`, `wrapper skill` | `leo-support-deflection-wiki`, `leo-prototype-feature` |
 | Status an issue gets after the base merge, and the bug-backlog project | `Status after base merge`, `Bug backlog project` | `Released Staging`, `Zero Bug Backlog` | `leo-ship` |
 | Local quality gates | `Typecheck command`, `Related-test command` | `pnpm check`, `pnpm test` | `leo-ship` |
-| Where infra commands run, the infra build command and the cloud region | `Infra directory`, `Infra build command`, `Cloud region` | `infra`, `sst build --stage <stage>`, `eu-central-1` | `leo-cfn-export-removal`, `leo-full-wipe-stage` |
+| Where infra commands run, the infra build command and the cloud region | `Infra directory`, `Infra build command`, `Cloud region` | `infra`, `sst build --stage <stage>`, `eu-central-1` | `leo-sst-ops`, `leo-sst-ops` |
 | Language of issues and product pages | `Issue language` | `Italian` | `leo-feature-ops`, `leo-feature-strategy` |
 | How to confirm a release deployed | `Release deploy checks` | `workflow deploy-prod.yml; deployment Production` | `leo-promote` |
 | Which cloud account a task needs | `Cloud account check` | `aws sts get-caller-identity --query Account --output text` | `leo-preflight` |
-| Web source directory | `Web source path` | `apps/web/src` | `leo-e2e-spec-drift` |
-| E2E spec directory | `E2E spec path` | `apps/web/e2e/ui` | `leo-e2e-spec-drift` |
+| Web source directory | `Web source path` | `apps/web/src` | `leo-test-audit` |
+| E2E spec directory | `E2E spec path` | `apps/web/e2e/ui` | `leo-test-audit` |
 | Persisted data store and its read-only access | `Data store` | `DynamoDB; read-only profile in personal memory` | `leo-stored-shape-migration` |
 | Identity stores to cross-check users | `Identity stores` | `BetterAuth Postgres, Cognito` | `leo-stored-shape-migration` |
 | Window to quarantine a flaky test, where catches are logged, and the marker for critical journeys | `Flaky quarantine window`, `Test catch log`, `Critical journeys marker` | `24 hours`, `.docs/raw-sources/web/test-catch-log.md`, `@critical tag` | `leo-testing` (`references/test-value.md`) |
-| Persisted query-cache allowlist and the e2e fault helpers | `Persisted cache allowlist`, `Network fault helpers` | `query-persist-allowlist.ts`, `e2e/_fixtures/network-faults.ts` | `leo-frontend-data-flow` |
+| Persisted query-cache allowlist and the e2e fault helpers | `Persisted cache allowlist`, `Network fault helpers` | `query-persist-allowlist.ts`, `e2e/_fixtures/network-faults.ts` | `leo-frontend-performance` |
 | Check that every fetching surface has a `Loading` story | `Loading story check` | `pnpm skeleton-stories` | `leo-react-components` (`references/loading-states.md`) |
 | Hook components call to emit analytics events | `Tracking hook` | `useTracking()` | `leo-tracking-audit` |
 | Wiki folder, index file, raw sources, language, layout, external sources and protected paths | `Wiki directory`, `Wiki index file`, `Wiki raw sources`, `Wiki language`, `Wiki layout`, `Wiki external sources`, `Wiki protected paths` | `.docs/wiki/`, `WIKI.md`, `.docs/raw-sources/**`, `Italian` | `leo-curate-wiki` |
-| Where DDD modules live, the folder of server functions and the import alias | `Module root`, `Server functions folder`, `Import alias` | `src/lib`, `src/server`, `#/` | `leo-tanstack-router`, `leo-ddd-fcis` |
+| Where DDD modules live, the folder of server functions and the import alias | `Module root`, `Server functions folder`, `Import alias` | `src/lib`, `src/server`, `#/` | `leo-routing`, `leo-ddd-fcis` |
 | Which coder owns which paths, extra inputs for UI-diff reviews and the deploy environments | `Routing`, `Review inputs for UI diffs`, `Environments` | `apps/web → frontend coder`, `design doc and screenshots`, `dev, staging, prod` | `leo-orchestrator`, `leo-reviewer` |
 | Where worktrees live (default `<repo root>/.claude/worktrees`) and what a new one needs | `Worktrees folder` | `.claude/worktrees` | `leo-git-and-release-workflow`, `leo-orchestrator-playbook` |
 | Catch-all tracker project for CI, tooling and housekeeping PRs | `Housekeeping project` | `Chores` | `leo-ship` |
@@ -43,9 +43,9 @@ One row per concept: what it means, the key a repo defines, an example value and
 | Repositories searched for design references and the repo's own conventions skill | `Design repositories`, `Conventions skill` | `a list of repos`, `leo-working-with-<repo>` | `leo-design-review`, `leo-engineering-principles` |
 | Formatter and lint style the repo enforces | `Formatter settings` | `Biome: 2-space indent, single quotes, trailing commas; lint-staged on commit` | `leo-coder-workflow` |
 | Team chat tool and the format of a thread title | `Team chat`, `Thread title format` | `Slack`, `🧵 <topic> e <request> @person` | `leo-team-comms` |
-| Where Storybook runs and the command that starts it narrowed to stories | `Storybook directory`, `Storybook start command` | `apps/web`, `STORYBOOK_STORIES_GLOB='<globs>' pnpm exec storybook dev -p <port> --no-open` | `leo-storybook-run` |
+| Where Storybook runs and the command that starts it narrowed to stories | `Storybook directory`, `Storybook start command` | `apps/web`, `STORYBOOK_STORIES_GLOB='<globs>' pnpm exec storybook dev -p <port> --no-open` | `leo-dev-servers` |
 | The dev servers, their log patterns, the env files a worktree needs and extra preflight | `Dev servers`, `Local env files`, `Dev server preflight`, `Install command` | `pnpm web (ready: Ready in)`, `apps/web/.env.local`, `docs/dev-server-preflight.md`, `pnpm install --frozen-lockfile --prefer-offline` | `leo-dev-servers` |
-| Secret storage, how a secret is set, where functions bind secrets and how reads are eager or lazy | `Secret store`, `Secret set command`, `Secret binding`, `Secret read modes` | `AWS SSM`, `gh workflow run set-secret.yml`, `bind: list in infra/stacks/api.ts`, `getSecret vs getSecretLazy` | `leo-fix-secret-issue` |
+| Secret storage, how a secret is set, where functions bind secrets and how reads are eager or lazy | `Secret store`, `Secret set command`, `Secret binding`, `Secret read modes` | `AWS SSM`, `gh workflow run set-secret.yml`, `bind: list in infra/stacks/api.ts`, `getSecret vs getSecretLazy` | `leo-sst-ops` |
 | Design system artifact and doc, the decision page, where UI decisions are stored and the skill that exports them | `Design system artifact`, `Design system doc`, `Decision page name`, `UI decisions folder`, `UI decision skill` | `the product design system`, `DESIGN.md`, `Decided`, `.docs/decisions/ui/`, `a repo skill` | `leo-prototype-feature` |
 | Published audit artifact of the e2e corpus | `E2E audit artifact` | `an artifact URL` | `leo-test-audit` |
 | Worked-example modules for a refactor and the check that the wire contract did not change | `Refactor reference modules`, `Wire contract check` | `cash and alternatives modules (paths and PRs)`, `balanced add and remove of wire keys in the diff` | `leo-ddd-fcis` |

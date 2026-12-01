@@ -1,6 +1,6 @@
 ---
 name: leo-dev-servers
-description: Use when starting the dev servers for the current worktree, after checking the gitignored env files and any local auth database.
+description: Use when starting the dev servers or Storybook for the current worktree, after checking the gitignored env files and any local auth database; Storybook picks a free port and narrows to the changed stories.
 ---
 
 # Dev servers for this worktree
@@ -23,3 +23,6 @@ Run each in the background from `$W`, leading with `pwd`. Then wait with ONE blo
 
 ## 4. Report
 One line per file checked or copied, one per server with its URL and worktree, then how to sign in if the repo says so. Servers stay up until the user says stop; kill them and their children before the worktree is removed or the session ends.
+
+## Also covers
+- **Storybook for the current worktree:** When asked to start or show Storybook: read `references/storybook.md`.

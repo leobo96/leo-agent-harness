@@ -1,6 +1,6 @@
 # leo
 
-Leo's TypeScript coding preferences, grouped by technology, plus his working style.
+Leo's TypeScript coding preferences, one skill per technology or topic, grouped by spec-driven development phase, plus his working style.
 
 Plugins in one marketplace (`leo-local`): `leo` (generic, `plugins/leo/`) plus a value overlay that depends on it: `leo-plannix` (`plugins/leo-plannix/`). Overlays hold only repo values and facts, defined against the concepts in `leo-vocabulary`. Slash names: `/leo:<skill>`.
 

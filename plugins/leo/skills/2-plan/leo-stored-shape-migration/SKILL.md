@@ -1,6 +1,6 @@
 ---
 name: leo-stored-shape-migration
-description: Use when changing a persisted row's stored shape, flattening or nesting a row, or renaming persisted keys the web reads or writes. Runs a multi-PR migration with deploy-safe gates; needs `Release branch`, `Data store` and `Identity stores`.
+description: Use when changing a persisted row's stored shape or renaming persisted keys the web reads, or deciding whether two PRs must ship separately (backfills, projections, schema) or can share an umbrella. Multi-PR migration with deploy-safe gates; needs `Release branch`, `Data store`, `Identity stores`.
 ---
 
 # Stored-shape migration
@@ -35,3 +35,6 @@ For each unmarked row check the `Identity stores`: a real user gets a single-use
 
 ## 4. Close out
 Move each tracker issue to Done when its PR is in prod and comment the heal numbers on the parent. Report the rulings and deferred minors from every plan, and update the repo's own migration doc with what this migration taught.
+
+## Also covers
+- **Release sequencing:** When deciding whether two PRs must ship separately or can share an umbrella: read `references/release-sequencing.md`.

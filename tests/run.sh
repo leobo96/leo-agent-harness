@@ -36,7 +36,7 @@ for file in "$ROOT"/agents/*.md; do
 done; ok
 
 echo "== rename dictionary is fully applied"
-[[ "$(python3 "$SRC/scripts/leo-apply-renames.py" "$SRC/plugins" "$SRC/tests" "$SRC/README.md" "$SRC/CHANGELOG.md" "$SRC/docs/layout.md" "$SRC/docs/skills.md" "$SRC/docs/repo-values.md" "$SRC/docs/settings.md" "$SRC/docs/companions.md" "$SRC/docs/contributing" "$SRC/docs/enforcement.md" --dry-run | tail -1)" == "0 change(s) (dry run)" ]] || bad "scripts/leo-renames.tsv has renames not yet applied in this repo"
+[[ "$(python3 "$SRC/archive/leo-apply-renames.py" "$SRC/plugins" "$SRC/tests" "$SRC/README.md" "$SRC/CHANGELOG.md" "$SRC/docs/layout.md" "$SRC/docs/skills.md" "$SRC/docs/repo-values.md" "$SRC/docs/settings.md" "$SRC/docs/companions.md" "$SRC/docs/contributing" "$SRC/docs/enforcement.md" --dry-run | tail -1)" == "0 change(s) (dry run)" ]] || bad "archive/leo-renames.tsv has renames not yet applied in this repo"
 ok
 
 echo "== agents listed in docs/skills.md"
@@ -45,7 +45,7 @@ for file in "$ROOT"/agents/*.md; do
 done; ok
 
 echo "== repo-neutral orchestrator and git skills"
-for file in "$ROOT/agents/leo-orchestrator.md" "$(sk leo-git-and-release-workflow)/SKILL.md" "$(sk leo-release-sequencing)/SKILL.md"; do
+for file in "$ROOT/agents/leo-orchestrator.md" "$(sk leo-git-and-release-workflow)/SKILL.md" "$(sk leo-stored-shape-migration)/SKILL.md"; do
   grep -n -iE 'plannix|apps/web|apps/plannix|staging|origin/dev' "$file" >/dev/null && bad "$(basename "$(dirname "$file")")/$(basename "$file"): repo-specific literal (plannix, apps/web, apps/plannix, staging, origin/dev)"
 done; ok
 
@@ -454,9 +454,9 @@ echo "== generic skills name concepts, not products"
 check "no product name outside an example, a file named for it, or a tool-scoped skill" "$(python3 - "$ROOT" <<'PY'
 import os, re, sys
 root = sys.argv[1]
-products = ["Linear", "Sentry", "CloudWatch", "Slack", "Mixpanel", "Intercom", "Vercel", "Airtable", "Belfort", "Helix", "Bruno", "PostHog", "Better Auth", "Plannix", "Deciso", "fe-common", "px-ui-decision"]
+products = ["Linear", "Sentry", "CloudWatch", "Slack", "Mixpanel", "Intercom", "Vercel", "Airtable", "Belfort", "Helix", "Bruno", "PostHog", "Better Auth", "Plannix", "Deciso", "fe-common", "px-ui-decision", "Mobbin", "Refero", "saltedge", "Gestisci", "BACKENDV2", "Schermate", "Testo da scrivere", "px2"]
 pattern = re.compile(r"\b(" + "|".join(products) + r")\b")
-exempt = ("leo-create-linear-issue", "leo-vocabulary", "leo-component-library-extraction", "leo-full-wipe-stage")
+exempt = ("leo-create-linear-issue", "leo-vocabulary", "leo-component-library-extraction", "leo-sst-ops")
 hits = []
 for base in ("skills", "agents", "rules"):
     for dirpath, _, files in os.walk(os.path.join(root, base)):

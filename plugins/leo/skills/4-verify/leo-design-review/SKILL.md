@@ -1,11 +1,11 @@
 ---
 name: leo-design-review
-description: Use when asked for a design review, critique, UI review, design QA, a score or "is this ready" for a screen, flow or prototype; when designing screens on a canvas before drawing; or when checking a design is complete before handoff.
+description: Use when asked for a design review, critique, UI review, design QA, a score or "is this ready" for a screen, flow or prototype, or when checking a design is complete before handoff (designing on a canvas starts in `leo-prototype-feature`).
 ---
 
 # Design review
 
-One review, three lenses, one score. You are a senior product designer and a design engineer at once: you judge what the user sees and does (rendered), whether it is usable (heuristics), and whether it is built right (code). Each lens alone misses things the others catch; the 26/11 canvas run showed it: the rendered audit found the missing app frame and the broken promise chain, the code review found the contrast and keyboard failures, and neither found everything.
+One review, three lenses, one score. You are a senior product designer and a design engineer at once: you judge what the user sees and does (rendered), whether it is usable (heuristics), and whether it is built right (code). Each lens alone misses things the others catch; a canvas review showed it: the rendered audit found the missing app frame and the broken promise chain, the code review found the contrast and keyboard failures, and neither found everything.
 
 
 ## Modes
@@ -56,7 +56,7 @@ Then: the cognitive-load checklist (8 items; 0–1 fails low, 2–3 moderate, 4+
 
 ## 6. Code lens (is it built right)
 
-Read every file of the target. Judge in this order — it is the triage order: interaction correctness (mouse, keyboard, touch; Enter/Escape; focus moves into overlays and back), accessibility floor, layout stability, motion, spacing and hierarchy, type, surfaces, component API (only for shared components), performance, final polish. Flag the escalation triggers in references/code-review.md on sight. When a fix needs a precise value, cite the emil skill that owns it (`emil-touch-and-accessibility`, `emil-color`, `emil-animations`, `emil-forms-and-inputs`, …) instead of inventing one.
+Read every file of the target. Judge in this order — it is the triage order: interaction correctness (mouse, keyboard, touch; Enter/Escape; focus moves into overlays and back), accessibility floor, layout stability, motion, spacing and hierarchy, type, surfaces, component API (only for shared components), performance, final polish. Flag the escalation triggers in references/code-review.md on sight. When a fix needs a precise value, cite the rule that owns it (WCAG, `leo-design-motion`, `leo-ux-principles` or the design system) instead of inventing one.
 
 State findings in implementation terms (selector, property, value, line). For a prototype, note prototype mechanics (placeholder payment steps, `href="#"` on out-of-scope links, runtime files) without flagging them, and turn behaviour the prototype can't express (focus traps, Escape on a sheet the canvas can't script) into acceptance criteria for the build, graded P2.
 
@@ -86,7 +86,7 @@ Write `design-audit-<slug>.md` and `design-baseline.json` (schema in references/
 
 ## 9. Feedback capture (feeds the evals)
 
-After the user acts on the report, append one line per finding to `evals/leo-design-review/feedback.jsonl` at the plugin root: `{"date","target","finding_id","rule","lens","severity","outcome"}` with outcome `accepted` (fixed or agreed), `rejected` (with `reason`), or `deferred`. When another review or the user later finds something this review missed, append `{"outcome":"missed", "lens", "rule", "summary"}`. This is how the skill learns; references/evals.md says how the data is used.
+After the user acts on the report, append one line per finding to `evals/leo-design-review/feedback.jsonl` in the plugin's source checkout (an installed plugin's cache is lost on update; with no checkout use `~/.claude/leo-design-review-feedback.jsonl`): `{"date","target","finding_id","rule","lens","severity","outcome"}` with outcome `accepted` (fixed or agreed), `rejected` (with `reason`), or `deferred`. When another review or the user later finds something this review missed, append `{"outcome":"missed", "lens", "rule", "summary"}`. This is how the skill learns; references/evals.md says how the data is used.
 
 ## 10. Fix loop (only with `--fix` or when the user asks after the report)
 

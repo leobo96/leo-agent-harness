@@ -10,7 +10,7 @@ flag the gap for product input.
 
 **Why:** evidence-based sourcing ("mine the agents' actual replies") prevents wrong self-serve
 advice — e.g. wrongly telling users they can delete errored connections themselves, or pointing
-securities-import issues to the cash-only Gestisci Connessioni page. Wrong self-serve advice
+securities-import issues to the cash-only connections page. Wrong self-serve advice
 makes Fin worse, not better.
 
 ## How to apply

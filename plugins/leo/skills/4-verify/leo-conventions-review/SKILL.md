@@ -1,6 +1,6 @@
 ---
 name: leo-conventions-review
-description: Use when about to open/update a PR, or when asked to review the current diff/branch for CLAUDE.md convention violations before landing — checks re-exports, optional-vs-nullable, DAO/Overview shape drift, id prefixing, mapper placement, param redundancy, and exact test copy.
+description: Use when asked to review the current diff or branch against CLAUDE.md conventions, including a frontend diff audit for design-system reuse and component extraction (optional path argument scopes it).
 ---
 
 # Conventions Review
@@ -73,3 +73,6 @@ If the diff is empty, report that instead of a findings list.
 ## References
 
 - `references/reviewer-areas.md`: the per-area checklists (Backend, Copy, Secrets, E2E scoring, E2E coverage) that the `leo-reviewer` agent applies.
+
+## Also covers
+- **Frontend diff audit:** When auditing the branch's frontend diff for reuse and extraction: read `references/frontend-diff-audit.md`.

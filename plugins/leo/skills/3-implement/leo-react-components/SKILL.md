@@ -16,7 +16,7 @@ Assumes TypeScript, React 19 (compiler on), Tailwind, react-hook-form + zod. Det
 - **Inline single-consumer indirection** (hook, helper, wrapper) unless it names a real concept or a second surface reuses it.
 - **Dumb components receive data as props, not hooks.** Pass `query.data.results`, never the whole query object.
 - **Semantic HTML**: `<ul>/<li>`, `<header>`, `<footer>`, never `<div>` for them. Navigation is a link wrapping the control, not `onClick={() => navigate(url)}`. A "link" with only `onClick` is a button.
-- **Container + Presentational in one file**, container first. Presentational is `<Name>`, container `<Name>Container`. Stories target the presentational. Props typing: see `references/page-architecture.md`.
+- **Container + Presentational in one file**, container first (for a routed page the page is the container, `references/page-architecture.md`). Presentational is `<Name>`, container `<Name>Container`. Stories target the presentational. Props typing: see `references/page-architecture.md`.
 - **The routing layer owns routing, query params and auth.** A module never imports a router hook; it takes the resolved value or an `onBack` callback as a prop.
 - **One source of truth for derived state.** A prop that seeds state goes in the `useState` initializer or `useForm({ defaultValues })`, never a `useEffect` that copies prop to state (async exception: `references/forms-and-validation.md`).
 - **Modal/sheet components take the `Overlay` suffix** in file and folder name too (`AddAccountOverlay`), never `Page`, `Modal` or `Sheet`.

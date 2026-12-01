@@ -18,7 +18,7 @@ Rules behind the split:
 
 **Confirm before writing.** Show the proposal (milestone, target date, macro title, the issues that would move in, the issues to split) and ask with AskUserQuestion: «Create as proposed (Recommended)», «Change names or dates», «Change the split», «Skip milestones». Create nothing until the user picks. When milestones already exist, propose only the difference.
 
-Then create in this order: milestones (`save_milestone` with target date and a one-line description of what belongs there), macro issues (one per milestone), placement of existing issues (`parentId` + `milestone`), splits. Never change a status yourself.
+Then create in this order: milestones (`save_milestone` with target date and a one-line description of what belongs there), macro issues (one per milestone), placement of existing issues (`parentId` + `milestone`), splits. Never set a `Human-only statuses` value yourself.
 
 **Exactly one macro issue per milestone, no nesting.** Every other issue in a milestone is a direct child of that milestone's macro. An existing issue that acts as a macro (it has children) is folded during placement:
 1. its children are re-parented to the macro of the milestone each child belongs to;

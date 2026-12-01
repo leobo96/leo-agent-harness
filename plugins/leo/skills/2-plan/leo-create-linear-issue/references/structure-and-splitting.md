@@ -29,7 +29,7 @@ stakeholder. It answers: what new files appear and where, which EXISTING files c
 risky each one is, what to watch for, what breaks if it's wrong. A `file → change → risk`
 table is its core. It is NOT a feature summary or a "what this does for users" pitch.
 
-Shape the agent part so a reader can act on it: lead with the concrete, tables over prose, numbered build
+Shape the engineer part so a reader can act on it: lead with the concrete, tables over prose, numbered build
 order, concrete time estimates, ≤5 items per list, no preamble, no closing pleasantries.
 Readable standalone in under a minute.
 

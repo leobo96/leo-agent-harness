@@ -1,6 +1,6 @@
 ---
 name: leo-prototype-feature
-description: Use when asked to prototype a page or feature from meeting notes, a kickoff doc or requirements, as a decision aid rather than a build spec, or when a feature's screens need A/B/C variants, a vote and a decided flow before implementation.
+description: Use when asked to prototype a page or feature from meeting notes or requirements as a decision aid, when screens need A/B/C variants and a vote, or for reference designs (for example Mobbin or Refero) for a UI element before building.
 ---
 
 # Prototype a feature
@@ -116,3 +116,6 @@ still open. They do not get answered just because a new round started.
 
 ## Deciding between variants
 When the team must pick between variants, run the vote loop in `references/vote-loop.md` (its vote capture is in `references/capture-vote.md`): one canvas for every variant and the decided flow, one vote page for every choice, per batch of surfaces until the `Decision page name` page shows every screen the build issues need. It sits between `leo-feature-strategy` (the PRD with decided rules) and `leo-feature-ops` (the build issues).
+
+## Also covers
+- **Design references:** When asked for reference designs for a UI element or screen: read `references/design-refs.md`.

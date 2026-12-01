@@ -4,14 +4,14 @@ Schema shapes (nullable vs optional, Base/Read, forms never `.nullable()`): see 
 
 ## State and mapping
 - **Exception to single source of truth:** data that resolves async (a query starting `undefined`). RHF reads `defaultValues` only on first render, so run `form.reset(data)` in `useEffect([data, form])`. Do NOT `form.trigger()` afterwards; untouched data must not show errors.
-- **Mappers convert the nullable wire to the optional form.** The hydrate mapper converts `null -> undefined` by omitting the key (`...(x != null && { key: x })`, never `key: x ?? undefined`), the submit mapper `undefined -> null`.
+- **Mappers convert the nullable wire to the optional form.** The hydrate mapper converts `null -> undefined` by omitting the key (`...(x != null && { key: x })`, never `key: x ?? undefined`), the submit mapper omits an absent field on an edit and sends `null` only for a field the user cleared.
 - **Read/display component props mirror the read shape**: a field the reader always emits (`.nullable()`) is a required `T | null` prop, never `?: T`. `?:` is for inputs a caller genuinely omits.
 
 ## Setup
 - **Forms are RHF + zod**, a form provider wrapper plus a native `<form onSubmit={form.handleSubmit(onSubmit)}>`; schema at module level.
 - **Extract setup into `use-<section>-form.ts`** once it outgrows a schema + one flat `toDefaultValues`: when the schema needs `superRefine`, or the defaults mapper calls other support functions.
 - **Form schema sits at the top of the section file**, above the props types: `const xFormSchema = z.object(...)`, `type XFormValues = z.infer<...>`, `onSubmit: (values: XFormValues) => Promise<void>`.
-- **Form schemas declare a field required when the user must give it**, even when the backend accepts `.partial()` (optional only for fields the user may leave empty; never `.nullable()`). The form is the user contract; the container maps to a partial payload at submit. Never propagate `.partial()` upward.
+- **Form schemas declare a field required when the user must give it**, even when the backend accepts `.partial()` (optional only for fields the user may leave empty; never `.nullable()`). The form is the user contract; the form that owns `useForm` maps to a partial payload in its submit handler (`page-architecture.md`). Never propagate `.partial()` upward.
 - **A schema with translated messages is a `t`-taking factory** (`xFormSchema(t)`), values type via `z.infer<ReturnType<typeof xFormSchema>>`, resolver `zodResolver(xFormSchema(t))`. Option builders holding copy become factories the same way.
 
 ## Validation placement

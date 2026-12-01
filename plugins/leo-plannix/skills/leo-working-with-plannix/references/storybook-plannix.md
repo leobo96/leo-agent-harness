@@ -1,4 +1,4 @@
-# Storybook (Plannix values for `leo-storybook-run`)
+# Storybook (Plannix values for `leo-dev-servers`)
 
 - `Storybook directory`: `apps/web`; default port 6006 (often held by another worktree).
 - `Storybook start command`: `STORYBOOK_STORIES_GLOB='<globs>' pnpm exec storybook dev -p <port> --no-open`.

@@ -10,7 +10,7 @@ matched and deleted.
 
 Two valid fixes — pick by how the pillar writes:
 
-- **Full-row put** (alternatives): `db.raw.put` replaces the row, so an explicit
+- **Full-row put** (alternatives): a full-row put through the typed db helper (never `db.raw`) replaces the row, so an explicit
   `null` in `toDAO` is enough. Simplest; use it unless the pillar needs conditional
   or concurrent partial writes.
 - **Partial update** (cash): serializer emits explicit `null`, and `save` splits

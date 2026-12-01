@@ -45,10 +45,10 @@ Umbrella sub-PR (squashed into the umbrella, stacked siblings rebased):
 Step 2 ran (no PR existed):
 
 ```
-✅ opened #3226 "fix(cash): time out saltedge requests" → <integ> (draft)
+✅ opened #3226 "fix(cash): time out provider requests" → <integ> (draft)
 ✅ checks 12/12
 ✅ merged #3226 → <integ> (abc1234)
-✅ branch deleted work/saltedge-timeout (local + remote)
+✅ branch deleted work/provider-timeout (local + remote)
 ✅ no back-port owed
 ```
 
@@ -62,7 +62,7 @@ Checks failed, merge withheld (step 5 stop — no further steps run):
 Rules:
 - A `❌` line MUST name the cause on the same line — `❌ checks 11/12 (e2e-ui red)`,
   `❌ worktree kept (uncommitted changes)`, `❌ back-port stopped (dirty tree) → run
-  /leo-backport manually`.
+  /leo-promote manually`.
 - Dirty non-blocking worktrees get one line naming them:
   `⚠️ 2 worktrees dirty (gen-module, model-ptf-reframe) — not blocking`.
 - Killed dev servers get their own line, only when some were found:

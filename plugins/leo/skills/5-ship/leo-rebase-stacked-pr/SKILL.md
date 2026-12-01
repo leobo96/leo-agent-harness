@@ -1,6 +1,6 @@
 ---
 name: leo-rebase-stacked-pr
-description: Use when a PR is CONFLICTING against its base and must be rebased, especially when another PR is stacked on it or its base is a feature branch: rebasing the lower branch silently closes the upper PR as merged. Covers the safe order, recovery and verification.
+description: Use when a PR is CONFLICTING and must be rebased (rebasing the lower branch of a stack silently closes the upper PR), or when a feature branch and its PR must move to another base (rebase --onto, retarget). Safe order, recovery and verification.
 ---
 
 # Rebasing a PR that has another PR stacked on it
@@ -51,7 +51,7 @@ Skipping step 2 is what strands the work.
    silent loss; a green `git rebase` says nothing about it.
 4. Force-push. If the remote branch was deleted when GitHub closed the PR,
    `--force-with-lease` fails with `stale info` — confirm with
-   `git ls-remote --heads origin <branch>` (empty), then push without the lease.
+   `git ls-remote --heads origin <branch>` (empty), then a plain `git push` (no force).
 5. Open a **replacement** PR. The old one is unrecoverable. Say in the body that
    it replaces #N and why, so the closed-as-merged PR doesn't read as shipped.
 
@@ -59,7 +59,7 @@ Skipping step 2 is what strands the work.
 
 - Rebase in a **dedicated worktree**, never the primary tree and never the
   worktree holding a different branch.
-- A fresh worktree has no `node_modules` — the repo's frozen install (`Package manager`)
+- A fresh worktree has no `node_modules` — the repo's frozen install (`Install command`)
   before any verification, or every check fails for the wrong reason.
 - Resolve conflicts by checking who **consumes** the disputed symbol on the new
   base, not by preferring a side:
@@ -79,3 +79,6 @@ Skipping step 2 is what strands the work.
 Verify with `gh pr view <n> --json state,mergeCommit` — do not re-merge. The
 remote branch may also survive that failure; check
 `git ls-remote --heads origin <branch>` and `git push origin --delete` it.
+
+## Also covers
+- **Retarget a branch and its PR:** When a feature branch and its open PR must move to another base: read `references/retarget-branch.md`.

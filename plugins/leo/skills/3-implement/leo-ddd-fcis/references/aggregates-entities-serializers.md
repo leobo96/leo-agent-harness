@@ -23,12 +23,12 @@
 - **Exposes `fromRow` and `toRow`, nothing else.** A multi-row aggregate is `fromRow(...)` / `toRow(...): Row[]`; a second output a save needs rides in `toRow`'s result; a case a row can't build alone is a `fromRow` overload. Id parsing and ref building are static helpers in the table file beside the Row; a helper only the serializer calls is module-private.
 - **`fromRow` returns the aggregate/entity and `toRow` takes it** - never an intermediate state the repo then wraps. Extra inputs (key, timestamp) are trailing args.
 - **Name every Row field on both sides.** Never `return entity.toSnapshot()`, never a spread. The snapshot and the Row coincide today by accident; a pass-through silently persists whatever the entity starts holding and silently stops persisting a field the Row gains. Listing fields turns a Row change into a compile error at the one place that owns it.
-  - Optional Row fields use conditional spread, `...(state.x != null && { x: state.x })`.
+  - Optional Row fields are emitted explicitly (`x: state.x ?? null`), never by conditional spread: a cleared field must overwrite the stored value.
   - Exception: a raw-record pass-through for a table that must round-trip undeclared attributes may spread, with a one-line comment saying so.
 - **`core/` never calls a serializer.** The repo hands it the built entity. Row types live in the table file, never exported from the serializer.
 - **`fromRow` must really convert.** A body that is a one-line forward to `Aggregate.create(row)` is a relay; build the entities in the serializer.
 
-## Read models and value primitives
+## Read models
 - **Static classes**, every method `static`, inputs as params, no instance state.
 - **Read-model methods take entities, not rows**, and read state via `toSnapshot()`. Never type a parameter as an alias indexed off another layer's snapshot.
 - **Prototype backends: a projection with no shared derivation is inlined in the query handler** (production rule: all derivation lives in an engine or entity method), annotated by the schema-derived type, so the schema is the only declaration of the shape.

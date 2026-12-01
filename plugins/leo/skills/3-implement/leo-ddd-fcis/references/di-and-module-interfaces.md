@@ -4,14 +4,13 @@
 - **Constructor injection, no service locator** inside domain code. The composition root (a per-request registry of tokens, or plain wiring) is the only place that resolves dependencies; add a binding by declaring its token and a factory there.
 - **Handlers depend on interfaces** (`IUserSettingsRepository`), not concrete classes.
 - **A `.ch.ts` / `.qh.ts` handler is a CLASS taking dependencies in the constructor**, never an exported function with a `deps` argument: `export class XCommand { constructor(private readonly deps: XCommandDeps) {} async execute(input) {} }`, called as `new XCommand({...}).execute(input)`. A `run<Thing>(deps, arg)` function re-passes the whole dep object per call and gives partial application no home.
-  - Pure helpers in the same file (predicates, formatters with no deps) stay functions, exported beside the class and unit-tested directly.
   - The entry method is `execute` for a command, `handle` for a query.
 - **One `private readonly deps` parameter property**, never declare-then-assign. Name the type `<ClassName>Deps`, declared above the class. A field derived from inputs (a composite key) stays a separate `private readonly` assigned in the body; that is the one reason for a constructor body.
 - **A handler never takes another handler as a dependency**, nor a factory that builds one. It is injected with repositories only (SKILL.md, DI and module interfaces): other modules' facts are read-only repos, and the current time is `now` on the input. A command that only looks something up to run a second command is one command: merge them. A query needing another query's result reads it through a composed view method. Tests then fake a one-method interface.
 
 ## What a module factory may be handed
 Target shape: `createXModule({ db, otherModule: () => ... })`.
-- **Other modules are legal deps**, except the identity/auth module: resolving the caller is the one lookup that stays in the route or glue, passed in as a parameter (or a resolver callback when the user set is only known inside the module).
+- **Other modules are legal deps** through their public `XModule` interface (never their repos or internals); **prefer asynchronous communication**: when the effect needs no answer now, publish a domain event and let the other module's listener react, and depend on a module synchronously only for a read the caller needs now. Except the identity/auth module: resolving the caller is the one lookup that stays in the route or glue, passed in as a parameter (or a resolver callback when the user set is only known inside the module).
 - **A repo used by exactly one module is built inside that module's factory**, never injected. When two modules need the same rows, one owns the repo and the other consumes the owner's module.
 - **No static config, env vars or secrets in a factory's argument list** (table names, price ids, stage strings). A repo gets its table name from its table spec via the db wrapper. Secrets stay inside the client or service that calls the vendor.
 - **Depend on an integration's service, not its client.** A client used by one service is constructed in that service's constructor.
@@ -26,7 +25,7 @@ Target shape: `createXModule({ db, otherModule: () => ... })`.
 - **A flow whose only dependency is one module belongs in that module** as a command exposed through one module method. Flows (route-level sequences shared by routes, listeners and glue) are for sequences across 2+ modules; they are handler classes calling module methods in order, with branching and compensation allowed, HTTP concerns not.
 - **A module method is a read of aggregate state or a `Promise<void>` mutation, never both, never neither.**
   - A read returns the entity, its snapshot, or a list of them; not a derived projection or DTO (those live in composed views), not a repo, service or handler.
-  - A mutation returns nothing (no record, id, count, `{ status }`, events). One that hands back what it wrote is a read the caller makes next.
+  - A mutation returns nothing (no record, id, count, events); a bare status union (`noop` or `done`) is allowed only when the caller must act on a refusal. One that hands back what it wrote is a read the caller makes next.
   - The interface holds methods only; nothing internal leaks through it.
   - Standing exemptions must each be named and justified so they cannot spread (e.g. a heal method returning its report).
 - **A module impl composes its surface under a `Pick`**: `const reads: Pick<XModule, ...> = {...}` then `return { ...reads, ...rest }`. Keep the annotation; dropping it strips contextual typing and yields implicit-`any`.

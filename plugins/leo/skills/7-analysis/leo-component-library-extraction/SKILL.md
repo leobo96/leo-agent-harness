@@ -7,7 +7,7 @@ description: Use when extracting reusable components or design tokens from an ex
 
 Merges impeccable `extract`, emil-component-design, shadcn, Vercel composition patterns, Figma library, Anthropic design-system skills and industry standards (Metz/AHA, Atomic Design, DTCG tokens, WAI-ARIA APG, WCAG 2.2, Changesets). Detail and sources: [references/standards.md](references/standards.md).
 
-**Core rule:** extract on the 3rd same-intent use; a wrong abstraction costs more than duplication. Extend the repo's existing library and conventions; never impose a new system.
+**Core rule:** extract on the 3rd same-intent use (promoting a component to the shared library is a separate step, once a second unrelated domain needs it: `leo-react-components`); a wrong abstraction costs more than duplication. Extend the repo's existing library and conventions; never impose a new system.
 
 ## Mode
 
@@ -61,7 +61,7 @@ Measure, then list the top 3 actions. Prefer react-scanner/jscpd/knip when insta
 - Duplicate %: same-name local components (`comm -12` of basenames), and className clusters: `rg -o 'className="flex[^"]{0,90}"'`, count occurrences and distinct files, keep >=3.
 - Token coverage: hex/rgb/hsl/oklch literals and arbitrary `[Npx|Nrem]` values outside tokens (target 0; list the top repeated values).
 - Story coverage: components with no sibling `*.stories.tsx` (target 100%), grouped by directory. A11y: is `addon-a11y` configured and run on every story. Boolean mode props (`is|has|show|hide|with…: boolean`; state flags like `isLoading` are fine, flag modes that fork markup). `forwardRef` count vs React version. Files >500 lines.
-- Unused exports and deprecated usage: knip. In this repo knip needs the app env vars and aborts without them; mark as unmeasured rather than forcing it.
+- Unused exports and deprecated usage: knip. Where knip needs the app env vars and aborts without them, mark as unmeasured rather than forcing it.
 - Per component: variants, owner, a11y status, divergence -> keep / merge / deprecate / build.
 
 zsh traps when scripting counts: `"<$t[ >]"` is parsed as a subscript, write `"<${t}[ >]"`; pass globs as an array (`G=(-g '*.tsx' -g '!*.stories.tsx')` then `"${G[@]}"`), never a string variable; use `rg -o --no-filename`, not `-oh`.

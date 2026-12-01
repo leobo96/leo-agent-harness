@@ -37,7 +37,7 @@ The `superpowers` plugin is a recommended companion of `leo`, not a hard depende
 
 ## 2. Write the plan (after the design is approved)
 
-A task list a coder with no context can follow. Start with a **Global constraints** block (the spec's project-wide rules, exact values verbatim); every task obeys it. Each task is 2-5 minutes of work and contains:
+A task list a coder with no context can follow. Start with the Summary (`leo-engineering-principles` → `references/authoring-and-conduct.md`) and a **Global constraints** block (the spec's project-wide rules, exact values verbatim); every task obeys it. Each task is 2-5 minutes of work and contains:
 
 - exact file paths to create or edit;
 - the failing test first (name and what it asserts), the run command, the expected failure;
@@ -45,7 +45,7 @@ A task list a coder with no context can follow. Start with a **Global constraint
 - the narrow, per-package run command and expected pass (never the full suite or a root check);
 - a commit step with explicit paths.
 
-Order tasks so each leaves the repo green. Save as `<Plans folder>/YYYY-MM-DD-<topic>-plan.md`. Self-review once: every requirement maps to a task, no placeholders ("TBD", "handle errors"), names consistent across tasks. Execution starts only after the user's "go"; after it, run the tasks in order without asking between them.
+Order tasks so each leaves the repo green. Save as `<Plans folder>/YYYY-MM-DD-<topic>-plan.md` (fix plans from `leo-plan-fixes` keep that skill's own name). Self-review once: every requirement maps to a task, no placeholders ("TBD", "handle errors"), names consistent across tasks. Execution starts only after the user's "go"; after it, run the tasks in order without asking between them.
 
 ## 3. Implement: choose the mode, then run it (after the plan has the user's "go")
 Read `references/implement.md` before working on this topic.
@@ -71,4 +71,4 @@ One owner: `leo-git-and-release-workflow` (consent for shared branches only, one
 1. A skill earns its place only if a session got something wrong without it. Write the failure first, then the smallest rule that prevents it; check that it fails without the skill and passes with it.
 2. The `description` says when to use it (symptoms and triggers), never what the skill does.
 3. One topic per skill, rules as one-line bullets with the why, details in `references/`. Scripts a skill needs ship inside the plugin and are called through `${CLAUDE_PLUGIN_ROOT}`.
-4. Name it `leo-<topic>` and add it to the README. Weigh its always-loaded cost first (`leo-skill-installation`).
+4. Name it `leo-<topic>` and add it to the README. Weigh its always-loaded cost first (`leo-agent-working-style`).

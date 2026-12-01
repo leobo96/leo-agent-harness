@@ -1,7 +1,7 @@
 # Components
 
 ## Surface and markup
-- **Encapsulate URLs and translations inside the component**; don't pass them as props.
+- **Encapsulate URLs and translations inside page-level components**; don't pass them as props. Primitives and shared presentationals take neither: their consumer owns copy and links (`SKILL.md`).
 - **Multi-step overlays hoist ONE shell at the wizard-container level.** The container owns `step` and passes per-step `title`/`stepper`/`onBack`/`footer` into the single shell; step components render body content only. A shell per step hard-unmounts and remounts the whole overlay tree on every step with no animation covering it. Existing ones predate this: don't refactor them unasked.
 - **String enum values use `snake_case`** (`only_owner`), so lookup sites read `map[value]` without quoting.
 - **A clickable thing with no `href` is a `<button>`** (styled as a link if needed); navigation is a real `<a href>` or router `<Link>`, never `onClick={() => navigate(...)}`.

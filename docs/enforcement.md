@@ -33,7 +33,7 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-core.md`) car
 | `leo-no-literal-motion-duration` | Literal motion duration; use the motion duration tokens. | `skills/3-implement/leo-react-components/SKILL.md` |
 | `leo-no-locale-string-methods` | Don't call toLocale*String; format through the project's date/number formatters. | `skills/3-implement/leo-react-components/references/components.md` |
 | `leo-no-module-level-let` | No module-level mutable state; own it in a Provider ref/state. | `skills/3-implement/leo-react-components/references/page-architecture.md` |
-| `leo-no-onclick-navigate` | Navigate with Link href (wrapping Button), not onClick router.push/navigate. | `skills/3-implement/leo-nextjs/SKILL.md` |
+| `leo-no-onclick-navigate` | Navigate with Link href (wrapping Button), not onClick router.push/navigate. | `skills/3-implement/leo-routing/references/nextjs.md` |
 | `leo-no-original-display-wrapper` | No { original, display } wrapper; use two sibling keys `xxx` + `xxx_in_display_currency`. | `skills/3-implement/leo-typescript-core/SKILL.md` |
 | `leo-no-partial-on-nullable-schema` | .partial() on a Nullable schema half; build the command with Required.extend(unwrapNullable(Nullable).shape). | `skills/3-implement/leo-zod-schemas/SKILL.md` |
 | `leo-no-raw-form-elements` | No raw input/select/textarea/label; use the shared form primitives (exempt the primitive package via biome overrides). | `skills/3-implement/leo-react-components/references/components.md` |

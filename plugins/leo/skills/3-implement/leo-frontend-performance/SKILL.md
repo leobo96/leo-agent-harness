@@ -1,6 +1,6 @@
 ---
 name: leo-frontend-performance
-description: Use when building or reviewing frontend screens and interactions for perceived speed: loading states, skeletons, prefetching, optimistic updates, parallel reads, animation cost and interaction latency. Targets an app that feels native from the first minute, judged on measured and perceived time.
+description: Use when building or reviewing frontend screens for perceived speed (loading states, prefetching, optimistic updates, parallel reads, interaction latency) or code that fetches, caches, persists, saves or redirects on server data (persisted caches, save panels, failure cases).
 ---
 
 # Frontend performance (perceived speed)
@@ -10,7 +10,7 @@ Target: the app feels like a native desktop app from the first minute, not only 
 ## No needless loading
 - Never show a skeleton or spinner when the data is already cached, for a refetch, or for an action that finishes under about 300 ms.
 - Keep the previous data on screen while new data arrives.
-- Advance steps and apply saves optimistically and roll back only on error. Exception: a panel or form that closes on save waits for the server (`leo-frontend-data-flow` rule 3).
+- Advance steps and apply saves optimistically and roll back only on error. Exception: a panel or form that closes on save waits for the server (`references/data-flow.md` rule 3).
 
 ## Warm ahead of the user
 - Prefetch route code and reads in loaders, on link intent, and when the browser is idle after sign-in.
@@ -24,3 +24,6 @@ Target: the app feels like a native desktop app from the first minute, not only 
 ## Verify
 - Measure before claiming a gain: a throttled profile or the repo's performance check, not a feeling.
 - Loading states keep the loaded layout (`leo-react-components` → `references/loading-states.md`).
+
+## Also covers
+- **Server data flow:** When code fetches, caches, persists, saves or redirects on server data: read `references/data-flow.md`.

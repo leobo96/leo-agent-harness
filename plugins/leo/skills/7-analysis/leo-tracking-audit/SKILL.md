@@ -18,7 +18,7 @@ Rule out these traps in the plan:
 - Deduplicated "first view" events cannot measure revisits or dwell; pair them with an unconditional entry event.
 - Skip-if-unchanged submit paths still emit: add a prefilled or changed flag so real work is distinguishable from pass-through.
 - Two code paths emitting the same event drift apart: one emission path per event.
-- No financial values in events (money is integer cents), enums from the shared constants, no variable data in event names.
+- Money values in events only where the tracking guidelines allow them, always as integer cents; enums from the shared constants, no variable data in event names.
 
 ## Mode 2: Implement
 Follow the guidelines' quick start (name, schema, union, fire through the repo's tracking hook, type check). Server-fired events use the server tracker. Add a test asserting each event fires exactly once per user action, including the unchanged-skip and error paths. Verify on the non-prod project before the PR (live events or a query: property presence and types). Tracking ships in the feature PR, not after it.

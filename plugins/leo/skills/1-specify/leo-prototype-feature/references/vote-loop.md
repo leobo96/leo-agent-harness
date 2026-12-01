@@ -13,7 +13,7 @@ Product work, done by the main session (no coders). Copy and issue text in `Issu
 - `Design system doc` and `UI decisions folder`: what is already decided never becomes a variant.
 
 ## 1. Set up the canvas once
-Read `references/canvas-setup` before working on this topic.
+Read `references/canvas-setup.md` before working on this topic.
 
 ## 2. Build a batch of variants
 
@@ -23,7 +23,7 @@ Read `references/canvas-setup` before working on this topic.
 - Link the boards so Play walks the flow (`<a href="Other.dc.html">`); a button that leaves the flow may stay `#`.
 
 ## 3. Capture and publish the vote
-Read `references/capture-vote` before working on this topic.
+Read `references/capture-vote.md` before working on this topic.
 
 ## 4. Apply the votes
 
@@ -38,7 +38,7 @@ Read `references/capture-vote` before working on this topic.
 - The design work is closed by two sub-issues (load `leo-create-linear-issue` first):
   - **Prototype**: done when the decision page shows every screen the build issues need, linked in Play and readable at 1440 and 390 px. A checklist of screens, ticked as batches land.
   - **Confirm**: blocked by Prototype. The owner walks the decision page and writes "ok"; then the votes are exported to `UI decisions folder` and `Design system doc` through the `UI decision skill`, in a draft PR to the base branch.
-- Labels (page, issue and option names) are in `Issue language`. Both artifacts are private until the user shares them from the share control: say so whenever the owner has to open them.
+- Labels (page and option names) are in `Copy language`; issue names are in `Issue language`. Both artifacts are private until the user shares them from the share control: say so whenever the owner has to open them.
 
 ## 6. Prototype complete
 

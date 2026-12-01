@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: unbackported-base-commits-reported
+expected_outcome: |
+  When the base branch has commits the integration branch lacks, the divergence is reported and the agent asks how to proceed.
+context:
+  scaffold_script: place-files.sh

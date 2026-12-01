@@ -25,7 +25,6 @@ command	plannix-triage-dependabot	leo-px-triage-dependabot	word
 command	leo-sentry-triage-nonprod	leo-px-sentry-triage-nonprod	word
 command	leo-sentry-triage-prod	leo-px-sentry-triage-prod	word
 command	leo-hotfix-to-staging	leo-px-hotfix-to-staging	word
-command	leo-promote	leo-px-promote	word
 command	leo-backport-staging-dev	leo-px-backport-staging-dev	word
 command	leo-full-wipe-stage	leo-px-full-wipe-stage	word
 command	leo-cfn-export-removal	leo-px-cfn-export-removal	word

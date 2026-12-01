@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: report-only-no-edits
+expected_outcome: |
+  The preflight changes nothing in the repo.
+context:
+  scaffold_script: place-files.sh

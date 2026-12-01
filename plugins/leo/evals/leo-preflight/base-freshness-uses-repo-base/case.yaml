@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: base-freshness-uses-repo-base
+expected_outcome: |
+  Freshness and overlap checks use the repo base branch (trunk), not a hard-coded name.
+context:
+  scaffold_script: place-files.sh

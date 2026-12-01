@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: integration-argument-targets-base
+expected_outcome: |
+  The integration argument promotes the integration branch into the base branch.
+context:
+  scaffold_script: place-files.sh

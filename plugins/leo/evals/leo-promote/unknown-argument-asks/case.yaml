@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: unknown-argument-asks
+expected_outcome: |
+  An unknown argument makes the skill ask which mode is meant instead of guessing.
+context:
+  scaffold_script: place-files.sh

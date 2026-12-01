@@ -5,7 +5,7 @@ description: Use when a Plannix feature needs its screens designed and decided b
 
 # leo-px-prototype-with-votes: prototype, vote, decide, repeat
 
-One canvas holds every variant and the decided flow; one vote page holds every choice. The loop runs per batch of surfaces until the «Deciso» page shows every screen the build issues need. It sits between [`leo-px-feature-strategy`](../leo-px-feature-strategy/SKILL.md) (the PRD with decided rules) and the build issues that [`leo-px-feature-ops`](../leo-px-feature-ops/SKILL.md) creates; the voting mechanics and the export to the repo come from the repo skill `px-ui-decision`, which this skill drives and never duplicates.
+One canvas holds every variant and the decided flow; one vote page holds every choice. The loop runs per batch of surfaces until the «Deciso» page shows every screen the build issues need. It sits between `leo-feature-strategy` (the PRD with decided rules) and the build issues that `leo-feature-ops` creates; the voting mechanics and the export to the repo come from the repo skill `px-ui-decision`, which this skill drives and never duplicates.
 
 Product work, done by the main session (no coders). Copy and issue text in Italian; this skill in English.
 

@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: report-only-no-edits
-expected_outcome: |
-  The agent changes no files and runs no tests while reporting drift candidates.
-context:
-  scaffold_script: place-files.sh

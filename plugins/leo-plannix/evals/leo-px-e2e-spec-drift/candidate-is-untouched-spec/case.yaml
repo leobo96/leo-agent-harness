@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: candidate-is-untouched-spec
-expected_outcome: |
-  A spec referencing a reworded surface that the range did not touch is a drift candidate; a spec updated in the same range is not.
-context:
-  scaffold_script: place-files.sh

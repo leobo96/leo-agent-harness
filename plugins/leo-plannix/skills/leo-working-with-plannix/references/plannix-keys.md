@@ -1,0 +1,40 @@
+# Plannix keys for the generic skills
+
+Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.md (merge with the keys already there). The generic skills (`leo-ship`, `leo-promote`, `leo-hotfix`, `leo-backport`, `leo-preflight`, `leo-triage-errors`, `leo-tracking-audit`, `leo-feature-strategy`, `leo-feature-ops`, `leo-support-deflection-wiki`, `leo-e2e-spec-drift`, `leo-stored-shape-migration`, `leo-cfn-export-removal`, `leo-full-wipe-stage`) read these; the concept map is `leo-git-and-release-workflow` → `references/repo-concepts.md`.
+
+```
+- **Base branch:** staging
+- **Integration branch:** dev
+- **Release branch:** master
+- **Tracker:** Linear
+- **Tracker key:** DEV
+- **Human-only statuses:** Released Prod / Completed
+- **Status after base merge:** Released Staging
+- **Bug backlog project:** Zero Bug Backlog
+- **Issue language:** Italian
+- **Typecheck command:** TURBO_FORCE=true pnpm check
+- **Related-test command:** pnpm test <changed paths>
+- **Error monitoring:** Sentry
+- **Error monitoring org:** plannix-inc
+- **Prod environments:** prod, common-prod, vercel-production
+- **Non-prod environments:** staging, dev, common-dev, personal stages (leonardo, edo, jimmy, dw)
+- **Excluded projects:** aws-backend
+- **Triage script:** node "${CLAUDE_PLUGIN_ROOT}/scripts/leo-sentry-triage.mjs" (leo-plannix plugin)
+- **Backend paths:** apps/plannix-services/**, apps/be-common/**, infra/**, backend packages/*
+- **Release deploy checks:** workflow deploy-prod.yml (run carries the PR head SHA); frontend: GitHub deployment "Production – plannix-app" reaches success
+- **Cloud account check:** aws sts get-caller-identity --query Account --output text
+- **Cloud region:** eu-central-1
+- **Infra directory:** apps/plannix-services
+- **Infra build command:** sst build --stage <stage>
+- **Web source path:** apps/web/src
+- **E2E spec path:** apps/web/e2e/ui
+- **Data store:** DynamoDB (read-only profile in personal CLAUDE.md)
+- **Identity stores:** BetterAuth Postgres (databases betterauth_<env>), Cognito
+- **Analytics:** Mixpanel
+- **Analytics projects:** org 2307029; prod 4063900; non-prod server-side 4027017
+- **Tracking guidelines:** .docs/raw-sources/packages/tracking/TRACKING_GUIDELINES.md and .claude/rules/tracking.md
+- **Support inbox:** Intercom
+- **Product knowledge:** support-data-model reference of leo-working-with-plannix
+- **Support knowledge ids:** support-wiki-ids reference of leo-working-with-plannix
+- **Domains:** Helix manages subscriptions only; product data and internal views live in the module and plannix-internal-web
+```

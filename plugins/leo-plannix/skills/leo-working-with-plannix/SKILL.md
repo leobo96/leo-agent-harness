@@ -26,5 +26,11 @@ This section moved to `references/extras.md` (includes: model per dispatch, umbr
 New conflict: ask once via AskUserQuestion (Repo wins (Recommended), Personal wins, Merge as written), then append a line under "Conflict resolutions" with the current repo orchestrator sha7 and, for Personal wins or Merge, an explicit line under "Overrides". A line with an older sha7 is stale: ask again.
 
 ## References
+- `references/plannix-keys.md`: the `## Orchestrator` keys to paste into the Plannix CLAUDE.md for the generic skills.
 - `references/extras.md`: the repo rules with no repo counterpart.
 - `references/bruno-and-stages.md`: Bruno env files, stage URLs, signing in, Better Auth and Mixpanel access.
+- `references/git-flow-plannix.md`, `references/ship-plannix.md`, `references/ship-consent-and-ci.md`, `references/secrets-bound-or-lazy.md`: values for `leo-ship`, `leo-promote`, `leo-hotfix`, `leo-backport`, `leo-preflight`.
+- `references/sentry-plannix.md`, `references/tracking-plannix.md`: values for `leo-triage-errors` and `leo-tracking-audit`.
+- `references/feature-work-plannix.md`: values for `leo-feature-strategy` and `leo-feature-ops`.
+- `references/support-data-model.md`, `references/support-deflection-strategy.md`, `references/support-wiki-ids.md`: values for `leo-support-deflection-wiki`.
+- `references/stored-shape-plannix.md`, `references/infra-plannix.md`: values for `leo-stored-shape-migration`, `leo-cfn-export-removal`, `leo-full-wipe-stage`.

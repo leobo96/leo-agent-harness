@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Prod Sentry triage for plannix-inc. Run by /leo-plannix:leo-px-sentry-triage-prod.
+// Prod Sentry triage for plannix-inc. Run through the Triage script key of leo-triage-errors (see leo-working-with-plannix).
 // Token: ~/.claude/.sentry-triage-token (user token, sntryu_, scopes org:read project:read event:read)
 // Usage: node leo-sentry-triage.mjs [--period 7d] [--all]
 

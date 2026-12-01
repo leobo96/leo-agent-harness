@@ -18,4 +18,4 @@
 - **Never claim done** without running the project's documented typecheck, lint and tests.
 - **Git:** absolute paths, explicit staging only (never `git add -A`), no `git stash` for checks.
 - **Surgical changes;** no feature flags or speculative abstractions unless asked.
-
+- **Worktrees** go under `<repo root>/.claude/worktrees/<name>` (the repo's worktrees folder), never in a sibling folder. "auq" means AskUserQuestion.

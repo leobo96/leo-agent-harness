@@ -15,6 +15,12 @@
       "source": "./plugins/leo-plannix",
       "description": "Leo's Plannix-specific skills: ship, promote, hotfix, stage wipe, Sentry triage, feature ops and the wealth-pillar refactor. Needs the leo plugin.",
       "version": "0.1.0"
+    },
+    {
+      "name": "leo-orchestrator-sync",
+      "source": "./plugins/leo-orchestrator-sync",
+      "description": "Bring your own orchestrator: layer Leo's personal orchestrator on a repo's own one, resolve conflicts once, and get a session-start warning when the repo orchestrator changed. Optional; needs the leo plugin.",
+      "version": "0.1.0"
     }
   ]
 }

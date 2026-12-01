@@ -12,7 +12,7 @@ set -eu
 OVERLAY="${OVERLAY:-leo-plannix}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TMP="$(mktemp -d)"
-trap 'rm -rf "$TMP"' EXIT
+[[ -n "${KEEP_TMP:-}" ]] && echo "keeping $TMP" >&2 || trap 'rm -rf "$TMP"' EXIT
 
 git -C "$ROOT" archive HEAD plugins | tar -x -C "$TMP"
 mv "$TMP/plugins/leo" "$TMP/plugin" && mv "$TMP/plugins/$OVERLAY" "$TMP/plannix" && rm -rf "$TMP/plugins"

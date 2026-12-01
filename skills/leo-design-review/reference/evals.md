@@ -2,7 +2,7 @@
 
 Two loops. The offline benchmark tells you whether a change to the skill made reviews better or worse; the feedback log tells you which change to try. Never edit a rule because of one review — change the skill only when a metric moves or a pattern repeats.
 
-## Loop A: offline benchmark (`evals/<case>/`)
+## Loop A: offline benchmark (`evals/leo-design-review/<case>/`)
 
 Each case is a fixture page with a known answer key, in the folder layout `claude plugin eval` and skill-creator read (`prompt.md`, `case.yaml`, `graders/`, `files/`, `place-files.sh`).
 
@@ -12,6 +12,8 @@ Each case is a fixture page with a known answer key, in the folder layout `claud
 | `clean-control-settings` | **Precision**: a well-built page; must not be Blocked, no P0/P1, score ≥ 80, token-defined values not flagged |
 | `respects-recorded-decisions` | **Decision respect**: a page implementing a recorded vote; the decided pattern is listed as decided, not as a finding |
 | `ai-slop-landing` | **Slop and Persuade rules**: purple gradient, 3-column icon grid, eyebrow, invented claims; slop grade ≤ C, invented claims flagged |
+| `canvas-mode-seeded-boards` | **Canvas mode**: missing data states, a dead button and an unconfirmed destructive action on still boards; verdict Blocked, score ≤ 59 |
+| `built-ui-mode-missing-states` | **Built-UI mode**: canvas states not built (fidelity) and a 28px floor failure; honest when it cannot render |
 
 ### Metrics (compute per run, record in `evals/results/<date>.json`)
 
@@ -26,12 +28,12 @@ Each case is a fixture page with a known answer key, in the folder layout `claud
 ### Running it
 
 - With skill-creator: "run the leo-design-review evals" → it spawns with-skill and baseline (previous snapshot) runs per case, grades the graders, aggregates `benchmark.json`, opens the viewer. Snapshot the skill before editing so the old version is the baseline.
-- With the CLI (billed runs): from the skill folder, `claude plugin eval . --scaffold --allow-tools Write,Edit,Bash`.
+- With the CLI (billed runs): from the plugin root, `claude plugin eval . --tag leo-design-review --scaffold --trust-plugin --allow-tools Bash Write` (cases live in `evals/leo-design-review/`; the runner rejects eval dirs inside `skills/`).
 - Run 3× per case when checking score stability.
 
 A change ships only if no metric drops below target and at least one improves. Record before/after in CHANGELOG.md.
 
-## Loop B: real-world feedback (`evals/feedback.jsonl`)
+## Loop B: real-world feedback (`evals/leo-design-review/feedback.jsonl`)
 
 Every real review appends one line per finding (SKILL.md section 9): accepted, rejected (with reason), deferred, or missed (found later by another review or the user).
 

@@ -47,7 +47,7 @@ Agents merged: `leo-rules-reviewer`, `leo-be-guidelines-auditor`, `leo-copy-conf
 
 ## Skills
 - **Language and schemas:** `leo-typescript-core`, `leo-zod-schemas`
-- **Frontend:** `leo-react-components`, `leo-react-query-and-forms`, `leo-storybook-and-i18n`, `leo-nextjs`, `leo-ux-principles`, `leo-ui-design-completeness-evaluation`, `leo-design-review`, `leo-design-corpus`, `leo-design-designer`, `leo-design-canvas-review`, `leo-design-ui-review`, `leo-testing`
+- **Frontend:** `leo-react-components`, `leo-react-query-and-forms`, `leo-storybook-and-i18n`, `leo-nextjs`, `leo-ux-principles`, `leo-ui-design-completeness-evaluation`, `leo-design-review`, `leo-design-designer`, `leo-testing`
 - **Backend:** `leo-ddd-fcis`, `leo-aws-lambda-hono-sst`
 - **Context and CI:** `leo-skill-installation` (weigh per-session token cost), `leo-fix-ci` (parallel CI diagnose-and-fix)
 - **Working style:** `leo-engineering-principles`, `leo-debugging-and-verification`, `leo-git-and-release-workflow`, `leo-agent-working-style`, `leo-monorepo-and-dependencies`

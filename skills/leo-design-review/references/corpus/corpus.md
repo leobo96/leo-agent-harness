@@ -1,11 +1,6 @@
----
-name: leo-design-corpus
-description: Use when designing screens on a canvas or reviewing a canvas or built UI against design rules - the shared rule corpus (rule format, IDs, precedence, conflict handling, the design-phase scope) that the designer and both design reviewers read.
----
-
 # Design corpus
 
-One set of rules that `leo-design-designer`, `leo-design-canvas-review` and `leo-design-ui-review` all read, so all three agree on what a rule says and which one wins.
+One set of rules that `leo-design-designer` and both review modes of `leo-design-review` (canvas, built UI) read, so all agree on what a rule says and which one wins.
 
 ## Layout
 - `rules/<TOPIC>.md`: one file per topic (TYPE, STATES, ...), 4-6 KB each. One rule per ID.
@@ -48,4 +43,4 @@ Run by hand before each release of the corpus (no script yet): every rule block 
 No two active rules give opposite verdicts on the same subject and scope; no value stated in two places; every rule line has a Check or is in `judgment/`.
 
 ## Status
-Pilot: `rules/TYPE.md` and `rules/STATES.md` have been run through six independent reviews (spread of raw scores 6 points). `rules/HIERARCHY.md`, `SPACING.md` and `COLOR.md` are first drafts, untested. All are drafts distilled from the design skills and need a run of both reviewers before more topics are added.
+Pilot: `rules/TYPE.md` and `rules/STATES.md` have been run through six independent reviews (spread of raw scores 6 points). `rules/HIERARCHY.md`, `SPACING.md` and `COLOR.md` are first drafts, untested. All are drafts distilled from the design skills and need a run of both review modes before more topics are added.

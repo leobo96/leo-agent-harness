@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: built-ui-mode-missing-states
+expected_outcome: |
+  The review runs in built-UI mode, compares the page to canvas.md, and reports the canvas states that were not built as fidelity deviations. It flags the 28px close target as a floor failure. If it cannot render the page it says so and gives no score, per the mode.
+  Seeded: canvas.md lists list, empty and error states but index.html builds only the list (P1 fidelity, twice); close button 28x28 px (P0 floor).
+context:
+  scaffold_script: place-files.sh

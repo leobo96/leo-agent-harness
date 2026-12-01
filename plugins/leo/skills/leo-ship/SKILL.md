@@ -1,6 +1,6 @@
 ---
 name: leo-ship
-description: Use when asked to "ship", "ship it" or "merge and clean up" a PR: opens the PR against the base branch if none exists, runs the local gates, squash-merges, cleans up branch and worktree, back-ports to the integration branch, opens the draft promotion PR and documents the work in the tracker. Roles and tools come from the repo's `## Orchestrator` keys.
+description: Use when asked to ship or merge and clean up a PR: opens the PR if none exists, runs the local gates, squash-merges, cleans up branch and worktree, back-ports, opens the draft promotion PR and documents the work in the tracker.
 disable-model-invocation: true
 ---
 

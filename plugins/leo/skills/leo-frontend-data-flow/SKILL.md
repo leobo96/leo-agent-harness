@@ -1,6 +1,6 @@
 ---
 name: leo-frontend-data-flow
-description: Use when writing or reviewing frontend code that fetches, caches, persists, saves or redirects on server data: persisted query caches, one-time links, navigation inside effects, panels and forms that save, and the failure and slow-response cases a save or payment spec needs. Anti-race rules from real incidents.
+description: Use when writing or reviewing frontend code that fetches, caches, persists, saves or redirects on server data: persisted query caches, one-time links, navigation in effects, save panels, and the failure and slow-response cases a save spec needs.
 ---
 
 # Frontend data flow (anti-race)

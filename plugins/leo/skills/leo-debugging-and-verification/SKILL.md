@@ -21,8 +21,8 @@ Iron law: no fix without a root cause.
 - **Inspect the running system before the source.** Live DOM and computed styles, CI logs for the exact SHA, actual response bodies beat reading files; source is the fallback.
 - **Time-box the hunt.** After ~4 dead-end theories, stop and report what was ruled out. A handoff beats a longer detour.
 - **Report, then wait for the go-ahead.** Hypotheses and findings go in the response; code waits for an explicit yes. Only orientation (locating files, opening the page) precedes the list. A red *test* is the exception: investigate-and-fix stays the default.
-- **Falsify with ground truth.** Try to disprove the root cause with prod DB queries, CloudWatch or the error-monitoring event payload before writing a fix or reverting work.
-- **Logs: CloudWatch first.** Check any log question (prod tickets, staging, a suspected backend warning) in CloudWatch before the Error monitoring tool (e.g. Sentry), with prod data early and unprompted; its logs only hold what the backend forwards, so an empty result there proves nothing.
+- **Falsify with ground truth.** Try to disprove the root cause with prod DB queries, the `Log store` or the error-monitoring event payload before writing a fix or reverting work.
+- **Logs: the `Log store` first.** Check any log question (prod tickets, staging, a suspected backend warning) in the `Log store` before the `Error monitoring` tool, with prod data early and unprompted; its logs only hold what the backend forwards, so an empty result there proves nothing.
 - **Root cause before a hotfix.** Check upstream payloads (e.g. a provider's response) before shipping a symptom patch.
 - **Take the customer's report at face value.** Don't reinterpret the field or metric they name.
 - **Never claim "doesn't exist" without proof** (historical data, traces, config entries): run a query or grep and show the command.
@@ -44,4 +44,4 @@ Never claim a fix works from static reading alone.
 - **A report that says "done" lists, in the same message, everything planned but skipped, deferred or left on purpose, with counts.** Never present a partial pass as the whole one: the user reads "done" as every row of the plan applied, and finds the gap only when a number does not match.
 
 ## References
-- `references/verify-before-asserting.md`: stale sources (memory, plans, explorer agents), reading and reproducing, tests as evidence (false RED, dead-gate oracle, behavior preservation), branch and CI health, tooling and environment traps (shell, pnpm/TS errors, Sentry triage).
+- `references/verify-before-asserting.md`: stale sources (memory, plans, explorer agents), reading and reproducing, tests as evidence (false RED, dead-gate oracle, behavior preservation), branch and CI health, tooling and environment traps (shell, pnpm/TS errors, error-monitoring triage).

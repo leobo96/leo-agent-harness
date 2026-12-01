@@ -41,6 +41,7 @@ Add a concept here when a second skill needs it; a skill that needs a key not li
 | Design system artifact and doc, the decision page, where UI decisions are stored and the skill that exports them | `Design system artifact`, `Design system doc`, `Decision page name`, `UI decisions folder`, `UI decision skill` | `the product design system`, `DESIGN.md`, `Decided`, `.docs/decisions/ui/`, `a repo skill` | `leo-prototype-feature` |
 | Published audit artifact of the e2e corpus | `E2E audit artifact` | `an artifact URL` | `leo-test-audit` |
 | Worked-example modules for a refactor and the check that the wire contract did not change | `Refactor reference modules`, `Wire contract check` | `cash and alternatives modules (paths and PRs)`, `balanced add and remove of wire keys in the diff` | `leo-ddd-fcis` |
+| Where application logs are read | `Log store` | `CloudWatch` | `leo-debugging-and-verification` |
 
 ## Policy keys
 How the repo wants a behavior to run. Each has a default, so an undefined policy key never stops a skill; a repo sets one only to change it.

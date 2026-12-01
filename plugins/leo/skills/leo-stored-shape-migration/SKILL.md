@@ -1,6 +1,6 @@
 ---
 name: leo-stored-shape-migration
-description: Use when changing a persisted row's stored shape, flattening or nesting a row, or renaming persisted keys that the web reads or writes. Runs a multi-PR migration (storage, dual wire, web switch, drop the old wire, heal, cleanup) with deploy-safe gates, using the repo's `Release branch`, `Data store` and `Identity stores` keys.
+description: Use when changing a persisted row's stored shape, flattening or nesting a row, or renaming persisted keys the web reads or writes. Runs a multi-PR migration with deploy-safe gates; needs `Release branch`, `Data store` and `Identity stores`.
 ---
 
 # Stored-shape migration

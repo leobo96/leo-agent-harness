@@ -1,6 +1,6 @@
 ---
 name: leo-check-learnings
-description: Use when the user explicitly asks to check learnings, capture learnings, save what we learned, update memory, prune memory or improve my process after a non-trivial session. Turns corrections and surprises into a few durable notes in the right home and reviews my own process. Never activates on its own.
+description: Use when the user explicitly asks to check or capture learnings, save what we learned, update or prune memory, or improve the process after a non-trivial session. Never activates on its own.
 disable-model-invocation: true
 ---
 

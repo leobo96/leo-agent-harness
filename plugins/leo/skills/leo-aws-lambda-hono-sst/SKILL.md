@@ -28,7 +28,7 @@ Details in `references/`; read the one matching the file you touch.
 - **Routers live in the app that serves them**, not in the domain module. The module is HTTP-free; the router is thin glue.
 - **Authorization is a route concern**: gate with a permission middleware scoped by path (`.use("/x", ...)` + `.use("/x/*", ...)`), never a bare `.use(...)`. Commands and queries never decide access.
 - **Instantiate handlers per request**, no singletons.
-- **A new endpoint ships with its API-client request** (Bruno/HTTP file) in the same change, URL matching the real mount including `basePath`.
+- **A new endpoint ships with its API-client request** (an API-client file, for example Bruno or an HTTP file) in the same change, URL matching the real mount including `basePath`.
 - **Never HTTP-test a route.** Extract the logic into a pure function and test that.
 - **Check which verbs the gateway routes before picking one:** an HTTP API whose catch-alls are only `GET` and `POST` 404s a `PATCH`/`PUT`/`DELETE` before the Lambda runs; use POST unless the verb is listed.
 

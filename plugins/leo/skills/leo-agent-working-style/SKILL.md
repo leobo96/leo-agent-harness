@@ -29,7 +29,7 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 - **Dispatching 2+ agents in parallel, a multi-module audit, or a migration fan-out:** read `references/subagents.md` § Parallel dispatch.
 - **Anything scheduled, headless or cloud-run:** invoke `leo-unattended-workflows` first.
 - **Destructive, long-running or background commands, env files, hook scripts:** `leo-shell-safety`.
-- **A disabled plugin whose workflow the task needs (Sentry, Vercel, Slack, PostHog):** open the plugin-skills index kept in the user's Claude config dir and read the matching SKILL.md.
+- **A disabled plugin whose workflow the task needs (for example Sentry, Vercel, Slack, PostHog):** open the plugin-skills index kept in the user's Claude config dir and read the matching SKILL.md.
 
 ## References
 - `references/conduct.md`: request conduct.

@@ -1,6 +1,6 @@
 ---
 name: leo-promote
-description: Use when opening or updating a promotion draft PR between the repo's long-lived branches (base to release, or integration to base) with a changelog grouped by tracker issue, or after a release merge to verify the deploy and resolve the linked error-monitoring issues. Needs a `Release branch` or `Integration branch` in the repo's Orchestrator section.
+description: Use when opening or updating a promotion draft PR between the repo's long-lived branches, with a changelog grouped by tracker issue, or after a release merge to verify the deploy and resolve linked error-monitoring issues. Needs a `Release branch` or `Integration branch`.
 argument-hint: [integration | merged]   (default: base to release)
 disable-model-invocation: true
 ---

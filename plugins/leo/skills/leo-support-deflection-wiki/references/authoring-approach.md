@@ -21,7 +21,7 @@ makes Fin worse, not better.
   requests are different — different routing/answer).
 - Split articles by actual use case, not surface similarity (connection vs import are separate
   flows).
-- Publish articles as Intercom **drafts** for review before going live.
+- Publish articles as **drafts** in the support inbox for review before going live.
 - Fin guardrails to bake into articles: never promise timelines; never treat a genuine bug as a
   feature request (bugs still route to dev).
 

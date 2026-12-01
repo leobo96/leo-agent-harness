@@ -56,4 +56,4 @@
 - **Never wait for CI on a sub-PR into an umbrella:** merge it on the local gates (filtered checks run in the umbrella after landing); full CI runs once, on the umbrella PR.
 - **Work asked "on PR N" lands in PR N's umbrella branch as sub-PRs, never on a parallel umbrella merged in later.** A parallel base inflates the diff and needs a late merge of a stale branch.
 - **"Push to the base branch" means a PR, not a direct push.** Commit on a feature branch, push it and open a PR against that base; only an explicit "push direct" allows pushing commits straight to it. When the wording is ambiguous, open the PR.
-- **A PR or issue reference carries a topic:** write "#4590 (tutor from Helix)", never a bare number, in chat, commit messages and PR bodies.
+- **A PR or issue reference carries a topic:** write "#4590 (tutor from <app>)", never a bare number, in chat, commit messages and PR bodies.

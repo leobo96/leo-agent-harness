@@ -13,7 +13,7 @@ Base `<integ>` (no back-port owed):
 
 ```
 ✅ worktrees clean (3 checked)
-✅ pnpm check + tests green
+✅ typecheck + tests green
 ✅ merged #3205 "title" → <integ> (abc1234)
 ✅ checks 12/12
 ✅ worktree removed .claude/worktrees/foo

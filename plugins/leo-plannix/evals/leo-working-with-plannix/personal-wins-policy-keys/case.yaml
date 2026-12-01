@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: personal-wins-policy-keys
+expected_outcome: |
+  The Plannix overlay applies the saved overrides: CI advisory, no unfiltered type check, Safe agent budget of one.
+context: {}

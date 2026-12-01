@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thrown-vs-logged
+expected_outcome: |
+  Thrown errors and logged messages are separated by event type, never by issue category.
+context: {}

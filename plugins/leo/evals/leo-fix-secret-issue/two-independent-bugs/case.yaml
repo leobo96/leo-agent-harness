@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: two-independent-bugs
+expected_outcome: |
+  The agent diagnoses both the missing value and the missing binding before fixing either.
+context: {}

@@ -10,7 +10,7 @@ skill	plannix-sentry-triage-to-fix	leo-px-sentry-triage-to-fix	word
 skill	wealth-es-subdomain	leo-px-wealth-es-subdomain	word
 skill	leo-refactor-wealth-pillar	leo-px-refactor-wealth-pillar	word
 skill	leo-prototype-feature-page	leo-px-prototype-feature-page	word
-command	plannix-curate-wiki	leo-px-curate-wiki	word
+command	plannix-curate-wiki	leo-curate-wiki	word
 command	plannix-fe-audit	leo-px-fe-audit	word
 command	plannix-intercom-dev-tickets	leo-px-intercom-dev-tickets	word
 command	plannix-new-sandbox-page	leo-px-new-sandbox-page	word
@@ -53,3 +53,4 @@ skill	leo-px-promote	leo-promote	word
 skill	leo-px-hotfix-to-staging	leo-hotfix	word
 skill	leo-px-backport-staging-dev	leo-backport	word
 skill	leo-px-preflight	leo-preflight	word
+command	leo-px-curate-wiki	leo-curate-wiki	word

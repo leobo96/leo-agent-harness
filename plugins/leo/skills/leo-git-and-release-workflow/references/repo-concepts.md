@@ -30,5 +30,6 @@ Skills name a concept ("the base branch", "the error-monitoring tool"), never a 
 | Persisted query-cache allowlist and the e2e fault helpers | `Persisted cache allowlist`, `Network fault helpers` | `query-persist-allowlist.ts`, `e2e/_fixtures/network-faults.ts` | `leo-frontend-data-flow` |
 | Check that every fetching surface has a `Loading` story | `Loading story check` | `pnpm skeleton-stories` | `leo-react-components` (`references/loading-states.md`) |
 | Hook components call to emit analytics events | `Tracking hook` | `useTracking()` | `leo-tracking-audit` |
+| Wiki folder, index file, raw sources, language, layout, external sources and protected paths | `Wiki directory`, `Wiki index file`, `Wiki raw sources`, `Wiki language`, `Wiki layout`, `Wiki external sources`, `Wiki protected paths` | `.docs/wiki/`, `WIKI.md`, `.docs/raw-sources/**`, `Italian` | `leo-curate-wiki` |
 
 Add a concept here when a second skill needs it; a skill that needs a key not listed adds a row in the same change.

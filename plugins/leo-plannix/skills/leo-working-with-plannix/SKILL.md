@@ -34,3 +34,4 @@ New conflict: ask once via AskUserQuestion (Repo wins (Recommended), Personal wi
 - `references/feature-work-plannix.md`: values for `leo-feature-strategy` and `leo-feature-ops`.
 - `references/support-data-model.md`, `references/support-deflection-strategy.md`, `references/support-wiki-ids.md`: values for `leo-support-deflection-wiki`.
 - `references/stored-shape-plannix.md`, `references/infra-plannix.md`: values for `leo-stored-shape-migration`, `leo-cfn-export-removal`, `leo-full-wipe-stage`.
+- `references/wiki-plannix.md`: wiki keys, Italian layout and domain article template for `leo-curate-wiki`.

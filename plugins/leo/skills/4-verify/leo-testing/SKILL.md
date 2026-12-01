@@ -48,7 +48,7 @@ Read `references/e2e-runs.md` before working on this topic.
 Read `references/mocks-and-seams.md` before working on this topic.
 
 ## Don't test wiring
-- **Never unit-test a file whose imports reach the DI container**: lambda/handler entry points, webhook routes, `main` exports, and "extracted for testability" helpers in the same file. It is parse, dispatch, log. Importing it loads the whole app graph. Extract real logic into a command/query handler taking its deps as parameters and test that. If asked to test a handler-shaped file, push back and ask which underlying domain function to test.
+- **Never unit-test wiring** (entry points, `main` exports, routers, the DI registry): `leo-aws-lambda-hono-sst` → `references/testing-wiring.md`.
 
 ## Suite hygiene
 Read `references/suite-hygiene.md` before working on this topic.

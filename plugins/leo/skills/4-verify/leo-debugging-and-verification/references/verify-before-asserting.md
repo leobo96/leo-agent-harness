@@ -23,9 +23,7 @@ Each rule came from a confident false claim that reached a PR, plan or decision.
 - **Compute scoring/threshold logic, don't reason it.** Drive the real pure functions (or a throwaway test) with the case's actual inputs before choosing a root cause or lever; report per-input signals and which caps fired. A case with no captured input is not reproducible: say so, don't present hand math as confirmed.
 
 ## Tests as evidence
-- **A `toContain` can be a false RED.** If a sibling path in the same output already emits the value, the test passes against unmodified source. Anchor on a substring unique to the changed branch (label+value junction) and check the assertion would fail under that branch's empty/fallback state.
-- **Dead-gate oracle: run it, don't read the schema.** Before dropping a `disabled={!isValid}` gate without an error-surfacing test, write a pre-edit `toBeEnabled` assertion and run it. It FAILS: the invalid state was reachable, so the gate was live and a real error-surfacing test is mandatory. It PASSES: the gate was dead; a gate-only commit is justified, with the run recorded. Prefill, loading guards and permissive schemas flip "unreachable" judgments.
-- **"Output unchanged" needs the downstream suite.** Typecheck proves shapes; a package's unit tests cover their own subset. Run the golden/integration path that asserts whole output (ideally regenerate fixtures and expect a byte-identical diff). A shared-contract change runs EVERY consuming package's suite, including runtime shape assertions the typecheck cannot see.
+- **Test-evidence traps** (a `toContain` false RED, the dead-gate oracle, "output unchanged" needing the downstream suite): `leo-testing` → `references/test-traps.md`.
 
 ## Branch and CI health
 - **Shared-branch health = that branch's own CI**, never a feature branch's red or an inference about squashes. If local `git status` contradicts, suspect concurrent edits and anchor on `origin/*` plus CI.

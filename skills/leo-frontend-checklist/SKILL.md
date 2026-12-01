@@ -1,6 +1,6 @@
 ---
 name: leo-frontend-checklist
-description: Use when auditing changed frontend files against the Front-End Checklist rule corpus through its MCP server (zero deps); report only.
+description: Use when auditing changed frontend files against the Front-End Checklist rule corpus through its MCP server (zero deps); report only, scoped by a path, a glob or a workflow slug.
 argument-hint: [path | glob | workflow-slug]   (default: changed frontend files)
 disallowed-tools: Edit Write NotebookEdit
 ---

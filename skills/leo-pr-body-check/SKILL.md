@@ -5,9 +5,13 @@ argument-hint: <PR number | path to body file>
 disallowed-tools: Edit Write NotebookEdit
 ---
 
+# PR body check
+
 Check the PR body in `$ARGUMENTS` (a PR number: `gh pr view $ARGUMENTS --json body,baseRefName,isDraft`; or a file path: read it). Report only, change nothing.
 
 Check each, one line per result (PASS/FAIL + evidence):
+
+## Checks
 
 1. **No parent issue key.** Body must not link a parent/umbrella key of the Orchestrator section's `Tracker` (for example "part of KEY-123", "closes KEY-123" for a parent). A parent link can move it to the `Status after base merge` and auto-close all sub-issues. Look up each key with the tracker's tool (Linear: MCP `get_issue`); FAIL if it has children. Skip this check when `Tracker` is unset.
 2. **Attribution.** Last line is `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.

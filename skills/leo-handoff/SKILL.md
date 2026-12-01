@@ -1,14 +1,18 @@
 ---
 name: leo-handoff
-description: Use when writing a handoff note for a human teammate taking over this work.
+description: Use when writing a handoff note for a human teammate taking over this work: TL;DR, what is done, risks, open items with owners, how to verify and gotchas, with secrets redacted.
 argument-hint: "Who is taking over, and what will they do next?"
 ---
+
+# Handoff note
 
 Write a handoff note for a human teammate who will pick up the work from this conversation. They have not seen the session, so the note must stand on its own.
 
 Open the message with one line naming the audience as you understood it ("Written for: <who>"), outside the note itself. Then deliver the note in chat, ready to paste into Slack or a PR comment. Do not write it to a file.
 
-Structure, in this order:
+## Structure
+
+In this order:
 
 1. **TL;DR** — two or three sentences: where things stand and the one thing they must do first.
 2. **Done** — what shipped or changed, as PR numbers, commit SHAs, files and environments. Link, don't retell: never restate what a PR, plan, ticket or diff already says.

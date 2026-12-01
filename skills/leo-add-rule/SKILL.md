@@ -1,12 +1,16 @@
 ---
 name: leo-add-rule
-description: Use when adding a coding rule as one bullet to a skill: edits the plugin source and the repo's copy of it, no commit.
+description: Use when adding a coding rule as one bullet to a skill: picks the target skill and section, shows a dry run, then edits the plugin source and the repo's copy of it, and never stages or commits.
 argument-hint: <the rule, in one sentence>
 ---
+
+# Add a rule
 
 Add this rule: $ARGUMENTS
 
 `SCRIPT` = `${CLAUDE_PLUGIN_ROOT}/scripts/leo-add-rule.py` when the plugin is installed, else `.agents/plugins/leo/scripts/leo-add-rule.py` (the vendored copy in this repo).
+
+## Steps
 
 1. Pick the target. List the skills (`ls ${CLAUDE_PLUGIN_ROOT}/skills`, or `.agents/plugins/leo/skills` and `.agents/skills`) and the `##` headings of the best match.
    - A rule of the user's general preference goes to a `leo-*` skill. The script edits the plugin source (set `LEO_PLUGIN_DIR` to the plugin checkout when running from the vendored copy) and the repo's vendored copy, so they stay identical.

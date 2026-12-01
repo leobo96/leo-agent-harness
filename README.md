@@ -56,6 +56,9 @@ Agents merged: `leo-rules-reviewer`, `leo-be-guidelines-auditor`, `leo-copy-conf
 - **Superpowers fallback:** `leo-superpowers-fallback` (coverage map and stand-ins when `superpowers` is absent)
 - **Plannix workflows (moved from `~/.claude`):** `leo-conventions-review`, `leo-declutter`, `leo-px-tracking-quality`, `leo-px-prototype-feature-page`, `leo-px-refactor-wealth-pillar`, `leo-px-stored-shape-migration`, `leo-unattended-workflows`, `leo-px-intercom-fin-wiki`, `leo-optimize-test-import-time`, `leo-rebase-stacked-pr`
 
+## Authoring skills
+One skeleton per kind (rules, procedure, audit), size limits and frontmatter rules: `SKILL-SKELETONS.md`.
+
 ## Superpowers: recommended companion, with fallback
 `leo` works with the `superpowers` plugin but does not require it. Install it for the full workflow: `claude plugin install superpowers@claude-plugins-official`.
 

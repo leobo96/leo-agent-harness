@@ -1,5 +1,6 @@
 ---
 description: Open or update the staging→master draft promotion PR (changelog by Linear ID); `/leo-px-promote dev` does dev→staging instead; `/leo-px-promote merged` verifies the prod deploy and resolves the linked Sentry issues
+argument-hint: [dev | merged]   (default: staging→master)
 disable-model-invocation: true
 ---
 

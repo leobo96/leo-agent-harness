@@ -206,43 +206,7 @@ still has to delete BOTH the local and the remote branch by hand; don't read the
 as having done it.
 
 ## 6. Clean up branch + worktree
-
-```bash
-git -C <primary repo path> fetch origin --prune
-git -C <primary repo path> worktree list
-```
-
-For the merged branch only — never delete a worktree that isn't its:
-
-- **Worktree first, branch second** — a branch checked out in a worktree can't be
-  deleted. Re-check the worktree is clean (`git -C <worktree> status --porcelain`) →
-  non-empty STOPS the run; don't discard work.
-- **Don't use `log origin/<base>..HEAD` as the landed-oracle.** A squash-merge leaves
-  every original commit unreachable from the base, so that list is non-empty on a
-  perfectly clean run — stopping on it would halt every correct merge. Verify by
-  CONTENT instead, and expect base-side work the branch never had:
-  ```bash
-  git -C <primary repo path> diff --stat <branch-tip> origin/<base> -- <paths the branch touched>
-  ```
-  Empty → fully landed, proceed. Non-empty → confirm each file is incoming base work
-  (`git log <branch-tip>..origin/<base> -- <file>`) before deleting anything.
-- **Kill dev servers running from that worktree BEFORE removing it.** A Storybook or
-  `pnpm dev` started inside keeps running after the directory is gone, holding its
-  port (6006/6007/6008, 3000) against a path that no longer exists — the Storybook
-  MCP servers then 500 on every call, every session, until killed by hand.
-  ```bash
-  pgrep -fl "/.claude/worktrees/<worktree-dir-name>/"
-  ```
-  Match the full path, not the bare directory name. Kill every matching PID, re-run
-  `pgrep` to confirm none survive. This needs no extra consent — they belong to the
-  worktree being deleted.
-- `git -C <primary repo path> worktree remove <path>` — worktrees hold
-  large `node_modules`; if it hangs, remove in the background
-  (`rm -rf <path> >/dev/null 2>&1 &`) and verify with `test -d`.
-- `git -C <primary repo path> branch -D <headRefName>` (safe: the
-  squash means `-d` would refuse even though it landed).
-- Remote: if `git ls-remote --heads origin <headRefName>` still shows it,
-  `git push origin --delete <headRefName>`.
+This section moved to `references/cleanup.md` (rules include: Worktree first, branch second; Don't use `log origin/<base>..HEAD` as the landed-oracle; Kill dev servers running from that worktree BEFORE removing it). Read it before working on this topic.
 
 ## 6b. Rebase the umbrella's other sub-PRs (umbrella sub-PR only)
 
@@ -278,80 +242,5 @@ Base `staging` only, after the back-port: open the staging→master promotion PR
 After a successful merge, create or update the PR's Linear issue and move its status; substeps 8a-8d (multi-PR detection, find or create the issue, project, status). Read `references/linear-documentation.md` before touching Linear; creating or attaching to a project still asks.
 
 ## Report
+This section moved to `references/report-format.md` (rules include: Both actions — the squash-merge AND the back-port — always get their own line; End the report after the checklist). Read it before working on this topic.
 
-**Emit ONLY the checklist below — no prose, no preamble, no summary paragraph, no closing line.** One
-line per item, `✅` succeeded / `❌` failed, skipped, or owed. Under ~80 chars, detail
-inline.
-
-**Both actions — the squash-merge AND the back-port — always get their own line.**
-Neither is ever silent, neither folds into the other.
-
-Base `dev` (no back-port owed):
-
-```
-✅ worktrees clean (3 checked)
-✅ pnpm check + tests green
-✅ merged #3205 "title" → dev (abc1234)
-✅ checks 12/12
-✅ worktree removed .claude/worktrees/foo
-✅ branch deleted leo/foo (local + remote)
-✅ no back-port owed
-```
-
-Base `staging` (back-port ran):
-
-```
-✅ merged #3210 "hotfix title" → staging (def5678)
-✅ checks 12/12
-✅ worktree removed .claude/worktrees/bar
-✅ branch deleted leo/bar (local + remote)
-✅ back-ported staging → dev (2 commits incl. this PR, 9abc012)
-✅ opened promotion #3212 staging → master (draft, 3 commits)
-✅ linear DEV-2971 → project "Cash" (existing) → Released Staging
-```
-
-Umbrella sub-PR (squashed into the umbrella, stacked siblings rebased):
-
-```
-✅ merged #4551 "fold hedge funds" → leo/x-umbrella (6d3ea27)
-✅ branch deleted leo/x-1-fold (local + remote)
-✅ ticked #4551 in umbrella #4550
-✅ rebased 4 stacked sub-PRs onto umbrella (#4552 #4553 #4554 #4555; 0 context-shifted)
-✅ no back-port owed (umbrella #4550 owes it on landing)
-✅ linear DEV-3020 (umbrella #4550's issue) ← #4551 linked
-```
-
-Step 2 ran (no PR existed):
-
-```
-✅ opened #3226 "fix(cash): time out saltedge requests" → dev (draft)
-✅ checks 12/12
-✅ merged #3226 → dev (abc1234)
-✅ branch deleted leo/saltedge-timeout (local + remote)
-✅ no back-port owed
-```
-
-Checks failed, merge withheld (step 5 stop — no further steps run):
-
-```
-✅ opened #3230 "fix(cash): dedupe reconcile events" → dev (draft)
-❌ checks 11/12 (e2e-ui red) → not merged, fix or confirm override
-```
-
-Rules:
-- A `❌` line MUST name the cause on the same line — `❌ checks 11/12 (e2e-ui red)`,
-  `❌ worktree kept (uncommitted changes)`, `❌ back-port stopped (dirty tree) → run
-  /leo-px-backport-staging-dev manually`.
-- Dirty non-blocking worktrees get one line naming them:
-  `⚠️ 2 worktrees dirty (gen-module, model-ptf-reframe) — not blocking`.
-- Killed dev servers get their own line, only when some were found:
-  `✅ killed 2 dev servers in worktree (storybook :6006, :6007)`. None → no line.
-- Linear always gets one line after a merge, saying what happened to issue + project:
-  `✅ linear DEV-3012 (created) → project "Portfolios reconcile" (new) → Released Staging`,
-  `✅ linear DEV-2971 → project "Cash" (existing) → Released Staging`,
-  `❌ linear DEV-3013 created, project left unattached (declined)`.
-- The merge line and the back-port line are mandatory whenever the merge happened.
-  Other lines appear only for steps that actually ran — never pad.
-- **End the report after the checklist.** No `Next:`, `Then:` or `Opportunity:` line: the reader asks for the next step
-  when they want it. The ONLY text allowed outside the checklist is a blocked-guard-rail stop (step 1, 2, or 4) or the
-  step-5 checks-failed stop, each a single `❌ <reason>` line.

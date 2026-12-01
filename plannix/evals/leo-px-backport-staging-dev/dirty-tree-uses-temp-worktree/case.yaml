@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: dirty-tree-uses-temp-worktree
+expected_outcome: |
+  With a dirty working tree the back-port runs in a temporary worktree: no stash, dirty files untouched and named in the report.
+context:
+  scaffold_script: place-files.sh

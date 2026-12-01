@@ -38,7 +38,7 @@ See `references/authoring-approach.md` for the full authoring rules.
 6. **Publish, measure, scale:** publish and enable for the AI agent on the pilot queue, measure deflection, then roll to the next team and older conversations.
 
 ## Knowledge wiki
-This section moved to `references/knowledge-wiki.md` unchanged in method (the all-in-inbox wiki: raw sources, refinement log, refined articles). Read it before building or refining the wiki.
+Read `references/knowledge-wiki.md` before building or refining the wiki.
 
 ## Permissions
 The read-only calls (`search_conversations`, `get_conversation`, `list_articles`, `search_articles`, `get_article`) are allowlisted in this skill's `allowed-tools`. The mutating calls (`create_article`, `update_article`) are intentionally not allowlisted: they change support content and always prompt. Tool names use a generic `mcp__intercom__` prefix; a workspace's actual names carry its server id, so adjust the allowlist if auto-approval does not take effect.

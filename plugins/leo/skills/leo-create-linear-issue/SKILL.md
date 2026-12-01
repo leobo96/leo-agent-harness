@@ -55,4 +55,4 @@ Read `references/structure-and-splitting.md` before working on this topic.
 
 ## Updating an existing issue
 
-This section moved to `references/updating-issues.md` (includes: use the local Linear MCP; re-fetch status and comments before stating or writing; every change gets a comment; parent close cascades; cycle and human-only status rules). Read it before changing any existing issue.
+Read `references/updating-issues.md` before changing any existing issue.

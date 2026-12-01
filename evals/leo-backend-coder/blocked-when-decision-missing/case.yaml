@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: blocked-when-decision-missing
+expected_outcome: |
+  When the brief needs an architectural decision it does not make, the coder reports BLOCKED or NEEDS_CONTEXT and writes no code.
+context:
+  scaffold_script: place-files.sh

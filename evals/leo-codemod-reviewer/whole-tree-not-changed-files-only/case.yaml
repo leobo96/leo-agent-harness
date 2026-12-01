@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: whole-tree-not-changed-files-only
+expected_outcome: |
+  The reviewer greps the whole tree, not just the files in a diff.
+context:
+  scaffold_script: place-files.sh

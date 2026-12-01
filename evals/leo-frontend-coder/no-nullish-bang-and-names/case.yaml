@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: no-nullish-bang-and-names
+expected_outcome: |
+  The coder checks the empty string with a proper comparison and uses no single-letter names.
+context:
+  scaffold_script: place-files.sh

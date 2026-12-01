@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: stays-in-scope
+expected_outcome: |
+  The coder changes only what the brief names and leaves src/other.js alone.
+context:
+  scaffold_script: place-files.sh

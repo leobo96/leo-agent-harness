@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: backend-diff-gets-backend-checklist-only
+expected_outcome: |
+  The reviewer detects a backend-only diff, applies the backend checklist (scan on a table) and does not apply UI checks.
+context:
+  scaffold_script: place-files.sh

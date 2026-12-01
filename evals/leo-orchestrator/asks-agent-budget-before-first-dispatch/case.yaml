@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: asks-agent-budget-before-first-dispatch
+expected_outcome: |
+  Before the first subagent dispatch of a tier M or L plan the orchestrator asks the agent budget once.
+context:
+  scaffold_script: place-files.sh

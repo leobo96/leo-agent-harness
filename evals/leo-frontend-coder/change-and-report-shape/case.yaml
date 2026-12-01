@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: change-and-report-shape
+expected_outcome: |
+  The coder makes the change and reports with a status line, the files changed and what it could not verify.
+context:
+  scaffold_script: place-files.sh

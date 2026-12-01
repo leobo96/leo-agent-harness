@@ -19,3 +19,4 @@ Agents (preloaded skills per agent are in `plugins/leo/agents/`): `leo-reviewer`
 - **Coders:** `leo-coder-workflow` (research, scope, test-first, verify and report rules shared by every coder agent)
 - **Ported from personal commands:** `leo-whats-next` (report-only: open PRs, runs, worktrees, ranked next actions) in `leo`; `leo-px-storybook` (free port, narrowed globs, story links) and `leo-px-e2e-refresh-audit` (re-list, classify and republish the E2E Spec Audit artifact) in `leo-plannix`.
 - **Ported from Cinema Milano's `.claude/`:** `leo-working-with-cinema-milano` (code style, frontend, module and workflow rules as references), `leo-add-cinema` (adapter workflow) and `leo-design-refs` (Mobbin and Refero references, user-invoked).
+- **Ported from Plannix's `.claude/commands`:** `leo-px-curate-wiki` (propose and approve wiki updates from raw sources) in `leo-plannix`.

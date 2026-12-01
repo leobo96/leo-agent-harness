@@ -52,3 +52,7 @@ This section moved to `references/structure-and-splitting.md` (rules include: th
 
 - **Write in the language of the parent issue**, else the `Issue language` key of the repo's Orchestrator section, else English. This covers the TL;DR, all prose, comments and replies of both parts; only code tokens stay in English (file paths, identifiers, enum values, schema names, commands).
 - **The separator heading and its blockquote are localized too**: `# ⚙️ FOR AGENTS` in English, translated into the Issue language otherwise (e.g. `# ⚙️ PER GLI AGENTI` in Italian).
+
+## Updating an existing issue
+
+This section moved to `references/updating-issues.md` (includes: use the local Linear MCP; re-fetch status and comments before stating or writing; every change gets a comment; parent close cascades; cycle and human-only status rules). Read it before changing any existing issue.

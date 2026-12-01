@@ -39,6 +39,14 @@ Paste this block as the `## Orchestrator` section of the Plannix repo's CLAUDE.m
 - **Secret store:** AWS SSM Parameter Store
 - **Secret set command:** gh workflow run set-secret.yml (runbook: `references/secret-fix-a-and-b.md`)
 - **Secret binding:** the `bind:` list of the function in infra/stacks/frozen/api.ts (runbook: `references/secret-bind-and-value-checks.md`)
+- **Design system artifact:** the Plannix design system (`colors_and_type.css` and the font)
+- **Design system doc:** DESIGN.md
+- **Decision page name:** Deciso (exploration page: Esplorazione)
+- **UI decisions folder:** .docs/decisions/ui/
+- **UI decision skill:** px-ui-decision
+- **E2E audit artifact:** https://claude.ai/artifact/542CRSGJAhqJfLkEW33pXm?sk=dIdS2aWCYN-wVg8IbWz2tg
+- **Refactor reference modules:** `references/refactor-pillars-plannix.md`
+- **Wire contract check:** balanced add and remove of `*_in_display_currency` keys in the diff
 - **Secret read modes:** `getSecret` (eager, needs a bind) and `getSecretLazy` (runtime, no bind)
 - **Data store:** DynamoDB (read-only profile in personal memory)
 - **Identity stores:** BetterAuth Postgres (databases betterauth_<env>), Cognito

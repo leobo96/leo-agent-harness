@@ -1,9 +1,11 @@
 ---
-name: leo-px-prototype-feature-page
-description: Use when asked to prototype a page or feature from meeting notes, a kickoff doc, or a list of requirements, especially when the prototype is a decision aid, not a build spec. Turns notes or a raw feature brief into a Design-canvas prototype that shows what a user can DO: requirement extraction, the grill-before-drawing loop, anchoring on the real design system, and the action-queue page shape.
+name: leo-prototype-feature
+description: Use when asked to prototype a page or feature from meeting notes, a kickoff doc or requirements, as a decision aid rather than a build spec, or when a feature's screens need A/B/C variants, a vote and a decided flow before implementation.
 ---
 
-# Prototyping a feature page from notes
+# Prototype a feature
+
+Keys: `Design system artifact`, `Design system doc`, `Decision page name`, `UI decisions folder`, `UI decision skill`, `Issue language`, `Tracker`. One undefined: `leo-vocabulary`.
 
 The output is a Design-type Artifact canvas. The goal is usually *alignment*, not a
 build spec: the team looks at it, argues, and the requirements change. Optimize for
@@ -27,8 +29,7 @@ Separate three things the source blends together:
 
 - **Decisions** — stated as settled.
 - **Requirements** — what it must do.
-- **Open questions** — often marked in the source with `(?)`, "opzionale",
-  "sovracomplicazione", or a conditional clause.
+- **Open questions** — often marked in the source with `(?)`, "optional", "over-engineering", or a conditional clause.
 
 Never silently promote an open question to a requirement. Number the requirements so
 later rounds can say "R14 is gone" instead of re-describing it.
@@ -36,8 +37,7 @@ later rounds can say "R14 is gone" instead of re-describing it.
 **Traps in real notes:**
 
 - **The same rule stated twice, differently.** Take the fuller version, flag the
-  discrepancy. (A bullet said "alert over 100k"; a paragraph below said "100k single
-  / 200k joint". The paragraph was right.)
+  discrepancy. (A bullet said one threshold; a paragraph below gave a different one per case. The paragraph was right.)
 - **Gated requirements.** "This only makes sense if we build X" — if X is cut, the
   gated item goes with it. Surface the dependency; don't list both flat.
 - **Typos that invert meaning.** "notify me when the balance rises *below* this
@@ -103,10 +103,13 @@ Read `references/action-queue-page.md` before working on this topic.
 
 ## What to say when handing it over
 
-Lead with what changed and why, in their language (match the copy language of the
-prototype). Then: **name the pieces you are not convinced by**. A prototype handed
+Lead with what changed and why, in the `Issue language`. Then: **name the pieces you are not convinced by**. A prototype handed
 over with "the chart is the part I'd cut if testing doesn't back it" gets a better
 conversation than one presented as finished.
 
 Keep a running list of genuinely open questions across rounds and restate the ones
 still open. They do not get answered just because a new round started.
+
+
+## Deciding between variants
+When the team must pick between variants, run the vote loop in `references/vote-loop.md`: one canvas for every variant and the decided flow, one vote page for every choice, per batch of surfaces until the `Decision page name` page shows every screen the build issues need. It sits between `leo-feature-strategy` (the PRD with decided rules) and `leo-feature-ops` (the build issues).

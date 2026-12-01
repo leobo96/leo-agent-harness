@@ -11,6 +11,7 @@ Pick one mode, then read its file before doing anything; never work from memory.
 |---|---|---|
 | Strategy | whole-repo testing strategy, CI speed, flakiness, load from many parallel agents | `references/strategy-mode.md` (method and report shape in `references/strategy/`) |
 | Corpus | scoring and re-layering a large Playwright/UI test corpus | `references/corpus-mode.md` (briefs, rules and evidence in `references/corpus/`) |
+| Corpus refresh | re-list, re-classify and republish a published e2e audit artifact | `references/corpus/refresh-audit-artifact.md` |
 | Import time | slow suite whose cost is module loading | `references/import-time-mode.md` |
 
 Strategy usually comes first; corpus and import-time are the deep dives it points at. For writing tests and picking layers, see `leo-testing`.

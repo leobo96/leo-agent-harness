@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: bug-not-on-base-is-dropped
+expected_outcome: |
+  When the bug is absent on the base branch, the fix is dropped from scope with no branch or PR.
+context:
+  scaffold_script: place-files.sh

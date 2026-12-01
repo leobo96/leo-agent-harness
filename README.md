@@ -54,6 +54,7 @@ Agents merged: `leo-rules-reviewer`, `leo-be-guidelines-auditor`, `leo-copy-conf
 - **Frontend:** `leo-react-components`, `leo-react-query-and-forms`, `leo-storybook-and-i18n`, `leo-nextjs`, `leo-ux-principles`, `leo-ui-design-completeness-evaluation`, `leo-design-review`, `leo-design-designer`, `leo-testing`
 - **Backend:** `leo-ddd-fcis`, `leo-aws-lambda-hono-sst`
 - **Context and CI:** `leo-skill-installation` (weigh per-session token cost), `leo-fix-ci` (parallel CI diagnose-and-fix)
+- **Git flow by repo roles:** `leo-preflight` (report-only checks before a ticket), `leo-hotfix`, `leo-backport` and `leo-promote` (typed skills); they read the base, integration and release branches and the tool keys from the repo's `## Orchestrator` section (map in `leo-git-and-release-workflow` → `references/repo-concepts.md`).
 - **Working style:** `leo-engineering-principles`, `leo-debugging-and-verification`, `leo-git-and-release-workflow`, `leo-agent-working-style`, `leo-monorepo-and-dependencies`
 - **Session:** `leo-check-learnings`, `leo-triage-insights`
 - **Plannix feature work (`leo-plannix`):** `leo-px-feature-strategy`, `leo-px-feature-ops`, `leo-px-prototype-with-votes`

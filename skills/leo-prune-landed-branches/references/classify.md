@@ -21,9 +21,8 @@ a later rung** — rung 1 is nearly free and settles most branches.
    git -C <repo> merge-base --is-ancestor <mergeCommit> origin/<baseRefName>
    ```
    Reachable ⇒ **LANDED**. Where hotfixes target a different long-lived branch than the
-   one you compared against (Plannix: hotfixes target `staging`, so a branch reading
-   "unmerged vs dev" is routinely merged into staging and back-ported), check the PR's
-   own base before calling anything unmerged.
+   one you compared against (a branch reading "unmerged vs dev" may be merged into the
+   release branch and back-ported), check the PR's own base before calling anything unmerged.
 
 3. **Squash-merged into a FEATURE base** (a stacked PR — base is another feature branch,
    not a long-lived branch). The base itself may be unmerged, and the branch looks

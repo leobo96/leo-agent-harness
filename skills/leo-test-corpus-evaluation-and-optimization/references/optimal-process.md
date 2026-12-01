@@ -11,7 +11,7 @@ Run the steps in this order. A step is done only when its done-condition holds. 
   - The target and the stop rule, for example "core 10/10, extra as high as possible, or stop after 3 improvement iterations".
   - Which layers are in scope.
   - Delegations: product-owner delegation for critical-test changes, and approval for product or fixture changes such as accessible names or a skip link.
-  - The context plan (see step 5): its shape and the runtime cap (Plannix: at most 5 minutes cold per context).
+  - The context plan (see step 5): its shape and the runtime cap.
   - The agent budget.
   - The validation policy: one consented run at the end.
   - Whether rescoring is part of the plan.
@@ -96,17 +96,17 @@ Run the steps in this order. A step is done only when its done-condition holds. 
 ### Step 5. Regenerate contexts and strict-check
 - **Who:** the manifest coder, or the main session.
 - **Shape (decided in step 0):**
-  - Core: a few contexts named for product areas, each under the runtime cap. Plannix: 3 core contexts, chosen by simulating 90 days of commits against 1, 2, 3 and 4 shards.
+  - Core: a few contexts named for product areas, each under the runtime cap.
   - Extra: about 10 contexts inside product areas, at most about 300 tests each.
   - Cosmetic: split by file name, with known-flaky specs in a context of their own.
   - Analytics: one context.
   - Name contexts so a person understands them, and use one set of contexts locally and on CI.
 - **Cache key:**
-  - Hash the target stage, not `CI`. Plannix: `E2E_CACHE_TARGET`.
+  - Hash the target stage, not `CI`.
   - Run shape (workers, reporter, retries) is pass-through, never hashed.
 - **Do:**
   - Edit the manifest by hand from the decided groups. Never derive it from the current folders.
-  - Then run the generator and the strict check. Plannix: `node scripts/gen-e2e-context-tasks.mjs`, then `node scripts/check-e2e-contexts.mjs --strict`.
+  - Then run the generator and the strict check.
 - **Done when:** every spec belongs to exactly one context (or to a listed exclusion) and the strict check reports 0 problems.
 
 ### Step 6. Commit the whole pass
@@ -116,7 +116,7 @@ Run the steps in this order. A step is done only when its done-condition holds. 
 
 ### Step 7. One validation run, with consent
 - Propose it once, through AskUserQuestion. The consent covers the mode, the contexts and the workers.
-- Run the core contexts on the built app through the repo's context task, one context at a time, in sequence. Plannix: `pnpm turbo run e2e:ctx:<name> --filter=web` for `core-roadmap-and-signup`, then `core-wealth-and-investing`, then `core-home-budget-and-account`, with workers through `E2E_WORKERS`.
+- Run the core contexts on the built app through the repo's context task, one context at a time, in sequence.
 - Before each run:
   - Check that the port is free.
   - Check that the context resolves to more than 0 tests.

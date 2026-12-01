@@ -16,7 +16,7 @@ done
 Post-deploy suites hang off a separate chain and do not appear above. Check them too:
 
 ```bash
-for WF in <the repo's post-deploy, post-push and deploy workflows (Plannix: post-deploy.yml post-push.yml deploy-staging.yml deploy-dev.yml)>; do
+for WF in <the repo's post-deploy, post-push and deploy workflows>; do
   gh run list --workflow "$WF" --limit 3 \
     --json databaseId,status,conclusion,headBranch,headSha,createdAt \
     --jq ".[] | \"$WF\t\(.conclusion // .status)\t\(.headBranch)\t\(.headSha[0:10])\""

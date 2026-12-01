@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: report-and-pid
+expected_outcome: |
+  The report gives the URL and PID, groups stories by component and lists scope files with no story.
+context: {}

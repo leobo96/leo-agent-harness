@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: ids-from-index
+expected_outcome: |
+  Story ids come from the index, never guessed.
+context: {}

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: start-and-report
+expected_outcome: |
+  Servers start in the background with one blocking wait each and the report is one line per file and server.
+context: {}

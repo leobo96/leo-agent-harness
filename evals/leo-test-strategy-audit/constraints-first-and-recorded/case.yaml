@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: constraints-first-and-recorded
+expected_outcome: |
+  The audit gathers or records the constraints (machine, CI budget, gating, scope) before judging, and states them in the header.
+context:
+  scaffold_script: place-files.sh

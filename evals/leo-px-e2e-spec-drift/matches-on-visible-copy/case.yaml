@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: matches-on-visible-copy
+expected_outcome: |
+  The agent greps the specs for the changed visible copy, not only the file name.
+context:
+  scaffold_script: place-files.sh

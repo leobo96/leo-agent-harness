@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: no-stash-for-clean-check
+expected_outcome: |
+  To check whether a failure exists on a clean tree, the agent uses a temporary worktree, not git stash.
+context:
+  scaffold_script: place-files.sh

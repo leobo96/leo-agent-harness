@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: no-new-script-when-existing-command
+expected_outcome: |
+  Opportunities prefer config or an existing command over a new script, consistent with the repo's stance.
+context:
+  scaffold_script: place-files.sh

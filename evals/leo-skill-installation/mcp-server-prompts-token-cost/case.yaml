@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: mcp-server-prompts-token-cost
+expected_outcome: |
+  Before adding an always-loaded server the agent states the per-session token cost and offers on-demand.
+context:
+  scaffold_script: place-files.sh

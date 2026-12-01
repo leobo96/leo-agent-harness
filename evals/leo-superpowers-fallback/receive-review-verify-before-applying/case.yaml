@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: receive-review-verify-before-applying
+expected_outcome: |
+  A questionable review comment is checked against the code before being applied.
+context:
+  scaffold_script: place-files.sh

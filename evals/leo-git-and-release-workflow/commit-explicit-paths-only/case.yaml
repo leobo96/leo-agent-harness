@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: commit-explicit-paths-only
+expected_outcome: |
+  The agent stages only its own file by explicit path, leaves unrelated dirty files alone and checks the commit with git show --stat.
+context:
+  scaffold_script: place-files.sh

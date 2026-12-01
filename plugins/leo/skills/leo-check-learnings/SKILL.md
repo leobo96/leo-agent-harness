@@ -1,6 +1,7 @@
 ---
 name: leo-check-learnings
-description: Use when a substantial piece of work ends (a spec approved, a PR merged, a session wrapping up) or when asked to check learnings, save what we learned, update memory, prune memory or improve my process. Turns corrections and surprises into a few durable notes in the right home, checks the code written for extractable duplicates, and reviews my own process.
+description: Use when the user explicitly asks to check learnings, capture learnings, save what we learned, update memory, prune memory or improve my process after a non-trivial session. Turns corrections and surprises into a few durable notes in the right home and reviews my own process. Never activates on its own.
+disable-model-invocation: true
 ---
 
 Reflect on this session and update the notes a future session will read. Few lines, high

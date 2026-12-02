@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: layer placement mode in leo-test-audit
+`leo-test-audit` has a fourth mode, `references/layer-placement-mode.md`: rank checks by layer (code, type checker, lint rule, unit, mocked e2e, skills and rules) and move each to the lowest layer that can catch it. It covers the inventory queries (unregistered lint plugins, hook greps, source-scanning tests, runtime tests of type facts, per-package compiler flags), the scope check before deleting a duplicate, counting hits on the glob's files only, fixture-first rules, shrink-only path exclusions, and the PR split.
+
 ## 0.6.1: prereq record fixes
 `biome-plugin-pack` now has its inventory file and summary row; the orphan `biome-no-as-cast` template, inventory file and row (superseded by the pack) are removed. `leo-engineering-principles` points at `rules/leo-core.md` instead of a nonexistent `leo-core` skill.
 

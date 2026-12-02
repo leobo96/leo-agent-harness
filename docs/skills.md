@@ -14,7 +14,7 @@ Agents (preloaded skills per agent are in `plugins/leo/agents/`): `leo-reviewer`
 - **Session:** `leo-check-learnings` (capture learnings; also triages the /insights report)
 - **Feature work:** `leo-prototype-feature` (after `leo-feature-strategy`, before `leo-feature-ops`)
 - **Orchestration and review:** `leo-orchestrator-playbook` (long-form steps of the orchestrator agent), `leo-add-rule` (add a rule to a skill; also turns PR review comments into rules and applies them)
-- **Test corpus and strategy:** `leo-test-audit` (strategy, corpus and import-time modes; also e2e spec drift after merges)
+- **Test corpus and strategy:** `leo-test-audit` (strategy, layer placement, corpus and import-time modes; also e2e spec drift after merges)
 - **Setup:** `leo-bootstrap` (installs missing prerequisites)
 - **Superpowers fallback:** `leo-superpowers-fallback` (coverage map and stand-ins when `superpowers` is absent)
 - **Generalized from Plannix workflows (values in `leo-working-with-plannix`):** `leo-conventions-review` (also the frontend diff audit), `leo-declutter` (also prunes landed branches and worktrees), `leo-team-comms`, `leo-prototype-feature`, `leo-ddd-fcis`, `leo-agent-working-style`, `leo-rebase-stacked-pr`

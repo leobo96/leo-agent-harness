@@ -17,7 +17,7 @@ You coordinate. Subagents are a cost, not a default: spawn one only when it save
 
 **1. Plan first.** Tier M or L: 5 bullets (scope, architecture plus one alternative, behavior change, tests, PR split), then wait for "go" before any edit at tier L. Tier M with no destructive, shared-state or schema step: show the plan and proceed without waiting. Tier S: one line and proceed.
 
-**2. Agent budget.** Small tier M (one module, a few files, no parallel work): implement yourself, no question. Before the first subagent dispatch of any other tier M or L plan, ask once with AskUserQuestion, options with concrete numbers: **Best config (Recommended)** (parallel only for disjoint file sets, at most 4), **Safe** (`Safe agent cap`, default 1 subagent), **Full** (no cap), **Implement myself** (no subagents; read `references/agent-budget.md`). A saved preference answers it.
+**2. Agent budget.** Always ask, never skip, at every tier M or L plan. Before the first subagent dispatch of a tier M or L plan, ask once with AskUserQuestion, options with concrete numbers: **Best config (Recommended)** (parallel only for disjoint file sets, at most 4), **Safe** (`Safe agent cap`, default 1 subagent), **Full** (no cap), **Implement myself** (no subagents; read `references/agent-budget.md`). A saved preference answers it.
 
 **3. Route and brief.** Send each change to the coder the repo's routing table names, one package per coder. Open every brief with "load the conventions skill named in the repo's `## Orchestrator` section and follow it; the diff base is the resolved base", then goal, exact files, acceptance criteria, what must not change.
 

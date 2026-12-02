@@ -9,4 +9,4 @@ The body states the root cause (with measurements), the fix, the verification ac
 
 ## 6. After merge: back-port
 
-A fix on `<base>` is absent from `<integ>` and is clobbered by the next promotion. Run `leo-promote`, and flag it in the PR so it is not forgotten.
+A fix on `<base>` is absent from `<integ>` and is clobbered by the next promotion. Run `leo-backport-base`, and flag it in the PR so it is not forgotten.

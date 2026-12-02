@@ -1,5 +1,10 @@
-# Back-port the base branch
+---
+name: leo-backport-base
+description: Use when the base branch must be merged back into the integration branch after a squash, a hotfix or a release (a real merge commit, in a temporary worktree). Needs an `Integration branch` key.
+disable-model-invocation: true
+---
 
+# Back-port the base branch
 Roles come from the repo's `## Orchestrator` section (`leo-vocabulary`): `<base>` is `Base branch`, `<integ>` is `Integration branch`. No `Integration branch` set: say there is nothing to back-port and stop.
 
 Use a real merge commit, never a squash. Run every step from the primary repo with absolute paths. Stop and report if any step fails; never force-push; never stash.

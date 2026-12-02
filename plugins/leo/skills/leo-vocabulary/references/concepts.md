@@ -5,7 +5,7 @@ One row per concept: what it means, the key a repo defines, an example value and
 | Concept | Key | Example value | Used by |
 |---|---|---|---|
 | Where feature PRs land | `Base branch` | `staging` | every git flow skill |
-| Receives every base merge | `Integration branch` | `dev` | `leo-promote`, `leo-hotfix`, `leo-promote` |
+| Receives every base merge | `Integration branch` | `dev` | `leo-promote`, `leo-backport-base`, `leo-hotfix` |
 | Production ships from | `Release branch` | `master` | `leo-promote` |
 | Issue tracker and its key | `Tracker`, `Tracker key` | `Linear`, `DEV` | `leo-promote`, `leo-preflight` |
 | Statuses only a human sets: no skill changes or proposes them | `Human-only statuses` | `Released Prod / Completed` | `leo-promote`, `leo-feature-ops`, `leo-create-linear-issue`, `leo-preflight` |

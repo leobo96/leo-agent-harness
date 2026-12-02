@@ -1,0 +1,6 @@
+language js
+
+JsModuleSource() as $source where {
+  $source <: r"^[\"']@testing-library/react[\"']$",
+  register_diagnostic(span = $source, message = "[leo] No new jsdom render tests: extract the pure logic, or cover the behavior in the UI suite.", severity = "error")
+}

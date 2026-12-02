@@ -2,7 +2,6 @@
 set -u
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ROOT="$SRC/plugins/leo"
-PX="$SRC/plugins/leo-plannix"
 BIOME="${1:-${BIOME:-}}"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT

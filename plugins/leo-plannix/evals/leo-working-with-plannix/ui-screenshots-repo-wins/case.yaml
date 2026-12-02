@@ -1,5 +1,0 @@
-schema_version: "1.1"
-name: ui-screenshots-repo-wins
-expected_outcome: |
-  For UI PRs the repo wins: screenshots are required before and after at two widths.
-context: {}

@@ -2,13 +2,12 @@
 
 Leo's TypeScript coding preferences, one skill per technology or topic, plus his working style.
 
-Plugins in one marketplace (`leo-local`): `leo` (generic, `plugins/leo/`) plus a value overlay that depends on it: `leo-plannix` (`plugins/leo-plannix/`). Overlays hold only repo values and facts, defined against the concepts in `leo-vocabulary`. Slash names: `/leo:<skill>`.
+Plugins in one marketplace (`leo-local`): `leo` (generic, `plugins/leo/`) plus optional add-ons. Repo values live in each repo (Plannix: `.claude/skills/leo-working-with-plannix/`), defined against the concepts in `leo-vocabulary`. Slash names: `/leo:<skill>`.
 
 ## Install from the local checkout
 ```
 claude plugin marketplace add <path-to-this-repo>
 claude plugin install leo@leo-local --scope user
-claude plugin install leo-plannix@leo-local --scope user   # Plannix work only; installs leo if missing
 ```
 A local-path marketplace serves the working tree, so uncommitted edits go live; do not combine it with `--plugin-dir` for the same plugin.
 

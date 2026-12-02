@@ -23,7 +23,7 @@ Tool names below (`get_issue`, `create_issue`, …) are Linear's official remote
 
 ## Defaults from context
 
-- **No parent and no named project: use the `Chores` project, never ask** (the user accepted it about 95% of the time; "leave unattached" lost every time).
+- **No parent and no named project: ask which project** via AskUserQuestion, `Chores` recommended first (the user accepted it about 95% of the time, but wants the question).
 - **Inherit team / project / assignee / cycle from the parent** issue or PR. A follow-up split from `<KEY>-NNN` (the `Tracker key`) lands on the same team + project; assignee `"me"` unless told otherwise. Read the parent (`get_issue`) before creating.
 - **Link the source PR and the parent issue** (Linear: `links: [{ url, title }]` and `relatedTo: ["<KEY>-NNN"]`). Don't fabricate a relation when there's no genuine parent/PR — omit it (or ask) rather than link a loosely-related recent issue; a misleading relation is noise.
 - **Priority**: deferred polish/follow-up = Medium even when the parent was High. Don't inherit priority blindly.

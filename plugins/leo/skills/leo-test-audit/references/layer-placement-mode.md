@@ -43,7 +43,8 @@ A check belongs in the lowest layer that can express it. Higher layers keep only
 5. **Delete the old check last,** after the new one fires on the old offender. A test that was an allowlist loses its list with the test.
 6. **Plugin message strings:** no escaped quotes inside the message; some engines mangle them. Rephrase.
 7. **Split PRs:** duplicates and registration, new rules, one test-to-rule pilot, compiler tightening measurement. Two PRs editing the same hook file conflict; sequence them or leave the hook deletion for after the first merges.
-8. **A flag change is its own measured step:** count errors per package with the flag on, no flag change in the audit PR.
+8. **Measure a compiler flag per package before turning it on:** run the type checker with the flag overridden on the command line (`--noEmit --<flag> true -p <config>`), one package at a time, and count errors. A composite project rejects `--incremental false`; pass a throwaway build-info file instead. Enable it first in the packages with a few dozen errors, delete the override so the package inherits the root, and verify with the root type check at full force plus each package's tests.
+9. **Type tests already in the type checker's include need no move:** `expectTypeOf` and `@ts-expect-error` in a test file that the package's tsconfig includes fail the type check already; check the include before proposing a separate type-test file.
 
 ## Report
 Table: Now in, Check, Move to, Why. Then orphans and scope gaps, layers that are correct, and what was not verified. One question to the user for the next step.

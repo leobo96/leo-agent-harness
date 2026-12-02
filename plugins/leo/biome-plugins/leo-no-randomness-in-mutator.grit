@@ -1,0 +1,7 @@
+language js
+
+or { `Math.random()`, `randomUUID()`, `crypto.randomUUID()` } as $call where {
+  $call <: within JsMethodClassMember() as $method,
+  $method <: not contains JsStaticModifier(),
+  register_diagnostic(span = $call, message = "[leo] A mutator never mints randomness: generate the id or token in the handler and pass it in; only static create mints its own id.", severity = "error")
+}

@@ -38,6 +38,8 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-core.md`) car
 | `leo-no-onclick-navigate` | Navigate with Link href (wrapping Button), not onClick router.push/navigate. | `skills/leo-routing/references/nextjs.md` |
 | `leo-no-original-display-wrapper` | No { original, display } wrapper; use two sibling keys `xxx` + `xxx_in_display_currency`. | `skills/leo-typescript-core/SKILL.md` |
 | `leo-no-partial-on-nullable-schema` | .partial() on a Nullable schema half; build the command with Required.extend(unwrapNullable(Nullable).shape). | `skills/leo-zod-schemas/SKILL.md` |
+| `leo-no-process-env-in-core` | No process.env in core/: take the value in through the module factory arguments. | `skills/leo-ddd-fcis/SKILL.md` |
+| `leo-no-randomness-in-mutator` | A mutator never mints randomness: generate the id or token in the handler and pass it in; only static create mints its own id. | `skills/leo-ddd-fcis/SKILL.md` |
 | `leo-no-raw-form-elements` | No raw input/select/textarea/label; use the shared form primitives (exempt the primitive package via biome overrides). | `skills/leo-react-components/references/components.md` |
 | `leo-no-raw-table-elements` | No raw table markup; use the shared Table primitive (exempt the primitive itself via biome overrides). | `skills/leo-react-components/references/components.md` |
 | `leo-no-raw-tailwind-spacing` | Raw numeric Tailwind spacing in className; use the semantic spacing tokens. | `skills/leo-react-components/references/design-tokens-and-layout.md` |
@@ -55,6 +57,7 @@ A rule is **stated** when a skill (or the always-loaded `rules/leo-core.md`) car
 | `leo-no-svg-import` | No ad hoc .svg imports; use the project's icon set. | `skills/leo-react-components/references/components.md` |
 | `leo-no-switch-default-without-never` | Switch `default` must assign the value to a never-typed const (`const exhaustive: never = value`) so new cases fail to compile. | `skills/leo-ddd-fcis/references/cqrs-and-fcis.md` |
 | `leo-no-switch-without-default` | Switch needs `default: { const _exhaustive: never = value; ... }` so new cases fail to compile. When switching on a property of a union (`x. | `skills/leo-ddd-fcis/references/cqrs-and-fcis.md` |
+| `leo-no-testing-library-render` | No new jsdom render tests: extract the pure logic, or cover the behavior in the UI suite. | `skills/leo-testing/SKILL.md` |
 | `leo-no-undefined-assignment` | Never assign undefined; omit the key with a conditional spread: ...(x != null && { key: x }). | `rules/leo-core.md` |
 | `leo-no-use-mock-data-toggle` | No USE_MOCK_DATA toggle; mock at the network boundary (MSW / Playwright route) instead. | `skills/leo-testing/references/mocks-and-seams.md` |
 | `leo-no-wait-for-timeout` | Fixed sleep in a Playwright spec races the page; use a web-first assertion, waitForLoadState, expect.poll, or hold the mock with a gate (e.g | `skills/leo-testing/references/layers-and-e2e.md` |

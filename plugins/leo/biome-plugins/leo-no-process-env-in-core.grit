@@ -1,0 +1,5 @@
+language js
+
+`process.env` as $env where {
+  register_diagnostic(span = $env, message = "[leo] No process.env in core/: take the value in through the module factory arguments.", severity = "error")
+}

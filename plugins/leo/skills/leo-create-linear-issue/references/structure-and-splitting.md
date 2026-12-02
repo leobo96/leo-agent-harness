@@ -11,18 +11,20 @@ Every issue description AND every substantive comment is split in two:
 
 ---
 
-# ⚙️ FOR AGENTS
++++ ⚙️ FOR AGENTS
 
 > Full context, reasoning and evidence. The developer can skip it:
-> everything needed to decide is above. (Translate this line into the Issue language.)
+> everything needed to decide is above. (Translate the title and this line into the Issue language.)
 
 <everything an implementing agent needs>
+
++++
 ```
 
-**Never use `<details>`/`<summary>`.** Tracker editors such as Linear's store raw HTML verbatim and show it
-as literal text — the block does not collapse, and the reader gets `<summary><b>…` on screen.
-A top-level `#` heading plus a blockquote is the separator that actually renders, and the
-outline panel makes it one click to jump past.
+**The agent part is a collapsible `+++ title` ... `+++` block, never `<details>`/`<summary>`.** Linear's editor
+turns `+++ Title` into a collapsible section (closed by `+++` on its own line), while raw HTML is stored verbatim
+and shows as literal text. The `leo-guard-linear-issue-body` hook denies a new issue without the `+++ ... AGENTS`
+(or `AGENTI`) block, and denies `<details>`/`<summary>`. A top-level `#` heading is not accepted in its place.
 
 **Part 1 is written for a software engineer keeping an eye on the codebase**, not for a
 stakeholder. It answers: what new files appear and where, which EXISTING files change and how
@@ -37,7 +39,7 @@ Readable standalone in under a minute.
 constraints, prod evidence, rejected alternatives, verified API shapes, reasoning behind the
 task split. Length is fine here.
 
-Same split for comments: engineer-facing body, `---`, then the `# ⚙️ FOR AGENTS` heading.
+Same split for comments: engineer-facing body, `---`, then the `+++ ⚙️ FOR AGENTS` block.
 
 ### Within the visible body
 

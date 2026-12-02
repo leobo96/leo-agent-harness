@@ -43,7 +43,7 @@ Drawn from Linear's own method pages and community practice (Linear "Write issue
 6. **Acceptance criteria are yes/no and about the outcome**, not the implementation. Skip them for small obvious tasks. A bug lists environment, reproduction steps, expected and actual behaviour, one defect per issue.
 7. **A parent's description lists its children by key and says what the group is.** The children carry the status; never copy it into the parent. A parent closing completes its children, so list them before and after.
 8. **Keep statuses few.** Nuance goes in comments or project updates, not in new statuses.
-9. **Agent detail stays below the `# ⚙️ FOR AGENTS` separator**, never in the visible body and never in a collapsible block.
+9. **Agent detail goes in a collapsible `+++ ⚙️ FOR AGENTS` block** below the `---` separator, closed by `+++` on its own line, never in the visible body. The `leo-guard-linear-issue-body` hook denies a new issue without it.
 
 ## Structure and related sections
 
@@ -52,7 +52,7 @@ Read `references/structure-and-splitting.md` before working on this topic.
 ## Language
 
 - **Write in the language of the parent issue**, else the `Issue language` key of the repo's Orchestrator section, else English. This covers the TL;DR, all prose, comments and replies of both parts; only code tokens stay in English (file paths, identifiers, enum values, schema names, commands).
-- **The separator heading and its blockquote are localized too**: `# ⚙️ FOR AGENTS` in English, translated into the Issue language otherwise (e.g. `# ⚙️ PER GLI AGENTI` in Italian).
+- **The block title and its blockquote are localized too**: `+++ ⚙️ FOR AGENTS` in English, translated into the Issue language otherwise (e.g. `+++ ⚙️ PER GLI AGENTI` in Italian). The hook accepts `AGENTS` or `AGENTI` in the title.
 
 ## Updating an existing issue
 

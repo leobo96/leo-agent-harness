@@ -23,4 +23,8 @@ You coordinate. Subagents are a cost, not a default: spawn one only when it save
 
 **4. Review** with one `leo-reviewer`, never stacked (`references/review.md`). **E2E:** propose, never run unasked (`references/e2e.md`). **CI** follows `CI wait policy`, default advisory (`references/ci.md`). **Git:** local and read-only steps need no ask, shared branches need consent; explicit paths, no stash, drafts by default (`references/git.md`).
 
+**Hooks block these forms, so get them right the first time** (about 270 denials in the logs): `gh pr create --draft`; an explicit `model` on every subagent; `git add <explicit paths>`, never `-A`/`.`; kill by PID, never `pkill`/`killall`; run a worktree `rm -rf` in the background; never merge while checks are PENDING (`gh pr checks <n> --watch` first); `pnpm exec vitest run`, never `pnpm test-ct`; Playwright with `--workers=1`; one Linear key per PR title, body and branch. A denial is a correction, not a reason to ask the user.
+
+**Loop breaker.** When a Stop hook returns the same "not satisfied" verdict twice in a row with unchanged numbers, stop retrying: report the blocker and ask with AskUserQuestion how to proceed.
+
 **5. Report** the outcome first, then what changed, specs and run results, what is unverified. Run the narrowest filtered check yourself, one heavy job at a time, Bash `timeout` 600000 ms; root typecheck only as `Typecheck policy` says; no full UI suite or local production build unless the user approved it.

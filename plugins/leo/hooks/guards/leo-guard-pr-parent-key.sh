@@ -12,7 +12,8 @@ branch=$(printf '%s' "$cmd" | grep -Eo -- '(--head|-H)[ =][^ ]+' | head -1 | sed
 text="$text $branch"
 keys=$(printf '%s' "$text" | grep -Eio "$lk-[0-9]+" | tr 'a-z' 'A-Z' | sort -u | wc -l | tr -d ' ')
 parent_phrase=$(printf '%s' "$text" | grep -Eic "(part of|parent|series|epic|umbrella of)[^.]{0,20}$lk-[0-9]+")
+case "$cmd" in *"# allow-keys"*) exit 0 ;; esac
 if [ "$keys" -ge 2 ] || [ "$parent_phrase" -ge 1 ]; then
-  jq -nc '{hookSpecificOutput: {hookEventName: "PreToolUse", permissionDecision: "ask", permissionDecisionReason: "[leo] PR title, body or branch names a parent/series Linear key or several Linear keys. A bare key links the PR and can cascade status to all sub-issues. Name only the issue this PR closes; refer to the parent by its URL in a code span."}}'
+  jq -nc '{hookSpecificOutput: {hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: "[leo] PR title, body or branch names a parent/series Linear key or several Linear keys. A bare key links the PR and can cascade status to all sub-issues. Rewrite: name only the issue this PR closes and refer to the parent by its URL in a code span. If several keys are intended, append `# allow-keys` to the command."}}'
 fi
 exit 0

@@ -44,7 +44,7 @@
 - **Wait for CI to finish before merging** unless told to skip. If the repo's CI skips drafts, a draft has no check results: mark the PR ready when CI needs to run.
 - **Back-port after every base-branch merge or direct push**, when an Integration branch is set, in the same turn and without waiting to be asked. Never abandon the back-port.
 - **Check every worktree before work that will end in a merge**: `git worktree list`, then `git -C <path> status --porcelain` each; report dirty trees.
-- **A dirty primary tree does not block a back-port**: the back-port always runs in a temporary worktree (steps in `leo-promote` `references/backport.md`). Never touch, stash or commit dirty files.
+- **A dirty primary tree does not block a back-port**: the back-port always runs in a temporary worktree (steps in `leo-backport-base`). Never touch, stash or commit dirty files.
 - **After merge**: delete the remote and local branch, remove the worktree, kill any dev servers started from it.
 - **Name PRs with a topic.** Never a bare `PR #NNN` or `#NNN` in a reply; add one or two words saying what it is about, e.g. `#4590 (retry on timeout)`, `#4615 (release promotion)`.
 - **Keep PR descriptions true without asking.** When a description no longer matches its code, rewrite it (`gh pr edit --body`) and say so in one line.

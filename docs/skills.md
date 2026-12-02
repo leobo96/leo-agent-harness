@@ -7,7 +7,7 @@ Agents (preloaded skills per agent are in `plugins/leo/agents/`): `leo-reviewer`
 - **Frontend:** `leo-react-components`, `leo-react-query-and-forms`, `leo-storybook-and-i18n`, `leo-routing`, `leo-ux-principles`, `leo-design-review`, `leo-testing`
 - **Backend:** `leo-ddd-fcis`, `leo-aws-lambda-hono-sst`
 - **Context and CI:** `leo-agent-working-style` (weigh per-session token cost; also scheduled, headless and cloud-run work), `leo-fix-ci` (parallel CI diagnose-and-fix)
-- **Git flow by repo roles:** `leo-preflight` (report-only checks before a ticket), `leo-hotfix` and `leo-promote` (typed skills; `leo-promote` also back-ports the base into the integration branch); they read the base, integration and release branches and the tool keys from the repo's `## Orchestrator` section (concepts in `leo-vocabulary`).
+- **Git flow by repo roles:** `leo-preflight` (report-only checks before a ticket), `leo-hotfix`, `leo-promote` and `leo-backport-base` (typed skills; `leo-backport-base` merges the base into the integration branch); they read the base, integration and release branches and the tool keys from the repo's `## Orchestrator` section (concepts in `leo-vocabulary`).
 - **Generalized (repo keys, from the Plannix skills):** `leo-ship` (ship a PR end to end by repo roles), `leo-plan-fixes` (error-monitoring triage, then fixes under one umbrella PR), `leo-tracking-audit` (analytics plan, implement, audit), `leo-feature-strategy` (idea to decided PRD page), `leo-feature-ops` (PRD page to tracker work), `leo-support-deflection-wiki` (support-center articles for the inbox AI agent), `leo-test-audit`, `leo-stored-shape-migration` (also PR split and release sequencing), `leo-sst-ops` (CloudFormation export removal, secret fixes, full stage wipe); each reads its tools and paths from the repo's `## Orchestrator` keys (concepts in `leo-vocabulary`).
 - **Shell and environment:** `leo-shell-safety` (destructive and background commands, env files, hook scripts, zsh and BSD quirks)
 - **Working style:** `leo-engineering-principles`, `leo-debugging-and-verification`, `leo-git-and-release-workflow`, `leo-agent-working-style`, `leo-monorepo-and-dependencies`
@@ -37,7 +37,7 @@ The skill folders are flat (`skills/<name>/`); the spec-driven development phase
 - **2-plan:** `leo-create-linear-issue`, `leo-engineering-principles`, `leo-feature-ops`, `leo-plan-fixes`, `leo-preflight`, `leo-stored-shape-migration`
 - **3-implement:** `leo-aws-lambda-hono-sst`, `leo-coder-workflow`, `leo-ddd-fcis`, `leo-design-motion`, `leo-frontend-performance`, `leo-new-module`, `leo-react-components`, `leo-react-query-and-forms`, `leo-routing`, `leo-storybook-and-i18n`, `leo-typescript-core`, `leo-zod-schemas`
 - **4-verify:** `leo-conventions-review`, `leo-debugging-and-verification`, `leo-design-review`, `leo-pre-pr`, `leo-testing`
-- **5-ship:** `leo-git-and-release-workflow`, `leo-promote`, `leo-rebase-stacked-pr`, `leo-ship`
+- **5-ship:** `leo-git-and-release-workflow`, `leo-promote`, `leo-backport-base`, `leo-rebase-stacked-pr`, `leo-ship`
 - **6-maintain:** `leo-bootstrap`, `leo-curate-wiki`, `leo-fix-ci`, `leo-hotfix`, `leo-sst-ops`
 - **7-analysis:** `leo-component-library-extraction`, `leo-declutter`, `leo-dev-servers`, `leo-monorepo-and-dependencies`, `leo-test-audit`, `leo-tracking-audit`
 - **8-agent-improvement:** `leo-add-rule`, `leo-agent-working-style`, `leo-check-learnings`, `leo-explore-grit-hook-opportunities`

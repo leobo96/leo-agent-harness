@@ -1,8 +1,8 @@
 language js
 
 JsxOpeningElement(name = JsxReferenceIdentifier() as $tag, attributes = $attributes) as $element where {
-  $tag <: `Link`,
-  $attributes <: contains JsxAttribute(name = JsxName() as $handler) where $handler <: `onClick`,
-  $attributes <: not contains JsxAttribute(name = JsxName() as $target) where $target <: `href`,
+  $tag <: r"^Link$",
+  $attributes <: contains JsxAttribute(name = JsxName() as $handler) where $handler <: r"^onClick$",
+  $attributes <: not contains JsxAttribute(name = JsxName() as $target) where $target <: r"^href$",
   register_diagnostic(span = $element, message = "[leo] Link with onClick and no href is a button; use Button, or give Link an href.", severity = "error")
 }

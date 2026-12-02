@@ -1,8 +1,8 @@
 # Layout and layers
 
-**Layout:** `.claude-plugin/marketplace.json` (the `leo-local` marketplace), `plugins/leo/` and `plugins/leo-plannix/` (the main plugins), `tests/`, `docs/`. Every path in the tables below is relative to `plugins/leo/` unless it starts with `plugins/`, `tests/` or `docs/`.
+**Layout:** `.claude-plugin/marketplace.json` (the `leo-local` marketplace), `plugins/leo/` (the main plugin), `tests/`, `docs/`. Every path in the tables below is relative to `plugins/leo/` unless it starts with `plugins/`, `tests/` or `docs/`.
 
-**Plugins in one marketplace (`leo-local`):** `leo-orchestrator-sync` is optional. The two main ones: `leo` (`plugins/leo/`, generic) and `leo-plannix` (`plugins/leo-plannix/`, the `leo-working-with-plannix` values overlay and the Sentry triage script; the former `leo-px-*` skills are generic skills in `leo`). `leo-plannix` depends on `leo`, so installing it installs `leo` too. Its slash names are `/leo-plannix:<skill>`; `leo`'s are `/leo:<skill>`. A test fails if the generic plugin ever names a `leo-plannix` skill.
+**Plugins in one marketplace (`leo-local`):** `leo` (`plugins/leo/`, generic) and the optional `leo-orchestrator-sync`. Plannix values live in the plannix repo (`.claude/skills/leo-working-with-plannix/`), not in a plugin here. A test fails if the generic plugin ever mentions Plannix.
 
 | Layer | What | Where |
 |---|---|---|
@@ -17,6 +17,6 @@
 | Prerequisites | Utils, guard tests, test doubles and configs the rules assume exist | `prereqs/` |
 | Agents | `leo-reviewer` (read-only, one pass), `leo-backend-coder`, `leo-frontend-coder`, `leo-fullstack-coder`, `leo-orchestrator`, `leo-codemod-reviewer` (read-only leftovers and scope check after a bulk rewrite); each preloads the matching `leo-*` skills (verified: plugin subagents preload the plugin's own skills by short or namespaced name) | `agents/` |
 | Commands | There is no `commands/` folder: a command is a skill, and user-invoked-only ones set `disable-model-invocation: true` (they keep `references/`). Evals stay inside each plugin (`evals/`) because `claude plugin eval` looks there (see `docs/plan-plugin-subfolder.md`). `/leo:leo-add-rule` adds a bullet to a skill and mirrors it into the repo's `.agents/skills` copy (edit only); `/leo:leo-explore-grit-hook-opportunities` finds rules a Grit rule or hook could enforce (report only); `/leo:leo-rebase-stacked-pr` moves a branch and PR to another base; `/leo:leo-conventions-review` audits a frontend diff; `/leo:leo-testing` turns call assertions into result assertions; `/leo:leo-create-linear-issue` authors a two-part Linear issue; `/leo:leo-promote` opens the staging→master draft promotion PR (`dev` → dev→staging, `merged` → verify the prod deploy); `/leo:leo-new-module` (with `es` for an event-sourced subdomain) runs (and install) the module generators | `skills/`, `bin/leo-add-rule.py` |
-| Regression suite | Frontmatter, manifest, hook checks, scan + gate, add-rule, Grit | `tests/run.sh [biome-binary]` (helpers in `tests/lib.sh`, one file per section in `tests/cases/`); `tests/eval-overlay.sh` (`OVERLAY=leo-plannix`) runs an overlay's evals with the skills loaded (`claude plugin eval ./plugins/leo-plannix` cannot: the sandbox has no `leo` for its dependency) |
+| Regression suite | Frontmatter, manifest, hook checks, scan + gate, add-rule, Grit | `tests/run.sh [biome-binary]` (helpers in `tests/lib.sh`, one file per section in `tests/cases/`) |
 
 **Repo-neutral hooks.** Branch names, tracker keys, hosts and languages come from the `## Orchestrator` keys below or from env (`LEO_PROD_HOST_PATTERN`); a repo that sets none gets the static fallbacks (long-lived branches `main|master|staging|dev|develop`) or an inert hook.

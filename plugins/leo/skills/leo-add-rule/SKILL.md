@@ -16,7 +16,7 @@ Add this rule: $ARGUMENTS
    - A rule of the user's general preference goes to a `leo-*` skill. The script edits the plugin source (set `LEO_PLUGIN_DIR` to the plugin checkout when running from the vendored copy) and the repo's vendored copy, so they stay identical.
    - A rule specific to this repo goes to a repo-only skill under `.agents/skills/` (for example `<repo>-conventions`), never to a `leo-*` skill.
    The rule is one imperative bullet in the skill's voice: bold lead phrase, then the why in one clause, no history, at most 2 lines.
-2. If it fits no section, or a similar bullet already exists, ask which one to extend or replace instead of adding a near-duplicate.
+2. If it fits no section, or a similar bullet already exists, extend the existing bullet without asking (the user chose this 7 of 7 times); ask only when no section fits.
 3. Dry-run and show the result: `python3 SCRIPT <skill> "<section>" "<bullet>" --dry-run`.
 4. If the dry-run result looks right, run it again without `--dry-run` straight away. It edits files only and never stages or commits.
 5. When the rule was added during another task, ask via AskUserQuestion whether to fold it into that task's PR (the repo copy lands uncommitted and otherwise ships separately or gets forgotten).

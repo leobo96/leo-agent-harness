@@ -6,6 +6,12 @@ tool=$(leo_tracker_tool); [ -n "$tool" ] || exit 0
 statuses=$(leo_repo_list "Human-only statuses")
 [ -n "$statuses" ] || statuses=$(leo_repo_value "Human-only statuses" | tr ',' '\n')
 [ -n "$statuses" ] || exit 0
+# A user's own allow list (one status per line, whole-line match, any case) lifts statuses the repo marks human-only for them.
+allow="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/leo-allowed-statuses"
+if [ -f "$allow" ]; then
+  statuses=$(printf '%s\n' "$statuses" | grep -Fxvi -f "$allow" || true)
+  [ -n "$statuses" ] || exit 0
+fi
 input=$(cat)
 name=$(printf '%s' "$input" | jq -r '.tool_name // empty' | tr '[:upper:]' '[:lower:]')
 if [ -n "$name" ]; then case "$name" in *"$tool"*) ;; *) exit 0 ;; esac; fi

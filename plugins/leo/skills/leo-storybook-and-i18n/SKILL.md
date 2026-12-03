@@ -11,7 +11,7 @@ description: Use when writing or reviewing Storybook stories, user-facing copy, 
 - **Don't store labels inside nav/data constants.** Keep `{ id, step, href }`; the UI reads labels from the glossary keyed by id. Copy and data have different change cycles.
 - **Dynamic strings are functions in the glossary** (`inStock(15)`, `minChars(8)`), never string concatenation in JSX.
 - **Test copy assertions are taken from the glossary file, never retyped.**
-- **Promote shared keys** (actions, labels, constants) instead of duplicating translations.
+- **Reuse before you write.** Before adding a key, search the shared sections (`actions`, `labels`, `global`, `constants`) and the other modules' glossaries for the same text; on an exact match call that key, never a new one. When the same label, constant name or copy already exists on another page or module (or you are about to write it a second time), move it to the shared section in the same change and repoint every caller; run the glossary tests and the type check (with the incremental cache cleared) after the move. Tone-sensitive sentences (empty states, tooltips, legal) stay local; shared means labels, action verbs, field names and type-to-label maps.
 
 ## Glossary scoping
 Three tiers. Pick the closest match; never split one domain's copy across tiers.

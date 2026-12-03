@@ -20,6 +20,7 @@ Default (no package): get the diff against the base the caller names (else the r
 - Backend files: load `leo-ddd-fcis`, `leo-zod-schemas` and `leo-aws-lambda-hono-sst`, apply their rules and **Backend**.
 - UI files (`.tsx`, stories, messages): load `leo-react-components` and `leo-storybook-and-i18n`, apply **Copy**. When the caller gives frontend audit texts, apply them first (generic, then repo-specific).
 - Env, infra, auth, API keys, webhooks: apply **Secrets**.
+- Integration files (`**/integrations/**`, a shared integrations kit package, webhook routes or middlewares, a vendor SDK import): find the repo's `INTEGRATIONS_REVIEW_CHECKLIST.md` (`git ls-files '*INTEGRATIONS_REVIEW_CHECKLIST.md'`) and apply every item to the diff. Its Blocker and Major items are HIGH, Minor is LOW. Skip silently when the repo has none.
 - When the diff adds or changes an e2e spec: apply **E2E scoring**. Only when the caller says the planned work is complete: apply **E2E coverage**.
 
 ## Area checklists

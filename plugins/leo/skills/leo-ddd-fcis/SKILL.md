@@ -21,6 +21,9 @@ Read `references/aggregates-entities-serializers.md` before working on this topi
 - Detail: `references/repositories.md`.
 - **A module's `implementations/` holds only its own persistence, never an adapter wrapping another module or an external service.** Other modules' and services' facts are read in a composed view (or the wiring layer) and passed in as input, or read through the other module's public interface (`references/di-and-module-interfaces.md`); prefer an event for anything that needs no answer now.
 
+## Third-party integrations
+Before writing or changing an adapter for a vendor (SDK, HTTP API, webhook), find the repo's `INTEGRATIONS_GUIDE.md` (`git ls-files '*INTEGRATIONS_GUIDE.md'`) and follow it: port named for the capability, adapter owns every vendor call and maps DTOs with zod `safeParse`, failures become a closed error union, retry and timeout come from the shared kit, writes carry an idempotency key. Its sibling `INTEGRATIONS_REVIEW_CHECKLIST.md` is what the reviewer applies, so write to it.
+
 ## DI and module interfaces
 - **Handlers are classes**: `constructor(private readonly deps: XDeps)`, `execute` (command) or `handle` (query). Never `run(deps, arg)` free functions, never one handler depending on another.
 - **One public interface per module** (`XModule`); consumers narrow with `Pick<XModule, ...>`, one dep key per module. No `*Port` subset types.

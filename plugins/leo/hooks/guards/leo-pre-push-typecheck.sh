@@ -33,6 +33,14 @@ fi
 
 echo "🔍 [leo] Running type check before push..." >&2
 
+# A fresh worktree has no node_modules, so the check dies on a missing turbo; install first (a no-op when current).
+if [ -f "$PROJECT_DIR/pnpm-lock.yaml" ]; then
+  INSTALL_OUTPUT=$(cd "$PROJECT_DIR" && pnpm install --frozen-lockfile --prefer-offline 2>&1) || {
+    jq -nc --arg out "$(printf '%s\n' "$INSTALL_OUTPUT" | tail -n 5)" '{decision:"block",reason:("[leo] `pnpm install --frozen-lockfile` FAILED — fix before pushing:\n" + $out)}'
+    exit 0
+  }
+fi
+
 # The repo-root check runs all packages (a turbo setup caches unchanged ones).
 CHECK_STATUS=0
 CHECK_OUTPUT=$(cd "$PROJECT_DIR" && eval "$TYPECHECK_CMD" 2>&1) || CHECK_STATUS=$?

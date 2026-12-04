@@ -25,7 +25,7 @@ Read `references/aggregates-entities-serializers.md` before working on this topi
 Adapter for a vendor (SDK, HTTP API, webhook): read `references/third-party-integrations.md` and the repo's `INTEGRATIONS_GUIDE.md` first.
 
 ## DI and module interfaces
-- **Handlers are classes**: `constructor(private readonly deps: XDeps)`, `execute` (command) or `handle` (query). Never `run(deps, arg)` free functions, never one handler depending on another.
+- **Handlers are classes**: `constructor(private readonly deps: XDeps)`, `execute` (command) or `handle` (query). Never `run(deps, arg)` free functions, never one handler depending on another. A flow's inline deps take only `DependencyRegistry` entries (`registry.get("module_auth")`), never command instances; the flow builds the command it needs from those entries inside `execute`.
 - **One public interface per module** (`XModule`); consumers narrow with `Pick<XModule, ...>`, one dep key per module. No `*Port` subset types.
 - **A module method is a read of state or a `void` mutation, never both.** Projections joining modules, and any DTO built over one module's state, live in composed views.
 - **No static config, env or user identity in a factory's args**; identity rides on the method (except a partition-key repo's constructor state).

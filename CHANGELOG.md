@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: leo-link-app-to-main-app
+New skill for creating a satellite app that the main app hands users to, stage by stage: the stage comes from the satellite's own env (never from the visitor), one address per stage, env scoped per branch, the hand-off env var on the main app, sign-in redirects and backend CORS origins per stage, verify and rollback. Hosting steps (project settings, branch aliases, env commands, deploys, reading runtime logs) are in `references/vercel.md`; the repo's own satellite names and addresses stay in its `leo-working-with-<repo>` skill.
+
 ## Unreleased: triage skills renamed and split
 `leo-plan-fixes` is now `leo-triage-sentry-prod`, with a new sibling `leo-triage-sentry-nonprod` (same references, non-prod scope); `leo-check-learnings` is now `leo-triage-insights`; new `leo-triage-dependabot` (generalized from the old Plannix command, report-only). Rows in `archive/leo-renames.tsv`; the old `leo-triage-insights` to `leo-check-learnings` row is removed so the table has no cycle. <!-- renames-skip -->
 

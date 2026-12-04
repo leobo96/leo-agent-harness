@@ -29,7 +29,7 @@ command	pr-body-check	leo-pre-pr	slash
 command	pre-pr	leo-pre-pr	slash
 script	leo-check-staging-behind	leo-check-base-behind	word
 script	leo-guard-linear-released-prod	leo-guard-tracker-status	word
-skill	leo-umbrella-fixes	leo-plan-fixes	word
+skill	leo-umbrella-fixes	leo-triage-sentry-prod	word
 skill	leo-pr-body-check	leo-pre-pr	word
 skill	leo-ui-design-completeness-evaluation	leo-design-review	word
 skill	leo-design-designer	leo-design-review	word
@@ -80,9 +80,8 @@ skill	leo-nextjs	leo-routing	word
 skill	leo-frontend-data-flow	leo-frontend-performance	word
 skill	leo-storybook-run	leo-dev-servers	word
 skill	leo-e2e-spec-drift	leo-test-audit	word
-skill	leo-triage-errors	leo-plan-fixes	word
+skill	leo-triage-errors	leo-triage-sentry-prod	word
 skill	leo-frontend-diff-audit	leo-conventions-review	word
-skill	leo-triage-insights	leo-check-learnings	word
 skill	leo-backport	leo-promote	word
 skill	leo-cfn-export-removal	leo-sst-ops	word
 skill	leo-fix-secret-issue	leo-sst-ops	word
@@ -90,3 +89,5 @@ skill	leo-full-wipe-stage	leo-sst-ops	word
 skill	leo-prune-landed-branches	leo-declutter	word
 skill	leo-release-sequencing	leo-stored-shape-migration	word
 skill	leo-frontend-checklist	leo-conventions-review	word
+skill	leo-plan-fixes	leo-triage-sentry-prod	word
+skill	leo-check-learnings	leo-triage-insights	word

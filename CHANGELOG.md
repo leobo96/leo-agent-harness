@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased: triage skills renamed and split
+`leo-plan-fixes` is now `leo-triage-sentry-prod`, with a new sibling `leo-triage-sentry-nonprod` (same references, non-prod scope); `leo-check-learnings` is now `leo-triage-insights`; new `leo-triage-dependabot` (generalized from the old Plannix command, report-only). Rows in `archive/leo-renames.tsv`; the old `leo-triage-insights` to `leo-check-learnings` row is removed so the table has no cycle. <!-- renames-skip -->
+
 ## Unreleased: layer placement mode in leo-test-audit
 `leo-test-audit` has a fourth mode, `references/layer-placement-mode.md`: rank checks by layer (code, type checker, lint rule, unit, mocked e2e, skills and rules) and move each to the lowest layer that can catch it. It covers the inventory queries (unregistered lint plugins, hook greps, source-scanning tests, runtime tests of type facts, per-package compiler flags), the scope check before deleting a duplicate, counting hits on the glob's files only, fixture-first rules, shrink-only path exclusions, and the PR split.
 

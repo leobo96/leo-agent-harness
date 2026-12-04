@@ -9,10 +9,10 @@ One row per concept: what it means, the key a repo defines, an example value and
 | Production ships from | `Release branch` | `master` | `leo-promote` |
 | Issue tracker and its key | `Tracker`, `Tracker key` | `Linear`, `DEV` | `leo-promote`, `leo-preflight` |
 | Statuses only a human sets: no skill changes or proposes them | `Human-only statuses` | `Released Prod / Completed` | `leo-promote`, `leo-feature-ops`, `leo-create-linear-issue`, `leo-preflight` |
-| Error-monitoring tool | `Error monitoring` | `Sentry` | `leo-promote`, `leo-plan-fixes`, `leo-ship`, `leo-sst-ops` |
+| Error-monitoring tool | `Error monitoring` | `Sentry` | `leo-promote`, `leo-triage-sentry-prod`, `leo-ship`, `leo-sst-ops` |
 | Paths whose change triggers a backend deploy | `Backend paths` | `apps/api/**, infra/**` | `leo-promote` |
-| Error-monitoring org, environments and excluded projects | `Error monitoring org`, `Prod environments`, `Non-prod environments`, `Excluded projects` | `acme`, `prod, vercel-production`, `staging, dev`, `legacy-app` | `leo-plan-fixes` |
-| A repo script that does the triage | `Triage script` | `node scripts/triage.mjs` | `leo-plan-fixes` |
+| Error-monitoring org, environments and excluded projects | `Error monitoring org`, `Prod environments`, `Non-prod environments`, `Excluded projects` | `acme`, `prod, vercel-production`, `staging, dev`, `legacy-app` | `leo-triage-sentry-prod`, `leo-triage-sentry-nonprod` |
+| A repo script that does the triage | `Triage script` | `node scripts/triage.mjs` | `leo-triage-sentry-prod`, `leo-triage-sentry-nonprod` |
 | Product analytics tool, its projects and the repo's event rules | `Analytics`, `Analytics projects`, `Tracking guidelines` | `Mixpanel`, `prod 123, non-prod 456`, `docs/TRACKING.md` | `leo-tracking-audit` |
 | Domain ownership rules a spec must respect | `Domains` | `billing owns payments; sales views live in internal web` | `leo-feature-strategy` |
 | Support inbox, its knowledge reference and ids | `Support inbox`, `Product knowledge`, `Support knowledge ids` | `Intercom`, `docs/product-model.md`, `wrapper skill` | `leo-support-deflection-wiki`, `leo-prototype-feature` |
@@ -35,7 +35,7 @@ One row per concept: what it means, the key a repo defines, an example value and
 | Which coder owns which paths, extra inputs for UI-diff reviews and the deploy environments | `Routing`, `Review inputs for UI diffs`, `Environments` | `apps/web → frontend coder`, `design doc and screenshots`, `dev, staging, prod` | `leo-orchestrator`, `leo-reviewer` |
 | Where worktrees live (default `<repo root>/.claude/worktrees`) and what a new one needs | `Worktrees folder` | `.claude/worktrees` | `leo-git-and-release-workflow`, `leo-orchestrator-playbook` |
 | Catch-all tracker project for CI, tooling and housekeeping PRs | `Housekeeping project` | `Chores` | `leo-ship` |
-| Folder for specs and plans (gitignored, never committed) | `Plans folder` | `.docs/plans-local/` | `leo-plan-fixes`, `leo-superpowers-fallback`, `leo-engineering-principles`, `leo-declutter` |
+| Folder for specs and plans (gitignored, never committed) | `Plans folder` | `.docs/plans-local/` | `leo-triage-sentry-prod`, `leo-superpowers-fallback`, `leo-engineering-principles`, `leo-declutter` |
 | Lint and dead-code commands, the package manager and its directory flag | `Lint command`, `Dead-code command`, `Package manager` | `pnpm lint`, `pnpm knip` and `pnpm sherif`, `pnpm -C <dir>` | `leo-pre-pr`, `leo-declutter`, `leo-hotfix`, `leo-new-module` |
 | Frontend source roots and the language of user-facing copy | `Frontend paths`, `Copy language` | `apps/web`, `Italian (curly ’)` | `leo-conventions-review` |
 | E2E scripts, spec folders and the isolated-units workflow | `E2E values` | `playwright.ui.config.ts, e2e/ui/` | `leo-testing`, `leo-coder-workflow` |

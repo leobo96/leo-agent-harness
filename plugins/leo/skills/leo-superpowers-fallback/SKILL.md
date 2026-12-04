@@ -45,7 +45,7 @@ A task list a coder with no context can follow. Start with the Summary (`leo-eng
 - the narrow, per-package run command and expected pass (never the full suite or a root check);
 - a commit step with explicit paths.
 
-Order tasks so each leaves the repo green. Save as `<Plans folder>/YYYY-MM-DD-<topic>-plan.md` (fix plans from `leo-plan-fixes` keep that skill's own name). Self-review once: every requirement maps to a task, no placeholders ("TBD", "handle errors"), names consistent across tasks. Execution starts only after the user's "go"; after it, run the tasks in order without asking between them.
+Order tasks so each leaves the repo green. Save as `<Plans folder>/YYYY-MM-DD-<topic>-plan.md` (fix plans from `leo-triage-sentry-prod` keep that skill's own name). Self-review once: every requirement maps to a task, no placeholders ("TBD", "handle errors"), names consistent across tasks. Execution starts only after the user's "go"; after it, run the tasks in order without asking between them.
 
 ## 3. Implement: choose the mode, then run it (after the plan has the user's "go")
 Read `references/implement.md` before working on this topic.

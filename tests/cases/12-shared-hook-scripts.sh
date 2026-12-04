@@ -26,11 +26,11 @@ check "pr-create guard blocks a missing base" "$(rc leo-guard-pr-create.sh 'gh p
 check "pr-create guard allows a draft PR on staging" "$(rc leo-guard-pr-create.sh 'gh pr create --draft --base staging --title x')" "0"
 PKREPO="$(mktemp -d)"; git -C "$PKREPO" init -q -b main; printf 'Linear: team `DEV`.\n' > "$PKREPO/CLAUDE.md"
 inpk() { (cd "$PKREPO" && cmdin "$1" | bash "$ROOT/hooks/guards/leo-guard-pr-parent-key.sh" 2>/dev/null); }
-check "pr-parent-key guard asks on two DEV keys" "$(inpk 'gh pr edit 1 --body "closes DEV-100, DEV-101"' | jq -r '.hookSpecificOutput.permissionDecision // ""')" "ask"
-check "pr-parent-key guard asks on part-of a key" "$(inpk 'gh pr edit 1 --body "part of DEV-100"' | jq -r '.hookSpecificOutput.permissionDecision // ""')" "ask"
+check "pr-parent-key guard denies two DEV keys" "$(inpk 'gh pr edit 1 --body "closes DEV-100, DEV-101"' | jq -r '.hookSpecificOutput.permissionDecision // ""')" "deny"
+check "pr-parent-key guard denies part-of a key" "$(inpk 'gh pr edit 1 --body "part of DEV-100"' | jq -r '.hookSpecificOutput.permissionDecision // ""')" "deny"
 check "pr-parent-key guard allows one key" "$(inpk 'gh pr edit 1 --body "closes DEV-100"')" ""
 git -C "$PKREPO" checkout -q -b feat/DEV-7
-check "pr-parent-key guard counts the branch key" "$(inpk 'gh pr edit 1 --body "closes DEV-100"' | jq -r '.hookSpecificOutput.permissionDecision // ""')" "ask"
+check "pr-parent-key guard counts the branch key" "$(inpk 'gh pr edit 1 --body "closes DEV-100"' | jq -r '.hookSpecificOutput.permissionDecision // ""')" "deny"
 rm "$PKREPO/CLAUDE.md"
 check "pr-parent-key guard is silent without a configured team key" "$(inpk 'gh pr edit 1 --body "closes DEV-100, DEV-101"')" ""
 rm -rf "$PKREPO"

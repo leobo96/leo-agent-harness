@@ -22,7 +22,7 @@ Read `references/aggregates-entities-serializers.md` before working on this topi
 - **A module's `implementations/` holds only its own persistence, never an adapter wrapping another module or an external service.** Other modules' and services' facts are read in a composed view (or the wiring layer) and passed in as input, or read through the other module's public interface (`references/di-and-module-interfaces.md`); prefer an event for anything that needs no answer now.
 
 ## Third-party integrations
-Before writing or changing an adapter for a vendor (SDK, HTTP API, webhook), find the repo's `INTEGRATIONS_GUIDE.md` (`git ls-files '*INTEGRATIONS_GUIDE.md'`) and follow it: port named for the capability, adapter owns every vendor call and maps DTOs with zod `safeParse`, failures become a closed error union, retry and timeout come from the shared kit, writes carry an idempotency key. Its sibling `INTEGRATIONS_REVIEW_CHECKLIST.md` is what the reviewer applies, so write to it.
+Adapter for a vendor (SDK, HTTP API, webhook): read `references/third-party-integrations.md` and the repo's `INTEGRATIONS_GUIDE.md` first.
 
 ## DI and module interfaces
 - **Handlers are classes**: `constructor(private readonly deps: XDeps)`, `execute` (command) or `handle` (query). Never `run(deps, arg)` free functions, never one handler depending on another.
@@ -56,9 +56,8 @@ Before writing or changing an adapter for a vendor (SDK, HTTP API, webhook), fin
 - **A handler file holds the handler class and its types, never spare functions or constants around it.** Logic the steps need is a method of the entity, engine or value object (derivation math is an engine, `GiftProgressEngine`-style; shaping a read is inline, never a `project<X>` method); only a type may sit beside the class.
 - **Never log in the application layer (handlers, flows), above all not once per loop item.** A sweep collects its failures as data and throws one error carrying the ids and error names (no person data); the wiring layer logs once. Logger port, levels and aggregate log: `leo-aws-lambda-hono-sst` (Lambda handlers).
 
-## Before wiring or designing (`references/design-evidence.md`)
-- **Grep an existing repo's writers and other consumers before wiring it into a new read**; zero consumers means orphaned scaffolding.
-- **Trace data provenance before reusing another module's read model**, and **design flows from what the frontend caller actually sends**, not from permissive schema fields.
+## Before wiring or designing
+Grep a repo's writers and other consumers before wiring it into a new read, trace data provenance before reusing another module's read model, and design from what the frontend caller sends: `references/design-evidence.md`.
 
 ## Schemas
 - Zod conventions (Base/Read pair, nullable vs optional, command derivation): see the `leo-zod-schemas` skill. Enum and constant naming: `leo-typescript-core`.

@@ -1,0 +1,2 @@
+# Third-party integrations
+Before writing or changing an adapter for a vendor (SDK, HTTP API, webhook), find the repo's `INTEGRATIONS_GUIDE.md` (`git ls-files '*INTEGRATIONS_GUIDE.md'`) and follow it: port named for the capability, adapter owns every vendor call and maps DTOs with zod `safeParse`, failures become a closed error union, retry and timeout come from the shared kit, writes carry an idempotency key. Its sibling `INTEGRATIONS_REVIEW_CHECKLIST.md` is what the reviewer applies, so write to it.

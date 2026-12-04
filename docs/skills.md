@@ -40,4 +40,4 @@ The skill folders are flat (`skills/<name>/`); the spec-driven development phase
 - **5-ship:** `leo-git-and-release-workflow`, `leo-promote`, `leo-backport-base`, `leo-rebase-stacked-pr`, `leo-ship`
 - **6-maintain:** `leo-bootstrap`, `leo-curate-wiki`, `leo-fix-ci`, `leo-hotfix`, `leo-sst-ops`
 - **7-analysis:** `leo-component-library-extraction`, `leo-declutter`, `leo-dev-servers`, `leo-monorepo-and-dependencies`, `leo-test-audit`, `leo-tracking-audit`
-- **8-agent-improvement:** `leo-add-rule`, `leo-agent-working-style`, `leo-triage-insights`, `leo-explore-grit-hook-opportunities`
+- **8-agent-improvement:** `leo-add-rule`, `leo-agent-working-style`, `leo-audit-prompts`, `leo-triage-insights`, `leo-explore-grit-hook-opportunities`

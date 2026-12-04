@@ -13,7 +13,7 @@ Project values (sizes, families, scale) come from DESIGN.md; a rule here states 
 - **Tie:** two elements of the same size and weight competing for first (heading and price): one P2 under TYPE-002 naming both.
 
 ## Reading sizes
-Sizes come from the board's source or computed style, confirmed on the screenshot. A size off the scale is a TYPE-001 one-off. A size or leading that is a scale step is not a finding under TYPE-001 or TYPE-003. TYPE-004's floors (16px body, 12px minimum) apply even to a scale step; a step below a floor is a `corpus-conflict` (TYPE-004 vs the step), scored for neither.
+Sizes come from the board's source or computed style, confirmed on the screenshot. A size off the scale is a TYPE-001 one-off. A size or leading that is a scale step is not a finding under TYPE-001 or TYPE-003. TYPE-004's floor (12px minimum) applies even to a scale step; a step below a floor is a `corpus-conflict` (TYPE-004 vs the step), scored for neither.
 
 A size that DESIGN.md defines only for one component (for example `tag-xs`) is a scale step on that component only; elsewhere it is off the scale. On that component a size under TYPE-004's floor is a `corpus-conflict`, scored for neither. A size set only by a touch media query (`pointer: coarse`) is not drawn and is not scored under any rule or floor check; the floor's touch-target check uses the drawn size too.
 
@@ -42,10 +42,10 @@ Fix: cap the container width (ch units) and set leading.
 Source: leo-design-review checklist.
 
 ## TYPE-004 Minimum size on phone boards
-Rule: body text is at least 16px and no text is under 12px on a 390 board.
+Rule: no text is under 12px on a 390 board. Body size is not set here: DESIGN.md sets it (14px, prose at 16px `body-lg`; Jimmy's vote of 2/12, PLA-554).
 Why: smaller text is unreadable and triggers zoom.
 Check: R. Smallest size on 390 boards, from source or computed style, confirmed on the screenshot. The size the board renders at its own width counts; a size set only by a touch-device media query is not drawn and not scored.
-Severity: P1 under 12px, P2 under 16px for body.
+Severity: P1 under 12px.
 Fix: raise the size.
 Source: emil-touch-and-accessibility.
 

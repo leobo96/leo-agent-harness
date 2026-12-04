@@ -24,11 +24,11 @@ Umbrella rule: multi-PR work that deploys independently gets one umbrella PR int
    - No customer emails, names, or user IDs in the file — link the error-monitoring issue instead.
    - Never plan a `Fixes <ID>` footer for an issue that groups more than this root cause.
    - Recovery re-runs only the failed effect, never a whole multi-effect envelope.
-6. **Stop and ask via AskUserQuestion**: approve umbrella + sub-PR split, and which sub-PR's step 0 to run first. Nothing past this point without a yes. After the yes, read `references/execute-umbrella.md`.
+6. **Ask via AskUserQuestion, only after every cluster is investigated** (step 3 done for all, not just the first; a check blocked on a prod secret or write is listed as that sub-PR's step 0, not a reason to ask early). Report the findings first, then ask: approve the umbrella + sub-PR split, and which sub-PR's step 0 to run first (recommended first). Nothing past this point without a yes. After the yes, read `references/execute-umbrella.md`.
 
 ## Output
 
-TL;DR table, the plan path, then the AskUserQuestion. No per-issue essays in chat — the plan file holds the detail.
+Findings per cluster (one line each, from the investigation), the TL;DR table, the plan path, then the AskUserQuestion. No per-issue essays in chat — the plan file holds the detail.
 
 ## Also covers
 - **Triage error-monitoring issues:** When listing and categorizing unresolved error-monitoring issues: read `references/triage-errors.md`.

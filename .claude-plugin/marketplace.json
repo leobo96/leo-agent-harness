@@ -5,15 +5,21 @@
   },
   "plugins": [
     {
-      "name": "leo",
-      "source": "./plugins/leo",
+      "name": "leo-coding-harness",
+      "source": "./plugins/leo-coding-harness",
       "description": "Leo's TypeScript coding preferences, one skill per technology or topic: always-loaded core, post-edit style checks, and on-demand skills.",
       "version": "0.6.1"
     },
     {
-      "name": "leo-orchestrator-sync",
-      "source": "./plugins/leo-orchestrator-sync",
-      "description": "Bring your own orchestrator: layer Leo's personal orchestrator on a repo's own one, resolve conflicts once, and get a session-start warning when the repo orchestrator changed. Optional; needs the leo plugin.",
+      "name": "leo-orchestration-helpers",
+      "source": "./plugins/leo-orchestration-helpers",
+      "description": "Bring your own orchestrator: layer Leo's personal orchestrator on a repo's own one, resolve conflicts once, and get a session-start warning when the repo orchestrator changed. Optional; needs the leo-coding-harness plugin.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "leo-personal-life-harness",
+      "source": "./plugins/leo-personal-life-harness",
+      "description": "Personal-life tooling: Todoist and Notion from the terminal through their official CLIs, plus resume, ATS and cover-letter skills vendored from paramchoudhary/resumeskills (MIT).",
       "version": "0.1.0"
     }
   ]

@@ -1,7 +1,7 @@
 # Shared setup and helpers for tests/run.sh (sourced, not executed).
 set -u
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-ROOT="$SRC/plugins/leo"
+ROOT="$SRC/plugins/leo-coding-harness"
 BIOME="${1:-${BIOME:-}}"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT

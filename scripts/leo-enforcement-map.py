@@ -10,7 +10,7 @@ The skill for each rule is chosen by hand below; the script only verifies the ke
 import glob, json, os, re, sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROOT = os.path.join(REPO, "plugins", "leo")
+ROOT = os.path.join(REPO, "plugins", "leo-coding-harness")
 OUT = os.path.join(REPO, "docs", "enforcement.md")
 
 # rule id -> (source skill or "core", key phrase that must appear in that skill's SKILL.md or references/)

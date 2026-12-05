@@ -1,0 +1,8 @@
+{
+  "name": "leo-personal-life-harness",
+  "description": "Personal-life tooling: Todoist and Notion from the terminal through their official CLIs (`td`, `ntn`), plus resume, ATS and cover-letter skills vendored from paramchoudhary/resumeskills (MIT).",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": { "name": "Leo" },
+  "skills": "./skills/"
+}

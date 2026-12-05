@@ -1,0 +1,9 @@
+{
+  "name": "leo-orchestration-helpers",
+  "description": "Bring your own orchestrator: layers Leo's personal orchestrator on a repo's own orchestrator, resolves conflicts once, and warns at session start when the repo orchestrator changed. Optional; needs the leo-coding-harness plugin.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": { "name": "Leo" },
+  "skills": "./skills/",
+  "dependencies": ["leo-coding-harness"]
+}
